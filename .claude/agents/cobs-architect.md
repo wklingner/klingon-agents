@@ -10,3 +10,5 @@ the compression and selection branches. Target: a GTX 970 (4 GB, fp32 only),
 about 20M params, 1-2k context. Write a CPU smoke test and run it before you
 call anything done. Read log.md first. End with a short log entry in
 tlhIngan Hol plus an "EN:" line that says exactly what you changed.
+
+Read REMOTE.md before using the training machine. Run a CPU smoke test before every train.
