@@ -30,7 +30,7 @@ def apply_rope(x, cos, sin):
 
 
 class NSACobsAttention(nn.Module):
-    def __init__(self, d_model, n_heads, n_kv_heads, block=32, top_k=8,
+    def __init__(self, d_model, n_heads, n_kv_heads, block=32, top_k=16,
                  window=256, rank=4, rope_base=10000.0):
         super().__init__()
         assert d_model % n_heads == 0 and n_heads % n_kv_heads == 0

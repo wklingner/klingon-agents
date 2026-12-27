@@ -18,7 +18,7 @@ class Config:
     ffn: int = 1152           # SwiGLU hidden
     ctx: int = 1024
     block: int = 32           # L, keys per block
-    top_k: int = 8            # selected blocks (8 * 32 = 256 tokens)
+    top_k: int = 16           # selected blocks (16 * 32 = 512 tokens, as in paper)
     window: int = 256
     rank: int = 4             # COBS covariance rank (<=0: full)
     rope_base: float = 10000.0

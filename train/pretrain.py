@@ -67,7 +67,7 @@ def main():
     p.add_argument('--warmup', type=int, default=300)
     p.add_argument('--wd', type=float, default=0.1)
     p.add_argument('--rank', type=int, default=4)
-    p.add_argument('--top_k', type=int, default=8)
+    p.add_argument('--top_k', type=int, default=16)
     p.add_argument('--log_every', type=int, default=20)
     p.add_argument('--eval_every', type=int, default=500)
     p.add_argument('--eval_iters', type=int, default=20)

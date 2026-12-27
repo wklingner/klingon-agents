@@ -27,3 +27,39 @@ Two things the lab could trip on:
 model/ train/ je vIchenmoH. NSA wej DIch vIlo': compression, top-k selection, sliding window. COBS wIv: block mean key, low-rank covariance je; compression, selection je NoPE lo'. CPU smoke test vIghItlh 'ach vIQaplaHbe' — python3.11 vIlo'meH chaw' vIpoQ. lab vIlo'be'.
 
 EN: Added model/cobs.py (COBS selector), model/attention.py (compression, COBS top-k selection, sliding-window branches with a gate), model/transformer.py (byte-level LM, about 20.7M params by my count, 1024 context), train/pretrain.py (fp32 enwik8 training, saves and resumes in --out), train/smoke_test.py and .gitignore. The smoke test has not run because python3.11 (the only Python with torch) needs approval. Nothing committed, pushed or trained.
+
+### cobs-architect (round 2)
+
+I still couldn't run the smoke test, so I haven't pushed or trained. Running `python3.11` still needs approval, and the miniconda `python3` still has no torch. Instead I read all the code by hand and checked it against the paper.
+
+**Checked against the paper:**
+- The block-mass formula matches: ln L + q·k̄ + ½ qᵀΣq.
+- Scores are normalised per query head and summed over the GQA group, as in the paper.
+- Compression and selection use NoPE. The 256-token window uses RoPE.
+
+**Changed:** the paper selects 16 blocks per KV head (512 tokens), not 8. I changed the default `top_k` from 8 to 16.
+
+**Not copied from the paper:**
+- The FP4 quantisation and the query-subspace projection U_Q. These only make inference cheaper and don't change what gets selected.
+- The ½ on the quadratic term. The paper uses it in one equation and drops it in another. I kept it, because the second-order expansion gives ½.
+
+**Next step (unchanged):** approve `/Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11 train/smoke_test.py`, or allow `python3 -m pip install torch`. Then I'll fix what the test turns up, push, and run `ssh lab-agents train`.
+
+---
+
+ngoDmey vIlaD 'ej De'wI' ghItlh vIqel. COBS mI' ghItlh rap; top_k vIchoH: 8 vItlhap 'ej 16 vIlan. smoke test vIQaplaHbe' — python3.11 vIlo'meH chaw' vIpoQ. lab vIlo'be'.
+
+EN: Changed the default top_k from 8 to 16 in model/transformer.py, model/attention.py and train/pretrain.py to match the paper (16 blocks × 32 = 512 selected tokens). I read all the code against the paper and found nothing else to change. The smoke test still has not run because python3.11 needs approval. Nothing pushed or trained.
+
+### cobs-architect (round 1)
+
+I still couldn't run the smoke test, so nothing has been tested, pushed or trained. Running `python3.11`, the only local Python with torch, still needs your approval, and the miniconda `python3` I'm allowed to use still has no torch. Your rule is to smoke-test before every train, so I stopped there.
+
+What I did this round:
+- **Checked the code against the paper.** The selector matches it: per-block mean key plus a rank-4 covariance, the second-order block-mass estimate, scores normalised per query head and summed across each group of query heads that share a key head. Compression and selection have no position encoding, and the 256-token window uses RoPE.
+- **One fix:** the paper picks 16 blocks per key head (512 tokens), not 8. I changed the default from 8 to 16 in `model/transformer.py`, `model/attention.py` and `train/pretrain.py`.
+- **Left out on purpose:** the paper's 4-bit storage of the covariance factors and its query projection. Both only make inference cheaper and don't change which blocks get picked.
+- **One judgement call:** the paper keeps a ½ on the covariance term in one equation and drops it in another. I kept it, because the maths it comes from gives ½.
+- **Log entry** added to `log.md` in tlhIngan Hol with the "EN:" line.
+
+**To unblock:** approve `/Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11 train/smoke_test.py`, or let me run `python3 -m pip install torch`. Then I'll fix whatever the test finds, push, and start `ssh lab-agents train`.
