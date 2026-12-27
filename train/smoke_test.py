@@ -1,0 +1,136 @@
+"""CPU smoke test. Run before every train:  python train/smoke_test.py"""
+import math, os, subprocess, sys, tempfile, time
+
+import torch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from model import Config, COBSLM, block_stats, cobs_scores, exact_log_mass  # noqa
+from model.attention import NSACobsAttention  # noqa
+
+torch.manual_seed(0)
+ok = lambda name: print(f'  ok  {name}', flush=True)
+
+
+def test_cobs_math():
+    B, H, G, T, D, L = 1, 2, 3, 128, 16, 32
+    nb = T // L
+    k = torch.randn(B, H, T, D) * 0.3 + torch.randn(B, H, 1, D)
+    q = torch.randn(B, H, G, T, D) * 0.5
+    # rank = L (or <=0) must equal the exact quadratic term
+    kb, xi_full = block_stats(k, L, 0)
+    _, xi_r = block_stats(k, L, L - 1)
+    # a rank L-1 factor already spans the centred keys (rank <= L-1)
+    qf = q[0, 0, 0]
+    quad = lambda xi: (torch.einsum('td,nrd->tnr', qf, xi[0, 0]) ** 2).sum(-1)
+    assert torch.allclose(quad(xi_full), quad(xi_r), atol=1e-4), 'rank L-1 != full'
+    # direct covariance check
+    x = k[0, 0, :L]
+    cov = ((x - x.mean(0)).T @ (x - x.mean(0))) / L
+    assert torch.allclose(quad(xi_full)[:, 0], ((qf @ cov) * qf).sum(-1), atol=1e-4)
+    ok('low-rank Gram factors reproduce the block covariance')
+
+    # second-order estimate beats mean-only against the exact log-mass
+    exact = exact_log_mass(qf, k[0, 0], L) - math.log(L)            # (T, nb)
+    first = qf @ kb[0, 0].T
+    second = first + 0.5 * quad(xi_full)
+    e1, e2 = (exact - first).abs().mean(), (exact - second).abs().mean()
+    assert e2 < e1, (e1, e2)
+    _, xi4 = block_stats(k, L, 4)
+    e4 = (exact - (first + 0.5 * quad(xi4))).abs().mean()
+    assert e4 < e1, (e1, e4)
+    ok(f'log-mass error: mean-only {e1:.4f}, rank-4 {e4:.4f}, full {e2:.4f}')
+
+    t = torch.arange(T)
+    avail = ((torch.arange(nb) + 1) * L - 1)[None] <= t[:, None]
+    s = cobs_scores(q, kb, xi4, avail)
+    assert torch.isinf(s[..., :L - 1, :]).all(), 'blocks visible too early'
+    fin = torch.isfinite(s)
+    assert (fin == avail).all()
+    # summed group-softmax: each row sums to G where any block is available
+    rs = s.masked_fill(~fin, 0).sum(-1)
+    assert torch.allclose(rs[..., L - 1:, ], torch.full_like(rs[..., L - 1:], G), atol=1e-4)
+    ok('COBS scores: causal availability and GQA group sum')
+
+
+def test_attention_causal():
+    attn = NSACobsAttention(64, 4, 2, block=8, top_k=2, window=16, rank=4)
+    T = 64
+    x = torch.randn(2, T, 64)
+    y, aux = attn(x, return_aux=True)
+    assert y.shape == x.shape and torch.isfinite(y).all()
+    sel = aux['sel']
+    assert sel.sum(-1).max() <= 2
+    # a block is selected for query t only if it is complete before t
+    t = torch.arange(T)
+    ends = (torch.arange(T // 8) + 1) * 8 - 1
+    assert not (sel & (ends[None] > t[:, None])).any()
+    for cut in (5, 20, 37, 63):
+        x2 = x.clone()
+        x2[:, cut + 1:] = torch.randn_like(x2[:, cut + 1:]) * 3
+        y2 = attn(x2)
+        assert torch.allclose(y[:, :cut + 1], y2[:, :cut + 1], atol=1e-5), cut
+    ok('attention is causal (incl. top-k selection) and selects <= k blocks')
+
+
+def test_model_tiny():
+    c = Config(d_model=64, n_layers=2, n_heads=4, n_kv_heads=2, ffn=128,
+               ctx=96, block=16, top_k=2, window=32, rank=4)
+    m = COBSLM(c)
+    x = torch.randint(0, 256, (2, 96))
+    _, loss = m(x, x)
+    assert abs(loss.item() - math.log(256)) < 0.5, loss.item()
+    loss.backward()
+    missing = [n for n, p in m.named_parameters()
+               if p.grad is None or not torch.isfinite(p.grad).all()]
+    assert not missing, missing
+    # odd length (partial trailing block, and T < block) must work too
+    for T in (7, 50):
+        assert torch.isfinite(m(torch.randint(0, 256, (1, T)))).all()
+    m.c.grad_ckpt = True
+    _, l2 = m(x, x)
+    assert torch.allclose(loss, l2)
+    ok('tiny model fwd/bwd, all grads finite, odd lengths, grad ckpt')
+
+
+def test_full_size():
+    c = Config()
+    m = COBSLM(c)
+    n = m.n_params() / 1e6
+    assert 17 < n < 23, n
+    t0 = time.time()
+    x = torch.randint(0, 256, (1, c.ctx))
+    _, loss = m(x, x)
+    loss.backward()
+    ok(f'full config {n:.2f}M params, ctx {c.ctx} fwd+bwd on CPU '
+       f'{time.time() - t0:.1f}s, loss {loss.item():.3f}')
+
+
+def test_pretrain_script():
+    with tempfile.TemporaryDirectory() as d:
+        cmd = [sys.executable, os.path.join(ROOT, 'train', 'pretrain.py'),
+               '--out', d, '--tiny', '--data', 'synthetic', '--device', 'cpu',
+               '--ctx', '128', '--micro_bs', '4', '--accum', '2', '--warmup', '5',
+               '--log_every', '10', '--eval_every', '30', '--eval_iters', '2',
+               '--save_every', '30', '--lr', '3e-3']
+        r = subprocess.run(cmd + ['--steps', '30'], capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        for f in ('last.pt', 'samples.txt', 'log.txt'):
+            assert os.path.exists(os.path.join(d, f)), f
+        losses = [float(l.split()[3]) for l in r.stdout.splitlines()
+                  if l.startswith('step ')]
+        assert losses[-1] < losses[0] - 0.5, losses
+        r = subprocess.run(cmd + ['--steps', '35'], capture_output=True, text=True)
+        assert r.returncode == 0 and 'resumed from step 30' in r.stdout, r.stdout + r.stderr
+    ok(f'pretrain.py trains (loss {losses[0]:.2f} -> {losses[-1]:.2f}), '
+       f'saves to --out, resumes')
+
+
+if __name__ == '__main__':
+    print('smoke test (CPU)')
+    test_cobs_math()
+    test_attention_causal()
+    test_model_tiny()
+    test_full_size()
+    test_pretrain_script()
+    print('ALL OK')
