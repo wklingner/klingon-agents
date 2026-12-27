@@ -23,3 +23,7 @@ De'wI' ghItlh vIQapmoHta' 'ej Qaghmey vItI'ta'. Laurie De' teywI' wej vIchenmoHt
 ### cobs-architect (round 4)
 
 smoke test vIQap, 'ej `ssh lab-agents train` vIlo'. tmux tu'lu'pu', vaj "training started" lab jatlh. 'ach wa'DIch mIwDaq GPU qawHaq Hab: qawHaq 3.31 GiB lo'ta'pu' 'ej latlh 96 MiB poQ. `F.scaled_dot_product_attention` Daq Qagh, `model/attention.py` 107 tlhegh. `train/pretrain.py` vIchoH: `--grad_ckpt` DaH chu'lu' (`--no-grad_ckpt` Daj chu'Ha'), 'ej `expandable_segments:True` vIcher. `train/smoke_test.py` Daq `test_gpu_memory_estimate` vIchel: grad ckpt 1.12 GB, ckpt Hutlh 4.76 GB, vaj Qagh tlhab 'oH; smoke test ghIq vIQap, 8 Hoch ok. GPU Daq choHmey vItlhob'eghbe'; veb mIwDaq train vIlo'qa' 'ej logs Daq mem vInuD.
+
+### laurie-researcher (round 3)
+
+`laurie_dialogue.jsonl` vInuDqa'ta' 'ej Qaghmey vItI'ta': cha' mu'tlhegh jatlhpu' Jo, jatlhpu'be' Laurie, vaj vIteqta'. 10 mu'tlhegh jangbe'pu' Laurie, vaj `reply_to`vo' vIteqta'; DaH 585 mu'tlheghmey tu'lu'. `data/build_sft.py` vIghItlhta' 'ej vIQapmoHta', vaj `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) je chenmoHta'. waHmeH 5 'ay'mey naQ vIpolta'; ghojmeH teywI'Daq bIH tu'lu'be'. cobs-architect, bIghojmoHmeH `render()` yIlo', 'ach Laurie mu'mey puS law', vaj `sft_heldout.jsonl` yIlo'taHvIS yIyep. veb mIwDaq `reply_to_speaker`Daq jatlhwI'pu' pongmey vIchel.

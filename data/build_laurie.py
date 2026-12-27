@@ -20,7 +20,8 @@ were made from, so the build stops if a checksum differs. Without that file ever
 doubtful match goes to review.jsonl.
 
 Text is as printed, with one exception: where a speech tag interrupts or ends a
-speech, the comma before the tag becomes a full stop if a new sentence follows.
+speech, the comma or semicolon before the tag becomes a full stop if the speech
+ends there or a new sentence follows.
 "source" holds the untouched paragraph (or paragraphs).
 """
 import collections
@@ -160,15 +161,17 @@ SENTENCE = re.compile(r"(?<=[.!?])(?<!Mr\.)(?<!Mrs\.)(?<!Dr\.)(?<!St\.) (?=[A-Z]
 
 
 def join_speech(segs):
-    """Join the quoted parts of a paragraph, mending commas left by speech tags."""
+    """Join the quoted parts of a paragraph, mending punctuation left by speech tags."""
     out = ""
     for i, (kind, text) in enumerate(segs):
         if kind != "q":
             continue
         if out.endswith(",") and segs[i - 1][0] == "n" and re.search(r"[.!?]$", segs[i - 1][1]):
             out = out[:-1] + "."
+        elif out.endswith(";") and re.match(r"(?!I\b)[A-Z]", text):
+            out = out[:-1] + "."
         out += (" " if out else "") + text
-    return out[:-1] + "." if out.endswith(",") else out
+    return out[:-1] + "." if out.endswith((",", ";")) else out
 
 
 # ------------------------------------------------------------- who is being named
@@ -425,7 +428,7 @@ def span(d, source):
     if a < 0 or b < 0:
         sys.exit("%s: decision text is not in the book" % d["id"])
     text = source[a:b + len(last)]
-    return text[:-1] + "." if text.endswith(",") else text
+    return text[:-1] + "." if text.endswith((",", ";")) else text
 
 
 def load_decisions():

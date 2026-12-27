@@ -1,26 +1,36 @@
-The three Laurie training files now exist. I ran `data/build_laurie.py` for the first time, fixed the faults its output showed, and went through the doubtful matches by hand.
+Laurie's dialogue is now in a format the model can be fine-tuned on, with whole chapters held back for testing. While preparing it I went through every line and its reply, mostly as short excerpts, and found mistakes in last round's dialogue file, which are now fixed.
 
-| File | Little Women | Little Men | Jo's Boys | Total |
-|---|---|---|---|---|
-| `laurie_dialogue.jsonl` | 495 | 51 | 41 | **587** |
-| `about_laurie.jsonl` | 84 | 9 | 11 | **104** |
-| `laurie_manner.jsonl` | 226 | 19 | 26 | **271** |
+**Corrections to `laurie_dialogue.jsonl` (587 lines before, 585 now)**
+- **Two lines were Jo's, not Laurie's:** "I'll go." (*Little Women*, ch. 3) and "My dear girls, stop your mud-pies" (*Jo's Boys*, ch. 2). I had credited both to him by hand last round. They are out.
+- **Ten lines were paired with something he wasn't answering.** They stay in the file without a reply line. Now 495 of the 585 lines have one.
+- **Stray semicolons:** where a speech tag left a `;` at the end of a speech, it is now a full stop.
+- `about_laurie.jsonl` (104) and `laurie_manner.jsonl` (271) did not change, and I did not re-read them this round.
 
-507 of the 587 dialogue lines come with the line he is replying to. In the rest he opens the exchange, carries on speaking, or the line before isn't what he's answering.
+**New files, made by `data/build_sft.py`**
 
-**Name checks**
-- **How I checked:** I read the doubtful matches in every chapter where Laurie appears. In the other *Little Men* chapters I checked only the lines that name him, because "Teddy" there is Jo's baby. My choices are in `data/decisions.json`.
-- **What the rules got wrong:** for example, they had given him a speech by his grandfather and two lines by Amy. Those are out.
-- **Source check:** every source paragraph matches the downloaded books, and no Gutenberg text got in.
+| File | Conversations | Laurie's lines | Size |
+|---|---|---|---|
+| `sft_train.jsonl` | 239 | 506 | 109 KB |
+| `sft_heldout.jsonl` | 35 | 66 | 18 KB |
 
-**Before training**
-- **Which fields to use:** train on `text` and `reply_to`. `source` holds the whole paragraph, which can include other speakers.
-- **Punctuation:** where a tag like "said Laurie" cuts into a speech, I changed the comma to a full stop if a new sentence follows. `source` keeps the original.
-- **Missing mentions:** `about_laurie.jsonl` only catches lines that name him, not ones that just say "he".
-- **Some speakers are blank:** this applies to `reply_to_speaker` and to some lines about him.
+- **Held-out chapters:** *Little Women* 17, 32 and 44, *Little Men* 21, *Jo's Boys* 5. They cover him as a boy, a young man and an adult.
+- **Left out:** 13 lines he thinks, says to himself or writes in a letter. They are still in the dialogue file.
+- **Length:** every conversation fits in 1024 bytes, the model's context. Five were trimmed at a sentence end to fit.
+- **Quotes are straight in these files,** because the three editions use different marks and the model would learn the edition instead of the voice.
 
-**Style notes:** I corrected an author (the "Wake Up, and Be a Man" chapter is by Ken Parille, not Judith Fetterley), added a piece by Anne Boyd Rioux, and measured his speech. His typical line grows from 11 words in *Little Women* to 31 in *Jo's Boys*. I still found no critic on how he talks, or on the adult Laurie in any depth.
+**Checks:** every sentence was matched to its chapter in the downloaded books. Five of about 2,100 didn't match directly, and in each the cause was a speech tag or narration in the middle. No line over 25 characters is in both files, and there is no Gutenberg text in either.
 
-**Next step:** pick a training format, such as prompt and reply pairs, and hold some lines back for testing.
+**For cobs-architect**
+- `render()` in `data/build_sft.py` gives the training text: `Them: ...` and `Laurie: ...`, one turn per line, blank line at the end. Those labels are the only words that aren't Alcott's.
+- Compute the loss only on Laurie's text and the newline after it. To generate, end the prompt with `Laurie:` and stop at a newline.
+- There are only about 53 KB of Laurie's own words to train on, so the model will probably overfit quickly. Watch the held-out loss and stop early.
+- If the novels, `about_laurie.jsonl` or `laurie_manner.jsonl` are also used for training, leave out the held-out chapters there too. They contain 6 "about" and 25 "manner" rows.
 
-Sources: [Parille chapter](https://muse.jhu.edu/books/9781572336889/9781572336889-9.pdf), [Parille's book](https://muse.jhu.edu/book/13438), [Rioux, Literary Hub](https://lithub.com/why-dont-more-boys-read-little-women/3/)
+**Limits**
+- "Them" can be several people in a group scene. Most speakers are not named in the data.
+- A few of the "Them" lines include words the other person only thought or muttered.
+- About 86% of the training lines are from *Little Women*, so the adult Laurie is thin.
+
+I also updated the measurements in `style_notes.md` to match the corrected file. I did no new web research.
+
+**Next step:** name the missing speakers in `reply_to_speaker`, so the model can learn that he talks differently to Jo, Amy and his grandfather.

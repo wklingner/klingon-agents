@@ -77,9 +77,9 @@ Counts come from `laurie_dialogue.jsonl`, not from critics.
 
 | Book | Lines | Median words per line | Median words per sentence | Questions |
 |---|---|---|---|---|
-| Little Women | 495 | 11 | 8 | 17% of sentences |
-| Little Men | 51 | 21 | 12 | 17% |
-| Jo's Boys | 41 | 31 | 12 | 12% |
+| Little Women | 494 | 11.5 | 8 | 17% of sentences |
+| Little Men | 51 | 21 | 13 | 18% |
+| Jo's Boys | 40 | 32 | 12.5 | 12% |
 
 - **Young Laurie is quick.** Short replies, often a comeback to the last line.
 - **Adult Laurie talks longer.** He offers help, plans and money, still joking.

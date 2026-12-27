@@ -1,0 +1,39 @@
+{
+  "ctx": 1024,
+  "heldout_chapters": [
+    "jb-05",
+    "lm-21",
+    "lw-17",
+    "lw-32",
+    "lw-44"
+  ],
+  "left_out_not_said_to_anyone": 13,
+  "sft_train.jsonl": {
+    "conversations": 239,
+    "laurie_lines": 506,
+    "laurie_lines_by_book": {
+      "Little Women": 434,
+      "Little Men": 39,
+      "Jo's Boys": 33
+    },
+    "bytes": 109322,
+    "laurie_bytes": 53377,
+    "longest": 1022,
+    "trimmed": 3,
+    "he_speaks_first": 64
+  },
+  "sft_heldout.jsonl": {
+    "conversations": 35,
+    "laurie_lines": 66,
+    "laurie_lines_by_book": {
+      "Little Women": 48,
+      "Little Men": 12,
+      "Jo's Boys": 6
+    },
+    "bytes": 18393,
+    "laurie_bytes": 10257,
+    "longest": 1006,
+    "trimmed": 2,
+    "he_speaks_first": 13
+  }
+}

@@ -21,10 +21,10 @@
   },
   "written": {
     "laurie_dialogue.jsonl": {
-      "Little Women": 495,
+      "Little Women": 494,
       "Little Men": 51,
-      "Jo's Boys": 41,
-      "total": 587
+      "Jo's Boys": 40,
+      "total": 585
     },
     "about_laurie.jsonl": {
       "Little Women": 84,
@@ -45,7 +45,7 @@
   "rejected": {
     "about": 60,
     "manner": 205,
-    "dialogue": 1731
+    "dialogue": 1733
   },
   "decisions_with_unknown_id": []
 }
