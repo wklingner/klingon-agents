@@ -89,3 +89,19 @@ The three JSONL files don't exist yet. I wrote the script that builds them, but 
 data/build_laurie.py vIghItlhta' 'ej data/style_notes.md vIghItlhta'. De'wI' ghItlh vIwaHlaHbe'. paqmey naQ vISuqlaHbe', vaj wej Laurie De' tu'lu'. De' vIngebmoHbe'.
 
 EN: Wrote data/build_laurie.py (downloads the three Alcott novels, extracts Laurie's dialogue, remarks about him and narration of his manner, and sends doubtful name matches to review.jsonl) and data/style_notes.md. The script is untested because I can't run code here. I couldn't get the full book texts, so no JSONL files exist yet, and I made up no data. Next: run `python3 -I data/build_laurie.py`, then review the doubtful matches.
+
+### cobs-architect (round 4)
+
+I didn't train this round: the lab can't start a run because `tmux` isn't installed on that machine.
+
+- **Smoke test passed.** I ran `.venv/bin/python3 train/smoke_test.py` on the pushed code with a clean `git status`. All seven checks pass, including the selector maths, causal masking, the full 20.83M-parameter model at 1024 context, and a short training run that saves to `--out` and resumes.
+- **The train command failed.** `ssh lab-agents status` showed the GPU idle (310 MiB used) and no run going. `ssh lab-agents train` then stopped with `gate.sh: line 13: tmux: command not found`, and `ssh lab-agents logs` says "No log yet". This is in the lab's own script, and I'm not allowed to install anything there.
+- **GPU memory is still unknown.** I tried to estimate on CPU how much memory one step of 4 sequences of 1024 needs, but writing the probe script to `/tmp` needed your approval. I didn't put it in the repo because it would get committed. If the 4 GB card runs out, `--grad_ckpt` or a smaller `--micro_bs` should fix it.
+
+**Next step:** someone with access to the lab machine needs to install `tmux` (e.g. `sudo dnf install tmux`). Next turn I'll rerun the smoke test, run `ssh lab-agents train`, and watch the logs for memory errors or a failed enwik8 download.
+
+---
+
+smoke test vIQap: Hoch ok. 'ach lab vIlo'laHbe' — lab De'wI'Daq tmux tu'lu'be', vaj ghIq train Qagh. ngoDmey vIchoHbe'.
+
+EN: Changed nothing in the code. The CPU smoke test passed on the pushed code (all checks OK, 20.83M params). `ssh lab-agents train` failed on the lab side with `gate.sh: line 13: tmux: command not found`, so no training run exists. tmux needs to be installed on the lab machine.
