@@ -108,6 +108,39 @@ def test_full_size():
        f'{time.time() - t0:.1f}s, loss {loss.item():.3f}')
 
 
+def test_gpu_memory_estimate():
+    """Estimate training memory on the 4 GB card from saved activations.
+
+    SDPA with a dense mask on an fp32 sm52 GPU falls back to the math kernel,
+    so measure one block under the math backend and scale up.
+    """
+    from torch.nn.attention import sdpa_kernel, SDPBackend
+    c = Config()
+    m = COBSLM(c)
+    fixed = 16 * m.n_params()                 # weights, grads, Adam m and v
+    blk, B = m.blocks[0], 4                   # pretrain.py default micro_bs
+    tot, seen = [0], set()
+
+    def pack(t):
+        if t.data_ptr() not in seen:
+            seen.add(t.data_ptr())
+            tot[0] += t.numel() * t.element_size()
+        return t
+    x = torch.randn(B, c.ctx, c.d_model, requires_grad=True)
+    with sdpa_kernel(SDPBackend.MATH), \
+            torch.autograd.graph.saved_tensors_hooks(pack, lambda t: t):
+        blk(x)
+    per_block = tot[0]
+    io = x.numel() * 4
+    no_ckpt = fixed + c.n_layers * per_block
+    # ckpt: block inputs kept, one block recomputed; x2 for backward temps
+    ckpt = fixed + c.n_layers * io + 2 * per_block
+    gb = lambda b: b / 2**30
+    assert gb(ckpt) < 2.5, gb(ckpt)
+    ok(f'GPU memory estimate at micro_bs {B}, ctx {c.ctx}: grad ckpt '
+       f'{gb(ckpt):.2f} GB, no ckpt {gb(no_ckpt):.2f} GB (card 3.9 GB)')
+
+
 def test_pretrain_script():
     with tempfile.TemporaryDirectory() as d:
         cmd = [sys.executable, os.path.join(ROOT, 'train', 'pretrain.py'),
@@ -134,5 +167,6 @@ if __name__ == '__main__':
     test_attention_causal()
     test_model_tiny()
     test_full_size()
+    test_gpu_memory_estimate()
     test_pretrain_script()
     print('ALL OK')

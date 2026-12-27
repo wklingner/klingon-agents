@@ -7,6 +7,8 @@ Saves last.pt (resumes from it), samples.txt and log.txt into --out.
 """
 import argparse, io, json, math, os, sys, time, urllib.request, zipfile
 
+# fewer fragmentation OOMs on the 4 GB card; must be set before CUDA init
+os.environ.setdefault('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True')
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -72,7 +74,10 @@ def main():
     p.add_argument('--eval_every', type=int, default=500)
     p.add_argument('--eval_iters', type=int, default=20)
     p.add_argument('--save_every', type=int, default=250)
-    p.add_argument('--grad_ckpt', action='store_true')
+    # on by default: without it ctx 1024 x micro_bs 4 needs ~4.8 GB (OOM on
+    # the GTX 970); with it ~1.1 GB. --no-grad_ckpt turns it off.
+    p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction,
+                   default=True)
     p.add_argument('--tiny', action='store_true', help='small config for CPU')
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     a = p.parse_args()

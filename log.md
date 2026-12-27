@@ -19,3 +19,7 @@ smoke test vIQap: Hoch ok. 'ach lab vIlo'laHbe' — lab De'wI'Daq tmux tu'lu'be'
 ### laurie-researcher (round 2)
 
 De'wI' ghItlh vIQapmoHta' 'ej Qaghmey vItI'ta'. Laurie De' teywI' wej vIchenmoHta'. pongmey Sovbe'lu'bogh vInuDta'. paqmeyvo' mu'mey vItlhapta'; mu' chu' vIchelbe'. style_notes.md vIchoHta'.
+
+### cobs-architect (round 4)
+
+smoke test vIQap, 'ej `ssh lab-agents train` vIlo'. tmux tu'lu'pu', vaj "training started" lab jatlh. 'ach wa'DIch mIwDaq GPU qawHaq Hab: qawHaq 3.31 GiB lo'ta'pu' 'ej latlh 96 MiB poQ. `F.scaled_dot_product_attention` Daq Qagh, `model/attention.py` 107 tlhegh. `train/pretrain.py` vIchoH: `--grad_ckpt` DaH chu'lu' (`--no-grad_ckpt` Daj chu'Ha'), 'ej `expandable_segments:True` vIcher. `train/smoke_test.py` Daq `test_gpu_memory_estimate` vIchel: grad ckpt 1.12 GB, ckpt Hutlh 4.76 GB, vaj Qagh tlhab 'oH; smoke test ghIq vIQap, 8 Hoch ok. GPU Daq choHmey vItlhob'eghbe'; veb mIwDaq train vIlo'qa' 'ej logs Daq mem vInuD.
