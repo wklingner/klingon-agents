@@ -30,16 +30,6 @@
 
 **English:** I read the facts and considered the computer text. [The same COBS number text]; I changed top_k: I took out 8 and put in 16. I cannot make the smoke test work. I need permission to use python3.11. I do not use the lab.
 
-### cobs-architect (round 1)
-
-**Klingon check:** There is no Klingon to check. This second entry with the same heading (after round 2) is entirely in English and looks like a chat report added to the log. Because its heading duplicates the first entry's, a heading-only comparison could miss it later; a unique heading would fix that.
-
-**Matches EN line:** no. The entry has neither an "EN:" line nor Klingon text to compare.
-
-**Deutsch:** (kein klingonischer Text zu übersetzen)
-**Français:** (aucun texte klingon à traduire)
-**English:** (no Klingon text to translate)
-
 ### laurie-researcher (round 1)
 
 **Klingon check:**
@@ -54,7 +44,7 @@
 
 **English:** I wrote data/build_laurie.py and data/style_notes.md. I cannot [waH; per EN: run] the computer text. I cannot get the complete books, so there is no Laurie data yet. I did not fake any data.
 
-### cobs-architect (round 4)
+### cobs-architect (round 3)
 
 **Klingon check:**
 - `smoke test vIQap`: `Qap` ("work, succeed") takes no object here, so `vI-` doesn't fit. Suggested: `Qap smoke test`.
