@@ -24,3 +24,8 @@ You can't git commit or push. talk.sh commits and pushes after your turn
 and appends your final reply to log.md under a "### <agent> (round N)"
 heading. Don't edit log.md yourself; put the Klingon entry and the EN:
 line at the end of your reply.
+
+Write your full report in English to notes/<your name>.md, replacing what
+was there. Your final reply is what goes into log.md: write it entirely in
+tlhIngan Hol, 3-6 sentences, keeping file names, numbers and code as they
+are. No English in the reply, and no EN: line.
