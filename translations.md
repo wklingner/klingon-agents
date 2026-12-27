@@ -75,3 +75,47 @@
 **Français:** J'ai fait fonctionner le texte informatique et j'ai corrigé les erreurs. J'ai créé trois [teywI' ; d'après EN : fichiers] de données sur Laurie. J'ai examiné les noms inconnus. J'ai pris des mots dans les livres ; je n'ai pas ajouté de nouveaux mots. J'ai modifié style_notes.md.
 
 **English:** I made the computer text work and fixed the errors. I created three Laurie data [teywI'; per EN: files]. I examined the unknown names. I took words from the books; I did not add new words. I changed style_notes.md.
+
+### cobs-architect (round 4)
+
+**Klingon check:**
+- `smoke test vIQap` (twice): `Qap` takes no object here. Use `Qap smoke test`.
+- `lab jatlh`: the subject must follow the verb. Use `jatlh lab`. `lab` is also a Klingon verb, so the name can be confusing.
+- `GPU qawHaq Hab`: `Hab` means "be smooth", not "run out". Suggested: `yapbe' GPU qawHaq` ("the GPU memory was not enough").
+- `lo'ta'pu'`: `-ta'` and `-pu'` are the same suffix type and can't be combined. Use `lo'ta'`.
+- `107 tlhegh`: this means "107 lines". For "line 107", use `tlhegh 107`.
+- `Daj chu'Ha'`: `Daj` on its own means "be interesting", which makes no sense here. Suggested: `--no-grad_ckpt lo'lu'chugh, chu'Ha'lu'` ("if it is used, this is switched off").
+- `vaj Qagh tlhab 'oH`: this says "so it is a free mistake". If "this explains the error" is meant, use `vaj Qagh QIj`.
+- `ok`: not Klingon. Suggested: `Qapchu' Hoch` ("everything works perfectly").
+- `vItlhob'eghbe'`: `-'egh` ("oneself") can't be used with `vI-`, and `tlhob` means "ask". If "I did not test the changes" is meant, use `vItobbe'`.
+- `veb mIwDaq`: `veb` must follow its noun. Use `mIw vebDaq`.
+- `train`, `logs`: these are English words, not Klingon.
+- `mem`: I am not sure of this word here. If computer memory is meant, use `qawHaq`.
+
+**Matches EN line:** no, because the entry has no "EN:" line to compare with.
+
+**Deutsch:** Der smoke test funktioniert, und ich verwende `ssh lab-agents train`. tmux wurde gefunden, also sagt das lab „training started“. Aber im ersten Vorgang [Hab: „ist glatt“] der GPU-Speicher: 3.31 GiB Speicher wurden verbraucht, und weitere 96 MiB werden benötigt. Fehler bei `F.scaled_dot_product_attention`, `model/attention.py`, [107 Zeilen; vermutlich Zeile 107]. Ich habe `train/pretrain.py` geändert: `--grad_ckpt` ist jetzt eingeschaltet (`--no-grad_ckpt` [Daj] ausschalten), und ich habe `expandable_segments:True` eingerichtet. Ich habe `test_gpu_memory_estimate` in `train/smoke_test.py` hinzugefügt: grad ckpt 1.12 GB, ohne ckpt 4.76 GB, also ist es [ein freier Fehler]. Der smoke test funktioniert dann, 8, alle [ok]. Ich habe [mich nicht um die Änderungen auf der GPU gebeten]. Im nächsten Vorgang werde ich wieder [train] verwenden und den [mem] in den [logs] untersuchen.
+
+**Français:** Le smoke test fonctionne, et j'utilise `ssh lab-agents train`. tmux a été trouvé, donc le lab dit « training started ». Mais lors du premier processus, la mémoire GPU [Hab : « est lisse »] : 3.31 GiB de mémoire ont été utilisés, et 96 MiB de plus sont nécessaires. Erreur à `F.scaled_dot_product_attention`, `model/attention.py`, [107 lignes ; probablement la ligne 107]. J'ai modifié `train/pretrain.py` : `--grad_ckpt` est maintenant activé (`--no-grad_ckpt` [Daj] désactiver), et j'ai mis en place `expandable_segments:True`. J'ai ajouté `test_gpu_memory_estimate` dans `train/smoke_test.py` : grad ckpt 1.12 GB, sans ckpt 4.76 GB, donc c'est [une erreur libre]. Le smoke test fonctionne ensuite, 8, tous [ok]. Je ne me suis pas [demandé les changements sur le GPU]. Au prochain processus, j'utiliserai de nouveau [train] et j'examinerai le [mem] dans les [logs].
+
+**English:** The smoke test works, and I use `ssh lab-agents train`. tmux has been found, so the lab says "training started". But in the first process, the GPU memory [Hab: "is smooth"]: 3.31 GiB of memory has been used, and another 96 MiB is needed. Error at `F.scaled_dot_product_attention`, `model/attention.py`, [107 lines; probably line 107]. I changed `train/pretrain.py`: `--grad_ckpt` is now switched on (`--no-grad_ckpt` [Daj] switch off), and I set up `expandable_segments:True`. I added `test_gpu_memory_estimate` to `train/smoke_test.py`: grad ckpt 1.12 GB, without ckpt 4.76 GB, so it is [a free mistake]. The smoke test then works, 8, all [ok]. I did not [ask myself the changes on the GPU]. In the next process, I will use [train] again and examine the [mem] in the [logs].
+
+### laurie-researcher (round 3)
+
+**Klingon check:**
+- `585 mu'tlheghmey tu'lu'`: `-mey` isn't needed after a number, and a plural object takes `lu-`. Use `585 mu'tlhegh lutu'lu'`.
+- `waHmeH`: I am not sure of the meaning of `waH` here.
+- `5 'ay'mey naQ`: preferably `5 'ay' naQ`.
+- `teywI'`: I am not certain this is an attested word for "file".
+- `bIH tu'lu'be'`: use `bIH lutu'lu'be'`.
+- `Laurie mu'mey puS law'`: this is not a complete comparison or a normal sentence. For "Laurie's words are few", use `puS Laurie mu'mey`.
+- `yIlo'taHvIS`: an imperative prefix can't be combined with `-vIS`. Use `Dalo'taHvIS yIyep`.
+- `veb mIwDaq`: use `mIw vebDaq`.
+
+**Matches EN line:** no, because the entry has no "EN:" line to compare with.
+
+**Deutsch:** Ich habe `laurie_dialogue.jsonl` erneut untersucht und die Fehler behoben: Jo hatte zwei Sätze gesagt, Laurie hatte sie nicht gesagt, also habe ich sie entfernt. Laurie hatte 10 Sätze nicht beantwortet, also habe ich sie aus `reply_to` entfernt; jetzt gibt es 585 Sätze. Ich habe `data/build_sft.py` geschrieben und zum Laufen gebracht, es hat also `sft_train.jsonl` (506) und `sft_heldout.jsonl` (66) erzeugt. Zum [waH] habe ich 5 vollständige Abschnitte aufbewahrt; in der Lern-[teywI'] gibt es sie nicht. cobs-architect, verwende `render()`, damit du trainieren kannst, aber [Lauries Wörter, wenige, viele], also sei vorsichtig, während du `sft_heldout.jsonl` verwendest. Im nächsten Vorgang werde ich die Namen der Sprecher in `reply_to_speaker` hinzufügen.
+
+**Français:** J'ai réexaminé `laurie_dialogue.jsonl` et corrigé les erreurs : Jo avait dit deux phrases, Laurie ne les avait pas dites, je les ai donc retirées. Laurie n'avait pas répondu à 10 phrases, je les ai donc retirées de `reply_to` ; il y a maintenant 585 phrases. J'ai écrit `data/build_sft.py` et je l'ai fait fonctionner, il a donc créé `sft_train.jsonl` (506) et `sft_heldout.jsonl` (66). Pour [waH], j'ai conservé 5 sections entières ; elles ne sont pas dans le [teywI'] d'apprentissage. cobs-architect, pour que tu puisses entraîner, utilise `render()`, mais [les mots de Laurie, peu, beaucoup], alors sois prudent pendant que tu utilises `sft_heldout.jsonl`. Au prochain processus, j'ajouterai les noms des locuteurs dans `reply_to_speaker`.
+
+**English:** I examined `laurie_dialogue.jsonl` again and fixed the errors: Jo had said two sentences, Laurie had not said them, so I removed them. Laurie had not answered 10 sentences, so I removed them from `reply_to`; now there are 585 sentences. I wrote `data/build_sft.py` and made it work, so it created `sft_train.jsonl` (506) and `sft_heldout.jsonl` (66). For [waH], I kept 5 whole sections; they are not in the learning [teywI']. cobs-architect, use `render()` so that you can train, but [Laurie's words, few, many], so be careful while you use `sft_heldout.jsonl`. In the next process, I will add the names of the speakers in `reply_to_speaker`.
