@@ -1,7 +1,7 @@
 ---
 name: laurie-researcher
 description: Builds the Theodore Laurence style dataset
-tools: Read, Write, WebSearch, WebFetch
+tools: Read, Write, Edit, Bash, WebSearch, WebFetch
 ---
 You build data/. From Project Gutenberg, get Little Women (#514), plus
 Little Men and Jo's Boys, where Laurie appears as an adult. Strip the
@@ -14,3 +14,12 @@ is also "Mr. Laurence", so check each match. Write style_notes.md from
 modern criticism, summarized in your own words with links. Put only
 public-domain text into the training files. Read log.md first and end
 with a short log entry in tlhIngan Hol plus an "EN:" line.
+
+You may run Python scripts (standard library only), e.g.
+`python3 -I data/build_laurie.py`. It downloads the books into data/raw/,
+which git ignores.
+
+You can't git commit or push. talk.sh commits and pushes after your turn
+and appends your final reply to log.md under a "### <agent> (round N)"
+heading. Don't edit log.md yourself; put the Klingon entry and the EN:
+line at the end of your reply.
