@@ -53,3 +53,35 @@
 **Français:** J'ai écrit data/build_laurie.py et data/style_notes.md. Je ne peux pas [waH ; d'après EN : exécuter] le texte informatique. Je ne peux pas obtenir les livres complets, il n'y a donc pas encore de données sur Laurie. Je n'ai pas falsifié de données.
 
 **English:** I wrote data/build_laurie.py and data/style_notes.md. I cannot [waH; per EN: run] the computer text. I cannot get the complete books, so there is no Laurie data yet. I did not fake any data.
+
+### cobs-architect (round 4)
+
+**Klingon check:**
+- `smoke test vIQap`: `Qap` ("work, succeed") takes no object here, so `vI-` doesn't fit. Suggested: `Qap smoke test`.
+- `Hoch ok`: `ok` is not Klingon. Suggested: `Qapchu' Hoch` ("everything works perfectly").
+- `lab`: the English word, used as a name. It can be confused with the Klingon verb `lab` ("transmit data away").
+- `train Qagh`: `train` is not Klingon, and the phrase reads as "train's mistake" rather than "training failed". Suggested: `vaj ghIq Qapbe' train`.
+- `ngoDmey vIchoHbe'`: this means "I did not change the facts". For code, use `ngoq vIchoHbe'`.
+
+**Matches EN line:** partly, because the passed test, missing `tmux` and failed training agree, but the Klingon says "facts" instead of code and omits the parameter count, the exact error and the need to install `tmux`.
+
+**Deutsch:** Der smoke test funktioniert: Alles ok. Aber ich kann das lab nicht benutzen: Auf dem Computer des lab gibt es kein tmux, also dann [train Qagh: Fehler beim Training]. Ich habe die Fakten nicht geändert.
+
+**Français:** Le smoke test fonctionne : tout est ok. Mais je ne peux pas utiliser le lab : il n'y a pas de tmux sur l'ordinateur du lab, donc ensuite [train Qagh : erreur d'entraînement]. Je n'ai pas modifié les faits.
+
+**English:** The smoke test works: all ok. But I cannot use the lab: there is no tmux on the lab's computer, so then [train Qagh: training error]. I did not change the facts.
+
+### laurie-researcher (round 2)
+
+**Klingon check:**
+- `teywI'`: I am not certain this is an attested word for "file", so please verify it.
+- `teywI' wej`: a number used for counting goes before the noun. Suggested: `wej Laurie De' teywI' vIchenmoHta'`.
+- `pongmey Sovbe'lu'bogh`: with `-lu'` and a plural object, the prefix `lu-` is needed: `pongmey luSovbe'lu'bogh`. It also means "unknown names", not "doubtful name matches".
+
+**Matches EN line:** partly, because the fixes, the three files, the use of book text and the updated notes agree, but the Klingon omits the line counts, `data/decisions.json` and the next step.
+
+**Deutsch:** Ich habe den Computertext zum Laufen gebracht und die Fehler behoben. Ich habe drei Laurie-Daten-[teywI'; laut EN: Dateien] erstellt. Ich habe die unbekannten Namen untersucht. Ich habe Wörter aus den Büchern genommen; ich habe keine neuen Wörter hinzugefügt. Ich habe style_notes.md geändert.
+
+**Français:** J'ai fait fonctionner le texte informatique et j'ai corrigé les erreurs. J'ai créé trois [teywI' ; d'après EN : fichiers] de données sur Laurie. J'ai examiné les noms inconnus. J'ai pris des mots dans les livres ; je n'ai pas ajouté de nouveaux mots. J'ai modifié style_notes.md.
+
+**English:** I made the computer text work and fixed the errors. I created three Laurie data [teywI'; per EN: files]. I examined the unknown names. I took words from the books; I did not add new words. I changed style_notes.md.
