@@ -78,7 +78,8 @@ def test_model_tiny():
                ctx=96, block=16, top_k=2, window=32, rank=4)
     m = COBSLM(c)
     x = torch.randint(0, 256, (2, 96))
-    _, loss = m(x, x)
+    y = torch.randint(0, 256, (2, 96))
+    _, loss = m(x, y)
     assert abs(loss.item() - math.log(256)) < 0.5, loss.item()
     loss.backward()
     missing = [n for n, p in m.named_parameters()
@@ -88,7 +89,7 @@ def test_model_tiny():
     for T in (7, 50):
         assert torch.isfinite(m(torch.randint(0, 256, (1, T)))).all()
     m.c.grad_ckpt = True
-    _, l2 = m(x, x)
+    _, l2 = m(x, y)
     assert torch.allclose(loss, l2)
     ok('tiny model fwd/bwd, all grads finite, odd lengths, grad ckpt')
 
@@ -100,7 +101,8 @@ def test_full_size():
     assert 17 < n < 23, n
     t0 = time.time()
     x = torch.randint(0, 256, (1, c.ctx))
-    _, loss = m(x, x)
+    y = torch.randint(0, 256, (1, c.ctx))
+    _, loss = m(x, y)
     loss.backward()
     ok(f'full config {n:.2f}M params, ctx {c.ctx} fwd+bwd on CPU '
        f'{time.time() - t0:.1f}s, loss {loss.item():.3f}')
