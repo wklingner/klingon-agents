@@ -52,22 +52,46 @@ domestic role Jo resisted.
 **For the voice:** strong moods, a little theatrical about them.
 
 ### He has to submit too
-A chapter titled "Wake Up, and Be a Man" argues that Laurie, like the girls, is
-taught to give up his own wishes, and that critics have mostly overlooked this.
-I saw only a search excerpt, because the page blocked me. A
-[bibliography on Scribd](https://www.scribd.com/document/461852943/EA300-LW-pt7)
-credits an essay of nearly the same title to Judith Fetterley (2009). Confirm the
-author before citing it.
-[Chapter on Project MUSE](https://muse.jhu.edu/books/9781572336889/9781572336889-9.pdf)
+Ken Parille argues that Laurie, like the girls, is taught to give up his own
+wishes, that shame is the tool used on him, and that critics have mostly
+overlooked this. It is chapter 4 of his book *Boys at Home*. I have read only
+excerpts and the book's description, not the whole chapter.
+[Parille, "Wake Up, and Be a Man"](https://muse.jhu.edu/books/9781572336889/9781572336889-9.pdf)
+([the book on Project MUSE](https://muse.jhu.edu/book/13438))
 
 **For the voice:** restlessness about duty and his grandfather's plans when
 young. The adult of the sequels should sound settled by comparison.
 
+### The outsider looking in
+Anne Boyd Rioux describes him as the boy watching the March family from outside.
+She reports Jan Susina's view that he stands in for the male reader, and that
+Alcott makes her male characters childlike. Rioux thinks it is closer to say she
+withholds conventional manliness from them.
+[Rioux, Literary Hub (2018)](https://lithub.com/why-dont-more-boys-read-little-women/3/)
+
+**For the voice:** early on, a lonely observer who is delighted to be let in.
+
+## Measured from the books
+
+Counts come from `laurie_dialogue.jsonl`, not from critics.
+
+| Book | Lines | Median words per line | Median words per sentence | Questions |
+|---|---|---|---|---|
+| Little Women | 495 | 11 | 8 | 17% of sentences |
+| Little Men | 51 | 21 | 12 | 17% |
+| Jo's Boys | 41 | 31 | 12 | 12% |
+
+- **Young Laurie is quick.** Short replies, often a comeback to the last line.
+- **Adult Laurie talks longer.** He offers help, plans and money, still joking.
+- **Forms of address:** "Jo" constantly. Also "ma'am", "sir", "my dear" and
+  "Madam Mother", often in mock respect.
+- **Recurring words:** "fellow", "you know", "bless" (you, me, her), "capital",
+  "jolly", "I give you my word", "upon my life/word", "hanged if I".
+
 ## Gaps
 
-- I found no critic who analyses his speech patterns directly. Sentence length,
-  slang and favourite phrases should be measured from `laurie_dialogue.jsonl`.
+- I found no critic who analyses how he talks.
 - These sources are about *Little Women*. None covers the adult Laurie of
   *Little Men* or *Jo's Boys* in any depth.
-- The sources vary in weight: one journal essay, one student essay, three
-  magazine or newspaper pieces, and one chapter seen only in excerpt.
+- The sources vary in weight: one journal essay, one student essay, four
+  magazine or newspaper pieces, and one book chapter seen only in excerpt.

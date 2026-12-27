@@ -2,6 +2,7 @@
 """Build the Laurie training files from Project Gutenberg. Standard library only.
 
     python3 -I data/build_laurie.py
+    python3 -I data/build_laurie.py --show dialogue lw 5 14   (print for review)
 
 Downloads three Alcott novels to data/raw/, strips the Gutenberg header, footer
 and contents list, and writes:
@@ -13,13 +14,14 @@ and contents list, and writes:
     build_report.json      counts and checksums
 
 Doubtful matches (every "Mr. Laurence", "Teddy" where it may be Jo's son,
-"he said", untagged speech) go to review.jsonl. To settle them, add lines to
-data/decisions.jsonl and run again:
+"he said", untagged speech) are settled by hand in data/decisions.json, whose
+"note" explains its fields. The decisions hold only for the exact downloads they
+were made from, so the build stops if a checksum differs. Without that file every
+doubtful match goes to review.jsonl.
 
-    {"id": "lw-05-0012-dialogue", "keep": true}
-
-keep=true moves a review item into its training file. keep=false drops an item,
-including one the rules had accepted. IDs are stable while raw/ is unchanged.
+Text is as printed, with one exception: where a speech tag interrupts or ends a
+speech, the comma before the tag becomes a full stop if a new sentence follows.
+"source" holds the untouched paragraph (or paragraphs).
 """
 import collections
 import hashlib
@@ -131,7 +133,7 @@ def segment(par, style):
                     continue
             else:
                 ends = nxt.isspace() or nxt in ")\u2014-,.;:!?"
-                if ends and prev in ",.!?;:\u2014-\u2026\u201d)":
+                if (ends and prev in ",.!?;:\u2014-\u2026\u201d)") or nxt in ";:":
                     flush("q")
                     inside = False
                     continue
@@ -154,6 +156,21 @@ def segment(par, style):
     return segs, inside
 
 
+SENTENCE = re.compile(r"(?<=[.!?])(?<!Mr\.)(?<!Mrs\.)(?<!Dr\.)(?<!St\.) (?=[A-Z])")
+
+
+def join_speech(segs):
+    """Join the quoted parts of a paragraph, mending commas left by speech tags."""
+    out = ""
+    for i, (kind, text) in enumerate(segs):
+        if kind != "q":
+            continue
+        if out.endswith(",") and segs[i - 1][0] == "n" and re.search(r"[.!?]$", segs[i - 1][1]):
+            out = out[:-1] + "."
+        out += (" " if out else "") + text
+    return out[:-1] + "." if out.endswith(",") else out
+
+
 # ------------------------------------------------------------- who is being named
 
 NAME = (r"(?:(?:Mr|Mrs|Miss|Aunt|Uncle|Professor|Dr|old|young|poor|little|Old|"
@@ -165,6 +182,13 @@ NOT_NAMES = {"The", "She", "He", "It", "They", "And", "But", "Then", "When", "As
              "So", "There", "This", "That", "With", "For", "In", "At", "If", "His",
              "Her", "A", "An", "Now", "What", "Which", "Here", "After", "Before",
              "While", "Not", "On", "Of", "To", "You", "We", "I"}
+
+
+def find_names(chaps):
+    """Capitalised words that also occur in mid-sentence, so not just openers."""
+    count = collections.Counter(w for paras in chaps for p in paras
+                                for w in re.findall(r"[a-z,] ([A-Z][a-z]+)", p))
+    return {w for w, n in count.items() if n >= 2} - NOT_NAMES
 
 
 def identify(form, book, chapter):
@@ -211,7 +235,7 @@ BEFORE = re.compile(r"(%s|\b[Hh]e|\b[Ss]he)\b(?!['\u2019]s)[^.!?]*\b%s\b[^.!?]*[
                     % (NAME, VERB))
 
 
-def speaker(segs, book, chapter):
+def speaker(segs, book, chapter, names):
     """Return (who, name). who: laurie, other, ambiguous, he, None or 'mixed'."""
     found = []
     for i, (kind, text) in enumerate(segs):
@@ -223,18 +247,21 @@ def speaker(segs, book, chapter):
             if m:
                 name = m.group(1)
         if name is None and i + 1 < len(segs) and segs[i + 1][0] == "q":
-            sentence = re.split(r"(?<=[.!?]) ", text)[-1]
-            for m in BEFORE.finditer(sentence):
-                if m.group(1) not in NOT_NAMES or m.group(1).lower() in ("he", "she"):
+            sentence = SENTENCE.split(text)[-1]
+            m = BEFORE.search(sentence)
+            while m and name is None:
+                if m.group(1).split()[-1] in names or m.group(1).lower() in ("he", "she"):
                     name = m.group(1)
-                    break
+                m = BEFORE.search(sentence, m.end(1))
         if name is None:
             continue
         if name.lower() == "he":
             found.append(("he", None))
         elif LAURIE_FORM.fullmatch(name):
             found.append((identify(name, book, chapter), name))
-        elif name not in NOT_NAMES or name == "She":
+        elif name.lower() in ("she", "they"):
+            found.append(("other", None))
+        elif name[0].islower() or name.split()[-1] in names:
             found.append(("other", name))
     named = [f for f in found if f[0] != "he"] or found
     if not named:
@@ -247,6 +274,8 @@ def speaker(segs, book, chapter):
 def is_vocative(text, m):
     """True when the name is used to address him rather than to refer to him."""
     before, after = text[:m.start()].rstrip(), text[m.end():].lstrip()
+    if before.endswith("your friend,"):
+        return False
     left = (not before or before[-1] in ",.!?;:\u2014-"
             or re.search(r"\b(?:[Oo]h|[Yy]es|[Nn]o|[Dd]ear|[Mm]y|[Ww]ell|[Cc]ome)$", before))
     right = not after or after[0] in ",.!?;:\u2014-"
@@ -288,8 +317,9 @@ def is_subject(sentence, m):
 
 # ------------------------------------------------------------------------ extract
 
-def extract(book, chaps):
+def extract(book, chaps, decisions):
     key, items = book["key"], []
+    names = find_names(chaps)
 
     def add(kind, chapter, idx, accept, rule, **fields):
         base = "%s-%02d-%04d-%s" % (key, chapter, idx, kind)
@@ -299,126 +329,183 @@ def extract(book, chaps):
                           chapter=chapter, **fields))
 
     for chapter, paras in enumerate(chaps, 1):
-        turns = []          # speech turns: idx, last, who, name, text
+        turns = []          # speech turns: idx, last, who, name, text, par, near
         carry = False
         recent_laurie = -99
         for idx, par in enumerate(paras):
             segs, still_open = segment(par, book["quotes"])
-            speech = " ".join(t for k, t in segs if k == "q")
+            speech = join_speech(segs)
             narration = [t for k, t in segs if k == "n"]
-            if any(w == "laurie" for t in narration
-                   for _, w in mentions(t, key, chapter)):
+            if any(True for t in narration for _ in mentions(t, key, chapter)):
                 recent_laurie = idx
+                for t in turns:             # he may be named just after he speaks
+                    t["near"] = t["near"] or idx - t["last"] <= 12
 
             # narration describing him
             for text in narration:
-                for sentence in re.split(r"(?<=[.!?]) (?=[A-Z])", text):
+                for sentence in SENTENCE.split(text):
                     hits = list(mentions(sentence, key, chapter))
                     if not hits or not has_cue(sentence) or len(sentence.split()) < 5:
                         continue
                     sure = any(w == "laurie" and is_subject(sentence, m) for m, w in hits)
                     add("manner", chapter, idx, sure,
                         "named subject with manner cue" if sure else "name or subject unclear",
-                        text=sentence.strip(" ,"), **({} if sure else {"context": par}))
+                        text=sentence.strip(" ,"), source=par)
 
             if not speech:
                 carry = False
                 continue
-            who, name = speaker(segs, key, chapter)
+            who, name = speaker(segs, key, chapter, names)
             if carry and turns and par[0] in "\u201c\"'\u2018":
                 t = turns[-1]                       # same speech, next paragraph
                 t["text"] += "\n" + speech
+                t["par"] += "\n" + par
                 t["last"] = idx
                 if t["who"] in (None, "he") and who not in (None, "he"):
                     t["who"], t["name"] = who, name
             else:
                 turns.append(dict(idx=idx, last=idx, who=who, name=name, text=speech,
-                                  par=par, near=idx - recent_laurie <= 6))
+                                  par=par, near=idx - recent_laurie <= 25))
             carry = still_open
 
+        for t in turns:
+            d = decisions.get("%s-%02d-%04d-dialogue" % (key, chapter, t["idx"]))
+            d = d or {}
+            t["reviewed"], t["no_reply"] = "keep" in d, "no_reply" in d
+            if d.get("keep"):
+                t["who"], t["name"] = "laurie", "Laurie"
+            elif "keep" in d:
+                t["who"] = "other"
+                if t["name"] and LAURIE_FORM.fullmatch(t["name"]):
+                    t["name"] = None
+            if "text" in d:
+                t["text"] = span(d, t["par"])
+
         for i, t in enumerate(turns):
-            prev = None
-            for p in reversed(turns[:i]):
-                if t["idx"] - p["last"] > 3:
-                    break
-                if p["who"] != "laurie":
-                    prev = p
-                    break
+            prev = turns[i - 1] if i else None
+            if prev and (prev["who"] == "laurie" or t["idx"] - prev["last"] > 3
+                         or t["no_reply"]):
+                prev = None                 # he is opening, or carrying on himself
             fields = dict(reply_to=prev["text"] if prev else None,
                           reply_to_speaker=prev["name"] if prev else None,
-                          text=t["text"])
+                          text=t["text"], source=t["par"])
 
             # his own lines
             if t["who"] == "laurie":
-                add("dialogue", chapter, t["idx"], True, "speech tag: " + t["name"], **fields)
+                add("dialogue", chapter, t["idx"], True,
+                    "reviewed" if t["reviewed"] else "speech tag: " + t["name"], **fields)
                 continue
-            around = [turns[j]["who"] for j in (i - 1, i + 1) if 0 <= j < len(turns)]
-            two_away = [turns[j]["who"] for j in (i - 2, i + 2) if 0 <= j < len(turns)]
             why = None
-            if t["who"] in ("ambiguous", "mixed"):
-                if t["who"] == "ambiguous" or LAURIE_FORM.search(t["par"]):
-                    why = "speaker tag unclear: %s" % (t["name"] or "more than one name")
+            if t["who"] == "ambiguous" or (t["who"] == "mixed" and LAURIE_FORM.search(t["par"])):
+                why = "speaker tag unclear: %s" % (t["name"] or "more than one name")
             elif t["who"] == "he" and t["near"]:
                 why = "tag is 'he', Laurie named nearby"
-            elif t["who"] is None and "laurie" in two_away and "laurie" not in around:
-                why = "untagged, fits alternating turns"
-            elif t["who"] is None and any(
-                    w == "laurie" for x, s in segment(t["par"], book["quotes"])[0] if x == "n"
-                    for _, w in mentions(s, key, chapter)):
-                why = "untagged, Laurie named in same paragraph"
+            elif t["who"] is None and t["near"]:
+                why = "untagged, Laurie named nearby"
             if why:
-                add("dialogue", chapter, t["idx"], False, why, context=t["par"], **fields)
+                add("dialogue", chapter, t["idx"], False, why, **fields)
 
             # what others say about him
             refs = [(m, w) for m, w in mentions(t["text"], key, chapter)
                     if not is_vocative(t["text"], m)]
             if refs:
                 sure = t["who"] == "other" and any(w == "laurie" for _, w in refs)
-                names = ", ".join(sorted({m.group(0) for m, _ in refs}))
+                forms = ", ".join(sorted({m.group(0) for m, _ in refs}))
                 add("about", chapter, t["idx"], sure,
-                    ("refers to " if sure else "speaker or name unclear: ") + names,
-                    speaker=t["name"], text=t["text"],
-                    **({} if sure else {"context": t["par"]}))
+                    ("refers to " if sure else "speaker or name unclear: ") + forms,
+                    speaker=t["name"], text=t["text"], source=t["par"])
     return items
 
 
-def main():
-    decisions = {}
-    path = HERE / "decisions.jsonl"
-    if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                d = json.loads(line)
-                decisions[d["id"]] = bool(d["keep"])
+def span(d, source):
+    """The part of the paragraph from the first given words to the last."""
+    first, last = d["text"]
+    a = source.find(first)
+    b = source.find(last, a)
+    if a < 0 or b < 0:
+        sys.exit("%s: decision text is not in the book" % d["id"])
+    text = source[a:b + len(last)]
+    return text[:-1] + "." if text.endswith(",") else text
 
+
+def load_decisions():
+    """Return (decisions by id, checksums of the books they were made from)."""
+    path = HERE / "decisions.json"
+    if not path.exists():
+        return {}, {}
+    data, out = json.loads(path.read_text(encoding="utf-8")), {}
+
+    def entry(i):
+        return out.setdefault(i, dict(id=i))
+
+    for kind, chaps in data["keep"].items():
+        for chap, numbers in chaps.items():
+            for n in numbers:
+                idx, sep, nth = str(n).partition("#")
+                entry("%s-%04d-%s" % (chap, int(idx), kind) + sep + nth)["keep"] = True
+    for i in data["drop"]:
+        entry(i)["keep"] = False
+    for field in ("text", "speaker"):
+        for i, value in data[field].items():
+            entry(i)[field] = value
+    for i in data["no_reply"]:
+        entry(i + "-dialogue")["no_reply"] = True
+    return out, data["sha256"]
+
+
+def show(items, kind, book, first, last):
+    """Print candidates compactly: + accepted, ? waiting for review."""
+    for it in items:
+        if it["kind"] != kind or it["id"][:2] != book or not first <= it["chapter"] <= last:
+            continue
+        text = it["text"] if kind == "manner" else it["source"].replace("\n", " / ")
+        if len(text) > 330:
+            text = text[:230] + " ... " + text[-90:]
+        print(it["id"][3:].replace("-" + kind, "") + ("+" if it["accept"] else "?"), text)
+
+
+def main():
+    decisions, reviewed = load_decisions()
     report, items = {"books": {}}, []
     for book in BOOKS:
         text, sha = download(book)
+        if reviewed and reviewed[book["key"]] != sha:
+            sys.exit("%s: the download differs from the reviewed one." % book["title"])
         chaps = chapters(strip_gutenberg(text))
         if len(chaps) != book["chapters"]:
             sys.exit("%s: found %d chapters, expected %d. Check the headings in raw/."
                      % (book["title"], len(chaps), book["chapters"]))
-        got = extract(book, chaps)
+        got = extract(book, chaps, decisions)
         items += got
         report["books"][book["title"]] = dict(
             url=book["url"], sha256=sha, chapters=len(chaps),
-            paragraphs=sum(map(len, chaps)),
-            accepted=dict(collections.Counter(i["kind"] for i in got if i["accept"])),
-            review=dict(collections.Counter(i["kind"] for i in got if not i["accept"])))
+            paragraphs=sum(map(len, chaps)))
 
-    unknown = set(decisions) - {i["id"] for i in items}
+    if sys.argv[1:2] == ["--show"]:
+        kind, book, first, last = sys.argv[2:6]
+        return show(items, kind, book, int(first), int(last))
+
+    # a dropped dialogue line leaves no item behind, so do not call it unknown
+    unknown = {k for k, d in decisions.items()
+               if d.get("keep", True)} - {i["id"] for i in items}
     out, review = {k: [] for k in FILES}, []
+    rejected = collections.Counter()
     for it in items:
         accept, kind = it.pop("accept"), it["kind"]
-        if it["id"] in decisions:
-            if not decisions[it["id"]]:
-                continue
-            accept = True
-            it["rule"] += " (reviewed)"
+        d = decisions.get(it["id"], {})
+        if kind != "dialogue":
+            if "keep" in d:
+                accept = d["keep"]
+                it["rule"] = "reviewed"
+            if "speaker" in d:
+                it["speaker"] = d["speaker"]
+            if "text" in d:
+                it["text"] = span(d, it["source"])
         if accept:
             it.pop("kind")
-            it.pop("context", None)
             out[kind].append(it)
+        elif reviewed:
+            rejected[kind] += 1
         else:
             review.append(it)
 
@@ -430,8 +517,11 @@ def main():
     for kind, name in FILES.items():
         write(name, out[kind])
     write("review.jsonl", review)
-    report["written"] = {FILES[k]: len(v) for k, v in out.items()}
-    report["written"]["review.jsonl"] = len(review)
+    report["written"] = {FILES[k]: dict(collections.Counter(r["book"] for r in v), total=len(v))
+                         for k, v in out.items()}
+    report["written"]["review.jsonl"] = dict(collections.Counter(r["kind"] for r in review),
+                                             total=len(review))
+    report["rejected"] = dict(rejected)
     report["decisions_with_unknown_id"] = sorted(unknown)
     (HERE / "build_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))

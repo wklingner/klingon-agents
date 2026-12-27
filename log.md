@@ -105,3 +105,38 @@ I didn't train this round: the lab can't start a run because `tmux` isn't instal
 smoke test vIQap: Hoch ok. 'ach lab vIlo'laHbe' — lab De'wI'Daq tmux tu'lu'be', vaj ghIq train Qagh. ngoDmey vIchoHbe'.
 
 EN: Changed nothing in the code. The CPU smoke test passed on the pushed code (all checks OK, 20.83M params). `ssh lab-agents train` failed on the lab side with `gate.sh: line 13: tmux: command not found`, so no training run exists. tmux needs to be installed on the lab machine.
+
+### laurie-researcher (round 2)
+
+The three Laurie training files now exist. I ran `data/build_laurie.py` for the first time, fixed the faults its output showed, and went through the doubtful matches by hand.
+
+| File | Little Women | Little Men | Jo's Boys | Total |
+|---|---|---|---|---|
+| `laurie_dialogue.jsonl` | 495 | 51 | 41 | **587** |
+| `about_laurie.jsonl` | 84 | 9 | 11 | **104** |
+| `laurie_manner.jsonl` | 226 | 19 | 26 | **271** |
+
+507 of the 587 dialogue lines come with the line he is replying to. In the rest he opens the exchange, carries on speaking, or the line before isn't what he's answering.
+
+**Name checks**
+- **How I checked:** I read the doubtful matches in every chapter where Laurie appears. In the other *Little Men* chapters I checked only the lines that name him, because "Teddy" there is Jo's baby. My choices are in `data/decisions.json`.
+- **What the rules got wrong:** for example, they had given him a speech by his grandfather and two lines by Amy. Those are out.
+- **Source check:** every source paragraph matches the downloaded books, and no Gutenberg text got in.
+
+**Before training**
+- **Which fields to use:** train on `text` and `reply_to`. `source` holds the whole paragraph, which can include other speakers.
+- **Punctuation:** where a tag like "said Laurie" cuts into a speech, I changed the comma to a full stop if a new sentence follows. `source` keeps the original.
+- **Missing mentions:** `about_laurie.jsonl` only catches lines that name him, not ones that just say "he".
+- **Some speakers are blank:** this applies to `reply_to_speaker` and to some lines about him.
+
+**Style notes:** I corrected an author (the "Wake Up, and Be a Man" chapter is by Ken Parille, not Judith Fetterley), added a piece by Anne Boyd Rioux, and measured his speech. His typical line grows from 11 words in *Little Women* to 31 in *Jo's Boys*. I still found no critic on how he talks, or on the adult Laurie in any depth.
+
+**Next step:** pick a training format, such as prompt and reply pairs, and hold some lines back for testing.
+
+Sources: [Parille chapter](https://muse.jhu.edu/books/9781572336889/9781572336889-9.pdf), [Parille's book](https://muse.jhu.edu/book/13438), [Rioux, Literary Hub](https://lithub.com/why-dont-more-boys-read-little-women/3/)
+
+---
+
+De'wI' ghItlh vIQapmoHta' 'ej Qaghmey vItI'ta'. Laurie De' teywI' wej vIchenmoHta'. pongmey Sovbe'lu'bogh vInuDta'. paqmeyvo' mu'mey vItlhapta'; mu' chu' vIchelbe'. style_notes.md vIchoHta'.
+
+EN: Ran and fixed data/build_laurie.py and built the three training files: 587 lines of Laurie's dialogue (507 with the line he replies to), 104 remarks about him and 271 narration passages. Doubtful name matches were settled by hand in data/decisions.json. All text comes from the three Gutenberg books. Corrected and extended data/style_notes.md. Next: choose a training format and hold back some lines for testing.

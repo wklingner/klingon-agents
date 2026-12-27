@@ -1,0 +1,51 @@
+{
+  "books": {
+    "Little Women": {
+      "url": "https://www.gutenberg.org/cache/epub/514/pg514.txt",
+      "sha256": "36831477b339dbcd7e7206119d77e9e58b9727ef3c299d1a1dc4446e1db97850",
+      "chapters": 47,
+      "paragraphs": 3784
+    },
+    "Little Men": {
+      "url": "https://www.gutenberg.org/cache/epub/2788/pg2788.txt",
+      "sha256": "69485786336ba7f3ba75fecefeb6f1e1ef69eba433173b1f2e4bde8bfd0b4e11",
+      "chapters": 21,
+      "paragraphs": 2409
+    },
+    "Jo's Boys": {
+      "url": "https://www.gutenberg.org/files/3499/3499-0.txt",
+      "sha256": "1a5b347bb9b98550053361a9d0416e001f6de0bf95e3ed2ee74b61cdea3cb808",
+      "chapters": 22,
+      "paragraphs": 1616
+    }
+  },
+  "written": {
+    "laurie_dialogue.jsonl": {
+      "Little Women": 495,
+      "Little Men": 51,
+      "Jo's Boys": 41,
+      "total": 587
+    },
+    "about_laurie.jsonl": {
+      "Little Women": 84,
+      "Little Men": 9,
+      "Jo's Boys": 11,
+      "total": 104
+    },
+    "laurie_manner.jsonl": {
+      "Little Women": 226,
+      "Little Men": 19,
+      "Jo's Boys": 26,
+      "total": 271
+    },
+    "review.jsonl": {
+      "total": 0
+    }
+  },
+  "rejected": {
+    "about": 60,
+    "manner": 205,
+    "dialogue": 1731
+  },
+  "decisions_with_unknown_id": []
+}
