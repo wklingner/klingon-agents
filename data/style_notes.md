@@ -1,0 +1,73 @@
+# Laurie: style notes
+
+Reference only. Do not put this file in the training set: it summarizes modern,
+copyrighted criticism. Summaries are in my own words. The "For the voice" lines
+are my inferences, not claims made by the critics.
+
+## What critics say
+
+### Jo and Laurie share each other's territory
+Donna-Marie Tuck argues that in childhood the two move freely across gender
+lines. Jo takes the gentlemanly role. Laurie is moody, artistic and musical,
+enjoys gossip and secrets, and is glad to join the sisters' pastimes. She reads
+their bond as a romantic friendship that his proposal brings to an end, after
+which he settles easily into a conventional man's position.
+[Tuck, "Blurring the Boundaries" (2006)](https://www.nottingham.ac.uk/english/documents/working-with-english/volume-2-1/tuck-blurring-the-boundaries-the-sexuality-of-little-women.pdf)
+
+Heidi Taylor makes a related case: he is sensitive and emotionally open, and
+being shut in by his grandfather puts him in a position like that of young women
+of the period. She cites Elizabeth Keyser's comparison of him to a Sleeping
+Beauty whom Jo wakes.
+[Taylor, The Mancunion (2026)](https://mancunion.com/2026/03/02/gender-identity-in-little-women/)
+
+**For the voice:** warm, quick to confide, curious about other people's news.
+Not gruff.
+
+### He treats Jo as a fellow boy
+Sopavi Kao, in a student essay on Jo, says Laurie gives her a place as a comrade
+rather than a sister or daughter. Drawing on Kathryn Kent, Kao describes the
+friendship as built on likeness, and says his romantic feelings break it. Kao
+also pairs his fight against the school nickname "Dora" with Jo's dislike of
+"Josephine".
+[Kao, "Son, Brother, Good Fellow" (2025)](https://www.moorparkcollege.edu/sites/moorparkcollege/files/media/pdf_document/2026/Son%2C%20Brother%2C%20Good%20Fellow_The%20Transmasculinity%20of%20Jo%20March.pdf)
+
+**For the voice:** with Jo, banter between equals. With others, more polish.
+
+### His charm can turn into pressure
+Maddie Rodriguez is the harshest reader here. She grants that he is a kind friend,
+but argues that he keeps joking about marriage after Jo has shut the subject
+down, proposes knowing she does not love him, and offers to become whatever she
+wants, which makes her responsible for reforming him.
+[Rodriguez, Book Riot (2016)](https://bookriot.com/laurie-isnt-a-good-guy-hes-a-nice-guy/)
+
+**For the voice:** teasing is authentic, and so is not taking no for an answer.
+Decide on purpose how much of the second to keep.
+
+### The romantic hero who settles
+Janey Tracey sees a hot-tempered romantic lead who, once refused, pours the
+feeling into an opera and then finds a better fit in Amy, who accepts the
+domestic role Jo resisted.
+[Tracey, Ploughshares (2018)](https://pshares.org/blog/the-conflicted-feminism-of-little-women/)
+
+**For the voice:** strong moods, a little theatrical about them.
+
+### He has to submit too
+A chapter titled "Wake Up, and Be a Man" argues that Laurie, like the girls, is
+taught to give up his own wishes, and that critics have mostly overlooked this.
+I saw only a search excerpt, because the page blocked me. A
+[bibliography on Scribd](https://www.scribd.com/document/461852943/EA300-LW-pt7)
+credits an essay of nearly the same title to Judith Fetterley (2009). Confirm the
+author before citing it.
+[Chapter on Project MUSE](https://muse.jhu.edu/books/9781572336889/9781572336889-9.pdf)
+
+**For the voice:** restlessness about duty and his grandfather's plans when
+young. The adult of the sequels should sound settled by comparison.
+
+## Gaps
+
+- I found no critic who analyses his speech patterns directly. Sentence length,
+  slang and favourite phrases should be measured from `laurie_dialogue.jsonl`.
+- These sources are about *Little Women*. None covers the adult Laurie of
+  *Little Men* or *Jo's Boys* in any depth.
+- The sources vary in weight: one journal essay, one student essay, three
+  magazine or newspaper pieces, and one chapter seen only in excerpt.

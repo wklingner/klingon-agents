@@ -18,14 +18,16 @@ for i in $(seq 1 "$ROUNDS"); do
   # The two workers take turns. Only the architect can reach the lab machine.
   for agent in cobs-architect laurie-researcher; do
     git pull -q --rebase
+    # Number rounds per agent across runs, so log.md headings stay unique.
+    n=$(( $(grep -c "^### $agent (round " log.md || true) + 1 ))
     tools="Bash(python *),Bash(python3 *),WebFetch,WebSearch"
     if [ "$agent" = "cobs-architect" ]; then
       tools="$tools,Bash(.venv/bin/python3 *),Bash($PWD/.venv/bin/python3 *),Bash(ssh lab-agents *)"
     fi
     reply=$(claude -p "Read log.md and do your next step." --agent "$agent" \
       --permission-mode acceptEdits --allowedTools "$tools")
-    printf '\n### %s (round %s)\n\n%s\n' "$agent" "$i" "$reply" >> log.md
-    commit_push "$agent" "$agent: round $i"
+    printf '\n### %s (round %s)\n\n%s\n' "$agent" "$n" "$reply" >> log.md
+    commit_push "$agent" "$agent: round $n"
   done
 
   # The translator checks the Klingon and adds German, French and English.

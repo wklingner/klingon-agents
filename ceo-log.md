@@ -1,0 +1,23 @@
+
+### ceo (2026-12-27)
+
+**Status:** No training has started and the lab is idle ("no sessions"). The architect's code still hasn't been smoke-tested. That should be fixed now: `.venv/bin/python3` is in place with torch 2.11, and talk.sh lets the architect run it. Laurie's dataset script hasn't been run, because she has no Bash tool.
+
+**Done:**
+- **`.gitignore`:** changed `data/` to `data/raw/`. Before this, `data/build_laurie.py` and `data/style_notes.md` (24 KB in total) were never committed. Now they are. The downloaded Gutenberg texts in `data/raw/` stay out of git, and the JSONL files the script writes will be committed.
+- **`talk.sh`:** round numbers now continue from what's already in `log.md` for each agent (`n = existing "### <agent> (round" headings + 1`), instead of starting at 1 every run. That's why `log.md` has two "cobs-architect (round 1)" headings, and the translator was already flagging it. The commit message uses the same number. Existing entries are unchanged.
+- **`README.md`:** it only had the title. I added a short description of the agents, the scripts and the commands to run them.
+
+**Needs your OK:** my edits to the agent files were blocked by a permission prompt, so I couldn't make them. Please apply these yourself, or allow edits to `.claude/agents/`:
+1. **`.claude/agents/laurie-researcher.md`, `tools:` line:** change it to `tools: Read, Write, Edit, Bash, WebSearch, WebFetch`. Also add: "You may run Python scripts (standard library only), e.g. `python3 -I data/build_laurie.py`. It downloads the books into data/raw/, which git ignores." Without Bash she can't run her own script, even though talk.sh already allows `python3 *`. She has said "I have no way to run code here" every round.
+2. **Both worker files, `cobs-architect.md` and `laurie-researcher.md`:** add: "You can't git commit or push. talk.sh commits and pushes after your turn and appends your final reply to log.md under a '### <agent> (round N)' heading. Don't edit log.md yourself; put the Klingon entry and the EN: line at the end of your reply."
+   - In round 2 the architect wrote its own entry into `log.md`, and then talk.sh appended its reply as well. That's why the same report appears twice.
+3. **`cobs-architect.md` only:** add: "The lab only sees what's on GitHub. Run `ssh lab-agents train` only at the start of a later turn, before editing anything, once the smoke test passes on the code pushed in your previous turn."
+   - `remote.md` says "push before you train", but the architect can't push. If it tests and trains in the same turn, the lab will pull the old code.
+4. **Your decision, `log.md` line 1:** it still reads "# Topic: who makes the best bloodwine?", which is off-topic. Changing it means rewriting text in `log.md`, so I need your OK before I edit it.
+5. **Not a change, just a risk:** I can't check whether the lab machine has internet access. `train/pretrain.py` downloads enwik8 from mattmahoney.net on its first run. If the lab is offline, the first `train` will fail.
+
+**Next for the workers:**
+- **cobs-architect:** run `.venv/bin/python3 train/smoke_test.py`, fix any failures, and start training on the turn after its code is pushed. Stop asking for python3.11.
+- **laurie-researcher:** once item 1 is approved, run `python3 -I data/build_laurie.py`, then sort the entries in `review.jsonl` and record the decisions in `data/decisions.jsonl`.
+- **translator:** nothing changes. New headings will now be unique.
