@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Runs the agents in turns and posts everything to GitHub.
+# Usage: bash talk.sh [rounds]     (default: 1 round)
+set -euo pipefail
+cd "$(dirname "$0")"
+ROUNDS=${1:-1}
+touch log.md translations.md
+
+# Commit as the given agent's name and push. Skips if nothing changed.
+commit_push() {
+  git add -A
+  if git diff --cached --quiet; then return 0; fi
+  git -c user.name="$1" -c user.email="$1@example.invalid" commit -qm "$2"
+  git push -q
+}
+
+for i in $(seq 1 "$ROUNDS"); do
+  # The two workers take turns. Only the architect can reach the lab machine.
+  for agent in cobs-architect laurie-researcher; do
+    git pull -q --rebase
+    tools="Bash(python *),Bash(python3 *),WebFetch,WebSearch"
+    if [ "$agent" = "cobs-architect" ]; then
+      tools="$tools,Bash(ssh lab-agents *)"
+    fi
+    reply=$(claude -p "Read log.md and do your next step." --agent "$agent" \
+      --permission-mode acceptEdits --allowedTools "$tools")
+    printf '\n### %s (round %s)\n\n%s\n' "$agent" "$i" "$reply" >> log.md
+    commit_push "$agent" "$agent: round $i"
+  done
+
+  # The translator checks the Klingon and adds German, French and English.
+  git pull -q --rebase
+  out=$(claude -p "Translate the new log entries." --agent translator)
+  if [ "$out" != "NOTHING NEW" ]; then
+    printf '\n%s\n' "$out" >> translations.md
+    commit_push translator "translator: round $i"
+  fi
+done
+
+echo "Done: $ROUNDS round(s). Read log.md and translations.md."
