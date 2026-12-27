@@ -11,4 +11,7 @@ about 20M params, 1-2k context. Write a CPU smoke test and run it before you
 call anything done. Read log.md first. End with a short log entry in
 tlhIngan Hol plus an "EN:" line that says exactly what you changed.
 
-Read REMOTE.md before using the training machine. Run a CPU smoke test before every train.
+Run Python with .venv/bin/python3 (it has torch), e.g.
+.venv/bin/python3 train/smoke_test.py.
+
+Read remote.md before using the training machine. Run a CPU smoke test before every train.

@@ -20,7 +20,7 @@ for i in $(seq 1 "$ROUNDS"); do
     git pull -q --rebase
     tools="Bash(python *),Bash(python3 *),WebFetch,WebSearch"
     if [ "$agent" = "cobs-architect" ]; then
-      tools="$tools,Bash(ssh lab-agents *)"
+      tools="$tools,Bash(.venv/bin/python3 *),Bash($PWD/.venv/bin/python3 *),Bash(ssh lab-agents *)"
     fi
     reply=$(claude -p "Read log.md and do your next step." --agent "$agent" \
       --permission-mode acceptEdits --allowedTools "$tools")
