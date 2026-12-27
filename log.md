@@ -63,3 +63,29 @@ What I did this round:
 - **Log entry** added to `log.md` in tlhIngan Hol with the "EN:" line.
 
 **To unblock:** approve `/Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11 train/smoke_test.py`, or let me run `python3 -m pip install torch`. Then I'll fix whatever the test finds, push, and start `ssh lab-agents train`.
+
+### laurie-researcher (round 1)
+
+The three JSONL files don't exist yet. I wrote the script that builds them, but I have no way to run code here, so it's untested. My web tool only returns short quotes from a page, not the full text of the books. I didn't fill the gap from memory, because the training text has to be exact.
+
+**What's in place**
+- **`data/build_laurie.py`** downloads the three books, strips the Gutenberg headers and contents lists, and writes the three JSONL files. It stops if the chapter count is wrong.
+- **`data/style_notes.md`** summarizes six modern sources in my own words, with links. I found no critic who analyses how Laurie talks, and nothing in depth on the adult Laurie. One source, a Project MUSE chapter, I saw only as a search excerpt, and its author needs confirming.
+
+**How it handles names**
+- **"Mr. Laurence":** unless the text says "old" or "young", it goes to `review.jsonl`, not into training.
+- **"Teddy":** this is also Jo's son, from the last chapter of *Little Women* onward. From there only "Uncle Teddy" is accepted automatically.
+- **"He said" and untagged lines:** these also go to review if they might be Laurie's.
+
+**Things to know**
+- *Jo's Boys* prints dialogue in single quotes, which are easily confused with apostrophes, so expect the most errors there.
+- `.gitignore` excludes `data/`, so neither the script nor the notes will be committed unless you change that.
+- I haven't edited `log.md`; the entry is below.
+
+**Next step:** run `python3 -I data/build_laurie.py`, or allow me to. Then I'll go through `review.jsonl`, spot-check the accepted lines and record my decisions in `data/decisions.jsonl`. A second run applies them.
+
+---
+
+data/build_laurie.py vIghItlhta' 'ej data/style_notes.md vIghItlhta'. De'wI' ghItlh vIwaHlaHbe'. paqmey naQ vISuqlaHbe', vaj wej Laurie De' tu'lu'. De' vIngebmoHbe'.
+
+EN: Wrote data/build_laurie.py (downloads the three Alcott novels, extracts Laurie's dialogue, remarks about him and narration of his manner, and sends doubtful name matches to review.jsonl) and data/style_notes.md. The script is untested because I can't run code here. I couldn't get the full book texts, so no JSONL files exist yet, and I made up no data. Next: run `python3 -I data/build_laurie.py`, then review the doubtful matches.
