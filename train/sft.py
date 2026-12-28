@@ -10,8 +10,22 @@ and the newline that ends it (the bytes after "Laurie:"), nothing else.
 Saves last.pt (resumes from it), best.pt (lowest held-out loss),
 samples.txt and log.txt into --out. The held-out set picks best.pt, so the
 held-out number of best.pt is slightly optimistic; see notes.
+
+Round 16 recipe (the round-15 run, lr 1e-4 for 300 steps, overfit after
+step 25: heldout bpc 1.790 -> 3.585, train bpc 0.040):
+  * lower lr, eval every 5 steps, early stop after --patience evals without
+    a new best;
+  * --mix: each step also trains on --mix_bs chunks of Laurie book prose
+    (data/laurie_pretrain.txt, which has none of the held-out replies), as a
+    plain LM loss weighted by --mix. It keeps the model a book-prose model
+    while it learns the dialogue format.
+  * last.pt stores its recipe. If --out holds a run with a different recipe
+    (e.g. the round-15 run), its files are moved to --out/old-<n>/ and SFT
+    starts again from --init, so `ssh lab-agents sft` does not resume an
+    old, finished run.
+  * at the end, best.pt is reloaded and writes '=== best step N' samples.
 """
-import argparse, importlib.util, json, math, os, random, sys, time
+import argparse, importlib.util, json, math, os, random, shutil, sys, time
 
 os.environ.setdefault('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True')
 import torch
@@ -112,6 +126,36 @@ def reply(model, prefix, device, max_new=200):
     return out.decode('utf-8', 'replace').strip()
 
 
+# What makes two runs "the same run" (steps/patience may change on resume).
+RECIPE_KEYS = ('lr', 'warmup', 'wd', 'micro_bs', 'accum', 'names',
+               'mix', 'mix_bs', 'mix_ctx', 'seed')
+RUN_FILES = ('last.pt', 'best.pt', 'samples.txt', 'log.txt')
+
+
+def archive_old_run(out):
+    """Move a previous run's files into out/old-<n>/ and return that dir."""
+    n = 1
+    while os.path.exists(os.path.join(out, f'old-{n}')):
+        n += 1
+    dst = os.path.join(out, f'old-{n}')
+    os.makedirs(dst)
+    for f in RUN_FILES:
+        if os.path.exists(os.path.join(out, f)):
+            shutil.move(os.path.join(out, f), os.path.join(dst, f))
+    return dst
+
+
+def book_batch(book, n, length, rng, device):
+    """n random byte chunks of the book, (x, y) for a plain LM loss."""
+    xs, ys = [], []
+    for _ in range(n):
+        i = rng.randrange(0, len(book) - length - 1)
+        c = torch.tensor(list(book[i:i + length + 1]), dtype=torch.long)
+        xs.append(c[:-1])
+        ys.append(c[1:])
+    return torch.stack(xs).to(device), torch.stack(ys).to(device)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--out', required=True)
@@ -120,15 +164,23 @@ def main():
     p.add_argument('--heldout', default=os.path.join(ROOT, 'data', 'sft_heldout.jsonl'))
     p.add_argument('--names', action='store_true',
                    help='speaker names (Jo, Amy, ...) instead of "Them"')
-    p.add_argument('--steps', type=int, default=300)
+    p.add_argument('--steps', type=int, default=150)
     p.add_argument('--micro_bs', type=int, default=4)
     p.add_argument('--accum', type=int, default=4)
-    p.add_argument('--lr', type=float, default=1e-4)
-    p.add_argument('--warmup', type=int, default=20)
+    p.add_argument('--lr', type=float, default=3e-5)
+    p.add_argument('--warmup', type=int, default=10)
     p.add_argument('--wd', type=float, default=0.1)
+    p.add_argument('--patience', type=int, default=4,
+                   help='stop after this many evals without a new best (0: never)')
+    p.add_argument('--mix', type=float, default=0.5,
+                   help='weight of the book-prose LM loss (0: off)')
+    p.add_argument('--mix_bs', type=int, default=2)
+    p.add_argument('--mix_ctx', type=int, default=512)
+    p.add_argument('--book', default=os.path.join(ROOT, 'data', 'laurie_pretrain.txt'))
     p.add_argument('--log_every', type=int, default=10)
-    p.add_argument('--eval_every', type=int, default=25)
+    p.add_argument('--eval_every', type=int, default=5)
     p.add_argument('--n_samples', type=int, default=3)
+    p.add_argument('--n_final_samples', type=int, default=6)
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction, default=True)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     p.add_argument('--seed', type=int, default=0)
@@ -139,6 +191,14 @@ def main():
     rng = random.Random(a.seed)
     dev = a.device
     last = os.path.join(a.out, 'last.pt')
+    recipe = {k: getattr(a, k) for k in RECIPE_KEYS}
+    archived = None
+    if os.path.exists(last):
+        old = torch.load(last, map_location='cpu').get('recipe')
+        if old != recipe:
+            if not a.init:
+                raise SystemExit(f'{last} has another recipe ({old}) and no --init given')
+            archived = archive_old_run(a.out)
     src = last if os.path.exists(last) else a.init
     if not src:
         raise SystemExit('need --init (or an existing last.pt in --out)')
@@ -153,10 +213,12 @@ def main():
     opt = torch.optim.AdamW([{'params': decay, 'weight_decay': a.wd},
                              {'params': other, 'weight_decay': 0.0}],
                             lr=a.lr, betas=(0.9, 0.95))
-    step, best = 0, float('inf')
+    step, best, best_step, bad = 0, float('inf'), 0, 0
     if src == last:          # resume SFT; pretrain optimizer state is not reused
         opt.load_state_dict(s['opt'])
         step, best = s['step'], s.get('best', best)
+        best_step, bad = s.get('best_step', 0), s.get('bad', 0)
+    del s
 
     bs_mod = load_build_sft()
     train_rows, held_rows = load_rows(a.train), load_rows(a.heldout)
@@ -172,7 +234,18 @@ def main():
         logf.write(msg + '\n')
         logf.flush()
 
+    if archived:
+        log(f'previous run in {a.out} had another recipe; moved it to {archived}')
     log(f'sft init {src} step {step} names {a.names} config {json.dumps(cfg.to_dict())}')
+    log(f'recipe {json.dumps(recipe)}')
+    book = b''
+    if a.mix > 0:
+        with open(a.book, 'rb') as f:
+            book = f.read()
+        mix_ctx = min(a.mix_ctx, cfg.ctx)
+        assert len(book) > mix_ctx + 1, 'book text too short for --mix_ctx'
+        log(f'mix {a.mix} x {a.mix_bs} chunks of {mix_ctx} bytes from {a.book} '
+            f'({len(book)} bytes)')
     log(f'train {len(train_rows)} conversations '
         f'{sum((y != IGNORE).sum().item() for _, y in train)} trained bytes; '
         f'heldout {len(held_rows)} conversations '
@@ -186,14 +259,15 @@ def main():
 
     def save(path, **extra):
         torch.save({'model': model.state_dict(), 'opt': opt.state_dict(),
-                    'step': step, 'best': best, 'config': cfg.to_dict(),
+                    'step': step, 'best': best, 'best_step': best_step, 'bad': bad,
+                    'recipe': recipe, 'config': cfg.to_dict(),
                     'names': a.names, **extra}, path + '.tmp')
         os.replace(path + '.tmp', path)
 
-    def sample():
+    def sample(n=None, head=None):
         with open(os.path.join(a.out, 'samples.txt'), 'a', encoding='utf-8') as f:
-            f.write(f'=== step {step}\n')
-            for r in held_rows[:a.n_samples]:
+            f.write(f'=== {head or f"step {step}"}\n')
+            for r in held_rows[:n or a.n_samples]:
                 turns = r['turns']
                 k = next((i for i, t in enumerate(turns) if t['who'] == 'laurie'), None)
                 if k is None:
@@ -210,7 +284,8 @@ def main():
     order = []
     model.train()
     t0 = time.time()
-    while step < a.steps:
+    stopped = a.patience > 0 and bad >= a.patience
+    while step < a.steps and not stopped:
         for gp in opt.param_groups:
             gp['lr'] = lr_at(step)
         tot, cnt = 0.0, 0
@@ -225,7 +300,14 @@ def main():
             (l / n_all).backward()
             tot, cnt = tot + l.item(), cnt + c.item()
         tot /= max(cnt, 1)
-        if not math.isfinite(tot):
+        bl = 0.0
+        if a.mix > 0:
+            bx, by = book_batch(book, a.mix_bs, mix_ctx, rng, dev)
+            lb = torch.nn.functional.cross_entropy(
+                model(bx).reshape(-1, cfg.vocab), by.reshape(-1))
+            (a.mix * lb).backward()
+            bl = lb.item()
+        if not math.isfinite(tot) or not math.isfinite(bl):
             raise RuntimeError(f'non-finite loss at step {step}')
         gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
@@ -236,19 +318,28 @@ def main():
             t0 = time.time()
             mem = (torch.cuda.max_memory_allocated() / 2**30) if dev.startswith('cuda') else 0
             log(f'step {step} loss {tot:.4f} bpc {tot / math.log(2):.3f} '
-                f'gnorm {gn:.2f} lr {lr_at(step):.2e} {dt:.2f}s/step mem {mem:.2f}G')
+                f'book_bpc {bl / math.log(2):.3f} gnorm {gn:.2f} lr {lr_at(step):.2e} {dt:.2f}s/step mem {mem:.2f}G')
         if step % a.eval_every == 0 or step == a.steps:
             vl = evaluate(model, held, a.micro_bs, dev)
             tag = ''
             if vl < best:
-                best = vl
+                best, best_step, bad = vl, step, 0
                 save(os.path.join(a.out, 'best.pt'), heldout_loss=vl)
                 tag = ' (best)'
+                sample()
+            else:
+                bad += 1
             log(f'eval step {step} heldout_loss {vl:.4f} '
                 f'heldout_bpc {vl / math.log(2):.3f}{tag}')
-            sample()
+            if a.patience > 0 and bad >= a.patience:
+                stopped = True
+                log(f'early stop: {bad} evals without a new best')
             save(last)
-    log(f'done best heldout_bpc {best / math.log(2):.3f}')
+    best_pt = os.path.join(a.out, 'best.pt')
+    if os.path.exists(best_pt):
+        model.load_state_dict(torch.load(best_pt, map_location=dev)['model'])
+        sample(a.n_final_samples, f'best step {best_step}')
+    log(f'done best heldout_bpc {best / math.log(2):.3f} at step {best_step}')
 
 
 if __name__ == '__main__':

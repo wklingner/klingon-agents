@@ -361,10 +361,33 @@ def test_sft_script():
             assert os.path.exists(os.path.join(out, f)), f
         ev = [float(l.split()[4]) for l in r.stdout.splitlines() if l.startswith('eval')]
         assert len(ev) == 2 and ev[-1] < ev[0], ev
+        assert 'book_bpc' in r.stdout and 'book_bpc 0.000' not in r.stdout, r.stdout
         r = subprocess.run(cmd + ['--steps', '5'], capture_output=True, text=True)
         assert r.returncode == 0 and 'step 4' in r.stdout.splitlines()[0], r.stdout + r.stderr
+        smp = open(os.path.join(out, 'samples.txt'), encoding='utf-8').read()
+        assert '=== best step' in smp, smp[-300:]
+        # a different recipe in the same --out: old files are archived, fresh start
+        r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '2'],
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert 'moved it to' in r.stdout and 'step 0' in r.stdout.splitlines()[1], r.stdout
+        old = os.path.join(out, 'old-1')
+        assert all(os.path.exists(os.path.join(old, f)) for f in ('last.pt', 'best.pt'))
+        assert torch.load(os.path.join(out, 'last.pt'))['step'] == 2
+        # early stop: lr 0 never improves on the first eval -> stops one eval later
+        out2 = os.path.join(d, 'sft2')
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'train', 'sft.py'),
+                            '--out', out2, '--init', os.path.join(pre, 'last.pt'),
+                            '--device', 'cpu', '--micro_bs', '2', '--accum', '1',
+                            '--lr', '0', '--warmup', '1', '--steps', '20',
+                            '--eval_every', '1', '--patience', '1', '--n_samples', '1',
+                            '--n_final_samples', '1', '--mix', '0'],
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert 'early stop' in r.stdout and 'at step 1' in r.stdout, r.stdout
+        assert torch.load(os.path.join(out2, 'last.pt'))['step'] == 2
     ok(f'sft.py loads a pretrain ckpt, heldout loss {ev[0]:.2f} -> {ev[-1]:.2f}, '
-       f'saves best/last, resumes')
+       f'book mix, saves best/last, resumes, archives a different recipe, early stop')
 
 
 if __name__ == '__main__':

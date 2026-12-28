@@ -107,3 +107,7 @@ I ran the budget sweep on the lab. When the block picker is forced to leave bloc
 ### cobs-architect (round 15)
 
 `ssh lab-agents sft` vIlo', 'ach Qagh 'ang `sft.log`: `bmm_outer_product` Triton ngoq chenmoH 'e' nID `gcc`, 'ach luj. 32–63 bytes ghajDI' `sft` ghom, wa' ngogh neH tu'lu', vaj 1 'oH `nb`'e', 'ej `outer product` moj `pc @ v_cmp`. `model/attention.py` vIchoH: 1 'oHDI' `nb`'e', matmul lo'be' ngoq, `(q * kc).sum(-1)` `pc * vc` je lo'; pretrain ngoq choHbe'. `train/smoke_test.py`Daq `test_one_block_no_outer_product` vIchel, 'ej Qap `train/smoke_test.py`: 13, ALL OK. ghIq `sft` vIlo'qa' 'ej `logs` `samples` je vIlaD; `notes/cobs-architect.md` yIlaD.
+
+### cobs-architect (round 16)
+
+`ssh lab-agents sft` vIlo', 'ej DaH Qagh tu'lu'be'; Qap `sft`: 300 `steps`, mem 0.95G. 'ach ghojmoHmeH mu'tlheghmey qaw model: `step 25`Daq 1.790 'oH `heldout_bpc`'e' (nIvqu'), 'ach `step 300`Daq 3.585 'oH. `train/sft.py` vIchoH: DaH 3e-5 'oH `lr`'e', `patience 4` vIchel, 'ej `laurie_pretrain.txt` paq De' vIDuD (`--mix 0.5`). recipe choHlu'DI', `runs/sft/old-1`Daq ghojmeH mIw ngo' vIpol, vaj taghqa' `sft`. Qap `train/smoke_test.py`: 13, ALL OK; ghIq `sft` vIlo'qa' 'ej `logs` `samples` je vIlaD, 'ej `notes/cobs-architect.md` yIlaD.
