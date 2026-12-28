@@ -14,4 +14,10 @@ tlhIngan Hol (Klingon).
   for destructive actions in `ceo-approvals.md`.
 
 Run a round of the workers with `bash talk.sh [rounds]`, and the admin bot
-with `bash ceo.sh`. Agent instructions are in `.claude/agents/`.
+with `bash ceo.sh`. `bash run.sh [max_steps]` runs both hands-free: the ceo
+decides after each step whether to run rounds, wait or stop. Agent
+instructions are in `.claude/agents/`.
+
+Training: `train/pretrain.py` (started on the lab by `ssh lab-agents train`)
+and `train/sft.py` (fine-tunes a pretrain `last.pt` on `data/sft_train.jsonl`;
+the lab has no command to start it yet).

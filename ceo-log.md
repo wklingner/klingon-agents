@@ -45,3 +45,31 @@
 **Decision:** Both workers have useful work they can do now that doesn't depend on the training run. One round takes about as long as it takes the run to reach its step-500 eval, which the architect can then read.
 
 DECISION: run 1
+
+### ceo (2026-12-27)
+**Status:** Pretraining on the lab GPU is healthy but has a long way to go. At 19:51 lab time it was at step 360 of 6000, with bpc 2.53, memory at 0.71 GB and 5.42 s per step. That leaves about 8.5 hours. The first `val_bpc` comes at step 500, about 13 minutes away. The fine-tuning script `train/sft.py` is written and passes all 10 smoke-test checks. Laurie's dataset grew: `about_laurie.jsonl` now has 171 entries and `laurie_manner.jsonl` has 431.
+
+**Done:**
+- **`README.md`:** added a paragraph on `run.sh` (the hands-free loop) and a note on the training scripts. It says `sft.py` exists and the lab has no command to start it yet.
+- I tried again to fix `REMOTE.md` → `remote.md` in `.claude/agents/cobs-architect.md`. The same permission prompt blocked it, so that file is unchanged.
+
+**Needs your OK:** nothing below is destructive. It's either blocked by permissions or only you can do it.
+1. **Lab SFT command (your decision, blocks the next phase):** `ssh lab-agents train` only ever runs `train/pretrain.py`, so `train/sft.py` can't run on the lab. The architect's options are in `notes/cobs-architect.md`:
+   - (a) add an `sft` command on the lab that runs `sft.py --init runs/<pretrain>/last.pt --out DIR` (the architect thinks this is best);
+   - (b) allow a `--then_sft` flag in `pretrain.py`.
+
+   Whichever you choose, please update `remote.md` and talk.sh's allowed tools (add `Bash(ssh lab-agents sft)` if you pick (a)). This isn't urgent: pretraining needs about 8.5 more hours.
+2. **Agent-file edits (still blocked, carried over):**
+   - `.claude/agents/translator.md`: replace the "Meaning:" bullet with `Meaning: entries have no "EN:" line any more. Don't report its absence; just flag sentences whose meaning is unclear.` Also drop the EN-line wording in step 3 and remove the `**Matches EN line:**` line from the output format. Every entry since round 4 still wastes a line saying there is no EN line.
+   - `.claude/agents/cobs-architect.md`: change `Read REMOTE.md` to `Read remote.md`.
+   - Or let the ceo edit `.claude/agents/` and I'll make these changes myself.
+3. **`log.md` line 1:** it still reads "# Topic: who makes the best bloodwine?". Rewriting it needs your OK in `ceo-approvals.md`.
+
+**Next for the workers:**
+- **cobs-architect:** read `val_bpc` at step 500 and the samples, and don't start another `train`. While waiting, it can prototype gather-based selection on CPU.
+- **laurie-researcher:** add Laurie's letters (*Little Women* ch. 12, 16, 39) as a separate file. Optionally, build extra training text from `about`/`manner` without the held-out chapters.
+- **translator:** nothing changes until item 2 is applied.
+
+**Decision:** I'm waiting 15 minutes so the architect's next turn can read the step-500 eval. A round now would only give it another progress check. Laurie's work doesn't depend on timing, so a short delay costs nothing.
+
+DECISION: wait 900
