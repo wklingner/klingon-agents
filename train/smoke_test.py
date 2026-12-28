@@ -339,7 +339,9 @@ def test_sft_masking():
         trained = bytes(b for b in y.tolist() if b != sft.IGNORE)
         assert trained == ' Next door.\n Yes, \u00e9t\u00e9!\n'.encode('utf-8'), trained
     # "Laurie:" label itself and "Them"/"Jo" lines are never targets
-    ok('SFT loss mask covers only Laurie\'s replies + newline (both label forms)')
+    loop = "I'll do it for your confusion. I'll do it for your confusion."
+    assert sft.rep3(loop) == 5 / 12 and sft.rep3('a b c d') == 0.0 and sft.rep3('hi') == 0.0
+    ok('SFT loss mask covers only Laurie\'s replies + newline (both label forms); rep3 metric')
 
 
 def test_sft_script():
@@ -357,7 +359,7 @@ def test_sft_script():
                '--log_every', '1', '--eval_every', '4', '--n_samples', '1', '--names',
                '--dapt_steps', '3', '--dapt_bs', '2', '--dapt_accum', '1',
                '--dapt_ctx', '128', '--dapt_eval', '1', '--dapt_lr', '3e-3',
-               '--decode_temps', '0.5,1.0', '--decode_n', '2']
+               '--decode_temps', '0.5,1.0', '--decode_n', '2', '--decode_max_new', '40']
         r = subprocess.run(cmd + ['--steps', '4'], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
         for f in ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt'):
@@ -383,6 +385,8 @@ def test_sft_script():
         assert len(dec) == 3 and dec[0].startswith('decode book replies n 2'), r.stdout
         oov = [float(l.split('oov ')[1].split()[0]) for l in dec]
         assert all(0 <= x <= 1 for x in oov) and oov[0] < 0.5, dec
+        r3 = [float(l.split('rep3 ')[1].split()[0]) for l in dec]
+        assert all(0 <= x <= 1 for x in r3) and all(' cut ' in l for l in dec[1:]), dec
         # a different recipe in the same --out: old files are archived, fresh start
         r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '2'],
                            capture_output=True, text=True)

@@ -47,6 +47,16 @@ incoherent):
     words per reply and empty replies, next to the same numbers for the
     real held-out replies, and writes 3 replies per temperature to
     samples.txt as '=== decode T=...'.
+
+Round 19 (sweep result: oov T0.5 0.015, T0.7 0.034, T1 0.067, book 0.045;
+T0.5 loops, e.g. "I'll do it for your confusion" three times; T0.7 replies
+hit the 200-byte cap):
+  * the sweep also logs rep3 (share of word 3-grams in a reply that repeat
+    an earlier 3-gram of the same reply, averaged over replies) and cut
+    (replies that hit the byte cap without a newline). --decode_max_new
+    (default 400) sets the cap; the book's replies average ~46 words.
+  * default temperatures 0.5,0.6,0.7,0.8. Samples during training now use
+    --sample_temp (default 0.7, was a fixed 0.8). Neither is in the recipe.
 """
 import argparse, importlib.util, json, math, os, random, re, shutil, sys, time
 
@@ -133,20 +143,24 @@ def evaluate(model, exs, bs, device):
 
 
 @torch.no_grad()
-def reply(model, prefix, device, max_new=200, temperature=0.8, top_p=0.95):
-    """Generate Laurie's next line after prefix + 'Laurie:'; stop at newline."""
+def reply(model, prefix, device, max_new=200, temperature=0.7, top_p=0.95,
+          with_cut=False):
+    """Generate Laurie's next line after prefix + 'Laurie:'; stop at newline.
+    with_cut=True also returns whether it hit max_new without a newline."""
     model.eval()
     idx = torch.tensor([list((prefix + PROMPT).encode('utf-8'))],
                        dtype=torch.long, device=device)
-    out = bytearray()
+    out, cut = bytearray(), True
     for _ in range(max_new):
         idx = model.generate(idx, 1, temperature=temperature, top_p=top_p)
         b = idx[0, -1].item()
         if b == 10:
+            cut = False
             break
         out.append(b)
     model.train()
-    return out.decode('utf-8', 'replace').strip()
+    text = out.decode('utf-8', 'replace').strip()
+    return (text, cut) if with_cut else text
 
 
 WORD = re.compile(r"[a-z]+")
@@ -164,6 +178,13 @@ def word_stats(texts, vocab):
     return oov / max(n, 1), n / max(len(texts), 1), sum(1 for w in ws if not w)
 
 
+def rep3(text):
+    """Share of word 3-grams that repeat an earlier 3-gram of the same text."""
+    w = words(text)
+    g = [tuple(w[i:i + 3]) for i in range(len(w) - 2)]
+    return (len(g) - len(set(g))) / len(g) if g else 0.0
+
+
 def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
     prompts = []
     for r in held_rows:
@@ -174,15 +195,20 @@ def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
         if len(prompts) >= a.decode_n:
             break
     ro, rw, re_ = word_stats([t for _, t in prompts], vocab)
-    log(f'decode book replies n {len(prompts)} oov {ro:.3f} words/reply {rw:.1f} empty {re_}')
+    rr = sum(rep3(t) for _, t in prompts) / max(len(prompts), 1)
+    log(f'decode book replies n {len(prompts)} oov {ro:.3f} words/reply {rw:.1f} '
+        f'empty {re_} rep3 {rr:.3f}')
     with open(samples_path, 'a', encoding='utf-8') as f:
         for temp in a.decode_temps:
             torch.manual_seed(a.seed + 1)
-            outs = [reply(model, p, dev, temperature=temp, top_p=a.decode_top_p)
-                    for p, _ in prompts]
+            res = [reply(model, p, dev, max_new=a.decode_max_new, temperature=temp,
+                         top_p=a.decode_top_p, with_cut=True) for p, _ in prompts]
+            outs = [t for t, _ in res]
             o, w, e = word_stats(outs, vocab)
+            r3 = sum(rep3(t) for t in outs) / max(len(outs), 1)
             log(f'decode T {temp:g} top_p {a.decode_top_p:g} n {len(outs)} '
-                f'oov {o:.3f} words/reply {w:.1f} empty {e}')
+                f'oov {o:.3f} words/reply {w:.1f} empty {e} rep3 {r3:.3f} '
+                f'cut {sum(c for _, c in res)}')
             f.write(f'=== decode T={temp:g} top_p={a.decode_top_p:g}\n')
             for (p, _), t in list(zip(prompts, outs))[:3]:
                 f.write(p.rsplit('\n', 1)[-1] + '\n' + f'{PROMPT} {t}\n\n')
@@ -344,10 +370,12 @@ def main():
     p.add_argument('--n_samples', type=int, default=3)
     p.add_argument('--n_final_samples', type=int, default=6)
     p.add_argument('--decode_temps', type=lambda v: [float(x) for x in v.split(',') if x],
-                   default=[0.5, 0.7, 1.0],
+                   default=[0.5, 0.6, 0.7, 0.8],
                    help='temperatures for the final decode sweep ("" turns it off)')
     p.add_argument('--decode_top_p', type=float, default=0.95)
     p.add_argument('--decode_n', type=int, default=20)
+    p.add_argument('--decode_max_new', type=int, default=400)
+    p.add_argument('--sample_temp', type=float, default=0.7)
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction, default=True)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     p.add_argument('--seed', type=int, default=0)
@@ -454,7 +482,7 @@ def main():
                 if k is None:
                     continue
                 prefix = bs_mod.render(turns[:k], a.names)[:-1]   # drop blank line
-                f.write(prefix + f'{PROMPT} {reply(model, prefix, dev)}\n'
+                f.write(prefix + f'{PROMPT} {reply(model, prefix, dev, temperature=a.sample_temp)}\n'
                         f'  [book: {turns[k]["text"]}]\n\n')
 
     if step == 0:

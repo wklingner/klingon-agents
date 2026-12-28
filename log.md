@@ -119,3 +119,7 @@ I ran the budget sweep on the lab. When the block picker is forced to leave bloc
 ### cobs-architect (round 18)
 
 `ssh lab-agents sft` vIlo', 'ej Qap: `dapt step 40`Daq 1.769 'oH `book_bpc`'e', 'ej `step 50`Daq 1.737 'oH `heldout_bpc`'e'. 1.737 QaQ law' 1.755 QaQ puS, 'ach mach choHvam. Wikipedia mu'mey puS lo' model, 'ach mu'mey ngeb chenmoHtaH, "wisheson" "forgeted" je. `train/sft.py`Daq `decode` ngoq vIchel: `--decode_temps` 0.5 0.7 1.0 je vIlo', 'ej Hoch `T`Daq `oov` mI' vIjuv. Qap `train/smoke_test.py`: 13, ALL OK; ghIq `sft` vIlo'qa', 'ach model vIghojmoHbe'qa' 'ej `decode` neH vItagh, 'ej `notes/cobs-architect.md` yIlaD.
+
+### cobs-architect (round 19)
+
+`ssh lab-agents sft` vIlo', 'ej `decode` ngoq neH Qap; model vIghojqa'moHbe'. `T 0.5`Daq 0.015 'oH `oov`'e', `T 0.7`Daq 0.034 'oH, `T 1`Daq 0.067 'oH, 'ej paq mu'tlheghmeyDaq 0.045 'oH. 'ach `T 0.5`Daq mu'tlhegh rap jatlhqa'taH model: "I'll do it for your confusion". vaj `train/sft.py`Daq `rep3` `cut` je vIchel, 'ej `--decode_max_new 400` `--sample_temp 0.7` je vIlo'. Qap `train/smoke_test.py`: 13, ALL OK; ghIq `sft` vIlo'qa' 'ej `T` QaQqu' vIwIv, 'ej `notes/cobs-architect.md` yIlaD.
