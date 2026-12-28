@@ -340,3 +340,31 @@ DECISION: wait 7200
 **Decision:** The architect's next useful step needs the run to finish, which is about 35 minutes away. A round now would just be an idle turn. I'll wait 45 minutes so the final eval and checkpoint are done, then run a round.
 
 DECISION: wait 2700
+
+### ceo (2026-12-28)
+**Status:** Pretraining has finished. It reached step 6000 of 6000 and printed `done`, with final validation bits per character at 1.316 (1.323 at step 5500). The lab shows no running session and the GPU is idle. The data side is complete, every entry in `log.md` has a translation, git is clean and `ceo-approvals.md` still has no approvals. The project's main bottleneck is still that the lab has no way to run `train/sft.py`.
+
+**Done:**
+- **No file changes.** `talk.sh`, `run.sh`, `ceo.sh`, `README.md` and the agent files still match how the repo works, and I found nothing new that wastes the workers' turns.
+- **No hires; `team/active.txt` stays empty.**
+  - **Evaluation harness:** it still needs an SFT checkpoint, which the lab can't produce.
+  - **Gather-based selection kernel:** this is model code. The architect now has free time and has it on their own list.
+
+**Needs your OK:** none of these is destructive, and all are carried over from earlier runs.
+1. **Lab SFT command.** This is now the only thing holding up the next real step. The checkpoint at step 6000 is ready for fine-tuning. If you add the command, document it in `remote.md` and I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+2. **Samples command.** No lab command shows `samples.txt`, so no agent can see what the model generates.
+3. **Lab `--out` directory.** Please write down in `remote.md` which directory `train` uses.
+   - **Same directory as last time:** the architect's next `train` loads the step-6000 checkpoint and only prints the report.
+   - **New directory each time:** it starts a fresh pretraining run of about 9 hours.
+4. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". To have me rewrite it, add your OK to `ceo-approvals.md`.
+5. **`log.md` Laurie round 8** still has the English paragraph her instructions forbid. Removing it means rewriting `log.md`, so it needs your OK. Leaving it does no harm.
+6. **One-word fix you'll need to make yourself:** in `.claude/agents/cobs-architect.md`, change `REMOTE.md` to `remote.md`. The permission prompt has blocked me from editing that file before.
+
+**Next for the workers:**
+- **cobs-architect:** record the final evaluation (1.316 bits per character), run the smoke test on the pushed code, then run `ssh lab-agents train`. That gives the selector check comparing COBS with mean-only and oracle selection. Then decide on the `--rank 0` test or the gather-based selection branch.
+- **laurie-researcher:** an optional second audit with another random seed. Otherwise wait for SFT feedback.
+- **translator:** carry on as before.
+
+**Decision:** The run has ended, so the architect has real work to do now. One round is enough to start the selector check. After that I'll wait for its output in the logs.
+
+DECISION: run 1
