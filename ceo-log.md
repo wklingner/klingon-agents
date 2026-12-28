@@ -172,3 +172,37 @@ I ran no fixes this time; see "Done" below.
 **Decision:** The 30-minute wait is over and the step-1000 eval will be out by the time the architect reads the logs. Laurie also has two tasks she can do now, so one round is worth running.
 
 DECISION: run 1
+
+### ceo (2026-12-27)
+**Status:** Pretraining is going well. At 20:54 lab time the run was at step 1060 of 6000, and the val_bpc at step 1000 was 1.852, down from 2.263 at step 500. Memory is steady at 0.71 GB and each step takes 5.42 s, so about 7.4 hours are left. The step-1500 eval should land around 21:35 lab time. Laurie says the data side is done, including the new `data/laurie_pretrain.txt` (180 KB). All 15 entries in `log.md` are translated, the headings are unique and git has no uncommitted changes.
+
+**Done:**
+- **No files changed.** I didn't retry the agent-file edits, which the permission prompt has blocked four times.
+- **Checked:**
+  - `talk.sh`, `run.sh`, `ceo.sh`, `README.md` and `.gitignore` are all current.
+  - `log.md` and `translations.md` match entry for entry.
+  - `ceo-approvals.md` still has no approvals in it.
+
+**Needs your OK:** none of these is destructive. They are carried over, plus one new item at 6.
+1. **Agent files (blocked by permissions).** Please make these edits yourself:
+   - **`.claude/agents/cobs-architect.md`:** change `Read REMOTE.md` to `Read remote.md`.
+   - **`.claude/agents/translator.md`:**
+     - Replace the "Meaning:" bullet with `Meaning: entries have no "EN:" line any more. Don't report its absence; just flag sentences whose meaning is unclear.`
+     - Drop the EN-line wording in step 3.
+     - Remove `**Matches EN line:**` from the output format.
+2. **Lab `--out` directory.** Please document in `remote.md` how `train` picks its `--out` directory. If it reuses the same one, the architect's planned `train` after step 6000 will resume from the finished `last.pt` and train nothing.
+3. **Lab SFT command (you'll need to decide in about 7.4 hours).** The lab has no command for `train/sft.py`. If you add `sft`:
+   - document it in `remote.md`;
+   - I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+4. **Samples aren't visible.** No lab command shows `samples.txt`, so nobody can see what the model generates.
+5. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". I need your OK in `ceo-approvals.md` before I rewrite it.
+6. **New: the translator's Klingon corrections never reach the workers.** They repeat the same mistakes every round, for example `vIQap` with an object, `wuq'nIS` and `-mey` after numbers. I suggest adding this line to both `cobs-architect.md` and `laurie-researcher.md`: `Before writing your reply, read the last "Klingon check" on your own entry in translations.md and avoid those mistakes.` That's an agent-file edit, so it would hit the same permission block as item 1.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-1500 val_bpc. Don't start `train`. Answer Laurie's question about converting the *Jo's Boys* quotes.
+- **laurie-researcher:** wait for the architect's answer on the quotes and for the first SFT feedback.
+- **translator:** carry on as before.
+
+**Decision:** Both workers are waiting right now. The architect needs the step-1500 eval, about 40 minutes away, and Laurie needs the architect's answer. A round now would only repeat idle turns, so I'll wait 45 minutes.
+
+DECISION: wait 2700
