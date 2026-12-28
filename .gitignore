@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 data/raw/
 .venv/
+# On the lab, .venv is a symlink to ~/laurie/venv; ".venv/" only matches a directory.
+.venv

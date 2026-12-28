@@ -28,3 +28,13 @@ Never commit the downloaded books or the corpus; only the manifest, the
 script and the report. Tell cobs-architect in your notes how pretrain.py
 should call build_fiction.py (it already handles enwik8 the same way).
 Test the script on a few books first, then the full manifest.
+
+Since 2026-12-28 the agents run on the lab machine as the same user the
+lab's `train` uses, so the cache you build is the one train/pretrain.py
+reads. pretrain.py runs `python -I data/build_fiction.py` with no
+arguments when the files are missing, so the no-argument run must write
+exactly ~/.cache/cobs-data/fiction/fiction_train.txt and fiction_val.txt.
+A single command may run for only about 10 minutes, so give the script a
+way to stop after a time or book limit and pick up where it left off, and
+run it in several calls until every book is in. Say in your notes when
+both files are complete; cobs-architect starts the long run only then.

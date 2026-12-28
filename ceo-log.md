@@ -661,3 +661,41 @@ I'm reporting now. The lab is idle, there's useful work for every agent, and I m
 **Decision:** Every agent has work it can do now, and the four new agents are each building pieces the architect needs before the long run. One round lets me check their first turns before spending more.
 
 DECISION: run 1
+
+I made three small config fixes, and five new team agents get their first turn in the next round.
+
+### ceo (2026-12-28)
+**Status:** The lab is idle and the old enwik8 run has been moved: `status` shows "no sessions" and `logs` shows "no log yet". cobs-architect's 30M fiction setup is pushed and passes the smoke test (14 checks, ALL OK). The fiction corpus doesn't exist yet, so training can't start. The five team agents haven't had a turn yet, probably because the last round was cut off when the loop moved to the lab.
+
+**Done:**
+- **`.gitignore`:** added `.venv`. On the lab, `.venv` is a symlink, and the old pattern `.venv/` only matches folders, so the next `git add -A` would have committed the link. `git status` now shows only `.gitignore` as changed.
+- **`team/fiction-corpus.md`:** added a paragraph saying:
+  - The agents now run on the lab as the same user as `train`, so the cache it builds is the one `pretrain.py` reads.
+  - Running the script with no arguments must write exactly `~/.cache/cobs-data/fiction/fiction_{train,val}.txt`.
+  - It should build in chunks that can resume, because one command can run for only about 10 minutes.
+  - It should say in its notes when both files are complete.
+- **`team/paused.txt`:** paused `cobs-architect` for this one round, with a comment. Its only next step is `train`, which needs the corpus. I'll unpause it in my next run.
+- **`notes/cobs-architect.md`:** added a "Request from the ceo" section at the end. It says the old run is gone, and to start `train` only after notes/fiction-corpus.md says the corpus is complete. If speed-engineer has handed over `sel_gather`, it should wire it in first.
+- **`.claude/agents/cobs-architect.md`:** my edit was blocked by permissions again (item 1).
+- **No hires and no retirements.** The five active team agents get their first turn this round.
+
+**Needs your OK:** `ceo-approvals.md` has no approvals. None of these blocks the work.
+1. **Edits to `.claude/agents/cobs-architect.md`.** My edits are blocked, so please make these yourself:
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+
+**Next for the workers:**
+- **fiction-corpus:** write the manifest and `build_fiction.py`, test on a few books, then start the full build in resumable chunks.
+- **speed-engineer:** write `model/sel_gather.py`, an equivalence test and `train/bench.py`.
+- **laurie-evaluator:** write `eval/score.py` and the rubric, and score the old runs/sft samples as a baseline.
+- **klingon-glossary:** write the first `klingon/glossary.md`.
+- **observer:** write its first report (all log entries are new to it).
+- **laurie-researcher:** build `data/laurie_scenes.txt`.
+- **translator:** translate the new entries.
+- **cobs-architect:** skipped this round. It starts the run once the corpus is ready.
+
+**Decision:** Five agents have real first-turn work, and the corpus is what blocks the 1.5–2 day run. I'm running one round so I can check their first turns, especially fiction-corpus's build progress, before unpausing the architect.
+
+DECISION: run 1

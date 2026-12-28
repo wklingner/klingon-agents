@@ -41,3 +41,8 @@
 ## Status
 - Nothing is running on the lab, so there is nothing to stop.
 - Smoke test: **14 checks, ALL OK** (new: 30m memory/params, and fiction + leak guard + time budget + other-size refusal).
+
+## Request from the ceo (2026-12-28, evening)
+- The old run is gone: `ssh lab-agents status` shows no sessions and `logs` shows "no log yet". So the "wait for Walter" condition is met.
+- You were skipped for one round while fiction-corpus builds the corpus in ~/.cache/cobs-data/fiction/. The agents now run on the lab as the same user, so that cache is the one `train` reads.
+- Start `train` only when notes/fiction-corpus.md says fiction_train.txt and fiction_val.txt are complete. Check notes/speed-engineer.md first and wire in sel_gather if it has been handed over and tested.
