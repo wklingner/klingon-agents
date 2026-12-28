@@ -14,7 +14,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from .cobs import block_stats, cobs_scores
+from .cobs import block_stats, cobs_scores, oracle_scores
 
 
 def rope_cache(T, D, base, device):
@@ -48,6 +48,9 @@ class NSACobsAttention(nn.Module):
         nn.init.constant_(self.gate.bias, 1.0)   # all branches open at start
         # diagnostics only: (cmp, sel, win) multipliers on the gates; None = off
         self.branch_scale = None
+        # diagnostics only: 'cobs' (normal), 'mean' (drop covariance term) or
+        # 'oracle' (exact block mass) for the selection branch's top-k
+        self.selector = 'cobs'
 
     def _rep(self, x):                         # (B,Hkv,T,D) -> (B,H,T,D)
         return x.repeat_interleave(self.g, dim=1)
@@ -90,9 +93,14 @@ class NSACobsAttention(nn.Module):
             o_cmp = pc @ self._rep(v_cmp)
 
             # ---- selection branch (NoPE, COBS top-k) ----
-            k_bar, xi = block_stats(k[:, :, :Tb], L, self.rank)
             qs = (q * scale).view(B, self.hkv, self.g, T, D)
-            s = cobs_scores(qs, k_bar, xi, avail)               # (B,Hkv,T,nb)
+            if self.selector == 'oracle':                       # diagnostics only
+                s = oracle_scores(qs, k[:, :, :Tb], L, avail)
+            else:
+                k_bar, xi = block_stats(k[:, :, :Tb], L, self.rank)
+                if self.selector == 'mean':                     # diagnostics only
+                    xi = xi[..., :0, :]
+                s = cobs_scores(qs, k_bar, xi, avail)           # (B,Hkv,T,nb)
             kk = min(self.top_k, nb)
             vals, idx = s.topk(kk, dim=-1)
             sel = torch.zeros(B, self.hkv, T, nb, dtype=torch.bool, device=dev)

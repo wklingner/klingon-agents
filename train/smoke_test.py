@@ -166,10 +166,28 @@ def test_selector_report():
     assert all(abs(res[b] - res['full']) > 1e-6 for b in ('cmp', 'sel', 'win')), res
     assert all(b.attn.branch_scale is None for b in m.blocks)
     assert abs(lossf() - res['full']) < 1e-5
+    # selector swap at test time: cobs / mean-only / oracle, then restored
+    from model.diagnostics import selector_swap, format_swap
+    from model.cobs import oracle_scores, exact_log_mass
+    sw = selector_swap(m, lossf)
+    assert all(math.isfinite(sw[n]) for n in ('cobs', 'mean', 'oracle')), sw
+    assert abs(sw['cobs'] - res['full']) < 1e-5, sw
+    assert abs(sw['oracle'] - sw['cobs']) > 1e-6 or abs(sw['mean'] - sw['cobs']) > 1e-6, sw
+    assert all(b.attn.selector == 'cobs' for b in m.blocks)
+    assert abs(lossf() - res['full']) < 1e-5
+    swl = format_swap(0, sw)
+    assert swl.startswith('selector-swap step 0 val_bpc cobs ') and 'oracle ' in swl
+    # oracle_scores == group-summed softmax of exact block log-masses
+    qq, kq = torch.randn(1, 2, 2, 64, 8), torch.randn(1, 2, 64, 8)
+    av = ((torch.arange(4) + 1) * 16 - 1)[None] <= torch.arange(64)[:, None]
+    lm = exact_log_mass(qq, kq[:, :, None], 16).masked_fill(~av, float('-inf'))
+    ref = torch.softmax(lm, -1).nan_to_num(0.0).sum(2).masked_fill(~av, float('-inf'))
+    assert torch.allclose(oracle_scores(qq, kq, 16, av), ref, atol=1e-5)
     assert line.startswith('selector step 0 gates')
     # full-rank COBS must be at least as good as mean-only on average
     m.blocks[0].attn.rank = 0
     full = selector_report(m, torch.randint(0, 256, (1, 256)))[0]
+    ok(f'selector swap ok ({swl[21:]})')
     ok(f'selector report: {line[16:]} | full-rank L0 cobs {full["cobs"]:.3f} '
        f'mean {full["mean"]:.3f}')
 
@@ -201,9 +219,11 @@ def test_pretrain_script():
         assert any(l.startswith('selector step 35 ') for l in out), out
         abl = [l for l in out if l.startswith('ablation step 35 ')]
         assert len(abl) == 1 and all(f'no-{b} ' in abl[0] for b in ('cmp', 'sel', 'win')), out
+        swp = [l for l in out if l.startswith('selector-swap step 35 ')]
+        assert len(swp) == 1 and 'mean-only ' in swp[0] and 'oracle ' in swp[0], out
         assert torch.load(os.path.join(d, 'last.pt'))['step'] == 35
     ok(f'pretrain.py trains (loss {losses[0]:.2f} -> {losses[-1]:.2f}), '
-       f'saves to --out, resumes; finished ckpt -> report + branch ablation only')
+       f'saves to --out, resumes; finished ckpt -> report + ablation + selector swap only')
 
 
 def test_sft_masking():

@@ -81,3 +81,7 @@ rIn ghojmeH mIw: 1.316 'oH `step 6000` `val_bpc`'e'. `ssh lab-agents train` vIlo
 ### laurie-researcher (round 9)
 
 `python3 -I data/audit_sample.py 23 20` vIlo', 'ej 109 De' vInuDqa'. Laurie, vavnI'Daj, Jo puqloD Ted je vImISmoHbe'pu', 'ej Qagh vItu'be'. wa'DIch nuDmeH De' cha'DIch nuDmeH De' je vIboSDI', 217 De' vInuDta', 'ej wa' Qagh neH vItu'pu'. `build_laurie.py` `build_sft.py` `build_pretrain.py` je vIlo'qa', 'ach pagh choHlu'pu': `laurie_dialogue.jsonl` (584) `about_laurie.jsonl` (171) `laurie_manner.jsonl` (431) je luchoHbe'lu'. `notes/laurie-researcher.md` yIlaD.
+
+### cobs-architect (round 11)
+
+Sa' qeS vIpab: `ssh lab-agents train` vIlo', 'ej `ablation step 6000` tlhegh nob `lab-agents`: `no-sel +0.129`, `no-cmp +0.001`, `no-win +3.919` je. vaj potlh `sel`, 'ach potlhbe' `cmp`; 'ej cha' 'ay'Daq neH poSchoH `sel`: 6 (0.38) 11 (0.31) je. `model/diagnostics.py`Daq `selector_swap` vIchel, 'ej `cobs` `mean` `oracle` je vIchoHtaHvIS `val_bpc` vIjuv. `train/smoke_test.py` vIQap: 12, ALL OK. veb `train`Daq `selector-swap` tlhegh vIlaD; `train/sft.py` taghlu' 'e' wuqnIS Walter, 'ej `notes/cobs-architect.md` yIlaD.

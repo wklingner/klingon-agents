@@ -59,6 +59,22 @@ def cobs_scores(q, k_bar, xi, avail):
 
 
 @torch.no_grad()
+def oracle_scores(q, k, block, avail):
+    """Like cobs_scores, but from the exact NoPE block log-masses.
+
+    q: (B, Hkv, G, T, D) scaled queries, k: (B, Hkv, Tb, D) NoPE keys.
+    Diagnostics only (dense T x Tb logits)."""
+    q = q.detach().float()
+    logits = torch.einsum('bhgtd,bhsd->bhgts', q, k.detach().float())
+    *lead, T, Tb = logits.shape
+    log_m = torch.logsumexp(logits.reshape(*lead, T, Tb // block, block), -1)
+    log_m = log_m.masked_fill(~avail, float('-inf'))
+    p = torch.softmax(log_m, dim=-1).nan_to_num(0.0)
+    s = p.sum(dim=2)
+    return s.masked_fill(~avail, float('-inf'))
+
+
+@torch.no_grad()
 def exact_log_mass(q, k, block):
     """Reference: ln sum_r exp(q.k_r) per block. q (…,T,D), k (…,T',D)."""
     logits = q @ k.transpose(-1, -2)

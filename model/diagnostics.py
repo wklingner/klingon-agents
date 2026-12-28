@@ -96,6 +96,34 @@ def branch_ablation(model, eval_fn):
     return res
 
 
+SELECTORS = ('cobs', 'mean', 'oracle')
+
+
+@torch.no_grad()
+def selector_swap(model, eval_fn):
+    """Val loss of the trained model with its top-k block picker swapped at
+    test time: cobs (as trained), mean (covariance term dropped), oracle
+    (exact NoPE block mass). Returns {'cobs': loss, 'mean': ..., 'oracle': ...}."""
+    attns = [b.attn for b in model.blocks]
+    res = {}
+    try:
+        for name in SELECTORS:
+            for a in attns:
+                a.selector = name
+            res[name] = eval_fn()
+    finally:
+        for a in attns:
+            a.selector = 'cobs'
+    return res
+
+
+def format_swap(step, res):
+    ln2 = math.log(2)
+    return (f'selector-swap step {step} val_bpc cobs {res["cobs"] / ln2:.3f} | '
+            f'mean-only {(res["mean"] - res["cobs"]) / ln2:+.3f} '
+            f'oracle {(res["oracle"] - res["cobs"]) / ln2:+.3f}')
+
+
 def format_ablation(step, res):
     ln2 = math.log(2)
     s = f'ablation step {step} val_bpc full {res["full"] / ln2:.3f} |'

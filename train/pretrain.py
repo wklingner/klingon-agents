@@ -14,7 +14,8 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import Config, COBSLM  # noqa: E402
 from model.diagnostics import (selector_report, format_report,  # noqa: E402
-                               branch_ablation, format_ablation)
+                               branch_ablation, format_ablation,
+                               selector_swap, format_swap)
 
 ENWIK8 = 'http://mattmahoney.net/dc/enwik8.zip'
 
@@ -150,6 +151,10 @@ def main():
             res = branch_ablation(
                 model, lambda: evaluate(model, val_d, a, dev, a.eval_iters))
             log(format_ablation(step, res))
+            # same model, top-k picker swapped: cobs vs mean-only vs oracle
+            res = selector_swap(
+                model, lambda: evaluate(model, val_d, a, dev, a.eval_iters))
+            log(format_swap(step, res))
 
     if step >= a.steps:
         # finished checkpoint in --out: a re-run would otherwise do nothing.
