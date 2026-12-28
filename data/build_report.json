@@ -19,6 +19,42 @@
       "paragraphs": 1616
     }
   },
+  "about_speakers": {
+    "Jo": 75,
+    "Meg": 18,
+    "Amy": 16,
+    "Mr. Laurence (grandfather)": 14,
+    "Mrs. March": 9,
+    "Beth": 9,
+    "Aunt March": 2,
+    "a housemaid": 2,
+    "Amy (in a letter)": 2,
+    "Demi": 2,
+    "Professor Bhaer": 2,
+    "Emil": 2,
+    "a party guest": 1,
+    "Belle Moffat": 1,
+    "Kate Vaughn": 1,
+    "John Brooke": 1,
+    "the family": 1,
+    "Meg (in a letter)": 1,
+    "Jo (in a letter)": 1,
+    "Hannah": 1,
+    "a group of boys": 1,
+    "Mrs. Carrol": 1,
+    "Tommy": 1,
+    "Daisy": 1,
+    "Stuffy": 1,
+    "a student": 1,
+    "Nat": 1,
+    "Josie": 1,
+    "Bess": 1,
+    "Dan": 1
+  },
+  "not_named_there": {
+    "about": 62,
+    "manner": 146
+  },
   "reply_speakers": {
     "Jo": 274,
     "Amy": 109,
@@ -57,24 +93,24 @@
       "total": 585
     },
     "about_laurie.jsonl": {
-      "Little Women": 84,
-      "Little Men": 9,
-      "Jo's Boys": 11,
-      "total": 104
+      "Little Women": 149,
+      "Little Men": 10,
+      "Jo's Boys": 12,
+      "total": 171
     },
     "laurie_manner.jsonl": {
-      "Little Women": 226,
-      "Little Men": 19,
-      "Jo's Boys": 26,
-      "total": 271
+      "Little Women": 376,
+      "Little Men": 25,
+      "Jo's Boys": 30,
+      "total": 431
     },
     "review.jsonl": {
       "total": 0
     }
   },
   "rejected": {
-    "about": 60,
-    "manner": 205,
+    "about": 59,
+    "manner": 192,
     "dialogue": 1733
   },
   "decisions_with_unknown_id": []

@@ -4,13 +4,17 @@
     python3 -I data/build_laurie.py
     python3 -I data/build_laurie.py --show dialogue lw 5 14   (print for review)
     python3 -I data/build_laurie.py --show replies lw 5 14    (who he is answering)
+    python3 -I data/build_laurie.py --show unnamed-manner lw 5 14  (only "he"; or
+                                                  unnamed-about, for speech)
 
 Downloads three Alcott novels to data/raw/, strips the Gutenberg header, footer
 and contents list, and writes:
 
     laurie_dialogue.jsonl  Laurie's speech, with the line he is replying to
-    about_laurie.jsonl     other characters' speech that refers to him
+    about_laurie.jsonl     what other characters say, think or write about him
     laurie_manner.jsonl    narration describing how he looks, speaks or acts
+                           (in both, "not named here" in "rule" marks passages
+                           that say only "he" and were picked by hand)
     review.jsonl           doubtful matches, NOT for training
     build_report.json      counts and checksums
 
@@ -321,6 +325,29 @@ def is_subject(sentence, m):
 
 # ------------------------------------------------------------------------ extract
 
+ONE_NAME = {"Mrs. Bhaer": "Jo", "Mrs Jo": "Jo", "Mrs Juno": "Jo", "Mr. Brooke": "John Brooke"}
+
+
+def pick_sentences(segs, starts, where):
+    """Narration sentences beginning with the given words; neighbours are joined."""
+    out, last, used = [], None, set()
+    for i, (kind, text) in enumerate(segs):
+        for j, sentence in enumerate(SENTENCE.split(text) if kind == "n" else []):
+            sentence = sentence.strip(" ,")
+            hit = [w for w in starts if sentence.startswith(w)]
+            if not hit:
+                continue
+            used.update(hit)
+            if last == (i, j - 1):
+                out[-1] += " " + sentence
+            else:
+                out.append(sentence)
+            last = (i, j)
+    if used != set(starts):
+        sys.exit("%s: no sentence begins %s" % (where, sorted(set(starts) - used)))
+    return out
+
+
 def extract(book, chaps, decisions):
     key, items = book["key"], []
     names = find_names(chaps)
@@ -422,7 +449,22 @@ def extract(book, chaps, decisions):
                 forms = ", ".join(sorted({m.group(0) for m, _ in refs}))
                 add("about", chapter, t["idx"], sure,
                     ("refers to " if sure else "speaker or name unclear: ") + forms,
-                    speaker=t["name"], text=t["text"], source=t["par"])
+                    speaker=ONE_NAME.get(t["name"], t["name"]), text=t["text"],
+                    source=t["par"])
+
+        # passages that say only "he", picked by hand
+        for idx, par in enumerate(paras):
+            here = "%s-%02d-%04d" % (key, chapter, idx)
+            segs = segment(par, book["quotes"])[0]
+            if "add" in decisions.get(here + "-about", {}):
+                if any(it["id"] == here + "-about" for it in items):
+                    sys.exit(here + ": already found by name; use keep, not add")
+                add("about", chapter, idx, True, "added", speaker=None,
+                    text=join_speech(segs), source=par)
+            starts = decisions.get(here + "-add", {}).get("starts", [])
+            for text in pick_sentences(segs, starts, here):
+                add("manner", chapter, idx, True, "added",
+                    text=text, source=par)
     return items
 
 
@@ -464,6 +506,13 @@ def load_decisions():
                 if "reply_speaker" in d:
                     sys.exit("%s: two reply speakers" % d["id"])
                 d["reply_speaker"] = None if name == "?" else name
+    for name, chaps in data["add"]["about"].items():
+        for chap, numbers in chaps.items():
+            for n in numbers:
+                entry("%s-%04d-about" % (chap, n)).update(keep=True, add=True, speaker=name)
+    for chap, paras in data["add"]["manner"].items():
+        for n, starts in paras.items():
+            entry("%s-%04d-add" % (chap, int(n))).update(keep=False, starts=starts)
     for i in data["no_reply"]:
         entry(i + "-dialogue")["no_reply"] = True
     return out, data["sha256"]
@@ -491,6 +540,41 @@ def show(items, kind, book, first, last):
         print(it["id"][3:].replace("-" + kind, "") + ("+" if it["accept"] else "?"), text)
 
 
+PRONOUN = re.compile(r"\b(?:he|him|his|himself|boy|fellow|young man|gentleman|lad)\b", re.I)
+
+
+def show_unnamed(kind, items, decisions, book, chaps, first, last):
+    """Print passages near Laurie that say only "he", so the rules never see them."""
+    key, taken, texts = book["key"], collections.defaultdict(set), collections.defaultdict(list)
+    for it in items:
+        if decisions.get(it["id"], {}).get("keep", it["accept"]):
+            taken[it["kind"]].add(it["id"][:10])
+            texts[it["id"][:10]].append(it["text"])
+    for chapter, paras in enumerate(chaps, 1):
+        if not first <= chapter <= last:
+            continue
+        ids = ["%s-%02d-%04d" % (key, chapter, i) for i in range(len(paras))]
+        near = {j for i, par in enumerate(paras)
+                if ids[i] in taken["dialogue"]
+                or any(w == "laurie" for _, w in mentions(par, key, chapter))
+                for j in range(i - 8, i + 9)}
+        for i, par in enumerate(paras):
+            if i not in near:
+                continue
+            segs = segment(par, book["quotes"])[0]
+            if kind == "about":
+                if (ids[i] not in taken["dialogue"] | taken["about"]
+                        and PRONOUN.search(join_speech(segs))):
+                    print(ids[i][3:], par if len(par) < 460 else par[:390] + " .. " + par[-60:])
+                continue
+            for sentence in [s for k, t in segs if k == "n" for s in SENTENCE.split(t)]:
+                sentence = sentence.strip(" ,")
+                if (len(sentence.split()) > 4 and PRONOUN.search(sentence)
+                        and "Laurie" not in sentence and sentence not in texts[ids[i]]):
+                    print(ids[i][3:], sentence if len(sentence) < 350
+                          else sentence[:290] + " .. " + sentence[-50:])
+
+
 def main():
     decisions, reviewed = load_decisions()
     report, items = {"books": {}}, []
@@ -504,12 +588,19 @@ def main():
                      % (book["title"], len(chaps), book["chapters"]))
         got = extract(book, chaps, decisions)
         items += got
+        if sys.argv[1:2] == ["--show"] and sys.argv[2].startswith("unnamed-"):
+            if sys.argv[3] == book["key"]:
+                show_unnamed(sys.argv[2][8:], got, decisions, book, chaps,
+                             int(sys.argv[4]), int(sys.argv[5]))
+            continue
         report["books"][book["title"]] = dict(
             url=book["url"], sha256=sha, chapters=len(chaps),
             paragraphs=sum(map(len, chaps)))
 
     if sys.argv[1:2] == ["--show"]:
         kind, book, first, last = sys.argv[2:6]
+        if kind.startswith("unnamed-"):
+            return
         return show(items, kind, book, int(first), int(last))
 
     # a dropped dialogue line leaves no item behind, so do not call it unknown
@@ -524,11 +615,14 @@ def main():
         if kind != "dialogue":
             if "keep" in d:
                 accept = d["keep"]
-                it["rule"] = "reviewed"
+                it["rule"] = "added" if "add" in d else "reviewed"
             if "speaker" in d:
                 it["speaker"] = d["speaker"]
             if "text" in d:
                 it["text"] = span(d, it["source"])
+        if it["rule"] == "added":
+            named = re.search(r"Laurie|Tedd(?:y|ie)", it["text"])
+            it["rule"] = "reviewed" if named else "reviewed: not named here"
         if accept:
             it.pop("kind")
             out[kind].append(it)
@@ -542,6 +636,13 @@ def main():
     named = {k for k, d in decisions.items() if "reply_speaker" in d}
     if reviewed and answers != named:
         sys.exit("reply_speaker does not match the replies: %s" % sorted(answers ^ named))
+    nameless = [i["id"] for i in out["about"] if not i["speaker"]]
+    if reviewed and nameless:
+        sys.exit("no speaker given: %s" % nameless)
+    report["about_speakers"] = dict(collections.Counter(
+        i["speaker"] for i in out["about"]).most_common())
+    report["not_named_there"] = {k: sum("not named" in i["rule"] for i in out[k])
+                                 for k in ("about", "manner")}
     report["reply_speakers"] = dict(collections.Counter(
         i["reply_to_speaker"] or "not stated" for i in out["dialogue"]
         if i["reply_to"]).most_common())

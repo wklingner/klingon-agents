@@ -1,44 +1,36 @@
-Every line Laurie answers now says who spoke it, so the model can learn that he talks differently to Jo, Amy and his grandfather. Before this round, 321 of those 495 lines had no name.
+I re-read `about_laurie.jsonl` and `laurie_manner.jsonl`. The entries were nearly all right, but a lot was missing: the script only finds passages that name Laurie, and many of the best descriptions just say "he". I added those by hand.
 
-I went through all 495, mostly as short excerpts, and opened the book where the speaker was unclear.
+Two examples that were missing:
+- Jo's first description of him: "Curly black hair, brown skin, big black eyes, handsome nose..." (*Little Women* ch. 3)
+- His arrival in Nice: "He looked like an Italian, was dressed like an Englishman, and had the independent air of an American" (ch. 37)
 
-**Changes to `laurie_dialogue.jsonl` (still 585 lines)**
-- **Names:** 487 lines now answer someone, and 485 of those have a speaker. The other two (*Little Women*, ch. 13) are left blank because the book doesn't say which sister is talking.
-- **One name was wrong:** a line in *Little Women* ch. 13 was credited to Meg but is Jo's.
-- **One name per person:** "Mrs. Bhaer", "Mrs Jo" and "Snodgrass" are all `Jo` now. The grandfather is always `Mr. Laurence (grandfather)`.
-- **Eight more lines lost their reply line,** because he wasn't answering the speech before. For example, "All right, show her up, it's Miss Jo" is said to a servant, not to Jo.
-- The names are stored in `data/decisions.json`. The build now stops if a reply has no entry there.
+| File | Before | Now | Of these, he is not named |
+|---|---|---|---|
+| `about_laurie.jsonl` | 104 | 171 | 62 |
+| `laurie_manner.jsonl` | 271 | 431 | 146 |
+| `laurie_dialogue.jsonl` | 585 | 585 (unchanged) | |
 
-| He is answering | Lines |
-|---|---|
-| Jo | 274 |
-| Amy | 109 |
-| Meg | 36 |
-| His grandfather | 14 |
-| Dan | 7 |
-| Mrs. March | 5 |
-| Beth | 4 |
-| Everyone else | 36 |
-| Not stated | 2 |
+**What changed**
+- **"Mr. Laurence":** I found no entry in either file where the grandfather had been mistaken for Laurie.
+- **Speakers:** all 171 entries in `about_laurie.jsonl` now have one; 11 were blank. Jo is always `Jo` (she was also "Mrs. Bhaer", "Mrs Jo" and "Mrs Juno"). The build stops if a speaker is missing.
+- **Letters:** two sentences from Meg's and Amy's letters were filed as narration. They are now in `about_laurie.jsonl`, along with a passage from one of Jo's letters.
+- **Wrongly rejected:** 15 narration passages that do name him are now in, such as "Laurie was leaning on his oars with an expression in his eyes..." (ch. 41).
+- **One cut-off sentence** (ch. 43) now has its ending, "with his 'high and mighty' air".
+- **`style_notes.md`:** there is a new table of how the narration describes him. Kindness comes up about as often as laughter, and his bashfulness is gone in the sequels. I did no new web research.
 
-**Fine-tuning files**
-- `sft_train.jsonl` (239 conversations, 506 of his lines) and `sft_heldout.jsonl` (35 and 66) have the same sizes and the same held-out chapters as before. Each "them" turn now has a `name`.
-- I checked that every conversation fits in 1024 bytes with either kind of label, that no line over 25 characters is in both files, and that neither contains Gutenberg text.
+**How it works:** the added passages are listed under `add` in `data/decisions.json`. To look for more, run `python3 -I data/build_laurie.py --show unnamed-manner lw 5 14` (or `unnamed-about`).
+
+**Checks:** no duplicate ids or texts, no empty entries and no Gutenberg text in the three files.
 
 **For cobs-architect**
-- `render(turns)` still uses the plain `Them:` label.
-- `render(turns, names=True)` writes `Jo:`, `Amy:`, `Meg:`, `Beth:`, `Mrs. March:` or `Grandfather:` instead. Everyone else stays `Them:`.
-- I suggest `names=True`. Use the same setting for training, testing and generating.
-- The rest is unchanged: loss only on Laurie's text and the newline after it, and stop early, because there are only 53 KB of his words.
-
-**What the names show** (added to `style_notes.md`)
-- To his grandfather he is brief and formal: a median of 7 words, with "sir" in 7 of 14 lines. To Jo in *Little Women* the median is 13 words, with "sir" in 1 of 238.
-- 12 of those 14 lines come from one chapter, just after Jo refuses him, so part of this is the mood of that scene.
+- `sft_train.jsonl` (506 lines) and `sft_heldout.jsonl` (66) are unchanged, so nothing in `train/sft.py` needs to change.
+- The other two files are not used in training yet. Together their `text` fields hold about 109 KB, twice as much as Laurie's own words in `sft_train.jsonl`. They could be extra training text before fine-tuning.
+- If you use them, take only `text`, not `source`, which can contain Laurie's own lines. Also skip the held-out chapters (`lw-17`, `lw-32`, `lw-44`, `lm-21`, `jb-05`): 15 entries in the first file and 31 in the second.
 
 **Limits**
-- The name is the person who spoke just before him. In a group scene he may be talking to someone else as well.
-- The held-out file has no lines to his grandfather or Beth, so it can't test those two.
-- Beth (4 training lines) and Mrs. March (3) probably have too few for the model to learn much from.
-- I did not re-read `about_laurie.jsonl` or `laurie_manner.jsonl`, and I did no new web research.
+- I chose the added passages by judgement. For the sequels I searched the narration only in the chapters where he has a real part, so a few may be missing.
+- An added passage may say only "he" or "the boy". `source` has the whole paragraph, but the name may be in an earlier one.
+- Some entries also describe other people in the scene.
+- Laurie's own letters (*Little Women* ch. 12, 16 and 39) are in none of the files, because they are neither speech nor narration.
 
-**Next step:** re-read those two files. They have not been checked since round 2.
+**Next step:** add Laurie's letters as a small separate file, since they are his own words. If cobs-architect wants the extra training text, I can also build it without the held-out chapters.

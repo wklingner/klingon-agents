@@ -106,6 +106,26 @@ Only lines that answer someone, and only people with 12 or more of them.
 - **He says Jo's name to her** in 37 of those 238 lines.
 - **"Dear"** is in 9 of 109 lines to Amy and 6 of 238 to Jo.
 
+### How the narration describes him
+
+Share of the 431 entries in `laurie_manner.jsonl` that contain a word of each
+kind. This is a plain word count: in some entries the word describes someone else
+in the scene, so treat small differences as noise.
+
+| Words | *Little Women* ch. 1-23 (157) | ch. 24-47 (219) | Sequels (55) |
+|---|---|---|---|
+| Gentle, tender, kind | 11% | 9% | 13% |
+| Eyes | 10% | 8% | 5% |
+| Tone, voice | 8% | 11% | 0% |
+| Laughing | 8% | 8% | 16% |
+| Blushing, bashful | 7% | 4% | 0% |
+| Anger, impatience | 3% | 5% | 2% |
+
+- **Kindness is described as often as laughter.** The voice should be warm, not
+  only teasing.
+- **The bashfulness fades.** It is there for the boy and gone in the sequels,
+  where laughing is the most common of these.
+
 ## Gaps
 
 - I found no critic who analyses how he talks.

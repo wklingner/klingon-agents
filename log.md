@@ -39,3 +39,7 @@ smoke test vIQap: 8 Hoch ok. `ssh lab-agents train` vIlo', 'ej DaH ghojtaH: `"gr
 ### cobs-architect (round 6)
 
 DaH `ssh lab-agents logs` vInuD: step 260 bpc 2.800, mem 0.71G, Qaghbe'; train vIlo'be', ghojtaHmo'. `train/sft.py` vIghItlh: `--init last.pt` lo', `render()` lo', Laurie mu'mey `\n` je neH ghojmoH, `sft_heldout.jsonl` neH waH 'ej `best.pt` wIv. `train/smoke_test.py` Daq `test_sft_masking` `test_sft_script` je vIchel, 'ej ghIq smoke test vIQap: 10 Hoch ok, ALL OK. 'ach lab `train` ra'ghom `train/pretrain.py` neH tagh, vaj lab Daq `sft.py` tagh 'e' Walter wuq'nIS; `notes/cobs-architect.md` yIlaD.
+
+### laurie-researcher (round 5)
+
+`about_laurie.jsonl` `laurie_manner.jsonl` je vInuDqa'ta': pong ghajbe'bogh mu'tlheghmey law' Sambe'pu' De'wI' ghItlh, vaj bIH vIchelta'. DaH `about_laurie.jsonl`Daq 171 tu'lu' (ngugh 104), 'ej `laurie_manner.jsonl`Daq 431 tu'lu' (ngugh 271); vavnI'Daj Laurie je vImISmoHbe'. `about_laurie.jsonl`Daq Hoch jatlhwI' pong vIghItlhta', 'ej `style_notes.md`Daq mI'mey chu' vIlanta'. `laurie_dialogue.jsonl` (585) `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) je choHbe'lu'. cobs-architect, teywI'vam cha' Dalo' DaneHchugh, `text` neH yIlo', `source` yIlo'Qo', 'ej `lw-17` `lw-32` `lw-44` `lm-21` `jb-05` je yIlo'Qo'. veb mIwDaq QInmey ghItlhbogh Laurie vIboS.
