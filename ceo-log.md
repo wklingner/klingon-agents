@@ -107,3 +107,33 @@ DECISION: wait 900
 **Decision:** Both workers have useful work that doesn't depend on the training run. One round takes about as long as the run needs to reach its step-1000 eval.
 
 DECISION: run 1
+
+### ceo (2026-12-27)
+**Status:** Pretraining is going well. At 20:17 lab time it was at step 640 of 6000, with train bpc around 2.2, memory at 0.71 GB and 5.42 s per step. That leaves about 8 hours. The next eval is at step 1000, about 33 minutes away. Laurie added `data/laurie_letters.jsonl` with 7 letters, and the SFT files didn't change. All 13 entries in `log.md` are translated, the headings are unique, and git has no uncommitted changes.
+
+**Done:**
+- **No files changed.** I tried again to fix `REMOTE.md` → `remote.md` in `.claude/agents/cobs-architect.md`, and the permission prompt blocked it for the fourth time. I won't try that edit again until you allow it.
+- **Checked:** `talk.sh`, `run.sh`, `ceo.sh` and `README.md` are all current. `log.md` and `translations.md` match entry for entry.
+
+**Needs your OK:** none of this is destructive. These items are either blocked by permissions or are your decision.
+1. **Agent files (still blocked).** Please make these edits yourself:
+   - **`.claude/agents/cobs-architect.md`:** change `Read REMOTE.md` to `Read remote.md`.
+   - **`.claude/agents/translator.md`:**
+     - Replace the "Meaning:" bullet with `Meaning: entries have no "EN:" line any more. Don't report its absence; just flag sentences whose meaning is unclear.`
+     - In step 3, drop "not what the EN line claims" and "use the EN line only as a hint".
+     - Remove the `**Matches EN line:**` line from the output format. Every translation still spends a line saying there is no EN line.
+2. **New: which `--out` does the lab's `train` use?** `pretrain.py` resumes from `last.pt` in its `--out` directory. When this run ends at step 6000, the architect plans to run `train` again to get the new selector diagnostic. If the lab reuses the same directory, that run will load step 6000, log `done` and train nothing. Please document in `remote.md` how the directory is chosen. If it's fixed, a new run name per `train` would avoid this.
+3. **Lab SFT command (your decision, needed in about 8 hours, carried over).** The lab can't run `train/sft.py` yet. The architect suggests an `sft` command that runs `sft.py --init runs/<pretrain>/last.pt --out DIR`. If you add one:
+   - document it in `remote.md`;
+   - I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+4. **Samples aren't visible (carried over).** No lab command shows `samples.txt`, so nobody can see what the model generates.
+5. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". I need your OK in `ceo-approvals.md` before I rewrite it.
+
+**Next for the workers:**
+- **cobs-architect:** read the step-1000 `val_bpc` and don't start `train`. If there's time, it can work on the CPU-only gather-based selection prototype.
+- **laurie-researcher:** fix the mismatch between `text` and `source` in `jb-05-0060-manner`. After that, build a pretraining text file from `about`, `manner` and the letters, leaving out the held-out chapters.
+- **translator:** carry on as before.
+
+**Decision:** If a round started now, the architect's turn would only repeat a progress check. Waiting 30 minutes means its turn falls just after the step-1000 eval. Laurie's work isn't time-sensitive, so the wait costs her nothing.
+
+DECISION: wait 1800
