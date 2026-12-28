@@ -164,6 +164,69 @@ def format_budget(step, res, T, block, k_train):
     return s
 
 
+@torch.no_grad()
+def selector_paired(model, batches, ks):
+    """Paired per-sequence test of the picker at test-time budgets ks.
+
+    selector_budget gives one pooled number per picker; this says whether a
+    gap is larger than the sequence-to-sequence noise. For every k and every
+    picker, per-token losses on the same `batches` [(x, y), ...]. Only query
+    positions with more than k usable blocks are scored (elsewhere every
+    picker takes all blocks, so the losses are identical and only dilute).
+    For each sequence: d = mean over those positions of loss(picker) -
+    loss(cobs), in bits. Returns {k: {'n', 'frac', 'cobs', 'mean': (d_mean,
+    se, share of seqs where cobs is better), 'oracle': (...)}}."""
+    ln2 = math.log(2)
+    attns = [b.attn for b in model.blocks]
+    old_k, was_training = [a.top_k for a in attns], model.training
+    model.eval()
+    res = {}
+    try:
+        for k in ks:
+            for a in attns:
+                a.top_k = k
+            per = {}
+            for name in SELECTORS:
+                for a in attns:
+                    a.selector = name
+                ls = []
+                for x, y in batches:
+                    lg = model(x)
+                    ls.append(torch.nn.functional.cross_entropy(
+                        lg.transpose(1, 2), y, reduction='none').float().cpu())
+                per[name] = torch.cat(ls) / ln2                  # [N, T] bits
+            T, block = per['cobs'].shape[1], attns[0].block
+            m = (torch.arange(T) + 1) // block > k
+            r = {'n': per['cobs'].shape[0], 'frac': m.float().mean().item()}
+            if m.any():
+                r['cobs'] = per['cobs'][:, m].mean().item()
+                for name in ('mean', 'oracle'):
+                    d = (per[name] - per['cobs'])[:, m].mean(1)
+                    se = d.std().item() / math.sqrt(len(d)) if len(d) > 1 else float('nan')
+                    r[name] = (d.mean().item(), se, (d > 0).float().mean().item())
+            res[k] = r
+    finally:
+        for a, k0 in zip(attns, old_k):
+            a.top_k = k0
+            a.selector = 'cobs'
+        model.train(was_training)
+    return res
+
+
+def format_paired(step, res):
+    s = f'selector-paired step {step}'
+    for k, r in res.items():
+        s += f' | k={k} seqs {r["n"]} choice-pos {r["frac"]:.2f}'
+        if 'cobs' not in r:
+            s += ' no choice'
+            continue
+        s += f' bpc cobs {r["cobs"]:.3f}'
+        for name, lab in (('mean', 'mean-only'), ('oracle', 'oracle')):
+            d, se, w = r[name]
+            s += f' {lab} {d:+.4f} se {se:.4f} (cobs better {w:.2f})'
+    return s
+
+
 def format_ablation(step, res):
     ln2 = math.log(2)
     s = f'ablation step {step} val_bpc full {res["full"] / ln2:.3f} |'

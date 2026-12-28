@@ -16,7 +16,8 @@ from model import Config, COBSLM  # noqa: E402
 from model.diagnostics import (selector_report, format_report,  # noqa: E402
                                branch_ablation, format_ablation,
                                selector_swap, format_swap,
-                               selector_budget, format_budget)
+                               selector_budget, format_budget,
+                               selector_paired, format_paired)
 
 ENWIK8 = 'http://mattmahoney.net/dc/enwik8.zip'
 
@@ -78,6 +79,8 @@ def main():
     p.add_argument('--eval_every', type=int, default=500)
     p.add_argument('--eval_iters', type=int, default=20)
     p.add_argument('--save_every', type=int, default=250)
+    p.add_argument('--paired_iters', type=int, default=50,
+                   help='val batches for the paired selector test (finished ckpt)')
     # on by default: without it ctx 1024 x micro_bs 4 needs ~4.8 GB (OOM on
     # the GTX 970); with it ~1.1 GB. --no-grad_ckpt turns it off.
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction,
@@ -162,6 +165,13 @@ def main():
             res = selector_budget(
                 model, lambda: evaluate(model, val_d, a, dev, a.eval_iters), ks)
             log(format_budget(step, res, a.ctx, at.block, at.top_k))
+            # paired per-sequence test: is the cobs vs mean-only gap > noise?
+            # scored on forced-choice positions only, more val sequences
+            g = torch.Generator().manual_seed(4321)
+            bs = [batch(val_d, a.micro_bs, a.ctx, dev, g)
+                  for _ in range(a.paired_iters)]
+            res = selector_paired(model, bs, ks + (at.top_k,))
+            log(format_paired(step, res))
 
     if step >= a.steps:
         # finished checkpoint in --out: a re-run would otherwise do nothing.
