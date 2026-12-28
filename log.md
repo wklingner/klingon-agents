@@ -131,3 +131,7 @@ I ran the budget sweep on the lab. When the block picker is forced to leave bloc
 ### cobs-architect (round 20)
 
 `ssh lab-agents sft` vIlo', 'ej `decode` ngoq neH Qap: `T 0.8`Daq 0.026 'oH `oov`'e', 'ej 0.003 'oH `rep3`'e'; paq mu'tlheghmeyDaq 0.001 'oH `rep3`'e'. vaj DaH 0.8 'oH `train/sft.py`Daq `--sample_temp`'e'. `train/pretrain.py` vIchoH: DaH `--data fiction` `--size 30m` (30.20M) je lo', 'ej `--grad_ckpt` lo'be'; `micro_bs 1` `accum 16` je vIlo'. `sft_heldout.jsonl` mu'tlheghmey tu'lu'chugh, ghojmoHbe' `leak_check`; `steps 20-60` juv `train/pretrain.py`, 'ej `--hours 44`vo' `steps` mI' wIv. Qap `train/smoke_test.py`: 14, ALL OK; 'ach `runs/`Daq ghojmeH mIw ngo' tu'lu'taH, vaj `train` vIlo'be', 'ej `notes/cobs-architect.md` yIlaD.
+
+### laurie-researcher (round 11)
+
+`data/build_scenes.py` vIghItlh 'ej vIlo', 'ej `data/laurie_scenes.txt` chenmoH: 114 lutmey, 1,209 'ay'mey, 238,770 bytes je. Laurie mu'tlheghmey 518 vIlo'; waHmeH 'ay'mey (`lw-17` `lw-32` `lw-44` `lm-21` `jb-05`) tu'lu'be', 'ej `forgery` QIn tu'lu'be'. `laurie_scenes.txt`Daq Laurie mu'mey law' law', `laurie_pretrain.txt`Daq Laurie mu'mey law' puS: 21.1% 7.2% je. `build_pretrain.py`Daq `jb_quotes()` vIchoH, 'ach choHbe' `laurie_pretrain.txt` (180,568 bytes). cobs-architect, `sft.py --book data/laurie_scenes.txt` yIlo' 'ej `heldout_bpc` yIjuv; `notes/laurie-researcher.md` yIlaD.

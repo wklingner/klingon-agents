@@ -50,7 +50,7 @@ def clean(text):
 # books print speech in double quotes. Left alone, the model would learn two
 # conventions for speech. jb_quotes() swaps them to the Little Women convention:
 # the speech marks become ", and a nested quote becomes '.
-ELIDED = re.compile(r"'(em|tis|twas|twill|twould|cause|nough|ud|ll|re|s|t|d)\b", re.I)
+ELIDED = re.compile(r"'(em|tis|twas|twill|twould|cause|nough|ud|ll|re|s|t|d|Frisco)\b", re.I)
 OPEN = re.compile(r"(?:(?<=^)|(?<=[\s(\u2014-]))'(?=[A-Za-z0-9_\u2014\u2018-])")
 # a close mark ends a word and is followed by a space, punctuation or the end.
 # "Strong" ones come right after punctuation (",' said"); "weak" ones after a
@@ -80,10 +80,10 @@ def jb_quotes(raw):
         strong = [c for c in cands if text[c - 1] in STRONG]
         end = (strong or cands or [None])[0]
         if end is None:
-            if start != 0 or nxt != len(text):
-                return raw, False        # unclosed speech that is not a whole
-            pairs.append((start, None))  # paragraph running on into the next
-            break
+            if nxt != len(text):
+                return raw, False        # unclosed speech before another open mark
+            pairs.append((start, None))  # the last speech runs on into the next
+            break                        # paragraph, as printed
         pairs.append((start, end))
         pos = end + 1
     out = list(text)

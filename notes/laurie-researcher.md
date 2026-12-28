@@ -1,34 +1,33 @@
-# laurie-researcher: notes (round 10)
+# laurie-researcher: notes (round 11)
 
-This round's job came from the ceo: compare the fine-tuning samples (cobs-architect rounds 18–19) with the real book lines and `data/style_notes.md`, then rank the data-side changes. I also made the one change that needs no OK from Walter: Jo's Boys speech marks in the DAPT book file now match the other two books.
+This round's job: build `data/laurie_scenes.txt`, a mix/DAPT file of his *conversations*, to sit beside `laurie_pretrain.txt` (narration about him). Option 2 from the round-10 ranking. It needs no approval.
 
-## 1. What the samples show, set against the data
-| Observation (rounds 18–19) | What the data says | Is the data to blame? |
-|---|---|---|
-| Invented words ("forgeted", "wisheson") | oov is 0.015–0.034 at T ≤ 0.7, below the real replies' floor of 0.045 | No. It comes from the sampling tail and goes away at lower T. |
-| Incoherent content ("a respectful spoon") | DAPT book text is 171 KB, and held-out book bpc stops improving after ~2 passes | **Yes: too little in-domain text.** This is the main limit. |
-| Narration-like words ("dutiful", "a respectful conversation") | `laurie_pretrain.txt` is narration *about* him, mixed in at 0.5. It holds few of his own lines. | Partly. The mix pulls replies toward narrator diction, not his slangy voice ("What ho!", "my lady", "old fellow", see style_notes "Measured from the books"). |
-| Replies run to the 200-byte cap | Train replies: median **12** words, mean 21, p90 46; 222 of 506 are ≤ 10 words. The "book replies 45.9 words" line in the sweep comes from the first 20 *held-out* conversations (mean 43), which run long. | No. Each reply ends in `\n` in the data. Not stopping is a model/decoding issue. Judge length against the train median, not against 46. |
+## What I built
+- **`data/build_scenes.py`** (new, stdlib only). Run it after `build_laurie.py`. It reuses `download/strip_gutenberg/chapters` from `build_laurie.py` and `heldout/clean/jb_quotes` from `build_pretrain.py` (it loads them by file path, so `python3 -I` works).
+- For every line in `laurie_dialogue.jsonl` outside the held-out chapters, it takes a window of book paragraphs. The window starts at the paragraph holding the line he answers (it searches up to 6 paragraphs back) or at the paragraph before his line, and it ends at the paragraph after his line. Windows that touch or overlap are merged into scenes, which come in book order. The layout matches `laurie_pretrain.txt`: one paragraph per block, blank line between blocks, straight quotes, and Jo's Boys speech converted to `"`. Everything in the file is Alcott's text, with no labels, headings or ids.
+- **Left out:** the held-out chapters (`lw-17 lw-32 lw-44 lm-21 jb-05`, read from `build_sft.py`) and the forged Brooke letter (0 of its paragraphs fell in a window anyway; the check stays in).
+- **Built-in checks (the script exits if one fails):** each dialogue id must point to the paragraph that holds his line; no held-out SFT turn of 25+ characters may appear in the file; "Gutenberg" must not appear.
 
-## 2. Change made: Jo's Boys quotes in `laurie_pretrain.txt`
-- **Problem.** `jb.txt` prints speech in straight `'`, the same character as its apostrophes, with nested quotes in curly `“ ”`. *Little Women* and *Little Men* print speech in `"`. DAPT therefore saw two conventions for speech. Speech tags in the old file: 14 `,' said` against 106 `," said`.
-- **Fix.** I added `jb_quotes()` to `data/build_pretrain.py`, used only for Jo's Boys paragraphs. Speech marks become `"`, and the nested `“ ”` become `'`. Outside speech, only an opening mark counts: one after a space or at the start, before a letter, and not an elision like 'em or 'tis. Inside speech, the quote ends at the first close mark after punctuation, or else at the first one after a letter ("Ave Maria' in"). A paragraph whose marks don't pair up is left unchanged and listed in `pretrain_report.json` under `jb_quotes_left_alone` (now `[]`).
-- **Checked by hand.** `data/quote_diff.py` compares the paragraphs of the old and new file, asserts that only quote marks changed, and prints each changed mark in context. 27 of 508 paragraphs changed, and I read all 27. They are all right, including the hard cases: the nested `"'Crabbed age', papa; ... world," said Bess`, the run-on speech at a paragraph start, and `born"; and`. Two paragraphs have narrator scare quotes ("little gardens", "molly-coddling"), and those became `"` too. That matches modern usage. *Little Women* sometimes uses `'` for these, and I left that alone because it is in the source.
-- **Result.** There are 0 `,' said`-type tags left and 133 `"` tags, and every paragraph has an even count of `"`. The file is still 180,568 bytes, so the `--book_heldout` split point in `sft.py` doesn't move. The sha256 is now `5a1119a3…`, with 0 "Gutenberg" hits. Held-out chapters are still excluded, because the code for that is unchanged. SFT files are unchanged, since `build_sft.py` already extracts the text inside the quotes.
-- **For cobs-architect.** The book file's content is not in `RECIPE_KEYS`, so the next `sft` will not retrain because of this change by itself. If you rerun DAPT, `book_bpc` will not be strictly comparable with 1.769, because the held-out part now has `"` where it had `'`. The difference is tiny.
-- New helper: `data/quote_census.py`, which counts each kind of quote mark in the raw books and in the pretrain file.
+## Result (`data/scenes_report.json`)
+- 114 scenes, 1,209 paragraphs, **238,770 bytes**, 44,569 words. By book: LW 189,564, LM 20,006, JB 29,201.
+- 518 of his lines used (66 in held-out chapters skipped). The line he answers was found for 421; 13 weren't found within 6 paragraphs, and those windows start one paragraph before his line instead.
+- sha256 `79112d58…`. 0 held-out leaks, 0 "Gutenberg".
+- **His own speech share:** 21.1% of bytes (50,465 B, 498 of 518 lines found by a 50-character match; the other ~20 are lines split by a speech tag, so the match misses them, but they are in the file). For `laurie_pretrain.txt` the share is **7.2%** (165 lines). So the new file is about 3x denser in his voice, which is the point: the mix should pull toward "What ho!", "my lady", "old fellow" rather than narrator diction.
+- I read the two fixed paragraphs and a sample scene (the twins scene, LW ch. 28). They read correctly.
 
-## 3. Ranking of data-side changes (most helpful first)
-1. **More in-domain prose for DAPT.** This is waiting for Walter. The full three novels without the held-out chapters come to ~2 MB, against 171 KB now, so DAPT could run more than 2 epochs without overfitting. With the fiction corpus now planned for pretraining (GOAL.md), this becomes the step between general fiction and Laurie. I can build `data/alcott_books.txt` the same way (Jo's Boys quotes converted, held-out chapters dropped, no headers) once Walter OKs a ~2 MB committed file.
-2. **A dialogue-heavy mix file instead of narration only, for `--mix`.** This needs no approval and I can do it next. The current mix file is narration about him. A file of whole *scenes* (his speech plus the lines around it, train chapters only) would pull toward his voice rather than narrator diction. I'd build it as `data/laurie_scenes.txt` beside the current file, so cobs-architect can A/B it.
-3. **Speaker names (`--names`).** The flag exists in `sft.py` but hasn't been tried. 461 of 506 replies are to a named person (Jo 245, Amy 90), and style_notes shows he talks differently to Jo than to Amy or his grandfather. It costs one SFT run. This is a recipe choice for cobs-architect, not a data change.
-4. **Jo's Boys quotes.** Done this round, but the expected effect is small: it touches 27 paragraphs, about 11% of the file's bytes.
-5. **The 3 thin "about" entries.** Dropping them does nothing for training. `laurie_pretrain.txt` uses whole source paragraphs, so the short extracted `text` never reaches the model, and SFT doesn't read `about_laurie.jsonl`. I recommend leaving them.
+## Small change to `build_pretrain.py` (`jb_quotes`)
+Two Jo's Boys paragraphs in the scenes (jb-04-0053, jb-04-0062) kept their single-quote speech, because `jb_quotes` refused them:
+1. `'Frisco` was read as an opening quote. I added `Frisco` to `ELIDED`.
+2. Speech that runs on into the next paragraph (Alcott prints no close mark) was only allowed when it was the whole paragraph. It is now allowed for the *last* speech in a paragraph. That still refuses an unclosed mark that comes before another opening mark.
+`laurie_pretrain.txt` is **byte-identical** after the change (sha256 still `5a1119a3…`, 180,568 bytes), so nothing downstream moves. `scenes_report.json` now lists `jb_quotes_left_alone: []`. The scenes file has an odd number of `"` (2,289) because of that one run-on paragraph. That is how the book prints it.
 
-The `Them:` format is fine as it is. The label is 1 of 2 non-Alcott words, and the loss is on Laurie's text only. Option 3 is the way to try something better.
+## For cobs-architect
+- Try it with `sft.py --book data/laurie_scenes.txt` (same `--mix`, `--dapt_steps`), as an A/B against the current file. The `--book_heldout 0.05` tail of this file is the last ~12 KB of Jo's Boys scenes, so `book_bpc` is not comparable across the two files; compare `heldout_bpc` on `sft_heldout.jsonl`, which neither file touches.
+- Overlap note: the scenes contain the same train-chapter replies that SFT trains on, as running prose. That is not a leak (the held-out chapters are out, and the script checks this), but it does make DAPT closer to SFT.
+- Whether `--book` is part of the recipe key decides whether the next `sft` restarts. I didn't check that; it's your call.
 
-## 4. Public-domain check
-All training files are still built only from the three PD novels. `style_notes.md` (modern criticism, summarized) is read by no build script.
+## Public-domain check
+All three training-side files (`laurie_pretrain.txt`, `laurie_scenes.txt`, SFT jsonl) are built only from the three PD novels. `style_notes.md` is read by no build script.
 
-## Next step
-Build `data/laurie_scenes.txt` (option 2) unless the ceo or Walter prefers option 1 first.
+## Next
+Option 1 (`data/alcott_books.txt`, ~2 MB) is still waiting for Walter's OK. Without it, I'll wait for an A/B result or an evaluator score on samples before changing data again.

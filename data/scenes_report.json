@@ -1,0 +1,29 @@
+{
+  "file": "laurie_scenes.txt",
+  "heldout_chapters": [
+    "jb-05",
+    "lm-21",
+    "lw-17",
+    "lw-32",
+    "lw-44"
+  ],
+  "scenes": 114,
+  "counts": {
+    "reply found": 421,
+    "lines used": 518,
+    "reply not found nearby": 13,
+    "lines in held-out chapters": 66,
+    "paragraphs": 1209
+  },
+  "bytes": 238770,
+  "words": 44569,
+  "bytes_by_book": {
+    "Little Women": 189564,
+    "Little Men": 20006,
+    "Jo's Boys": 29201
+  },
+  "quote_marks": 2289,
+  "jb_quotes_left_alone": [],
+  "heldout_leaks": 0,
+  "sha256": "79112d58c75629c9b66a7cec984732f21779d40ff6995f736ed5830d1e267b2d"
+}
