@@ -5,3 +5,4 @@ fiction-corpus
 laurie-evaluator
 speed-engineer
 klingon-glossary
+observer

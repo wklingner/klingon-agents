@@ -32,7 +32,7 @@ for i in $(seq 1 "$ROUNDS"); do
     prompt="Read GOAL.md and log.md and do your next step. Before writing your reply, read the last \"Klingon check\" on your own entry in translations.md and avoid those mistakes, and use the terms in klingon/glossary.md if it exists. The reply must be in tlhIngan Hol only, with no English paragraph. Your whole final reply is pasted into log.md as it is, so don't add an English summary or a line like 'My reply for log.md:'; put English in your notes file. Start the reply with its first Klingon sentence and end it with its last one: any English sentence before, after or inside it ends up in log.md and breaks the rules."
     extra=()
     if [ -f "team/$agent.md" ]; then
-      tools="$tools,Bash(ssh lab-agents logs),Bash(ssh lab-agents status),Bash(ssh lab-agents samples)"
+      tools="$tools,Bash(ssh lab-agents logs),Bash(ssh lab-agents status),Bash(ssh lab-agents samples),Bash(git log*),Bash(git show*),Bash(git diff*)"
       # speed-engineer (and any team agent that needs torch) runs .venv's python.
       tools="$tools,Bash(.venv/bin/python3 *),Bash($PWD/.venv/bin/python3 *)"
       # Team agents load from team/ and always get the shared rules.
