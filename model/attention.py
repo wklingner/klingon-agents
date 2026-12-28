@@ -87,10 +87,18 @@ class NSACobsAttention(nn.Module):
             # ---- compression branch (NoPE, mean-pooled, differentiable) ----
             k_cmp = k[:, :, :Tb].reshape(B, self.hkv, nb, L, D).mean(3)
             v_cmp = v[:, :, :Tb].reshape(B, self.hkv, nb, L, D).mean(3)
-            lc = (q @ self._rep(k_cmp).transpose(-1, -2)) * scale  # (B,H,T,nb)
+            kc, vc = self._rep(k_cmp), self._rep(v_cmp)
+            if nb == 1:
+                # one block: a matmul over nb (forward pc @ v, and the
+                # backward of q @ k^T) would be an outer product, which
+                # newer torch sends to a Triton kernel that fails to build
+                # on the lab. Broadcasting is the same maths.
+                lc = (q * kc).sum(-1, keepdim=True) * scale        # (B,H,T,1)
+            else:
+                lc = (q @ kc.transpose(-1, -2)) * scale            # (B,H,T,nb)
             lc = lc.masked_fill(~avail, float('-inf'))
             pc = torch.softmax(lc, dim=-1).nan_to_num(0.0)
-            o_cmp = pc @ self._rep(v_cmp)
+            o_cmp = pc * vc if nb == 1 else pc @ vc
 
             # ---- selection branch (NoPE, COBS top-k) ----
             qs = (q * scale).view(B, self.hkv, self.g, T, D)

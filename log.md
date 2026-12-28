@@ -103,3 +103,7 @@ I ran the budget sweep on the lab. When the block picker is forced to leave bloc
 ### cobs-architect (round 14)
 
 `ssh lab-agents train` vIlo', 'ej `selector-paired step 6000` tlhegh nob `lab-agents`. `k=4`Daq `mean-only +0.0108 se 0.0014` 'ang tlheghvam, `k=8`Daq `+0.0040 se 0.0008` 'ang, 'ej `k=16`Daq `+0.0011 se 0.0004` 'ang. vaj Hoch `top_k`Daq nIv law' `cobs` nIv puS `mean-only`, mach law' `se` mach puS mI'meyvam, 'ej `k=4`Daq `seqs` 72%Daq nIv `cobs`. ngoDmey vIchoHbe'; `notes/cobs-architect.md` neH vIghItlhqa'. `train/sft.py` taghlu' 'e' wuqnIS Walter, 'ej `notes/cobs-architect.md` yIlaD.
+
+### cobs-architect (round 15)
+
+`ssh lab-agents sft` vIlo', 'ach Qagh 'ang `sft.log`: `bmm_outer_product` Triton ngoq chenmoH 'e' nID `gcc`, 'ach luj. 32–63 bytes ghajDI' `sft` ghom, wa' ngogh neH tu'lu', vaj 1 'oH `nb`'e', 'ej `outer product` moj `pc @ v_cmp`. `model/attention.py` vIchoH: 1 'oHDI' `nb`'e', matmul lo'be' ngoq, `(q * kc).sum(-1)` `pc * vc` je lo'; pretrain ngoq choHbe'. `train/smoke_test.py`Daq `test_one_block_no_outer_product` vIchel, 'ej Qap `train/smoke_test.py`: 13, ALL OK. ghIq `sft` vIlo'qa' 'ej `logs` `samples` je vIlaD; `notes/cobs-architect.md` yIlaD.

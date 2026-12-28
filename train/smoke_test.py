@@ -94,6 +94,70 @@ def test_model_tiny():
     ok('tiny model fwd/bwd, all grads finite, odd lengths, grad ckpt')
 
 
+def outer_product_mms(fn):
+    """Run fn() and list the matmuls whose inner (contracted) dim is 1.
+
+    Newer torch (the lab's 2.14) sends such outer-product bmms to a Triton
+    kernel that fails to compile there (crashed the first lab SFT run)."""
+    from torch.utils._python_dispatch import TorchDispatchMode
+    aten = torch.ops.aten
+    mm_ops = {aten.mm.default: (0, 1), aten.bmm.default: (0, 1),
+              aten.addmm.default: (1, 2), aten.baddbmm.default: (1, 2)}
+    hits = []
+
+    class Spy(TorchDispatchMode):
+        def __torch_dispatch__(self, func, types, args=(), kwargs=None):
+            if func in mm_ops:
+                a, b = (args[i] for i in mm_ops[func])
+                if a.shape[-1] == 1:
+                    hits.append((str(func), tuple(a.shape), tuple(b.shape)))
+            return func(*args, **(kwargs or {}))
+
+    with Spy():
+        fn()
+    return hits
+
+
+def test_one_block_no_outer_product():
+    # the detector itself must see a plain outer-product bmm
+    assert outer_product_mms(lambda: torch.randn(2, 3, 1) @ torch.randn(2, 1, 4))
+    c = Config(d_model=64, n_layers=2, n_heads=4, n_kv_heads=2, ffn=128,
+               ctx=96, block=16, top_k=2, window=32, rank=4)
+    m = COBSLM(c)
+    for T in (16, 20, 31):                      # exactly one complete block
+        x = torch.randint(0, 256, (3, T))
+
+        def step():
+            _, loss = m(x, x)
+            loss.backward()
+            m.generate(x[:1, :T - 1], 2)
+        hits = outer_product_mms(step)
+        assert not hits, (T, hits[:3])
+    # the broadcast path gives the same output as the matmul formula
+    attn = NSACobsAttention(64, 4, 2, block=16, top_k=2, window=32, rank=4)
+    xa = torch.randn(2, 24, 64)
+    y = attn(xa)
+    with torch.no_grad():
+        attn.branch_scale = (1.0, 0.0, 0.0)               # cmp branch only
+        yc = attn(xa)
+        attn.branch_scale = None
+        B, T, _ = xa.shape
+        q = attn.q(xa).view(B, T, 4, 16).transpose(1, 2)
+        k = attn.k(xa).view(B, T, 2, 16).transpose(1, 2)
+        v = attn.v(xa).view(B, T, 2, 16).transpose(1, 2)
+        kc = attn._rep(k[:, :, :16].mean(2, keepdim=True))
+        vc = attn._rep(v[:, :, :16].mean(2, keepdim=True))
+        lc = (q @ kc.transpose(-1, -2)) / 4.0
+        lc = lc.masked_fill(~(torch.arange(T) >= 15)[:, None], float('-inf'))
+        o = torch.softmax(lc, -1).nan_to_num(0.0) @ vc
+        g = torch.sigmoid(attn.gate(xa)).view(B, T, 3, 4)[:, :, 0]
+        o = (g.transpose(1, 2).unsqueeze(-1) * o).transpose(1, 2).reshape(B, T, 64)
+        assert torch.allclose(yc, attn.o(o), atol=1e-5)
+    assert torch.isfinite(y).all()
+    ok('one-block lengths (T 16-31, block 16): no outer-product matmul in '
+       'fwd/bwd/generate, cmp branch matches the matmul formula')
+
+
 def test_full_size():
     c = Config()
     m = COBSLM(c)
@@ -308,6 +372,7 @@ if __name__ == '__main__':
     test_cobs_math()
     test_attention_causal()
     test_model_tiny()
+    test_one_block_no_outer_product()
     test_full_size()
     test_gpu_memory_estimate()
     test_selector_report()
