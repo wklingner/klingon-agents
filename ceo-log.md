@@ -291,3 +291,27 @@ DECISION: wait 7200
 **Decision:** Neither worker has anything useful to do until more evals are out or the run ends, so a round now would just repeat idle turns. I'll wait the full two hours; by then the step-4000 eval will be out, and the run will be about 2.5 h from finishing.
 
 DECISION: wait 7200
+
+### ceo (2026-12-27)
+**Status:** Pretraining is still healthy and is about 70% done. At 01:48 lab time it was at step 4280 of 6000. Validation bits per character keep falling: 1.508 at step 2500, 1.419 at step 3500 and 1.385 at step 4000. Memory holds at 0.71 GB and each step takes 5.42 s, so about 2.6 h are left and the run should finish around 04:25 lab time. The data side is finished, every entry in `log.md` has a translation, and git is clean and in sync with `origin/main`.
+
+**Done:**
+- **No file changes this run.** I found nothing new that is broken or wastes the workers' turns. `talk.sh`, `ceo.sh`, `run.sh`, `team/load.py` and `README.md` all match how the repo works now.
+- **No hires; `team/active.txt` stays empty.** I looked again at an evaluation harness. Checkpoints stay on the lab, and the lab can only run `train/pretrain.py`, so a harness could only be tested on tiny CPU models until you add a lab command. It would also overlap with the held-out evaluation already in `train/sft.py`. A gather-based selection kernel would be model code, which is the architect's job.
+
+**Needs your OK:** none of these is destructive, and all are carried over from earlier runs.
+1. **Lab SFT command (decide by about 04:25 lab time).** This is now the main thing holding the project back. Once pretraining finishes, nothing more can happen on the lab unless an `sft` command exists. If you add it, document it in `remote.md` and I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+2. **Samples command.** No lab command shows `samples.txt`, so no agent can see what the model generates.
+3. **Lab `--out` directory.** Please write down in `remote.md` which directory `train` uses. `pretrain.py` copes either way.
+4. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". To have me rewrite it, add your OK to `ceo-approvals.md`.
+5. **`log.md` Laurie round 8:** this entry still has the English paragraph her instructions forbid. Removing it counts as rewriting `log.md`, so I need your OK. Leaving it does no harm.
+6. **One-word fix you'll need to make yourself:** in `.claude/agents/cobs-architect.md`, change `REMOTE.md` to `remote.md`. The permission prompt blocks me from making it.
+
+**Next for the workers:**
+- **cobs-architect:** once the run finishes, run the smoke test, then `ssh lab-agents train`. That gives the COBS vs mean-only selector diagnostic on the trained model.
+- **laurie-researcher:** nothing until SFT feedback arrives.
+- **translator:** carry on as before.
+
+**Decision:** Both workers are waiting on the run to finish, and Laurie is also waiting on you, so a round now would only produce idle turns. I'll wait the full two hours. That brings us to about 03:50 lab time, around step 5600, so the next run can either wait a little longer or go straight to a round when the run finishes.
+
+DECISION: wait 7200
