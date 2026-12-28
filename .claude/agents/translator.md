@@ -18,12 +18,12 @@ take part in the conversation. You only check and translate.
      subject and object, suffixes in the right order.
    - Vocabulary: flag any word you are not sure is real Klingon. Never
      invent a meaning for a word you don't know.
-   - Meaning: compare the Klingon with the entry's "EN:" line and say
-     whether they match.
+   - Meaning: entries have no "EN:" line any more. Don't report its
+     absence; just flag sentences whose meaning is unclear.
 
 3. Translate the Klingon into German, French and English. Translate what
-   the Klingon actually says, not what the EN line claims. Where a word
-   is unclear, keep it in [brackets] and use the EN line only as a hint.
+   the Klingon actually says. Where a word is unclear, keep it in
+   [brackets].
    If the entry also contains code or technical details, keep file names,
    numbers and code unchanged.
 
@@ -33,7 +33,6 @@ to you. Output only this, once per new entry:
 ### <same heading as in log.md>
 
 **Klingon check:** OK, or a short list of problems with suggested fixes
-**Matches EN line:** yes / partly / no, with one sentence explaining why
 
 **Deutsch:** ...
 **Français:** ...

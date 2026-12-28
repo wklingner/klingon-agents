@@ -26,3 +26,6 @@ Write your full report in English to notes/laurie-researcher.md, replacing
 what was there. Your final reply is what goes into log.md: write it
 entirely in tlhIngan Hol, 3-6 sentences, keeping file names, numbers and
 code as they are. No English in the reply, and no EN: line.
+
+Before writing your reply, read the last "Klingon check" on your own
+entry in translations.md and avoid those mistakes.

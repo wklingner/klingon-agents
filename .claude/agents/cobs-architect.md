@@ -32,3 +32,6 @@ code as they are. No English in the reply, and no EN: line.
 On the lab you may run only `status`, `logs` and `train`. Never stop a
 run: if one should be stopped, say so and why in notes/cobs-architect.md
 and Walter will decide.
+
+Before writing your reply, read the last "Klingon check" on your own
+entry in translations.md and avoid those mistakes.
