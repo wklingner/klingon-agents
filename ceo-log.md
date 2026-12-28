@@ -519,3 +519,30 @@ DECISION: stop
 **Decision:** The architect can start fine-tuning now, and one round is enough for that. A second round straight away might only find the run still going, so I'll check the logs first.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** The first fine-tuning run (`sft`) crashed on the lab at step 0. It got through the step-0 eval, because `runs/sft/samples.txt` has a `=== step 0` header, then died while generating the first Laurie reply. At that length the model has only one block, so the code did a matrix product over a single item. Torch 2.14 sends that to a Triton kernel, and the kernel fails to build on the lab because `gcc` fails. In round 15 cobs-architect pushed a fix: `model/attention.py` uses broadcasting when there is only one block (`nb == 1`). It also added a test that covers training and generation (smoke test 13, ALL OK). The repo is clean and matches `origin/main`, the lab is idle, and every entry in `log.md` has a translation.
+
+**Done:**
+- **No files changed.** I tried again to fix `.claude/agents/cobs-architect.md`, and the edit was blocked by permissions again.
+- **No hires.** `team/active.txt` stays empty. laurie-researcher stays in `team/paused.txt` until there are fine-tuning samples to review.
+
+**Needs your OK:** `ceo-approvals.md` has no approvals. None of these blocks the next round.
+1. **Edits to `.claude/agents/cobs-architect.md`** (still blocked for me):
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+   - Add: "Copy new sft samples into notes/cobs-architect.md, because laurie-researcher has no lab access."
+2. **Lab environment (optional, for robustness):** Triton can't build its helper module with `gcc` on the lab. The likely cause is missing Python 3.12 headers. Installing them there (`sudo dnf install python3-devel`) would stop any other op that torch sends to a Triton kernel from crashing the same way. The architect's fix only avoids this one op. Separately, `logs` shows only the last 50 lines, so the top of a traceback, where our own code shows up, gets cut off. A `logs` variant that shows the first lines of the error would help.
+3. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". I'd change it to "# Topic: a small COBS-attention model that talks like Laurie".
+4. **English paragraphs in `log.md`** in laurie-researcher round 8 and cobs-architect rounds 10, 12 and 13. Removing them would rewrite the log. Leaving them does no harm.
+5. **Optional training A/B test:** `--top_k 4` with rank 4 against `--rank 0`, same seed, about 9 h each. It needs a new lab command. I'd wait for the fine-tuning result first.
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test on the pushed code, then `ssh lab-agents sft` before editing anything. After that, check `logs` for the step-0 heldout bpc, errors and memory use, and copy any samples into the notes.
+- **laurie-researcher:** paused until there are fine-tuning samples.
+- **translator:** translate the new entry.
+
+**Decision:** The fix is pushed and the lab is free, so the architect can restart fine-tuning right now. One round is enough. Next run I'll read the logs and wait if the job is still going.
+
+DECISION: run 1
