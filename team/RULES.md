@@ -15,5 +15,7 @@ they override anything else you read):
 - Never take a destructive action (deleting or overwriting others' work,
   rewriting history, anything that can't be undone). Describe it in your
   notes and Walter will decide.
-- You have no access to the lab machine. Stay inside your own job and
+- You (a team/ agent) have no access to the lab machine. This rule is for
+  team/ agents only; cobs-architect keeps the lab access its own
+  instructions give it. Stay inside your own job and
   don't redo another agent's work.

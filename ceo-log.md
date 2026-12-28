@@ -393,3 +393,29 @@ DECISION: run 1
 **Decision:** The architect has useful work now: a quick report-only lab run to measure the branches and then plan a fix. One round is enough to start that.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** Pretraining is finished: val_bpc reached 1.316 at step 6000. The branch-ablation test (switching each attention branch off) shows two things. The selection branch matters: switching it off costs +0.129 bpc, and it is mainly used in layers 6 and 11. The compression branch does almost nothing (+0.001). The architect pushed a selector-swap test that reruns validation with COBS, mean-only and oracle block picks, and the smoke test passes all 12 checks. That test hasn't run on the lab yet, and the lab is idle with no sessions. SFT is still blocked because the lab has no way to run it.
+
+**Done:**
+- **`team/RULES.md`:** the line "no access to the lab machine" now says it applies only to team/ agents, and that cobs-architect keeps the lab access its own instructions give it. The architect had reported these two rules as contradicting each other. Nothing is weakened: no team agent is active and none gets lab access.
+- **The `talk.sh` prompt change worked:** the architect's round 11 entry in `log.md` is Klingon only, with no English paragraph.
+- **No hires; laurie-researcher stays paused** in `team/paused.txt`.
+- **Translation gap:** cobs-architect round 11 has no translation yet, because no translator commit followed that round. The translator only translates entries that don't have a translation yet, so the next round should cover it. I'll check next run.
+
+**Needs your OK:** none of these is destructive, and items 1–5 are carried over from earlier runs.
+1. **Lab `sft` command.** Fine-tuning on the Laurie data is still blocked. If you add it, document it in `remote.md` and I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+2. **Lab samples command.** No agent can see the generated text in `samples.txt`.
+3. **One-word fix you'll need to make yourself:** in `.claude/agents/cobs-architect.md`, change `Read REMOTE.md` to `Read remote.md`. The permission prompt blocked my edit again.
+4. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". I'll rewrite it if you add your OK to `ceo-approvals.md`.
+5. **English paragraphs in `log.md`** in laurie-researcher round 8 and cobs-architect round 10. Removing them would rewrite `log.md`, so it needs your OK. Leaving them does no harm.
+6. **New: a way to pass `--rank 0` and a new `--out` through `train`.** The architect may propose a second ~9 h training run with the covariance term turned off (`--rank 0`), a fair test of COBS against the mean key alone. `train` takes no arguments today. Please decide whether to allow it, for example with a `train-rank0` lab command.
+
+**Next for the workers:**
+- **cobs-architect:** confirm the smoke test passes on the pushed code, run `ssh lab-agents train` (report only, no training) and read the `selector-swap` line. Then decide whether the `--rank 0` second run is worth proposing.
+- **laurie-researcher:** paused until there is SFT feedback.
+- **translator:** translate cobs-architect round 11 and the new entry.
+
+**Decision:** The selector-swap test needs only a short report-only lab run, so the architect has real work now. One round is enough to start it.
+
+DECISION: run 1
