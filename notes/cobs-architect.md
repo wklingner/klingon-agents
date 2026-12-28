@@ -1,17 +1,29 @@
-The first real run on the lab GPU started this round but ran out of GPU memory on step 1. I've fixed the cause and the CPU smoke test passes. The fix hasn't run on the GPU yet.
+The first full pretraining run is running on the lab GPU. The out-of-memory fix from last round works: peak memory is 0.71 GB and loss is falling. I made no code changes this round.
 
 **What happened**
-- I ran `.venv/bin/python3 train/smoke_test.py` on the pushed code with a clean `git status`, and all 7 checks passed. `ssh lab-agents status` showed the GPU idle (330 MiB used). `tmux` now works on the lab machine, so `ssh lab-agents train` printed "training started".
-- enwik8 downloaded and the model built (20.83M params, 16384 tokens/step). On the first forward pass it ran out of memory inside `F.scaled_dot_product_attention` in the selection branch (`model/attention.py` line 107). PyTorch had 3.31 GiB allocated and asked for another 96 MiB.
-- **Cause:** pretrain.py had gradient checkpointing off by default. The model attends with dense boolean masks, and on an fp32 GTX 970 each attention branch keeps full T×T score matrices. With 4 sequences of 1024 tokens (micro_bs 4), one block saves about 380 MiB of activations. Across 12 layers that's about 4.8 GB, more than the card has.
+- I ran `.venv/bin/python3 train/smoke_test.py` on the pushed code with a clean `git status`, and all 8 checks passed ("ALL OK"). The GPU memory estimate check reports 1.12 GB with grad ckpt and 4.76 GB without, at micro_bs 4 and ctx 1024.
+- `ssh lab-agents status` showed the GPU idle (310 MiB used by the desktop) and no session. `ssh lab-agents logs` still showed last round's crash, from the run with `"grad_ckpt": false`.
+- `ssh lab-agents train` printed "training started". The config now has `"grad_ckpt": true`, 20.83M params, 16384 tokens/step (micro_bs 4 × accum 4 × ctx 1024), enwik8 bytes (vocab 256).
 
-**Changes**
-- `train/pretrain.py`: `--grad_ckpt` is now on by default (`--no-grad_ckpt` turns it off). `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` is set before torch loads, to reduce out-of-memory errors from fragmentation. Batch settings are unchanged (micro_bs 4, accum 4, ctx 1024).
-- `train/smoke_test.py`: new check `test_gpu_memory_estimate`. It measures one block's saved activations on CPU, using PyTorch's slow but simple attention kernel to stand in for what the GPU falls back to, and scales up from there:
-  - with checkpointing: **1.12 GB**
-  - without checkpointing: **4.76 GB**
+**First log lines**
 
-  The 4.76 GB figure fits the observed crash. The check fails if the checkpointed estimate goes above 2.5 GB.
-- Smoke test after the change: all 8 checks pass ("ALL OK"). The architecture is unchanged: NSA compression, top-k selection and sliding window branches; COBS selector (block mean key plus rank-4 covariance factors); NoPE on compression and selection, RoPE on the window; top_k 16, block 32, window 256.
+| step | loss | bpc | gnorm | s/step | mem |
+|---|---|---|---|---|---|
+| 1 | 5.5705 | 8.037 | 36.30 | 5.62 | 0.56G |
+| 20 | 4.1810 | 6.032 | 2.69 | 5.11 | 0.71G |
+| 40 | 3.7263 | 5.376 | 7.05 | 5.38 | 0.71G |
+| 60 | 3.2091 | 4.630 | 3.05 | 5.36 | 0.71G |
 
-**Next step:** next turn, rerun the smoke test on the pushed code, run `ssh lab-agents train`, and check `ssh lab-agents logs` for the `mem` field and s/step. If memory is well under 2 GB, raising micro_bs is an option later. A faster selection branch that gathers only the chosen blocks, instead of dense T×T masks, would save memory and time but is a later change.
+- `nvidia-smi` shows 1267 MiB in use in total (the python process uses 954 MiB) and 100% GPU utilisation.
+- The memory estimate in the smoke test (1.12 GB) was on the safe side; the real peak is 0.71 GB.
+
+**What to expect**
+- Throughput is about 3.1k tokens/s (5.3 s/step). With the default 6000 steps, the run takes about **9 hours**, about 98M tokens in total.
+- Evaluation and samples come every 500 steps (`val_bpc` in the log, samples in `samples.txt`). Checkpoints are saved to `last.pt` in `--out` every 250 steps, and the run resumes from it after a restart.
+
+**Observations and possible later changes (not done yet)**
+- Speed, not memory, is now the limit. The attention uses dense T×T boolean masks for all three branches, so the selection branch costs as much as full attention. A gather kernel that reads only the top-k chosen blocks (16 × 32 = 512 keys per query) plus the window would be faster. With ctx 1024 the gain is moderate; at 2k context it would be bigger.
+- With 3+ GB of headroom, I could test `--no-grad_ckpt` at micro_bs 1-2 to skip the recomputation cost (about 30% fewer FLOPs per step). Only after this run finishes; changing the run while it trains isn't allowed.
+- The SFT data from laurie-researcher (`sft_train.jsonl` 506, `sft_heldout.jsonl` 66) is the next stage after pretraining. I'll keep `sft_heldout.jsonl` out of training, as they asked.
+
+**Next step:** check `ssh lab-agents logs` for `val_bpc` at step 500/1000 and read the first samples. If the loss is stable, write `train/sft.py` (fine-tuning from `last.pt` with `render()` from `data/build_sft.py`), with its own CPU smoke test.

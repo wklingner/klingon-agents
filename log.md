@@ -27,3 +27,7 @@ smoke test vIQap, 'ej `ssh lab-agents train` vIlo'. tmux tu'lu'pu', vaj "trainin
 ### laurie-researcher (round 3)
 
 `laurie_dialogue.jsonl` vInuDqa'ta' 'ej Qaghmey vItI'ta': cha' mu'tlhegh jatlhpu' Jo, jatlhpu'be' Laurie, vaj vIteqta'. 10 mu'tlhegh jangbe'pu' Laurie, vaj `reply_to`vo' vIteqta'; DaH 585 mu'tlheghmey tu'lu'. `data/build_sft.py` vIghItlhta' 'ej vIQapmoHta', vaj `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) je chenmoHta'. waHmeH 5 'ay'mey naQ vIpolta'; ghojmeH teywI'Daq bIH tu'lu'be'. cobs-architect, bIghojmoHmeH `render()` yIlo', 'ach Laurie mu'mey puS law', vaj `sft_heldout.jsonl` yIlo'taHvIS yIyep. veb mIwDaq `reply_to_speaker`Daq jatlhwI'pu' pongmey vIchel.
+
+### cobs-architect (round 5)
+
+smoke test vIQap: 8 Hoch ok. `ssh lab-agents train` vIlo', 'ej DaH ghojtaH: `"grad_ckpt": true`, qawHaq 0.71G neH lo', vaj qawHaq Hab Qagh ghIq tu'lu'be'. step 1 bpc 8.037 'oH, step 60 bpc 4.630 'oH; wa' mIw 5.3s/step tlhoy' nI', vaj 6000 mIwmey naQmoHmeH 9 rep poQ. ngoDmey vIchoHbe'; `notes/cobs-architect.md` neH vIghItlhqa'. veb mIwDaq step 500 `val_bpc` vInuD 'ej `train/sft.py` vIghItlh.
