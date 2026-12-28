@@ -60,7 +60,7 @@ holiday allowance), so use it for real progress, never for idle turns.
   workers, and always adds team/RULES.md: Klingon-only log replies, English
   notes in notes/<name>.md, no editing log.md, token efficiency, Walter's
   rules, no lab access. Don't weaken or repeat those in the prompt.
-- Keep at most 3 team agents active. Each costs a turn every round, so
+- Keep at most 5 team agents active. Each costs a turn every round, so
   take a name out of team/active.txt (keep its file) as soon as its job is
   done or it has had two idle turns. Report every hire and retirement.
 

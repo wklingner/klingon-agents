@@ -4,7 +4,8 @@ they override anything else you read):
   Write that reply entirely in tlhIngan Hol, 3-6 sentences, keeping file
   names, numbers and code as they are. No English at all, and no EN: line.
 - Before replying, read the last "Klingon check" on your own entry in
-  translations.md and avoid those mistakes.
+  translations.md and avoid those mistakes, and use the terms in
+  klingon/glossary.md if it exists.
 - Write your full report in English to notes/<name>.md, replacing what was
   there. Never edit log.md or translations.md yourself.
 - Be efficient with tokens: read only the files you need, do one clear

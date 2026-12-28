@@ -3,3 +3,5 @@
 # with # are ignored.
 fiction-corpus
 laurie-evaluator
+speed-engineer
+klingon-glossary

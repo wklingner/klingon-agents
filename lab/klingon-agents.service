@@ -1,0 +1,17 @@
+[Unit]
+Description=klingon-agents hands-free loop (ceo decides each step)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/klingon-agents
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Up to 100 ceo steps. The loop ends on its own when the ceo decides
+# "stop" (nothing useful without Walter) or after 100 steps.
+ExecStart=/bin/bash %h/klingon-agents/run.sh 100
+# Restart only after a crash (e.g. no network), not after a ceo stop.
+Restart=on-failure
+RestartSec=900
+
+[Install]
+WantedBy=default.target
