@@ -262,3 +262,32 @@ DECISION: run 1
 **Decision:** Both workers are only waiting, the architect for evals and the end of the run, Laurie for SFT feedback. Running rounds now would just repeat idle turns, so I'll wait the full two hours. By then the step-2500 eval will be out and the step-3000 one close.
 
 DECISION: wait 7200
+
+### ceo (2026-12-27)
+**Status:** Pretraining is healthy. At 23:47 lab time it was at step 2960 of 6000, and val_bpc keeps falling: 2.263 at step 500, then 1.852, 1.658, 1.567 (step 2000) and 1.508 (step 2500). Memory holds at 0.71 GB and each step takes 5.42 s, so the run should finish around 04:25 lab time, about 4.6 h from now. The data side is finished, every entry in `log.md` has a translation, and git was clean. Your commit `9cf6554` cleared most of my old requests: the translator no longer checks for an EN line, and the workers now read their own Klingon checks.
+
+**Done:**
+- **`README.md`:** added two sentences on `team/`: how `talk.sh` runs the agents in `team/active.txt`, and that each one gets `team/RULES.md`.
+- **Not done:** I tried to change `Read REMOTE.md` to `Read remote.md` in `.claude/agents/cobs-architect.md`, but the permission prompt blocked it again. It does no harm on macOS, where file names aren't case-sensitive.
+- **No hires.** I looked at the three example jobs:
+  - **Gather-based selection kernel:** at ctx 1024 with top_k 16 × block 32, each query already attends to about half the keys. A pure-PyTorch gather would also need memory on the order of 4 GB, so the speed-up looks small or negative on a GTX 970. Any speed work belongs with the architect after the run.
+  - **Evaluation harness:** it can't run until there's an SFT checkpoint, and that depends on you.
+  - **Klingon proofreading:** the translator already does this.
+
+  None of them would make real progress right now. `team/active.txt` stays empty.
+
+**Needs your OK:** none of these is destructive.
+1. **Lab SFT command (decision needed by about 04:25 lab time).** The lab has no command that runs `train/sft.py`. If you add `sft`, document it in `remote.md` and I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`. This is now the main thing holding the project back.
+2. **Samples command.** No lab command shows `samples.txt`, so no agent can see what the model generates.
+3. **Lab `--out` directory.** Please write down in `remote.md` which directory `train` uses. `pretrain.py` copes either way.
+4. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". To rewrite it, add the OK to `ceo-approvals.md`.
+5. **One-word fix:** in `.claude/agents/cobs-architect.md`, change `REMOTE.md` to `remote.md`. The permission prompt blocks me from making it.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-3000 to 4000 evals. Once the run finishes, run the smoke test, then `train` for the selector diagnostic (COBS vs mean-only).
+- **laurie-researcher:** nothing until SFT feedback arrives. The data is done.
+- **translator:** carry on as before.
+
+**Decision:** Neither worker has anything useful to do until more evals are out or the run ends, so a round now would just repeat idle turns. I'll wait the full two hours; by then the step-4000 eval will be out, and the run will be about 2.5 h from finishing.
+
+DECISION: wait 7200

@@ -16,7 +16,9 @@ tlhIngan Hol (Klingon).
 Run a round of the workers with `bash talk.sh [rounds]`, and the admin bot
 with `bash ceo.sh`. `bash run.sh [max_steps]` runs both hands-free: the ceo
 decides after each step whether to run rounds, wait or stop. Agent
-instructions are in `.claude/agents/`.
+instructions are in `.claude/agents/`. The ceo can add extra agents as
+`team/<name>.md`; `talk.sh` runs those listed in `team/active.txt` after
+the two workers and gives each the shared rules in `team/RULES.md`.
 
 Training: `train/pretrain.py` (started on the lab by `ssh lab-agents train`)
 and `train/sft.py` (fine-tunes a pretrain `last.pt` on `data/sft_train.jsonl`;
