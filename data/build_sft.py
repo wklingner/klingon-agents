@@ -8,10 +8,17 @@ Writes sft_train.jsonl, sft_heldout.jsonl and sft_report.json. Each row is one
 conversation, in book order:
 
     {"id", "book", "chapter", "trimmed", "bytes",
-     "turns": [{"who": "them" | "laurie", "text": ...}, ...]}
+     "turns": [{"who": "them", "name": "Jo", "text": ...},
+               {"who": "laurie", "text": ...}, ...]}
+
+"name" is the speaker as recorded in laurie_dialogue.jsonl, or null where the
+book does not say.
 
 render() below is the plain-text form to train on, "Them: ...\\nLaurie: ...\\n"
 with a blank line at the end. The two labels are the only words not by Alcott.
+render(turns, names=True) puts the speaker's name in place of "Them" for the people
+in LABELS, so the model can learn that he talks differently to each. Everyone else
+stays "Them": they have too few lines to learn a label from.
 Compute the loss on Laurie's text and the newline that ends it, not on "Them".
 To generate, feed the turns so far plus "Laurie:" and stop at a newline.
 
@@ -47,13 +54,23 @@ def clean(text):
     return re.sub(r"\s+", " ", text.translate(STRAIGHT)).strip()
 
 
-def render(turns):
-    label = {"them": "Them", "laurie": "Laurie"}
-    return "".join("%s: %s\n" % (label[t["who"]], t["text"]) for t in turns) + "\n"
+LABELS = {"Jo": "Jo", "Amy": "Amy", "Meg": "Meg", "Beth": "Beth",
+          "Mrs. March": "Mrs. March", "Mr. Laurence (grandfather)": "Grandfather"}
+
+
+def label(turn, names):
+    if turn["who"] == "laurie":
+        return "Laurie"
+    return LABELS.get(turn["name"], "Them") if names else "Them"
+
+
+def render(turns, names=False):
+    return "".join("%s: %s\n" % (label(t, names), t["text"]) for t in turns) + "\n"
 
 
 def size(turns):
-    return len(render(turns).encode("utf-8"))
+    """Bytes of the longer of the two forms, so that both fit."""
+    return max(len(render(turns, n).encode("utf-8")) for n in (False, True))
 
 
 def fit(exchange):
@@ -86,7 +103,8 @@ def main():
             continue
         exchange = [dict(who="laurie", text=clean(r["text"]))]
         if r["reply_to"]:
-            exchange.insert(0, dict(who="them", text=clean(r["reply_to"])))
+            exchange.insert(0, dict(who="them", name=r["reply_to_speaker"],
+                                    text=clean(r["reply_to"])))
         cut = fit(exchange)
         if (r["reply_to"] and last == (key, idx - 2)
                 and size(talks[-1]["turns"] + exchange) <= CTX):
@@ -108,6 +126,9 @@ def main():
                 f.write(json.dumps(t, ensure_ascii=False) + "\n")
         report[name] = dict(
             conversations=len(part), laurie_lines=len(laurie),
+            replies_by_label=dict(collections.Counter(
+                label(u, True) for t in part for u in t["turns"]
+                if u["who"] == "them").most_common()),
             laurie_lines_by_book=dict(collections.Counter(
                 t["book"] for t in part for u in t["turns"] if u["who"] == "laurie")),
             bytes=sum(t["bytes"] for t in part),

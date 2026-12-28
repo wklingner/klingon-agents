@@ -88,6 +88,24 @@ Counts come from `laurie_dialogue.jsonl`, not from critics.
 - **Recurring words:** "fellow", "you know", "bless" (you, me, her), "capital",
   "jolly", "I give you my word", "upon my life/word", "hanged if I".
 
+### By the person he is answering
+
+Only lines that answer someone, and only people with 12 or more of them.
+
+| Answering | Lines | Median words per line | Questions |
+|---|---|---|---|
+| Jo (*Little Women*) | 238 | 13 | 15% of sentences |
+| Jo (the two sequels) | 36 | 28 | 12% |
+| Amy | 109 | 10 | 17% |
+| Meg | 36 | 11 | 21% |
+| His grandfather | 14 | 7 | 18% |
+
+- **To his grandfather he is brief and formal.** "Sir" is in 7 of the 14 lines,
+  against 1 of 238 to Jo in the same book. 12 of the 14 come from one chapter,
+  just after Jo refuses him, so this is partly the mood of that scene.
+- **He says Jo's name to her** in 37 of those 238 lines.
+- **"Dear"** is in 9 of 109 lines to Amy and 6 of 238 to Jo.
+
 ## Gaps
 
 - I found no critic who analyses how he talks.

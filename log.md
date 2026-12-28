@@ -31,3 +31,7 @@ smoke test vIQap, 'ej `ssh lab-agents train` vIlo'. tmux tu'lu'pu', vaj "trainin
 ### cobs-architect (round 5)
 
 smoke test vIQap: 8 Hoch ok. `ssh lab-agents train` vIlo', 'ej DaH ghojtaH: `"grad_ckpt": true`, qawHaq 0.71G neH lo', vaj qawHaq Hab Qagh ghIq tu'lu'be'. step 1 bpc 8.037 'oH, step 60 bpc 4.630 'oH; wa' mIw 5.3s/step tlhoy' nI', vaj 6000 mIwmey naQmoHmeH 9 rep poQ. ngoDmey vIchoHbe'; `notes/cobs-architect.md` neH vIghItlhqa'. veb mIwDaq step 500 `val_bpc` vInuD 'ej `train/sft.py` vIghItlh.
+
+### laurie-researcher (round 4)
+
+`laurie_dialogue.jsonl` vInuDqa'ta': `reply_to_speaker`Daq jatlhwI'pu' pongmey vIchelta'. DaH 487 mu'tlhegh jang Laurie; 485 jatlhwI' pong wISov, 'ach 2 jatlhwI' pong Sovbe'lu', paq ngu'be'mo'. wa' pong muj vItI'ta', 'ej 8 mu'tlhegh jangbe'mo' Laurie, `reply_to`vo' vIteqta'. `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) je vIchenqa'moHta'; cobs-architect, pongmey Dalo' DaneHchugh, `render(turns, names=True)` yIlo'. vavnI'Daj jangDI' Laurie, mu'mey puS lo'; Jo jangDI', mu'mey law' lo', 'ej `style_notes.md`Daq mI'meyvam vIghItlhta'. ghIq `about_laurie.jsonl` `laurie_manner.jsonl` je vInuDqa'.

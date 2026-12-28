@@ -19,6 +19,36 @@
       "paragraphs": 1616
     }
   },
+  "reply_speakers": {
+    "Jo": 274,
+    "Amy": 109,
+    "Meg": 36,
+    "Mr. Laurence (grandfather)": 14,
+    "Dan": 7,
+    "Mrs. March": 5,
+    "Beth": 4,
+    "Fred Vaughn": 4,
+    "Nat": 4,
+    "Bess": 4,
+    "John Brooke": 3,
+    "Demi": 3,
+    "Mr. March": 3,
+    "not stated": 2,
+    "Ted (Jo's son)": 2,
+    "the maid": 1,
+    "Meg, Beth and Amy": 1,
+    "Beth and Amy": 1,
+    "Sallie Gardiner": 1,
+    "Jo, Beth and Amy": 1,
+    "Polly the parrot": 1,
+    "a guest, Parker": 1,
+    "Peter the coachman": 1,
+    "the boys": 1,
+    "Jack": 1,
+    "Professor Bhaer": 1,
+    "Josie": 1,
+    "the family elders": 1
+  },
   "written": {
     "laurie_dialogue.jsonl": {
       "Little Women": 494,

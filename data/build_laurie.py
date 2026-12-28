@@ -3,6 +3,7 @@
 
     python3 -I data/build_laurie.py
     python3 -I data/build_laurie.py --show dialogue lw 5 14   (print for review)
+    python3 -I data/build_laurie.py --show replies lw 5 14    (who he is answering)
 
 Downloads three Alcott novels to data/raw/, strips the Gutenberg header, footer
 and contents list, and writes:
@@ -384,19 +385,24 @@ def extract(book, chaps, decisions):
             if "text" in d:
                 t["text"] = span(d, t["par"])
 
+        replies = {}
         for i, t in enumerate(turns):
             prev = turns[i - 1] if i else None
             if prev and (prev["who"] == "laurie" or t["idx"] - prev["last"] > 3
                          or t["no_reply"]):
                 prev = None                 # he is opening, or carrying on himself
+            d = decisions.get("%s-%02d-%04d-dialogue" % (key, chapter, t["idx"]), {})
             fields = dict(reply_to=prev["text"] if prev else None,
-                          reply_to_speaker=prev["name"] if prev else None,
+                          reply_to_speaker=(d.get("reply_speaker", prev["name"])
+                                            if prev else None),
                           text=t["text"], source=t["par"])
+            replies[t["idx"]] = prev["par"] if prev else None
 
             # his own lines
             if t["who"] == "laurie":
                 add("dialogue", chapter, t["idx"], True,
-                    "reviewed" if t["reviewed"] else "speech tag: " + t["name"], **fields)
+                    "reviewed" if t["reviewed"] else "speech tag: " + t["name"],
+                    reply_source=replies[t["idx"]], **fields)
                 continue
             why = None
             if t["who"] == "ambiguous" or (t["who"] == "mixed" and LAURIE_FORM.search(t["par"])):
@@ -451,6 +457,13 @@ def load_decisions():
     for field in ("text", "speaker"):
         for i, value in data[field].items():
             entry(i)[field] = value
+    for name, chaps in data["reply_speaker"].items():
+        for chap, numbers in chaps.items():
+            for n in numbers:
+                d = entry("%s-%04d-dialogue" % (chap, n))
+                if "reply_speaker" in d:
+                    sys.exit("%s: two reply speakers" % d["id"])
+                d["reply_speaker"] = None if name == "?" else name
     for i in data["no_reply"]:
         entry(i + "-dialogue")["no_reply"] = True
     return out, data["sha256"]
@@ -458,6 +471,17 @@ def load_decisions():
 
 def show(items, kind, book, first, last):
     """Print candidates compactly: + accepted, ? waiting for review."""
+    def cut(text, a, z):
+        text = text.replace("\n", " / ")
+        return text if len(text) <= a + z + 5 else text[:a] + " .. " + text[-z:]
+
+    if kind == "replies":
+        for it in items:
+            if (it["kind"] == "dialogue" and it["accept"] and it["reply_to"]
+                    and it["id"][:2] == book and first <= it["chapter"] <= last):
+                print(it["id"][3:10], "[%s]" % (it["reply_to_speaker"] or "?"),
+                      cut(it["reply_source"], 110, 60), "|| L:", cut(it["source"], 70, 30))
+        return
     for it in items:
         if it["kind"] != kind or it["id"][:2] != book or not first <= it["chapter"] <= last:
             continue
@@ -495,6 +519,7 @@ def main():
     rejected = collections.Counter()
     for it in items:
         accept, kind = it.pop("accept"), it["kind"]
+        it.pop("reply_source", None)
         d = decisions.get(it["id"], {})
         if kind != "dialogue":
             if "keep" in d:
@@ -511,6 +536,15 @@ def main():
             rejected[kind] += 1
         else:
             review.append(it)
+
+    # every line he answers must have been read, and every name must be in use
+    answers = {i["id"] for i in out["dialogue"] if i["reply_to"]}
+    named = {k for k, d in decisions.items() if "reply_speaker" in d}
+    if reviewed and answers != named:
+        sys.exit("reply_speaker does not match the replies: %s" % sorted(answers ^ named))
+    report["reply_speakers"] = dict(collections.Counter(
+        i["reply_to_speaker"] or "not stated" for i in out["dialogue"]
+        if i["reply_to"]).most_common())
 
     def write(name, rows):
         with open(HERE / name, "w", encoding="utf-8") as f:

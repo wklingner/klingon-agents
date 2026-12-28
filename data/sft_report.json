@@ -11,26 +11,41 @@
   "sft_train.jsonl": {
     "conversations": 239,
     "laurie_lines": 506,
+    "replies_by_label": {
+      "Jo": 245,
+      "Amy": 90,
+      "Them": 45,
+      "Meg": 33,
+      "Grandfather": 14,
+      "Beth": 4,
+      "Mrs. March": 3
+    },
     "laurie_lines_by_book": {
       "Little Women": 434,
       "Little Men": 39,
       "Jo's Boys": 33
     },
-    "bytes": 109322,
+    "bytes": 108977,
     "laurie_bytes": 53377,
     "longest": 1022,
     "trimmed": 3,
-    "he_speaks_first": 64
+    "he_speaks_first": 72
   },
   "sft_heldout.jsonl": {
     "conversations": 35,
     "laurie_lines": 66,
+    "replies_by_label": {
+      "Jo": 29,
+      "Amy": 19,
+      "Meg": 3,
+      "Mrs. March": 2
+    },
     "laurie_lines_by_book": {
       "Little Women": 48,
       "Little Men": 12,
       "Jo's Boys": 6
     },
-    "bytes": 18393,
+    "bytes": 18401,
     "laurie_bytes": 10257,
     "longest": 1006,
     "trimmed": 2,
