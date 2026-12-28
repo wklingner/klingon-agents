@@ -35,8 +35,20 @@ the replies still use wiki words like "telephone", "widely assigned"):
     --dapt_patience). Those weights are saved as dapt.pt; a fresh SFT run
     in the same --out with the same recipe reuses dapt.pt. The --mix chunks
     come only from the book's training part.
+
+Round 18 (the round-17 run: DAPT best book bpc 1.769 at dapt step 40,
+SFT best heldout bpc 1.737 at step 50; samples less wiki-like but still
+incoherent):
+  * decode sweep at the end (not part of the recipe, so a finished run in
+    the same --out with the same recipe only reloads best.pt and runs it):
+    for each --decode_temps value, replies to the first Laurie turn of
+    --decode_n held-out conversations. It logs the out-of-vocabulary word
+    rate (words never seen in the book's training part or sft_train.jsonl),
+    words per reply and empty replies, next to the same numbers for the
+    real held-out replies, and writes 3 replies per temperature to
+    samples.txt as '=== decode T=...'.
 """
-import argparse, importlib.util, json, math, os, random, shutil, sys, time
+import argparse, importlib.util, json, math, os, random, re, shutil, sys, time
 
 os.environ.setdefault('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True')
 import torch
@@ -121,20 +133,59 @@ def evaluate(model, exs, bs, device):
 
 
 @torch.no_grad()
-def reply(model, prefix, device, max_new=200):
+def reply(model, prefix, device, max_new=200, temperature=0.8, top_p=0.95):
     """Generate Laurie's next line after prefix + 'Laurie:'; stop at newline."""
     model.eval()
     idx = torch.tensor([list((prefix + PROMPT).encode('utf-8'))],
                        dtype=torch.long, device=device)
     out = bytearray()
     for _ in range(max_new):
-        idx = model.generate(idx, 1)
+        idx = model.generate(idx, 1, temperature=temperature, top_p=top_p)
         b = idx[0, -1].item()
         if b == 10:
             break
         out.append(b)
     model.train()
     return out.decode('utf-8', 'replace').strip()
+
+
+WORD = re.compile(r"[a-z]+")
+
+
+def words(text):
+    return WORD.findall(text.lower())
+
+
+def word_stats(texts, vocab):
+    """(oov rate over all words, mean words per text, number of empty texts)"""
+    ws = [words(t) for t in texts]
+    n = sum(len(w) for w in ws)
+    oov = sum(1 for w in ws for x in w if x not in vocab)
+    return oov / max(n, 1), n / max(len(texts), 1), sum(1 for w in ws if not w)
+
+
+def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
+    prompts = []
+    for r in held_rows:
+        turns = r['turns']
+        k = next((i for i, t in enumerate(turns) if t['who'] == 'laurie'), None)
+        if k is not None:
+            prompts.append((bs_mod.render(turns[:k], a.names)[:-1], turns[k]['text']))
+        if len(prompts) >= a.decode_n:
+            break
+    ro, rw, re_ = word_stats([t for _, t in prompts], vocab)
+    log(f'decode book replies n {len(prompts)} oov {ro:.3f} words/reply {rw:.1f} empty {re_}')
+    with open(samples_path, 'a', encoding='utf-8') as f:
+        for temp in a.decode_temps:
+            torch.manual_seed(a.seed + 1)
+            outs = [reply(model, p, dev, temperature=temp, top_p=a.decode_top_p)
+                    for p, _ in prompts]
+            o, w, e = word_stats(outs, vocab)
+            log(f'decode T {temp:g} top_p {a.decode_top_p:g} n {len(outs)} '
+                f'oov {o:.3f} words/reply {w:.1f} empty {e}')
+            f.write(f'=== decode T={temp:g} top_p={a.decode_top_p:g}\n')
+            for (p, _), t in list(zip(prompts, outs))[:3]:
+                f.write(p.rsplit('\n', 1)[-1] + '\n' + f'{PROMPT} {t}\n\n')
 
 
 # What makes two runs "the same run" (steps/patience may change on resume).
@@ -292,6 +343,11 @@ def main():
     p.add_argument('--eval_every', type=int, default=5)
     p.add_argument('--n_samples', type=int, default=3)
     p.add_argument('--n_final_samples', type=int, default=6)
+    p.add_argument('--decode_temps', type=lambda v: [float(x) for x in v.split(',') if x],
+                   default=[0.5, 0.7, 1.0],
+                   help='temperatures for the final decode sweep ("" turns it off)')
+    p.add_argument('--decode_top_p', type=float, default=0.95)
+    p.add_argument('--decode_n', type=int, default=20)
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction, default=True)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     p.add_argument('--seed', type=int, default=0)
@@ -464,6 +520,13 @@ def main():
     if os.path.exists(best_pt):
         model.load_state_dict(torch.load(best_pt, map_location=dev)['model'])
         sample(a.n_final_samples, f'best step {best_step}')
+    if a.decode_temps and a.decode_n > 0:
+        vocab = set(words(book.decode('utf-8', 'replace')))
+        for r in train_rows:
+            for t in r['turns']:
+                vocab.update(words(t['text']))
+        decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log,
+                     os.path.join(a.out, 'samples.txt'))
     log(f'done best heldout_bpc {best / math.log(2):.3f} at step {best_step}')
 
 

@@ -356,7 +356,8 @@ def test_sft_script():
                '--micro_bs', '2', '--accum', '2', '--warmup', '2', '--lr', '3e-3',
                '--log_every', '1', '--eval_every', '4', '--n_samples', '1', '--names',
                '--dapt_steps', '3', '--dapt_bs', '2', '--dapt_accum', '1',
-               '--dapt_ctx', '128', '--dapt_eval', '1', '--dapt_lr', '3e-3']
+               '--dapt_ctx', '128', '--dapt_eval', '1', '--dapt_lr', '3e-3',
+               '--decode_temps', '0.5,1.0', '--decode_n', '2']
         r = subprocess.run(cmd + ['--steps', '4'], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
         for f in ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt'):
@@ -373,6 +374,15 @@ def test_sft_script():
         assert r.returncode == 0 and 'step 4' in r.stdout.splitlines()[0], r.stdout + r.stderr
         smp = open(os.path.join(out, 'samples.txt'), encoding='utf-8').read()
         assert '=== best step' in smp, smp[-300:]
+        assert '=== decode T=0.5' in smp and '=== decode T=1' in smp, smp[-300:]
+        # finished run, same recipe: no training, only best.pt samples + decode sweep
+        r = subprocess.run(cmd + ['--steps', '5'], capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert not any(l.startswith(('step ', 'eval ', 'dapt ')) for l in r.stdout.splitlines()), r.stdout
+        dec = [l for l in r.stdout.splitlines() if l.startswith('decode ')]
+        assert len(dec) == 3 and dec[0].startswith('decode book replies n 2'), r.stdout
+        oov = [float(l.split('oov ')[1].split()[0]) for l in dec]
+        assert all(0 <= x <= 1 for x in oov) and oov[0] < 0.5, dec
         # a different recipe in the same --out: old files are archived, fresh start
         r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '2'],
                            capture_output=True, text=True)
@@ -395,14 +405,16 @@ def test_sft_script():
                             '--device', 'cpu', '--micro_bs', '2', '--accum', '1',
                             '--lr', '0', '--warmup', '1', '--steps', '20',
                             '--eval_every', '1', '--patience', '1', '--n_samples', '1',
-                            '--n_final_samples', '1', '--mix', '0', '--dapt_steps', '0'],
+                            '--n_final_samples', '1', '--mix', '0', '--dapt_steps', '0',
+                            '--decode_temps', ''],
                            capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
         assert 'early stop' in r.stdout and 'at step 1' in r.stdout, r.stdout
         assert torch.load(os.path.join(out2, 'last.pt'))['step'] == 2
     ok(f'sft.py loads a pretrain ckpt, heldout loss {ev[0]:.2f} -> {ev[-1]:.2f}, '
        f'DAPT book_bpc {dbook[0]:.2f} -> {min(dbook):.2f} (dapt.pt, reused), '
-       f'book mix, saves best/last, resumes, archives a different recipe, early stop')
+       f'book mix, saves best/last, resumes, archives a different recipe, early stop, '
+       f'decode sweep on a finished run (oov book {oov[0]:.2f}, T0.5 {oov[1]:.2f}, T1 {oov[2]:.2f})')
 
 
 if __name__ == '__main__':
