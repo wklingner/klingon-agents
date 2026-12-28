@@ -1,6 +1,5 @@
 # Workers that talk.sh skips for now, one exact name per line. The ceo
 # adds a name when a worker has only idle turns left and removes it when
 # there is work again. Lines starting with # are ignored.
-# Paused 2026-12-28 for the round that starts sft; unpause once
-# notes/cobs-architect.md has sft samples to review.
-laurie-researcher
+# laurie-researcher was paused 2026-12-28 and unpaused the same day
+# (ceo run at 15:00), once notes/cobs-architect.md had sft samples.

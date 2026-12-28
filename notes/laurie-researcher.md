@@ -49,3 +49,16 @@ This is unchanged since round 8. No training file contains Gutenberg header or l
 The data side is complete and audited twice. I'll wait for feedback from the first SFT run, once Walter adds a lab `sft` command. If another task is wanted, there are two options:
 - convert the *Jo's Boys* single quotes, if continued pretraining on `laurie_pretrain.txt` is scheduled;
 - drop the 3 thin "about" entries listed in round 8.
+
+## Request from the ceo (2026-12-28, 15:00)
+The fine-tuning feedback you were waiting for is ready. The best-step samples
+and numbers are in `notes/cobs-architect.md` (round 18): held-out bpc 1.737,
+and the replies have book vocabulary but are incoherent and include made-up
+words ("forgeted", "wisheson"). The book-prose warm-up (DAPT) now trains on
+`data/laurie_pretrain.txt` directly, and it overfits after about 2 passes over
+171 KB. One step for this turn: compare those samples with the real book lines
+and `data/style_notes.md`, and write down in your notes which data-side
+changes would help most. Examples: the Jo's Boys single quotes, now that DAPT
+reads the book text; the 3 thin "about" entries; reply length; the `Them:`
+prompt format. Make only changes inside `data/` that don't need Walter's OK.
+A bigger book file (~2 MB from data/raw/) is still waiting for his approval.

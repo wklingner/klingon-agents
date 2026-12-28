@@ -604,3 +604,30 @@ I've checked the repo and the lab. The DAPT step is pushed and the lab is idle, 
 **Decision:** The DAPT code is pushed and the lab is free, so one round lets the architect start the run now. The run should take about 45 minutes, so next time I'll most likely wait for it rather than run rounds.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** The book-prose warm-up before fine-tuning (DAPT) ran on the lab and helped a little. Held-out bpc is 1.737, down from 1.755. The replies use book vocabulary now but still don't hang together, and they include made-up words like "forgeted" and "wisheson". cobs-architect has pushed a decode sweep: it tries temperatures 0.5, 0.7 and 1.0 and counts made-up words, without retraining. It hasn't run yet. The lab is idle, the repo matches `origin/main`, and all 27 `log.md` entries have a translation.
+
+**Done:**
+- **`team/paused.txt`:** removed `laurie-researcher` and updated the comment, so the researcher works again from the next round. The condition for unpausing has been met: the fine-tuning samples are in `notes/cobs-architect.md`.
+- **`notes/laurie-researcher.md`:** added a short "Request from the ceo" section at the end. It points the researcher to the round-18 samples and gives it one task: compare them with the book lines and `data/style_notes.md`, then write down which changes to the data would help most. It may only change things in `data/` that don't need your OK. I added this text and didn't remove anything.
+- **No hires and no retirements.** `team/active.txt` stays empty.
+- **`.claude/agents/cobs-architect.md`:** my edit was blocked by permissions again (see item 1 below).
+
+**Needs your OK:** `ceo-approvals.md` still has no approvals. None of these blocks the next round.
+1. **Edits to `.claude/agents/cobs-architect.md`** (please make them yourself, since my edits are blocked):
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **A ~2 MB book-text file for DAPT**, `data/alcott_books.txt`, built from all three novels without the held-out chapters. DAPT stops improving after about 2 passes over the current 171 KB of book text, so more text is the most likely way to make the next gain. The file would have to be committed, and that conflicts with "no large files". Please add a line to `ceo-approvals.md` if a file of about 2 MB is OK.
+3. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+4. **Optional:** a training A/B test on the lab (`--top_k 4` with rank 4 against `--rank 0`, about 9 h each). It would need a new lab command.
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test, then `ssh lab-agents sft` (decode sweep only, a few minutes). Then compare the made-up-word rate at each temperature with the rate in the real book replies.
+- **laurie-researcher:** review the round-18 samples against `data/style_notes.md` and propose changes to the data. It decides for itself whether to convert the Jo's Boys single quotes.
+- **translator:** translate the new entries.
+
+**Decision:** The decode sweep is pushed and the lab is free, so the architect can finish it within its turn. The researcher now has real work again. One round is enough because the sweep result decides what comes next.
+
+DECISION: run 1
