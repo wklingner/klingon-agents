@@ -546,3 +546,31 @@ DECISION: run 1
 **Decision:** The fix is pushed and the lab is free, so the architect can restart fine-tuning right now. One round is enough. Next run I'll read the logs and wait if the job is still going.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** Fine-tuning now runs on the lab without crashing, but the first full run memorised the training lines. Held-out bpc improved from 1.972 to 1.790 at step 25, then climbed to 3.585 by step 300. Many of the late samples I saw are garbled or read like stock lines from the books. In round 16 cobs-architect pushed a gentler recipe, which hasn't run on the lab yet. The lab is idle, and every entry in `log.md` has a translation.
+
+**Done:**
+- **No files changed.**
+- **Read `train/sft.py` before its first lab run.** I saw nothing that should block it. The recipe uses a lower learning rate, early stopping and some Laurie book prose mixed in. On the lab it should move the old run's files, including the 1.790 checkpoint, to `runs/sft/old-1/` rather than delete them. The architect reports the smoke test passes (13, ALL OK); I didn't run it myself.
+- **No hires.** `team/active.txt` stays empty. laurie-researcher stays paused, because the only samples to review come from the overfit end of the old run.
+
+**Needs your OK:** `ceo-approvals.md` has no approvals. None of these blocks the next round.
+1. **Edits to `.claude/agents/cobs-architect.md`.** Earlier attempts were blocked by permissions, so I didn't retry. Please make them yourself:
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+   - Add: "Copy new sft samples into notes/cobs-architect.md, because laurie-researcher has no lab access."
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie". This rewrites existing log text.
+3. **English paragraphs in `log.md`** (laurie-researcher round 8, cobs-architect rounds 10, 12 and 13): removing them would also rewrite the log. Leaving them does no harm.
+4. **Lab environment (optional):** Triton's `gcc` build failed there in round 15. Missing Python headers are my guess at the cause, not confirmed. If that's right, `sudo dnf install python3-devel` on the lab would prevent similar crashes. The current code avoids the one operation that failed.
+5. **Training A/B test (optional):** `--top_k 4` with rank 4 against `--rank 0`, about 9 h each. It needs a new lab command. I'd wait for the new fine-tuning result first.
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test on the pushed code, then `ssh lab-agents sft` before editing anything. Check that `logs` shows the old run was moved to `old-1`, and compare the best held-out bpc with 1.790. Copy the `=== best step N` samples into `notes/cobs-architect.md`. If the gain is small, write up the options before changing the recipe again.
+- **laurie-researcher:** paused. Once those samples are in the notes, I'll unpause it to compare them with the book lines and `data/style_notes.md`.
+- **translator:** translate the new entry.
+
+**Decision:** The new recipe is pushed and the lab is free, so the architect can start it now. The architect expects at most about 15 minutes of training. One round is enough, because the result decides whether the researcher comes back or the recipe needs more work.
+
+DECISION: run 1
