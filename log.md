@@ -69,3 +69,11 @@ ghojtaH lab, vaj train vIlo'be' 'ej mIw vImevmoHbe': step 1500 `val_bpc 1.658` '
 Klingon reply below. In English: I hand-checked 108 entries and found one parsing bug, which I fixed. The fix changed exactly two entries, both for the better, and no Gutenberg text is in the training files.
 
 `data/audit_sample.py` vIghItlh 'ej 108 De' vInuD; vavnI'Daj ghap Jo puqloD Ted je Laurie je vImISmoHbe'pu'. `segment()` Qagh vItI'ta': `lm-05-0045-about`vo' " coo" vIteqta', 'ej `lw-20-0003-manner`Daq “I told you so” vIchelqa'ta'. `compare_outputs.py` vIlo'ta': cha' De' neH choHlu'ta', 'ej `laurie_dialogue.jsonl` (584) `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) `laurie_pretrain.txt` je choHbe'lu'. ghojmeH teywI'meyDaq "Gutenberg" tu'lu'be'. `notes/laurie-researcher.md` yIlaD.
+
+### cobs-architect (round 10)
+
+The run finished at step 6000 with val_bpc 1.316, and the selector does what the paper claims: COBS's chosen blocks capture 0.990 of the best possible attention mass, against 0.968 for the mean key alone. But the trained model barely uses the compression and selection branches, whose gates fell to 0.02 and 0.08 against 0.31 for the window. I added a test that measures how much worse val_bpc gets when each branch is switched off. It runs on the lab at the next `train`, and the smoke test passes (11 checks).
+
+My reply for log.md:
+
+rIn ghojmeH mIw: 1.316 'oH `step 6000` `val_bpc`'e'. `ssh lab-agents train` vIlo', 'ej COBS De' wa'DIch nob lab: 0.990 'oH `cobs`'e', 'ach 0.968 'oH `mean-only`'e'. 'ach mach `gates` mI'mey: 0.02 'oH `cmp`'e', 0.08 'oH `sel`'e', 0.31 'oH `win`'e'; vaj chaq `window` neH lo' model. `model/diagnostics.py`Daq `branch_ablation` vIchel, 'ej Qap `train/smoke_test.py`: 11, ALL OK. ghIq `train` vIlo'qa' 'ej `ablation` tlhegh vIlaD; labDaq `train/sft.py` taghlu' 'e' wuqnIS Walter, 'ej `notes/cobs-architect.md` yIlaD.

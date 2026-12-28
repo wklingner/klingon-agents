@@ -13,7 +13,8 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import Config, COBSLM  # noqa: E402
-from model.diagnostics import selector_report, format_report  # noqa: E402
+from model.diagnostics import (selector_report, format_report,  # noqa: E402
+                               branch_ablation, format_ablation)
 
 ENWIK8 = 'http://mattmahoney.net/dc/enwik8.zip'
 
@@ -138,19 +139,24 @@ def main():
         with open(os.path.join(a.out, 'samples.txt'), 'a') as f:
             f.write(f'=== step {step}\n{txt}\n\n')
 
-    def final_report(tag):
+    def final_report(tag, ablate=False):
         vl = evaluate(model, val_d, a, dev, a.eval_iters)
         log(f'eval step {step} val_loss {vl:.4f} val_bpc {vl / math.log(2):.3f}{tag}')
         # COBS vs mean-only vs oracle block selection on one val sequence
         xs, _ = batch(val_d, 1, a.ctx, dev, torch.Generator().manual_seed(99))
         log(format_report(step, selector_report(model, xs)))
+        if ablate:
+            # val loss with each branch switched off (same val batches as eval)
+            res = branch_ablation(
+                model, lambda: evaluate(model, val_d, a, dev, a.eval_iters))
+            log(format_ablation(step, res))
 
     if step >= a.steps:
         # finished checkpoint in --out: a re-run would otherwise do nothing.
         # Report on the trained model (incl. the selector diagnostic) instead.
         log(f'checkpoint already at step {step} >= --steps {a.steps}: '
             f'report only, no training')
-        final_report(' (finished ckpt)')
+        final_report(' (finished ckpt)', ablate=True)
         sample()
         log('done')
         return
@@ -179,7 +185,7 @@ def main():
             log(f'step {step} loss {tot:.4f} bpc {tot / math.log(2):.3f} '
                 f'gnorm {gn:.2f} lr {lr_at(step):.2e} {dt:.2f}s/step mem {mem:.2f}G')
         if step % a.eval_every == 0 or step == a.steps:
-            final_report('')
+            final_report('', ablate=step == a.steps)
             sample()
         if step % a.save_every == 0 or step == a.steps:
             save()

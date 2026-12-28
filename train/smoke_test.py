@@ -157,6 +157,15 @@ def test_selector_report():
         assert 0 < r['oracle_mass'] <= 1 + 1e-5, r
         assert all(0 < g < 1 for g in r['gates'])
     line = format_report(0, rep)
+    assert 'sel gate/layer ' in line
+    # branch ablation: switching a branch off changes the loss, and is undone
+    from model.diagnostics import branch_ablation
+    xb = torch.randint(0, 256, (2, 129))
+    lossf = lambda: m(xb[:, :-1], xb[:, 1:])[1].item()
+    res = branch_ablation(m, lossf)
+    assert all(abs(res[b] - res['full']) > 1e-6 for b in ('cmp', 'sel', 'win')), res
+    assert all(b.attn.branch_scale is None for b in m.blocks)
+    assert abs(lossf() - res['full']) < 1e-5
     assert line.startswith('selector step 0 gates')
     # full-rank COBS must be at least as good as mean-only on average
     m.blocks[0].attn.rank = 0
@@ -190,9 +199,11 @@ def test_pretrain_script():
         assert not any(l.startswith('step ') for l in out), out
         assert any(l.startswith('eval step 35 ') and 'finished ckpt' in l for l in out), out
         assert any(l.startswith('selector step 35 ') for l in out), out
+        abl = [l for l in out if l.startswith('ablation step 35 ')]
+        assert len(abl) == 1 and all(f'no-{b} ' in abl[0] for b in ('cmp', 'sel', 'win')), out
         assert torch.load(os.path.join(d, 'last.pt'))['step'] == 35
     ok(f'pretrain.py trains (loss {losses[0]:.2f} -> {losses[-1]:.2f}), '
-       f'saves to --out, resumes; finished ckpt -> report only')
+       f'saves to --out, resumes; finished ckpt -> report + branch ablation only')
 
 
 def test_sft_masking():

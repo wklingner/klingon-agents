@@ -46,6 +46,8 @@ class NSACobsAttention(nn.Module):
         self.gate = nn.Linear(d_model, 3 * n_heads)
         nn.init.zeros_(self.gate.weight)
         nn.init.constant_(self.gate.bias, 1.0)   # all branches open at start
+        # diagnostics only: (cmp, sel, win) multipliers on the gates; None = off
+        self.branch_scale = None
 
     def _rep(self, x):                         # (B,Hkv,T,D) -> (B,H,T,D)
         return x.repeat_interleave(self.g, dim=1)
@@ -112,6 +114,9 @@ class NSACobsAttention(nn.Module):
 
         g = torch.sigmoid(self.gate(x)).view(B, T, 3, self.h)
         g = g.permute(2, 0, 3, 1).unsqueeze(-1)                 # (3,B,H,T,1)
+        if self.branch_scale is not None:
+            g = g * torch.tensor(self.branch_scale, dtype=g.dtype,
+                                 device=dev).view(3, 1, 1, 1, 1)
         o = g[0] * o_cmp + g[1] * o_sel + g[2] * o_win
         o = self.o(o.transpose(1, 2).reshape(B, T, self.h * D))
         return (o, aux) if return_aux else o

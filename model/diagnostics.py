@@ -71,10 +71,44 @@ def selector_report(model, x):
     return [layer_stats(m, h) for m, h in inputs]
 
 
+BRANCHES = ('cmp', 'sel', 'win')
+
+
+@torch.no_grad()
+def branch_ablation(model, eval_fn):
+    """Val loss with each branch's gate forced to 0 in every layer.
+
+    Gate means alone are not conclusive (the output projection can rescale a
+    branch), so this measures what each branch is actually worth.
+    Returns {'full': loss, 'cmp': loss_without_cmp, ...}."""
+    attns = [b.attn for b in model.blocks]
+    res = {'full': eval_fn()}
+    try:
+        for i, name in enumerate(BRANCHES):
+            sc = [1.0, 1.0, 1.0]
+            sc[i] = 0.0
+            for a in attns:
+                a.branch_scale = tuple(sc)
+            res[name] = eval_fn()
+    finally:
+        for a in attns:
+            a.branch_scale = None
+    return res
+
+
+def format_ablation(step, res):
+    ln2 = math.log(2)
+    s = f'ablation step {step} val_bpc full {res["full"] / ln2:.3f} |'
+    for n in BRANCHES:
+        s += f' no-{n} {(res[n] - res["full"]) / ln2:+.3f}'
+    return s
+
+
 def format_report(step, rep):
     """One compact log line."""
     gm = [sum(r['gates'][i] for r in rep) / len(rep) for i in range(3)]
     s = f'selector step {step} gates cmp/sel/win {gm[0]:.2f}/{gm[1]:.2f}/{gm[2]:.2f}'
+    s += ' | sel gate/layer ' + ' '.join(f'{r["gates"][1]:.2f}' for r in rep)
     rr = [r for r in rep if 'cobs' in r]
     if rr:
         avg = lambda key: sum(r[key] for r in rr) / len(rr)
