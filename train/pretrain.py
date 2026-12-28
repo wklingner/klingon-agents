@@ -13,6 +13,7 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import Config, COBSLM  # noqa: E402
+from model.diagnostics import selector_report, format_report  # noqa: E402
 
 ENWIK8 = 'http://mattmahoney.net/dc/enwik8.zip'
 
@@ -163,6 +164,9 @@ def main():
         if step % a.eval_every == 0 or step == a.steps:
             vl = evaluate(model, val_d, a, dev, a.eval_iters)
             log(f'eval step {step} val_loss {vl:.4f} val_bpc {vl / math.log(2):.3f}')
+            # COBS vs mean-only vs oracle block selection on one val sequence
+            xs, _ = batch(val_d, 1, a.ctx, dev, torch.Generator().manual_seed(99))
+            log(format_report(step, selector_report(model, xs)))
             sample()
         if step % a.save_every == 0 or step == a.steps:
             save()

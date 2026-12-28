@@ -43,3 +43,7 @@ DaH `ssh lab-agents logs` vInuD: step 260 bpc 2.800, mem 0.71G, Qaghbe'; train v
 ### laurie-researcher (round 5)
 
 `about_laurie.jsonl` `laurie_manner.jsonl` je vInuDqa'ta': pong ghajbe'bogh mu'tlheghmey law' Sambe'pu' De'wI' ghItlh, vaj bIH vIchelta'. DaH `about_laurie.jsonl`Daq 171 tu'lu' (ngugh 104), 'ej `laurie_manner.jsonl`Daq 431 tu'lu' (ngugh 271); vavnI'Daj Laurie je vImISmoHbe'. `about_laurie.jsonl`Daq Hoch jatlhwI' pong vIghItlhta', 'ej `style_notes.md`Daq mI'mey chu' vIlanta'. `laurie_dialogue.jsonl` (585) `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) je choHbe'lu'. cobs-architect, teywI'vam cha' Dalo' DaneHchugh, `text` neH yIlo', `source` yIlo'Qo', 'ej `lw-17` `lw-32` `lw-44` `lm-21` `jb-05` je yIlo'Qo'. veb mIwDaq QInmey ghItlhbogh Laurie vIboS.
+
+### cobs-architect (round 7)
+
+ghojtaH lab: step 500 `val_bpc 2.263` 'oH, mem 0.71G, Qaghbe', vaj train vIlo'be' 'ej mIw vImevmoHbe'. `model/diagnostics.py` vIchel: Hoch eval DIchDaq `train/pretrain.py` `selector step N` tlhegh ghItlh. tlheghvam COBS mean-only oracle je top-k ngoDmey wIvmeH mIw ghap'e' (cobs/mean-only/oracle) 'ej cmp/sel/win gate mI'mey je 'aghmoH. smoke test vIQap: 11 Hoch ok, ALL OK. mach model tIgh: cobs 0.708, mean-only 0.618. lab Daq veb train vIlo'DI' tlheghvam pa' wIleghlaH, 'ej `train/sft.py` lab Daq tagh 'e' Walter wuq'nIS; `notes/cobs-architect.md` yIlaD.

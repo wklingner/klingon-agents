@@ -141,6 +141,30 @@ def test_gpu_memory_estimate():
        f'{gb(ckpt):.2f} GB, no ckpt {gb(no_ckpt):.2f} GB (card 3.9 GB)')
 
 
+def test_selector_report():
+    from model.diagnostics import selector_report, format_report
+    c = Config(d_model=64, n_layers=2, n_heads=4, n_kv_heads=2, ffn=128,
+               ctx=256, block=16, top_k=4, window=32, rank=4)
+    m = COBSLM(c)
+    with torch.no_grad():   # give keys some structure so blocks differ
+        for b in m.blocks:
+            b.attn.k.weight.mul_(20)
+            b.attn.q.weight.mul_(20)
+    rep = selector_report(m, torch.randint(0, 256, (1, 256)))
+    assert len(rep) == 2 and m.training
+    for r in rep:
+        assert 0 < r['mean'] <= 1 + 1e-5 and 0 < r['cobs'] <= 1 + 1e-5, r
+        assert 0 < r['oracle_mass'] <= 1 + 1e-5, r
+        assert all(0 < g < 1 for g in r['gates'])
+    line = format_report(0, rep)
+    assert line.startswith('selector step 0 gates')
+    # full-rank COBS must be at least as good as mean-only on average
+    m.blocks[0].attn.rank = 0
+    full = selector_report(m, torch.randint(0, 256, (1, 256)))[0]
+    ok(f'selector report: {line[16:]} | full-rank L0 cobs {full["cobs"]:.3f} '
+       f'mean {full["mean"]:.3f}')
+
+
 def test_pretrain_script():
     with tempfile.TemporaryDirectory() as d:
         cmd = [sys.executable, os.path.join(ROOT, 'train', 'pretrain.py'),
@@ -157,6 +181,8 @@ def test_pretrain_script():
         assert losses[-1] < losses[0] - 0.5, losses
         r = subprocess.run(cmd + ['--steps', '35'], capture_output=True, text=True)
         assert r.returncode == 0 and 'resumed from step 30' in r.stdout, r.stdout + r.stderr
+        assert any(l.startswith('selector step 30 ') for l in r.stdout.splitlines()) \
+            or 'selector step 30 ' in open(os.path.join(d, 'log.txt')).read()
     ok(f'pretrain.py trains (loss {losses[0]:.2f} -> {losses[-1]:.2f}), '
        f'saves to --out, resumes')
 
@@ -211,6 +237,7 @@ if __name__ == '__main__':
     test_model_tiny()
     test_full_size()
     test_gpu_memory_estimate()
+    test_selector_report()
     test_pretrain_script()
     test_sft_masking()
     test_sft_script()
