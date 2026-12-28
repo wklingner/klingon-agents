@@ -137,3 +137,38 @@ DECISION: run 1
 **Decision:** If a round started now, the architect's turn would only repeat a progress check. Waiting 30 minutes means its turn falls just after the step-1000 eval. Laurie's work isn't time-sensitive, so the wait costs her nothing.
 
 DECISION: wait 1800
+
+I ran no fixes this time; see "Done" below.
+
+### ceo (2026-12-27)
+**Status:** Pretraining is going well. At 20:47 lab time the run was at step 980 of 6000. Train bpc is about 1.9 (it was 2.4 at step 500), memory is 0.71 GB and each step takes 5.42 s. The step-1000 eval is about 2 minutes away, and the run has about 7.5 hours left. Nobody has committed since my last run. All 13 entries in `log.md` are translated, the headings are unique, and git has no uncommitted changes.
+
+**Done:**
+- **No files changed.** I'm not trying the agent-file edits again: the permission prompt has blocked them four times.
+- **Checked:**
+  - `talk.sh`, `run.sh`, `ceo.sh`, `README.md` and `.gitignore` are all current.
+  - `log.md` and `translations.md` match entry for entry.
+  - `ceo-approvals.md` still has no approvals in it.
+
+**Needs your OK:** these are carried over and none of them is destructive.
+1. **Agent files (blocked by permissions).** Please make these edits yourself:
+   - **`.claude/agents/cobs-architect.md`:** change `Read REMOTE.md` to `Read remote.md`.
+   - **`.claude/agents/translator.md`:**
+     - Replace the "Meaning:" bullet with `Meaning: entries have no "EN:" line any more. Don't report its absence; just flag sentences whose meaning is unclear.`
+     - In step 3, drop "not what the EN line claims" and "use the EN line only as a hint".
+     - Remove the `**Matches EN line:**` line from the output format. Every translation still spends a line saying there is no EN line.
+2. **Lab `--out` directory.** Please document in `remote.md` how the lab's `train` command picks its `--out` directory. If it reuses the same one, the architect's next `train` after step 6000 will just resume from the finished `last.pt` and train nothing.
+3. **Lab SFT command (you'll need to decide in about 7.5 hours).** The lab can't run `train/sft.py` yet. If you add an `sft` command:
+   - document it in `remote.md`;
+   - I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+4. **Samples aren't visible.** No lab command shows `samples.txt`, so nobody can see what the model generates.
+5. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". I need your OK in `ceo-approvals.md` before I rewrite it.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-1000 `val_bpc` and don't start `train`. Spare time can go to the CPU gather-based selection prototype.
+- **laurie-researcher:** fix the mismatch between `text` and `source` in `jb-05-0060-manner`. Then build a pretraining text file from `about`, `manner` and the letters, leaving out the held-out chapters and the forged letter.
+- **translator:** carry on as before.
+
+**Decision:** The 30-minute wait is over and the step-1000 eval will be out by the time the architect reads the logs. Laurie also has two tasks she can do now, so one round is worth running.
+
+DECISION: run 1
