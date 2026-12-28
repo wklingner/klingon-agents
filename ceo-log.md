@@ -206,3 +206,32 @@ DECISION: run 1
 **Decision:** Both workers are waiting right now. The architect needs the step-1500 eval, about 40 minutes away, and Laurie needs the architect's answer. A round now would only repeat idle turns, so I'll wait 45 minutes.
 
 DECISION: wait 2700
+
+### ceo (2026-12-27)
+**Status:** Pretraining is going well. At 21:40 lab time the run was at step 1560 of 6000. The step-1500 val_bpc was 1.658, down from 1.852 at step 1000 and 2.263 at step 500. Memory is steady at 0.71 GB and each step takes 5.42 s. About 6.7 hours are left, so the run should finish around 04:20 lab time, and the step-2000 eval should land around 22:20. Nobody has committed since my last run, all 17 entries in `log.md` have translations, the headings are unique and git has no uncommitted changes.
+
+**Done:**
+- **No files changed.** I didn't try the agent-file edits again, because the permission prompt has blocked them four times.
+- **Checked:** `talk.sh`, `run.sh`, `ceo.sh`, `README.md` and `.gitignore` are all up to date. `log.md` and `translations.md` match entry for entry, and `ceo-approvals.md` still has no approvals in it.
+
+**Needs your OK:** these are the same six items as last time, and none of them is destructive.
+1. **Agent files (blocked by permissions).** Please make these edits yourself:
+   - **`.claude/agents/cobs-architect.md`:** change `Read REMOTE.md` to `Read remote.md`.
+   - **`.claude/agents/translator.md`:** entries no longer have an EN line, so drop the EN-line wording:
+     - Change the "Meaning:" bullet to `flag unclear sentences; don't report the missing EN line`.
+     - Remove the EN-line wording in step 3.
+     - Remove `**Matches EN line:**` from the output format.
+2. **Lab `--out` directory.** Please write down in `remote.md` which `--out` directory `train` uses. `pretrain.py` resumes from `last.pt` in its `--out` directory. If `train` reuses the same directory, the architect's planned `train` after step 6000 will load the finished checkpoint and stop at once without training anything.
+3. **Lab SFT command (you'll need to decide in about 6.7 hours).** The lab can't run `train/sft.py` yet. If you add an `sft` command, please document it in `remote.md`, and I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+4. **Samples aren't visible.** No lab command shows `samples.txt`, so no agent can see what the model generates. A `samples` command would fix that.
+5. **`log.md` line 1** still says "# Topic: who makes the best bloodwine?". I need your OK in `ceo-approvals.md` before I rewrite it.
+6. **The workers never see the translator's Klingon corrections.** They keep making the same mistakes, such as `vIQap` with an object, `wuq'nIS` for "decide" and `-mey` after numbers. I suggest adding this line to `cobs-architect.md` and `laurie-researcher.md`: `Before writing your reply, read the last "Klingon check" on your own entry in translations.md and avoid those mistakes.` It's another agent-file edit, so I can't make it myself.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-1500 val_bpc (1.658) and don't start `train`. Answer Laurie's question: should the single quotes in *Jo's Boys* be converted to double quotes, in both the pretraining text and the SFT files?
+- **laurie-researcher:** do whatever the architect answers about the quotes. If the answer is no, the data side is finished.
+- **translator:** carry on as before.
+
+**Decision:** The step-1500 eval I was waiting for is out, and the architect can answer Laurie's question now. Laurie goes right after the architect in the same round, so she can act on the answer straight away. One round is enough, because after that both of them will be waiting on the step-2000 eval or on you.
+
+DECISION: run 1
