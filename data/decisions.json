@@ -1,5 +1,5 @@
 {
-  "note": "Doubtful matches were read by hand in every chapter where Laurie appears. In the other Little Men chapters only the lines naming him were checked, since 'Teddy' there is Jo's baby. 'keep' lists chapter -> paragraph numbers that are Laurie's (or about him). Doubtful matches not listed are rejected. 'drop' removes matches the rules had accepted. 'text' gives the first and last words of the part to use when a paragraph holds two speakers. 'no_reply' marks lines where the speech just before is not what he is answering. 'reply_speaker' names who said the line he is answering, by the paragraph number of his answer; '?' means the book does not say. 'add' holds passages about him that do not name him, which the rules cannot find: for 'about', speaker -> chapter -> paragraph numbers; for 'manner', chapter -> paragraph number -> the first words of each sentence to take.",
+  "note": "Doubtful matches were read by hand in every chapter where Laurie appears. In the other Little Men chapters only the lines naming him were checked, since 'Teddy' there is Jo's baby. 'keep' lists chapter -> paragraph numbers that are Laurie's (or about him). Doubtful matches not listed are rejected. 'drop' removes matches the rules had accepted. 'text' gives the first and last words of the part to use when a paragraph holds two speakers. 'no_reply' marks lines where the speech just before is not what he is answering. 'reply_speaker' names who said the line he is answering, by the paragraph number of his answer; '?' means the book does not say. 'add' holds passages about him that do not name him, which the rules cannot find: for 'about', speaker -> chapter -> paragraph numbers; for 'manner', chapter -> paragraph number -> the first words of each sentence to take. 'letters' lists what he writes, located by the first and last words (signature included); 'quoted' means the book prints it in quotation marks, which are removed with any speech tag; 'context': false leaves out the paragraph before.",
   "sha256": {
     "lw": "36831477b339dbcd7e7206119d77e9e58b9727ef3c299d1a1dc4446e1db97850",
     "lm": "69485786336ba7f3ba75fecefeb6f1e1ef69eba433173b1f2e4bde8bfd0b4e11",
@@ -41,7 +41,7 @@
       "jb-04": [68],
       "jb-05": [47, 48, 55, 58, 71],
       "jb-14": [15, 18, 21],
-      "jb-20": [21, 23, 29, 39],
+      "jb-20": [21, 23, 29],
       "jb-22": [63]
     },
     "about": {
@@ -303,7 +303,7 @@
   "no_reply": [
     "lw-08-0050", "lw-08-0055", "lw-12-0042", "lw-13-0092", "lw-14-0005", "lw-15-0009",
     "lw-18-0052", "lw-21-0112", "lw-22-0013", "lw-25-0015", "lw-28-0068", "lw-35-0005",
-    "lw-37-0042", "lw-41-0003", "lw-41-0005", "lw-43-0117", "jb-02-0033", "jb-20-0039",
+    "lw-37-0042", "lw-41-0003", "lw-41-0005", "lw-43-0117", "jb-02-0033",
     "lw-09-0088", "lw-12-0053", "lw-17-0039", "lw-18-0005", "lw-21-0036", "lw-21-0050",
     "lw-24-0035", "lw-25-0022", "lw-30-0057", "lw-32-0102", "lw-32-0110", "lw-35-0090",
     "lw-37-0066", "lw-41-0011", "lw-41-0020", "lw-43-0078", "lw-43-0104", "lw-44-0014",
@@ -311,5 +311,14 @@
     "lw-05-0109", "lw-09-0106", "lw-12-0059", "lw-23-0086", "lm-11-0010", "lm-11-0035",
     "lm-21-0084", "jb-02-0006", "jb-04-0022", "jb-05-0071", "jb-20-0044",
     "lw-05-0028", "lw-12-0099", "lw-15-0013", "lw-24-0052", "lw-25-0034", "lm-11-0004", "lm-11-0025", "jb-02-0053"
+  ],
+  "letters": [
+    {"chapter": "lw-12", "first": "Dear Jo, What ho!", "last": "Yours ever, Laurie.", "form": "letter", "to": "Jo", "signed": "Laurie"},
+    {"chapter": "lw-16", "first": "Head Nurse of Ward No. 2", "last": "COLONEL TEDDY", "form": "letter", "to": "Mrs. March", "signed": "Colonel Teddy", "context": false, "note": "A mock army bulletin, sent in the same packet as Hannah's and his grandfather's letters."},
+    {"chapter": "lw-21", "first": "My Dearest Margaret", "last": "Your devoted John.", "form": "forgery", "to": "Meg", "signed": "John (forged)", "quoted": true, "note": "A prank: he wrote it in John Brooke's name, imitating a love letter. Not his own voice."},
+    {"chapter": "lw-39", "first": "My Dear Mentor", "last": "Yours gratefully, Telemachus", "form": "note", "to": "Amy", "signed": "Telemachus"},
+    {"chapter": "lm-01", "first": "DEAR JO: Here is a case", "last": "TEDDY.", "form": "letter", "to": "Jo", "signed": "Teddy", "quoted": true, "note": "The book says 'Mr. Laurence' sent it; the signature shows it is Laurie, not his grandfather."},
+    {"chapter": "jb-20", "first": "Found Ted in the cars.", "last": "T. LAURENCE", "form": "telegram", "to": "the Bhaers", "signed": "T. Laurence"},
+    {"chapter": "jb-20", "first": "Dan is strangely altered", "last": "you didn't?", "form": "letter", "to": "Jo", "signed": null, "quoted": true, "note": "Until round 6 this was filed as dialogue (jb-20-0039)."}
   ]
 }

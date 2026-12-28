@@ -126,6 +126,31 @@ in the scene, so treat small differences as noise.
 - **The bashfulness fades.** It is there for the boy and gone in the sequels,
   where laughing is the most common of these.
 
+### His letters
+
+`laurie_letters.jsonl` holds the seven pieces he writes that the books quote in
+full: about 680 words, 3.6 KB. Six are his own voice. The seventh (ch. 21) is the
+fake love letter he writes in John Brooke's name, so use it only as parody.
+
+| Where | To | Signed | Words |
+|---|---|---|---|
+| *Little Women* ch. 12 | Jo | "Yours ever, Laurie" | 123 |
+| ch. 16 | Mrs. March | "Colonel Teddy" | 88 |
+| ch. 21 (forged) | Meg | "Your devoted John" | 81 |
+| ch. 39 | Amy | "Telemachus" | 61 |
+| *Little Men* ch. 1 | Jo | "Teddy" | 111 |
+| *Jo's Boys* ch. 20 (telegram) | the Bhaers | "T. Laurence" | 12 |
+| *Jo's Boys* ch. 20 | Jo | (none) | 201 |
+
+- **Role-play in the signature.** The boy signs with a joke name: Colonel Teddy
+  in a mock army bulletin, or Telemachus to Amy as his "Mentor". The adult signs
+  "Teddy" to Jo and "T. Laurence" on a telegram.
+- **The same voice as his speech.** The letters use his spoken words: "What ho!",
+  "jolly", "larks", "there's a good fellow", "you know".
+- **The adult writes like a patron and an uncle.** He sends Nat to Plumfield and
+  reports on Dan, and he is practical and kind. He still ends on a joke about the
+  past ("Aren't you sorry you didn't?").
+
 ## Gaps
 
 - I found no critic who analyses how he talks.

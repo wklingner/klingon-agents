@@ -30,7 +30,8 @@ How conversations are made:
     and as a last resort Laurie's loses sentences from its end ("trimmed": true).
   - Quotes are made straight, because the three source editions use different
     marks and the model would learn the edition. Line breaks become spaces.
-  - Lines he thinks, says to himself or writes in a letter are left out.
+  - Lines he thinks or says to himself are left out. His letters are not in
+    laurie_dialogue.jsonl at all; they are in laurie_letters.jsonl.
 
 Whole chapters are held out, so no scene is split between training and testing.
 """
@@ -45,7 +46,7 @@ HELDOUT = {"lw-17", "lw-32", "lw-44", "lm-21", "jb-05"}
 NOT_SAID_TO_ANYONE = {
     "lw-13-0001", "lw-13-0002", "lw-13-0004", "lw-13-0092", "lw-14-0005",
     "lw-41-0003", "lw-41-0005", "lw-41-0006", "lw-41-0011", "lw-41-0012",
-    "lw-41-0014", "lw-41-0020", "jb-20-0039"}
+    "lw-41-0014", "lw-41-0020"}
 STRAIGHT = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'})
 SENTENCE = re.compile(r"(?<=[.!?;])(?<!Mr\.)(?<!Mrs\.)(?<!Dr\.)(?<!St\.) ")
 

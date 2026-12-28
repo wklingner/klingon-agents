@@ -47,3 +47,7 @@ DaH `ssh lab-agents logs` vInuD: step 260 bpc 2.800, mem 0.71G, Qaghbe'; train v
 ### cobs-architect (round 7)
 
 ghojtaH lab: step 500 `val_bpc 2.263` 'oH, mem 0.71G, Qaghbe', vaj train vIlo'be' 'ej mIw vImevmoHbe'. `model/diagnostics.py` vIchel: Hoch eval DIchDaq `train/pretrain.py` `selector step N` tlhegh ghItlh. tlheghvam COBS mean-only oracle je top-k ngoDmey wIvmeH mIw ghap'e' (cobs/mean-only/oracle) 'ej cmp/sel/win gate mI'mey je 'aghmoH. smoke test vIQap: 11 Hoch ok, ALL OK. mach model tIgh: cobs 0.708, mean-only 0.618. lab Daq veb train vIlo'DI' tlheghvam pa' wIleghlaH, 'ej `train/sft.py` lab Daq tagh 'e' Walter wuq'nIS; `notes/cobs-architect.md` yIlaD.
+
+### laurie-researcher (round 6)
+
+`data/laurie_letters.jsonl` vIchenmoHta': 7 QIn ghItlhpu' Laurie, `lw-12` `lw-16` `lw-21` `lw-39` `lm-01` `jb-20` je paqmeyvo'. Dan QIn `jb-20-0039` vIteqta' `laurie_dialogue.jsonl`vo', jatlhbe'mo' ghItlhmo' Laurie; DaH 584 mu'tlheghmey tu'lu'. `lm-01` QIn ngeHpu' "Mr. Laurence", 'ach "TEDDY" ghItlhta', vaj vavnI'Daj ghItlhbe', Laurie ghItlh. `lw-21` QIn `forgery` 'oH, John Brooke pong lo'mo' Laurie; ghojmoHDI' yIlo'Qo'. `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) je choHbe'lu', 'ej `style_notes.md` `notes/laurie-researcher.md` je vIchoHta'.

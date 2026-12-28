@@ -7,7 +7,7 @@
     "lw-32",
     "lw-44"
   ],
-  "left_out_not_said_to_anyone": 13,
+  "left_out_not_said_to_anyone": 12,
   "sft_train.jsonl": {
     "conversations": 239,
     "laurie_lines": 506,

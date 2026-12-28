@@ -15,6 +15,8 @@ and contents list, and writes:
     laurie_manner.jsonl    narration describing how he looks, speaks or acts
                            (in both, "not named here" in "rule" marks passages
                            that say only "he" and were picked by hand)
+    laurie_letters.jsonl   letters, notes and telegrams he writes, quoted in
+                           full (listed under "letters" in decisions.json)
     review.jsonl           doubtful matches, NOT for training
     build_report.json      counts and checksums
 
@@ -52,6 +54,7 @@ BOOKS = [
 FILES = {"dialogue": "laurie_dialogue.jsonl",
          "about": "about_laurie.jsonl",
          "manner": "laurie_manner.jsonl"}
+LETTERS = "laurie_letters.jsonl"
 
 # ---------------------------------------------------------------- text clean-up
 
@@ -84,21 +87,73 @@ def strip_gutenberg(text):
     return re.sub(r"\n\s*End of (?:the )?Project Gutenberg[^\n]*\s*$", "\n", text)
 
 
-def chapters(text):
-    """Return a list of chapters, each a list of paragraphs. Skips the contents."""
+def chapter_texts(text):
+    """Return the raw text of each chapter, after its heading. Skips the contents."""
     lines = text.split("\n")
     heads = [(i, m.group(1)) for i, l in enumerate(lines) for m in [HEADING.match(l)] if m]
     firsts = [i for i, n in heads if n in ("1", "I", "ONE")]
     if not firsts:
         sys.exit("No first chapter heading found.")
     heads = [i for i, _ in heads if i >= firsts[-1]]
-    out = []
-    for a, b in zip(heads, heads[1:] + [len(lines)]):
-        paras = [re.sub(r"\s+", " ", p).strip()
-                 for p in re.split(r"\n\s*\n", "\n".join(lines[a + 1:b]))]
-        paras = [p.replace("_", "") for p in paras if p]
-        # drop titles and part headings: all capitals, no lower-case letters
-        out.append([p for p in paras if re.search(r"[a-z]", p)])
+    return ["\n".join(lines[a + 1:b]) for a, b in zip(heads, heads[1:] + [len(lines)])]
+
+
+def paragraphs(chapter_text, keep_capitals=False):
+    paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", chapter_text)]
+    paras = [p.replace("_", "") for p in paras if p]
+    if keep_capitals:
+        return paras
+    # drop titles and part headings: all capitals, no lower-case letters
+    return [p for p in paras if re.search(r"[a-z]", p)]
+
+
+def chapters(text):
+    """Return a list of chapters, each a list of paragraphs. Skips the contents."""
+    return [paragraphs(c) for c in chapter_texts(text)]
+
+
+# ---------------------------------------------------------------------- letters
+
+def letters(book, text, chaps, spec):
+    """Letters, notes and telegrams he wrote, located by first and last words.
+
+    Signatures in capitals ("COLONEL TEDDY") are paragraphs that chapters()
+    drops, so this works on the chapter text with every paragraph kept."""
+    raw, out = chapter_texts(text), []
+    for s in spec:
+        if s["chapter"][:2] != book["key"]:
+            continue
+        n = int(s["chapter"][3:])
+        paras = paragraphs(raw[n - 1], keep_capitals=True)
+        a = next((i for i, p in enumerate(paras) if s["first"] in p), None)
+        b = next((i for i in range(a or 0, len(paras)) if s["last"] in paras[i]), None)
+        if a is None or b is None or b - a > 30:
+            sys.exit("%s: letter %r not found" % (s["chapter"], s["first"]))
+        parts = []
+        for i in range(a, b + 1):
+            p = paras[i]
+            if s.get("quoted"):
+                segs = segment(p, book["quotes"])[0]
+                # keep a letter's own commas ("My Dearest Margaret,") unless a tag
+                # such as "wrote Laurie to Jo" interrupts it
+                p = (join_speech(segs) if any(k == "n" for k, _ in segs)
+                     else " ".join(t for _, t in segs))
+            for words, at_start in ((s["first"], i == a), (s["last"], i == b)):
+                if at_start and words not in p:
+                    sys.exit("%s: %r is not in the cleaned text" % (s["chapter"], words))
+            if i == a:
+                p = p[p.find(s["first"]):]
+            if i == b:
+                p = p[:p.find(s["last"]) + len(s["last"])]
+            parts.append(p.strip())
+        idx = next((i for i, p in enumerate(chaps[n - 1]) if s["first"] in p), None)
+        if idx is None:
+            sys.exit("%s: letter %r is not in a numbered paragraph" % (s["chapter"], s["first"]))
+        out.append(dict(id="%s-%04d-letter" % (s["chapter"], idx), book=book["title"],
+                        chapter=n, form=s["form"], to=s["to"], signed=s["signed"],
+                        note=s.get("note"), text="\n".join(parts),
+                        context=(chaps[n - 1][idx - 1]
+                                 if idx and s.get("context", True) else None)))
     return out
 
 
@@ -577,7 +632,9 @@ def show_unnamed(kind, items, decisions, book, chaps, first, last):
 
 def main():
     decisions, reviewed = load_decisions()
-    report, items = {"books": {}}, []
+    spec = json.loads((HERE / "decisions.json").read_text(encoding="utf-8")).get(
+        "letters", []) if reviewed else []
+    report, items, written = {"books": {}}, [], []
     for book in BOOKS:
         text, sha = download(book)
         if reviewed and reviewed[book["key"]] != sha:
@@ -588,6 +645,7 @@ def main():
                      % (book["title"], len(chaps), book["chapters"]))
         got = extract(book, chaps, decisions)
         items += got
+        written += letters(book, strip_gutenberg(text), chaps, spec)
         if sys.argv[1:2] == ["--show"] and sys.argv[2].startswith("unnamed-"):
             if sys.argv[3] == book["key"]:
                 show_unnamed(sys.argv[2][8:], got, decisions, book, chaps,
@@ -652,11 +710,23 @@ def main():
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
+    # a letter must not also be filed as speech, talk about him, or narration
+    for it in [i for k in out.values() for i in k]:
+        for letter in written:
+            first = letter["text"].split("\n")[0][:40]
+            if first in it["text"]:
+                sys.exit("letter %s is also in %s" % (letter["id"], it["id"]))
+    if len(written) != len(spec):
+        sys.exit("found %d of %d letters" % (len(written), len(spec)))
+
     for kind, name in FILES.items():
         write(name, out[kind])
+    write(LETTERS, written)
     write("review.jsonl", review)
     report["written"] = {FILES[k]: dict(collections.Counter(r["book"] for r in v), total=len(v))
                          for k, v in out.items()}
+    report["written"][LETTERS] = dict(collections.Counter(r["book"] for r in written),
+                                      total=len(written))
     report["written"]["review.jsonl"] = dict(collections.Counter(r["kind"] for r in review),
                                              total=len(review))
     report["rejected"] = dict(rejected)
