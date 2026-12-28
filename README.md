@@ -23,4 +23,5 @@ Workers named in `team/paused.txt` are skipped until the ceo removes them.
 
 Training: `train/pretrain.py` (started on the lab by `ssh lab-agents train`)
 and `train/sft.py` (fine-tunes a pretrain `last.pt` on `data/sft_train.jsonl`;
-the lab has no command to start it yet).
+started by `ssh lab-agents sft`). `ssh lab-agents samples` shows the
+generated text.
