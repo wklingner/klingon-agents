@@ -29,9 +29,10 @@ for i in $(seq 1 "$ROUNDS"); do
       tools="$tools,Bash(.venv/bin/python3 *),Bash($PWD/.venv/bin/python3 *),Bash(ssh lab-agents status),Bash(ssh lab-agents logs),Bash(ssh lab-agents train),Bash(ssh lab-agents sft),Bash(ssh lab-agents samples)"
     fi
     # Point the workers at the translator's corrections so they stop repeating them.
-    prompt="Read log.md and do your next step. Before writing your reply, read the last \"Klingon check\" on your own entry in translations.md and avoid those mistakes. The reply must be in tlhIngan Hol only, with no English paragraph. Your whole final reply is pasted into log.md as it is, so don't add an English summary or a line like 'My reply for log.md:'; put English in your notes file. Start the reply with its first Klingon sentence and end it with its last one: any English sentence before, after or inside it ends up in log.md and breaks the rules."
+    prompt="Read GOAL.md and log.md and do your next step. Before writing your reply, read the last \"Klingon check\" on your own entry in translations.md and avoid those mistakes. The reply must be in tlhIngan Hol only, with no English paragraph. Your whole final reply is pasted into log.md as it is, so don't add an English summary or a line like 'My reply for log.md:'; put English in your notes file. Start the reply with its first Klingon sentence and end it with its last one: any English sentence before, after or inside it ends up in log.md and breaks the rules."
     extra=()
     if [ -f "team/$agent.md" ]; then
+      tools="$tools,Bash(ssh lab-agents logs),Bash(ssh lab-agents status),Bash(ssh lab-agents samples)"
       # Team agents load from team/ and always get the shared rules.
       extra=(--agents "$(python3 -I team/load.py "$agent")"
              --append-system-prompt "$(cat team/RULES.md)")

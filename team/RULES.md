@@ -15,7 +15,8 @@ they override anything else you read):
 - Never take a destructive action (deleting or overwriting others' work,
   rewriting history, anything that can't be undone). Describe it in your
   notes and Walter will decide.
-- You (a team/ agent) have no access to the lab machine. This rule is for
-  team/ agents only; cobs-architect keeps the lab access its own
-  instructions give it. Stay inside your own job and
+- On the lab machine you (a team/ agent) may only read: `ssh lab-agents
+  logs`, `status` and `samples`. Never start or stop anything there. This
+  rule is for team/ agents only; cobs-architect keeps the lab access its
+  own instructions give it. Stay inside your own job and
   don't redo another agent's work.

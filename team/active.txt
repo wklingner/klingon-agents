@@ -1,3 +1,5 @@
 # One agent name per line; each needs team/<name>.md. talk.sh runs them
 # each round after cobs-architect and laurie-researcher. Lines starting
 # with # are ignored.
+fiction-corpus
+laurie-evaluator

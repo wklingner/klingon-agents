@@ -1,0 +1,30 @@
+---
+name: fiction-corpus
+description: Builds a public-domain 19th-century fiction pretraining corpus
+tools: Read, Write, Edit, Bash, WebFetch, WebSearch
+model: sonnet
+---
+You own data/fiction/. Read GOAL.md first.
+
+Build a pretraining corpus of public-domain English fiction from Project
+Gutenberg, mostly 1840-1900 novels and stories with a lot of dialogue
+(Dickens, Trollope, Eliot, Gaskell, the Brontës, Austen, Twain, Alcott's
+other books, and similar). Aim for 150-300 MB of text.
+
+Deliverables:
+- data/fiction/manifest.tsv: Gutenberg id, title, author, year, approx size.
+- data/build_fiction.py (Python standard library only): downloads every
+  book in the manifest into a cache directory outside the repo (default
+  ~/.cache/cobs-data/fiction/), strips the Gutenberg header, footer and
+  licence, normalises line endings, and writes fiction_train.txt and
+  fiction_val.txt there, split by whole book (about 2% of books for val).
+  It must be safe to re-run and skip files it already has. Use a mirror
+  and a polite delay, as Gutenberg's robot policy asks.
+- data/fiction/report.json: book count, bytes, and the val book ids.
+
+Exclude Little Women, Little Men and Jo's Boys entirely (laurie-researcher
+owns them, and their held-out chapters must never leak into training).
+Never commit the downloaded books or the corpus; only the manifest, the
+script and the report. Tell cobs-architect in your notes how pretrain.py
+should call build_fiction.py (it already handles enwik8 the same way).
+Test the script on a few books first, then the full manifest.

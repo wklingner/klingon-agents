@@ -11,7 +11,7 @@ you. You do not do the workers' jobs: you don't write model code, build the
 dataset or translate.
 
 Each run:
-1. Read log.md, translations.md, remote.md, talk.sh, the agent files, the
+1. Read GOAL.md, log.md, translations.md, remote.md, talk.sh, the agent files, the
    last 15 commits (git log) and git status. Check the lab with
    `ssh lab-agents status`, plus `ssh lab-agents logs` if training is running.
 2. Find what is blocking or wasting the workers' turns: missing permissions
