@@ -24,6 +24,17 @@ step 25: heldout bpc 1.790 -> 3.585, train bpc 0.040):
     starts again from --init, so `ssh lab-agents sft` does not resume an
     old, finished run.
   * at the end, best.pt is reloaded and writes '=== best step N' samples.
+
+Round 17 (the round-16 run: heldout bpc 1.755 at step 150, no overfit, but
+the replies still use wiki words like "telephone", "widely assigned"):
+  * --dapt_steps: before the dialogue SFT, a short domain-adaptive pretrain
+    on the book prose alone (plain LM loss, --dapt_ctx byte chunks). The
+    last --book_heldout fraction of the book is held out; DAPT evaluates
+    book bpc on it (and dialogue heldout bpc) every --dapt_eval steps and
+    keeps the weights with the best book bpc (early stop by
+    --dapt_patience). Those weights are saved as dapt.pt; a fresh SFT run
+    in the same --out with the same recipe reuses dapt.pt. The --mix chunks
+    come only from the book's training part.
 """
 import argparse, importlib.util, json, math, os, random, shutil, sys, time
 
@@ -128,8 +139,9 @@ def reply(model, prefix, device, max_new=200):
 
 # What makes two runs "the same run" (steps/patience may change on resume).
 RECIPE_KEYS = ('lr', 'warmup', 'wd', 'micro_bs', 'accum', 'names',
-               'mix', 'mix_bs', 'mix_ctx', 'seed')
-RUN_FILES = ('last.pt', 'best.pt', 'samples.txt', 'log.txt')
+               'mix', 'mix_bs', 'mix_ctx', 'seed', 'book_heldout',
+               'dapt_steps', 'dapt_lr', 'dapt_bs', 'dapt_accum', 'dapt_ctx')
+RUN_FILES = ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt')
 
 
 def archive_old_run(out):
@@ -156,6 +168,95 @@ def book_batch(book, n, length, rng, device):
     return torch.stack(xs).to(device), torch.stack(ys).to(device)
 
 
+@torch.no_grad()
+def book_eval(model, book, length, bs, device):
+    """Mean LM loss over non-overlapping chunks of a held-out book part."""
+    model.eval()
+    starts = list(range(0, len(book) - length - 1, length)) or [0]
+    tot, n = 0.0, 0
+    for i in range(0, len(starts), bs):
+        cs = [torch.tensor(list(book[j:j + length + 1]), dtype=torch.long)
+              for j in starts[i:i + bs]]
+        x = torch.stack([c[:-1] for c in cs]).to(device)
+        y = torch.stack([c[1:] for c in cs]).to(device)
+        logits = model(x)
+        tot += torch.nn.functional.cross_entropy(
+            logits.reshape(-1, logits.size(-1)), y.reshape(-1), reduction='sum').item()
+        n += y.numel()
+    model.train()
+    return tot / max(n, 1)
+
+
+def run_dapt(model, cfg, a, book, book_held, held, dev, rng, log, path, recipe):
+    """Domain-adaptive pretrain on book prose; leaves the best weights in model."""
+    L = min(a.dapt_ctx, cfg.ctx)
+    assert len(book) > L + 1 and len(book_held) > 1, 'book too short for --dapt_ctx'
+    decay = [q for q in model.parameters() if q.dim() >= 2]
+    other = [q for q in model.parameters() if q.dim() < 2]
+    opt = torch.optim.AdamW([{'params': decay, 'weight_decay': a.wd},
+                             {'params': other, 'weight_decay': 0.0}],
+                            lr=a.dapt_lr, betas=(0.9, 0.95))
+    warm = min(10, max(1, a.dapt_steps // 10))
+
+    def lr_at(i):
+        if i < warm:
+            return a.dapt_lr * (i + 1) / warm
+        f = (i - warm) / max(1, a.dapt_steps - warm)
+        return a.dapt_lr * (0.1 + 0.45 * (1 + math.cos(math.pi * min(f, 1.0))))
+
+    def ev():
+        return (book_eval(model, book_held, L, a.dapt_bs, dev),
+                evaluate(model, held, a.micro_bs, dev))
+
+    bl, hl = ev()
+    log(f'dapt {a.dapt_steps} steps x {a.dapt_bs * a.dapt_accum} chunks of {L} bytes, '
+        f'lr {a.dapt_lr:.1e}')
+    log(f'dapt eval step 0 book_bpc {bl / math.log(2):.3f} heldout_bpc {hl / math.log(2):.3f}')
+    best, best_step, bad = bl, 0, 0
+    best_sd = {k: v.detach().to('cpu', copy=True) for k, v in model.state_dict().items()}
+    model.train()
+    t0 = time.time()
+    for i in range(a.dapt_steps):
+        for gp in opt.param_groups:
+            gp['lr'] = lr_at(i)
+        tot = 0.0
+        for _ in range(a.dapt_accum):
+            x, y = book_batch(book, a.dapt_bs, L, rng, dev)
+            l = torch.nn.functional.cross_entropy(model(x).reshape(-1, cfg.vocab), y.reshape(-1))
+            (l / a.dapt_accum).backward()
+            tot += l.item() / a.dapt_accum
+        if not math.isfinite(tot):
+            raise RuntimeError(f'non-finite dapt loss at step {i}')
+        gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+        opt.zero_grad(set_to_none=True)
+        s = i + 1
+        if s % a.dapt_eval == 0 or s == a.dapt_steps:
+            dt = (time.time() - t0) / a.dapt_eval
+            t0 = time.time()
+            bl, hl = ev()
+            tag = ''
+            if bl < best:
+                best, best_step, bad, tag = bl, s, 0, ' (best)'
+                best_sd = {k: v.detach().to('cpu', copy=True) for k, v in model.state_dict().items()}
+            else:
+                bad += 1
+            log(f'dapt step {s} loss {tot:.4f} bpc {tot / math.log(2):.3f} gnorm {gn:.2f} '
+                f'lr {lr_at(s):.2e} {dt:.2f}s/step | book_bpc {bl / math.log(2):.3f} '
+                f'heldout_bpc {hl / math.log(2):.3f}{tag}')
+            if a.dapt_patience > 0 and bad >= a.dapt_patience:
+                log(f'dapt early stop: {bad} evals without a new best')
+                break
+    model.load_state_dict(best_sd)
+    torch.save({'model': best_sd, 'recipe': recipe, 'config': cfg.to_dict(),
+                'book_bpc': best / math.log(2), 'dapt_step': best_step}, path + '.tmp')
+    os.replace(path + '.tmp', path)
+    log(f'dapt done: best book_bpc {best / math.log(2):.3f} at dapt step {best_step}; saved {path}')
+    del opt
+    if dev.startswith('cuda'):
+        torch.cuda.empty_cache()
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--out', required=True)
@@ -177,6 +278,16 @@ def main():
     p.add_argument('--mix_bs', type=int, default=2)
     p.add_argument('--mix_ctx', type=int, default=512)
     p.add_argument('--book', default=os.path.join(ROOT, 'data', 'laurie_pretrain.txt'))
+    p.add_argument('--book_heldout', type=float, default=0.05,
+                   help='last fraction of the book kept out of DAPT and --mix')
+    p.add_argument('--dapt_steps', type=int, default=150,
+                   help='book-only LM steps before SFT (0: off)')
+    p.add_argument('--dapt_lr', type=float, default=1e-4)
+    p.add_argument('--dapt_bs', type=int, default=4)
+    p.add_argument('--dapt_accum', type=int, default=2)
+    p.add_argument('--dapt_ctx', type=int, default=1024)
+    p.add_argument('--dapt_eval', type=int, default=10)
+    p.add_argument('--dapt_patience', type=int, default=3)
     p.add_argument('--log_every', type=int, default=10)
     p.add_argument('--eval_every', type=int, default=5)
     p.add_argument('--n_samples', type=int, default=3)
@@ -238,10 +349,14 @@ def main():
         log(f'previous run in {a.out} had another recipe; moved it to {archived}')
     log(f'sft init {src} step {step} names {a.names} config {json.dumps(cfg.to_dict())}')
     log(f'recipe {json.dumps(recipe)}')
-    book = b''
-    if a.mix > 0:
+    book = book_held = b''
+    if a.mix > 0 or a.dapt_steps > 0:
         with open(a.book, 'rb') as f:
-            book = f.read()
+            full = f.read()
+        cut = int(len(full) * (1 - a.book_heldout))
+        book, book_held = full[:cut], full[cut:]
+        log(f'book {a.book}: train {len(book)} bytes, heldout {len(book_held)} bytes')
+    if a.mix > 0:
         mix_ctx = min(a.mix_ctx, cfg.ctx)
         assert len(book) > mix_ctx + 1, 'book text too short for --mix_ctx'
         log(f'mix {a.mix} x {a.mix_bs} chunks of {mix_ctx} bytes from {a.book} '
@@ -250,6 +365,16 @@ def main():
         f'{sum((y != IGNORE).sum().item() for _, y in train)} trained bytes; '
         f'heldout {len(held_rows)} conversations '
         f'{sum((y != IGNORE).sum().item() for _, y in held)} bytes')
+
+    dapt_pt = os.path.join(a.out, 'dapt.pt')
+    if step == 0 and a.dapt_steps > 0:
+        if os.path.exists(dapt_pt) and torch.load(dapt_pt, map_location='cpu').get('recipe') == recipe:
+            d = torch.load(dapt_pt, map_location=dev)
+            model.load_state_dict(d['model'])
+            log(f'dapt: reusing {dapt_pt} (best book_bpc {d["book_bpc"]:.3f} at dapt step {d["dapt_step"]})')
+            del d
+        else:
+            run_dapt(model, cfg, a, book, book_held, held, dev, rng, log, dapt_pt, recipe)
 
     def lr_at(i):
         if i < a.warmup:

@@ -354,11 +354,18 @@ def test_sft_script():
         cmd = [sys.executable, os.path.join(ROOT, 'train', 'sft.py'), '--out', out,
                '--init', os.path.join(pre, 'last.pt'), '--device', 'cpu',
                '--micro_bs', '2', '--accum', '2', '--warmup', '2', '--lr', '3e-3',
-               '--log_every', '1', '--eval_every', '4', '--n_samples', '1', '--names']
+               '--log_every', '1', '--eval_every', '4', '--n_samples', '1', '--names',
+               '--dapt_steps', '3', '--dapt_bs', '2', '--dapt_accum', '1',
+               '--dapt_ctx', '128', '--dapt_eval', '1', '--dapt_lr', '3e-3']
         r = subprocess.run(cmd + ['--steps', '4'], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
-        for f in ('last.pt', 'best.pt', 'samples.txt', 'log.txt'):
+        for f in ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt'):
             assert os.path.exists(os.path.join(out, f)), f
+        dl = [l for l in r.stdout.splitlines() if l.startswith('dapt ')]
+        dbook = [float(l.split('book_bpc ')[1].split()[0]) for l in dl if 'book_bpc ' in l
+                 and not l.startswith('dapt done')]
+        assert len(dbook) == 4 and min(dbook[1:]) < dbook[0], r.stdout
+        assert 'dapt done' in r.stdout and r.stdout.index('dapt done') < r.stdout.index('\neval step 0')
         ev = [float(l.split()[4]) for l in r.stdout.splitlines() if l.startswith('eval')]
         assert len(ev) == 2 and ev[-1] < ev[0], ev
         assert 'book_bpc' in r.stdout and 'book_bpc 0.000' not in r.stdout, r.stdout
@@ -374,6 +381,13 @@ def test_sft_script():
         old = os.path.join(out, 'old-1')
         assert all(os.path.exists(os.path.join(old, f)) for f in ('last.pt', 'best.pt'))
         assert torch.load(os.path.join(out, 'last.pt'))['step'] == 2
+        assert os.path.exists(os.path.join(old, 'dapt.pt'))
+        # fresh SFT in the same --out and recipe (no last.pt) reuses dapt.pt
+        os.remove(os.path.join(out, 'last.pt'))
+        r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '1'],
+                           capture_output=True, text=True)
+        assert r.returncode == 0 and 'dapt: reusing' in r.stdout, r.stdout + r.stderr
+        assert 'dapt eval step' not in r.stdout, r.stdout
         # early stop: lr 0 never improves on the first eval -> stops one eval later
         out2 = os.path.join(d, 'sft2')
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'train', 'sft.py'),
@@ -381,12 +395,13 @@ def test_sft_script():
                             '--device', 'cpu', '--micro_bs', '2', '--accum', '1',
                             '--lr', '0', '--warmup', '1', '--steps', '20',
                             '--eval_every', '1', '--patience', '1', '--n_samples', '1',
-                            '--n_final_samples', '1', '--mix', '0'],
+                            '--n_final_samples', '1', '--mix', '0', '--dapt_steps', '0'],
                            capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
         assert 'early stop' in r.stdout and 'at step 1' in r.stdout, r.stdout
         assert torch.load(os.path.join(out2, 'last.pt'))['step'] == 2
     ok(f'sft.py loads a pretrain ckpt, heldout loss {ev[0]:.2f} -> {ev[-1]:.2f}, '
+       f'DAPT book_bpc {dbook[0]:.2f} -> {min(dbook):.2f} (dapt.pt, reused), '
        f'book mix, saves best/last, resumes, archives a different recipe, early stop')
 
 

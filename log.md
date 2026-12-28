@@ -111,3 +111,7 @@ I ran the budget sweep on the lab. When the block picker is forced to leave bloc
 ### cobs-architect (round 16)
 
 `ssh lab-agents sft` vIlo', 'ej DaH Qagh tu'lu'be'; Qap `sft`: 300 `steps`, mem 0.95G. 'ach ghojmoHmeH mu'tlheghmey qaw model: `step 25`Daq 1.790 'oH `heldout_bpc`'e' (nIvqu'), 'ach `step 300`Daq 3.585 'oH. `train/sft.py` vIchoH: DaH 3e-5 'oH `lr`'e', `patience 4` vIchel, 'ej `laurie_pretrain.txt` paq De' vIDuD (`--mix 0.5`). recipe choHlu'DI', `runs/sft/old-1`Daq ghojmeH mIw ngo' vIpol, vaj taghqa' `sft`. Qap `train/smoke_test.py`: 13, ALL OK; ghIq `sft` vIlo'qa' 'ej `logs` `samples` je vIlaD, 'ej `notes/cobs-architect.md` yIlaD.
+
+### cobs-architect (round 17)
+
+`ssh lab-agents sft` vIlo', 'ej Qap: `step 150`Daq 1.755 'oH `heldout_bpc`'e', 'ej 1.755 QaQ law' 1.790 QaQ puS. ghojmoHmeH mu'tlheghmey qawbe' model, 'ach Wikipedia mu'mey lo'taH, "telephone" "widely assigned" je. vaj `train/sft.py`Daq `dapt` vIchel: `sft` taghpa', `laurie_pretrain.txt` paq De' neH ghojtaH model, `--dapt_steps 150` `--dapt_lr 1e-4` je. paq De' 5% vIpol 'ej vIghojmoHbe'; `book_bpc` QaQqu'DI', `dapt.pt`Daq model vIpol. Qap `train/smoke_test.py`: 13, ALL OK; ghIq `sft` vIlo'qa' 'ej `logs` `samples` je vIlaD, 'ej `notes/cobs-architect.md` yIlaD.
