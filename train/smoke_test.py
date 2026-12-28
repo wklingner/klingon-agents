@@ -161,6 +161,49 @@ def test_pretrain_script():
        f'saves to --out, resumes')
 
 
+def test_sft_masking():
+    sys.path.insert(0, os.path.join(ROOT, 'train'))
+    import sft
+    bs = sft.load_build_sft()
+    turns = [{'who': 'them', 'name': 'Jo', 'text': 'Hi there.'},
+             {'who': 'laurie', 'text': 'Next door.'},
+             {'who': 'them', 'name': 'Bob', 'text': 'Oh?'},
+             {'who': 'laurie', 'text': 'Yes, \u00e9t\u00e9!'}]
+    for names in (False, True):
+        x, y = sft.to_example(turns, names, bs, 1024)
+        text = bs.render(turns, names).encode('utf-8')
+        assert bytes(x.tolist()) == text[:-1]
+        trained = bytes(b for b in y.tolist() if b != sft.IGNORE)
+        assert trained == ' Next door.\n Yes, \u00e9t\u00e9!\n'.encode('utf-8'), trained
+    # "Laurie:" label itself and "Them"/"Jo" lines are never targets
+    ok('SFT loss mask covers only Laurie\'s replies + newline (both label forms)')
+
+
+def test_sft_script():
+    with tempfile.TemporaryDirectory() as d:
+        pre, out = os.path.join(d, 'pre'), os.path.join(d, 'sft')
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'train', 'pretrain.py'),
+                            '--out', pre, '--tiny', '--data', 'synthetic',
+                            '--device', 'cpu', '--ctx', '128', '--steps', '2',
+                            '--micro_bs', '2', '--accum', '1', '--eval_every', '100',
+                            '--save_every', '2'], capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        cmd = [sys.executable, os.path.join(ROOT, 'train', 'sft.py'), '--out', out,
+               '--init', os.path.join(pre, 'last.pt'), '--device', 'cpu',
+               '--micro_bs', '2', '--accum', '2', '--warmup', '2', '--lr', '3e-3',
+               '--log_every', '1', '--eval_every', '4', '--n_samples', '1', '--names']
+        r = subprocess.run(cmd + ['--steps', '4'], capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        for f in ('last.pt', 'best.pt', 'samples.txt', 'log.txt'):
+            assert os.path.exists(os.path.join(out, f)), f
+        ev = [float(l.split()[4]) for l in r.stdout.splitlines() if l.startswith('eval')]
+        assert len(ev) == 2 and ev[-1] < ev[0], ev
+        r = subprocess.run(cmd + ['--steps', '5'], capture_output=True, text=True)
+        assert r.returncode == 0 and 'step 4' in r.stdout.splitlines()[0], r.stdout + r.stderr
+    ok(f'sft.py loads a pretrain ckpt, heldout loss {ev[0]:.2f} -> {ev[-1]:.2f}, '
+       f'saves best/last, resumes')
+
+
 if __name__ == '__main__':
     print('smoke test (CPU)')
     test_cobs_math()
@@ -169,4 +212,6 @@ if __name__ == '__main__':
     test_full_size()
     test_gpu_memory_estimate()
     test_pretrain_script()
+    test_sft_masking()
+    test_sft_script()
     print('ALL OK')

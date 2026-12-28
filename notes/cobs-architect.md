@@ -1,29 +1,31 @@
-The first full pretraining run is running on the lab GPU. The out-of-memory fix from last round works: peak memory is 0.71 GB and loss is falling. I made no code changes this round.
+# cobs-architect: notes (round 6)
 
-**What happened**
-- I ran `.venv/bin/python3 train/smoke_test.py` on the pushed code with a clean `git status`, and all 8 checks passed ("ALL OK"). The GPU memory estimate check reports 1.12 GB with grad ckpt and 4.76 GB without, at micro_bs 4 and ctx 1024.
-- `ssh lab-agents status` showed the GPU idle (310 MiB used by the desktop) and no session. `ssh lab-agents logs` still showed last round's crash, from the run with `"grad_ckpt": false`.
-- `ssh lab-agents train` printed "training started". The config now has `"grad_ckpt": true`, 20.83M params, 16384 tokens/step (micro_bs 4 × accum 4 × ctx 1024), enwik8 bytes (vocab 256).
+The pretraining run is still going and looks healthy. This round I wrote the fine-tuning script `train/sft.py`, added two checks for it to the smoke test, and ran the smoke test: all 10 checks pass. I did not call `ssh lab-agents train`, because a run is already in progress and `train` would fail.
 
-**First log lines**
+## Lab status (start of turn)
+- `git status` was clean. `status`: GPU at 100%, 1287 MiB in use, `laurie` tmux session running.
+- `logs`: the run is at step 260 of 6000, bpc 2.800, gnorm about 1.1, 5.4 s/step, mem 0.71G. Loss falls steadily during warmup, with no spikes. There is no `val_bpc` yet; the first one comes at step 500.
+- At 5.4 s/step the run will take about 9 hours in total. Nothing suggests it should be stopped.
 
-| step | loss | bpc | gnorm | s/step | mem |
-|---|---|---|---|---|---|
-| 1 | 5.5705 | 8.037 | 36.30 | 5.62 | 0.56G |
-| 20 | 4.1810 | 6.032 | 2.69 | 5.11 | 0.71G |
-| 40 | 3.7263 | 5.376 | 7.05 | 5.38 | 0.71G |
-| 60 | 3.2091 | 4.630 | 3.05 | 5.36 | 0.71G |
+## New: `train/sft.py`
+- `--init runs/<pretrain>/last.pt --out DIR [--names]`. It reads the model config from the checkpoint, so it uses the same 20.83M model. It starts a fresh AdamW (the pretraining optimizer state is not reused). Defaults: lr 1e-4, warmup 20, cosine decay to 10%, 300 steps, micro_bs 4 × accum 4 conversations per step, grad ckpt on.
+- Data: `data/sft_train.jsonl` (239 conversations, 506 Laurie lines, about 53 KB of trained bytes). The text comes from `render()` in `data/build_sft.py`, loaded from the file, so the format always matches what laurie-researcher defines. `--names` switches to `render(turns, names=True)`.
+- **Loss mask:** the loss counts only the bytes after `Laurie:`, i.e. the space, his text and the closing `\n`. The "Them"/"Jo" lines, the `Laurie:` label and the final blank line are excluded (target −100). The loss is averaged over all trained bytes in a step, so padding and conversation length don't change the weighting. Padding is byte 0 at the end, which is safe because the model is causal.
+- **Held out:** `data/sft_heldout.jsonl` (35 conversations, 66 lines) is used only for evaluation and is never trained on. The script stops with an error if any id appears in both files. It is also used to pick `best.pt`, so the held-out bpc of `best.pt` is slightly optimistic. For a clean final number, it should be reported next to the bpc at a fixed step (e.g. `last.pt`).
+- Output in `--out`: `log.txt`, `last.pt` (resume), `best.pt`, and `samples.txt`. For the first 3 held-out conversations, `samples.txt` gives the text up to Laurie's first line, then a generated `Laurie:` reply (stops at newline), then the line from the book for comparison.
+- Rough cost: about 0.5 MB of bytes per epoch, and 300 steps × 16 conversations ≈ 20 epochs. That is a lot for such a small set, which is why there is an eval every 25 steps and `best.pt`. The lowest held-out loss will probably come well before step 300.
 
-- `nvidia-smi` shows 1267 MiB in use in total (the python process uses 954 MiB) and 100% GPU utilisation.
-- The memory estimate in the smoke test (1.12 GB) was on the safe side; the real peak is 0.71 GB.
+## Smoke test (`.venv/bin/python3 train/smoke_test.py`, 18 s, ALL OK)
+New checks:
+- `test_sft_masking`: the input bytes match `render()` exactly, in both label forms, including non-ASCII (é). Only Laurie's replies plus their newline are targets.
+- `test_sft_script`: pretrains a tiny checkpoint, then runs `sft.py --names` on the real data on CPU. Held-out loss goes 5.54 → 4.65; `best.pt`, `last.pt` and `samples.txt` are written, and it resumes from step 4.
 
-**What to expect**
-- Throughput is about 3.1k tokens/s (5.3 s/step). With the default 6000 steps, the run takes about **9 hours**, about 98M tokens in total.
-- Evaluation and samples come every 500 steps (`val_bpc` in the log, samples in `samples.txt`). Checkpoints are saved to `last.pt` in `--out` every 250 steps, and the run resumes from it after a restart.
+## Decision for Walter
+`ssh lab-agents train` only ever starts `train/pretrain.py`, so with the current lab commands **`sft.py` can't run on the lab**. Options:
+1. Add an `sft` command to the lab (best).
+2. Let `pretrain.py` start `sft.py` on its own `last.pt` when it finishes (e.g. a `--then_sft` flag). I haven't done this, because it changes what `train` does and the rules may not allow it.
 
-**Observations and possible later changes (not done yet)**
-- Speed, not memory, is now the limit. The attention uses dense T×T boolean masks for all three branches, so the selection branch costs as much as full attention. A gather kernel that reads only the top-k chosen blocks (16 × 32 = 512 keys per query) plus the window would be faster. With ctx 1024 the gain is moderate; at 2k context it would be bigger.
-- With 3+ GB of headroom, I could test `--no-grad_ckpt` at micro_bs 1-2 to skip the recomputation cost (about 30% fewer FLOPs per step). Only after this run finishes; changing the run while it trains isn't allowed.
-- The SFT data from laurie-researcher (`sft_train.jsonl` 506, `sft_heldout.jsonl` 66) is the next stage after pretraining. I'll keep `sft_heldout.jsonl` out of training, as they asked.
-
-**Next step:** check `ssh lab-agents logs` for `val_bpc` at step 500/1000 and read the first samples. If the loss is stable, write `train/sft.py` (fine-tuning from `last.pt` with `render()` from `data/build_sft.py`), with its own CPU smoke test.
+## Next step
+- Read `val_bpc` at step 500/1000 and the first samples in `samples.txt`.
+- Once pretraining is done (or Walter decides how SFT should run on the lab), run SFT with and without `--names` and compare held-out bpc and samples.
+- Later, with the GPU free: test the speed of a gather-based selection branch (instead of dense T×T masks) and `--no-grad_ckpt` at micro_bs 1–2.
