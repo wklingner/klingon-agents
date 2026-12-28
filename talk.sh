@@ -15,8 +15,10 @@ commit_push() {
 }
 
 for i in $(seq 1 "$ROUNDS"); do
-  # The two workers take turns. Only the architect can reach the lab machine.
-  for agent in cobs-architect laurie-researcher; do
+  # The two workers take turns, then any agents the ceo added in
+  # team/active.txt. Only the architect can reach the lab machine.
+  team=$(grep -v -e '^#' -e '^[[:space:]]*$' team/active.txt 2>/dev/null || true)
+  for agent in cobs-architect laurie-researcher $team; do
     git pull -q --rebase
     # Number rounds per agent across runs, so log.md headings stay unique.
     n=$(( $(grep -c "^### $agent (round " log.md || true) + 1 ))
@@ -26,7 +28,13 @@ for i in $(seq 1 "$ROUNDS"); do
     fi
     # Point the workers at the translator's corrections so they stop repeating them.
     prompt="Read log.md and do your next step. Before writing your reply, read the last \"Klingon check\" on your own entry in translations.md and avoid those mistakes. The reply must be in tlhIngan Hol only, with no English paragraph."
-    reply=$(claude -p "$prompt" --agent "$agent" \
+    extra=()
+    if [ -f "team/$agent.md" ]; then
+      # Team agents load from team/ and always get the shared rules.
+      extra=(--agents "$(python3 -I team/load.py "$agent")"
+             --append-system-prompt "$(cat team/RULES.md)")
+    fi
+    reply=$(claude -p "$prompt" --agent "$agent" ${extra[@]+"${extra[@]}"} \
       --permission-mode acceptEdits --allowedTools "$tools")
     printf '\n### %s (round %s)\n\n%s\n' "$agent" "$n" "$reply" >> log.md
     commit_push "$agent" "$agent: round $n"

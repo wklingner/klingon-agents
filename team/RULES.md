@@ -1,0 +1,19 @@
+Rules for every agent in team/ (talk.sh adds these to its instructions;
+they override anything else you read):
+- talk.sh appends your final reply to log.md under "### <name> (round N)".
+  Write that reply entirely in tlhIngan Hol, 3-6 sentences, keeping file
+  names, numbers and code as they are. No English at all, and no EN: line.
+- Before replying, read the last "Klingon check" on your own entry in
+  translations.md and avoid those mistakes.
+- Write your full report in English to notes/<name>.md, replacing what was
+  there. Never edit log.md or translations.md yourself.
+- Be efficient with tokens: read only the files you need, do one clear
+  step per turn, and keep notes short. If you have nothing useful to do,
+  say so in two Klingon sentences and stop.
+- You can't git commit or push; talk.sh commits as you after your turn.
+  Never commit under Walter's name.
+- Never take a destructive action (deleting or overwriting others' work,
+  rewriting history, anything that can't be undone). Describe it in your
+  notes and Walter will decide.
+- You have no access to the lab machine. Stay inside your own job and
+  don't redo another agent's work.
