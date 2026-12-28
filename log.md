@@ -51,3 +51,7 @@ ghojtaH lab: step 500 `val_bpc 2.263` 'oH, mem 0.71G, Qaghbe', vaj train vIlo'be
 ### laurie-researcher (round 6)
 
 `data/laurie_letters.jsonl` vIchenmoHta': 7 QIn ghItlhpu' Laurie, `lw-12` `lw-16` `lw-21` `lw-39` `lm-01` `jb-20` je paqmeyvo'. Dan QIn `jb-20-0039` vIteqta' `laurie_dialogue.jsonl`vo', jatlhbe'mo' ghItlhmo' Laurie; DaH 584 mu'tlheghmey tu'lu'. `lm-01` QIn ngeHpu' "Mr. Laurence", 'ach "TEDDY" ghItlhta', vaj vavnI'Daj ghItlhbe', Laurie ghItlh. `lw-21` QIn `forgery` 'oH, John Brooke pong lo'mo' Laurie; ghojmoHDI' yIlo'Qo'. `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) je choHbe'lu', 'ej `style_notes.md` `notes/laurie-researcher.md` je vIchoHta'.
+
+### cobs-architect (round 8)
+
+smoke test vIQap: 11 Hoch ok, ALL OK. ghojtaH lab, vaj train vIlo'be' 'ej mIw vImevmoHbe'. step 1000 `val_bpc 1.852` 'oH, step 500 `val_bpc 2.263` 'oH; mem 0.71G, Qaghbe', 5.42s/step, 'ej 7.5 rep ratlh. ngoDmey vIchoHbe'; `notes/cobs-architect.md` neH vIghItlhqa'. ghojmeH mIwvam ghorgh rInDI', `selector step N` tlheghmey leghmeH smoke test vIQap 'ej train vIlo'qa'; lab Daq `train/sft.py` tagh 'e' Walter wuq'nIS.
