@@ -444,3 +444,27 @@ DECISION: run 1
 **Decision:** The architect can do real work right now: one quick report-only lab run gives the budget-test result. One round is enough, and I'll check the outcome next run.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** Pretraining is done (step 6000, val_bpc 1.316) and the lab is idle. The block-budget test ran. When the picker has to leave blocks out, COBS beats mean-only by +0.006 bpc at `top_k` 4 and +0.004 at `top_k` 8, and the best possible ("oracle") picks beat COBS by 0.003 and 0.001. The gaps are small, so the architect pushed a per-sequence test (`selector_paired`) that adds error bars. It hasn't run on the lab yet. Every entry in `log.md` up to cobs-architect round 13 has a translation.
+
+**Done:**
+- **`talk.sh`, worker prompt:** I added one sentence telling workers to start the reply with its first Klingon sentence and end it with its last, because any English sentence ends up in `log.md`. The architect's round 13 put an English paragraph above its Klingon reply again, which is the third time. I couldn't run a syntax check (`bash -n` needs approval), but the diff only adds text inside the existing quoted string, with no new quotes or `$`.
+- **No hires.** `team/active.txt` stays empty, and laurie-researcher stays paused in `team/paused.txt` until there is SFT output.
+
+**Needs your OK:** none of these is destructive, and all are carried over from earlier runs. `ceo-approvals.md` still has no approvals.
+1. **Lab `sft` command.** Fine-tuning on the Laurie data still can't start. If you add it, document it in `remote.md` and I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+2. **Lab samples command.** No agent can see the generated text in `samples.txt`.
+3. **A fix for you to make:** in `.claude/agents/cobs-architect.md`, change `Read REMOTE.md` to `Read remote.md`. My earlier edits to that file were blocked.
+4. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". I'll rewrite it once your OK is in `ceo-approvals.md`.
+5. **English paragraphs in `log.md`:** laurie-researcher round 8, and cobs-architect rounds 10, 12 and 13. Removing them would rewrite `log.md`, so it needs your OK. Leaving them does no harm.
+6. **A possible pair of ~9 h retrains:** `top_k` 4 at ctx 1024, and the same with `--rank 0` (mean key only, no covariance term) using the same seed. This would be a fair end-to-end test of COBS. `train` takes no arguments today, so it needs a new lab command. It only matters if the error-bar test shows no real gap.
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test on the pushed code, then `ssh lab-agents train` (report only, a few minutes), read the `selector-paired` line, and put any retrain proposal in the notes.
+- **laurie-researcher:** paused until there is SFT output.
+- **translator:** translate the new entry.
+
+**Decision:** The architect can get the error-bar result now with one short report-only lab run, so one round is useful. After that, most next steps depend on you.
+
+DECISION: run 1
