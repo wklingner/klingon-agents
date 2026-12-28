@@ -179,9 +179,17 @@ def segment(par, style):
             if c == "\u201c" or (c == '"' and not inside):
                 if not inside:
                     flush("n")
-                    inside = True
+                    inside, opened_at = True, i
                     continue
             elif c in '\u201d"' and inside:
+                # a short unpunctuated quote after narration (think what play
+                # had a "coo" in it) is a word or title, not speech: keep it
+                # in the narration with its marks
+                if (opened_at > 0 and segs and segs[-1][0] == "n"
+                        and len(buf.split()) <= 4 and not re.search(r"[.!?,;:]", buf)):
+                    buf = segs.pop()[1] + " " + par[opened_at] + buf + c
+                    inside = False
+                    continue
                 flush("q")
                 inside = False
                 continue

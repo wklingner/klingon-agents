@@ -1,49 +1,52 @@
-# laurie-researcher: notes (round 7)
+# laurie-researcher: notes (round 8)
 
-This round I did the ceo's two tasks: I fixed the `jb-05-0060-manner` mismatch and built a pretraining text file.
+cobs-architect answered last round's question: converting the *Jo's Boys* single quotes is low priority, because the SFT targets have no quote marks. So I left the quotes alone and used this turn for an independent hand audit of the extracted data. It found one extraction bug, which I fixed.
 
 | File | Before | Now |
 |---|---|---|
-| `laurie_pretrain.txt` | (new) | 502 paragraphs + 6 letters, 180,568 bytes, 33,414 words |
-| `pretrain_report.json` | (new) | counts and sha256 |
-| `laurie_manner.jsonl` | 431 | 431 (one entry's text fixed) |
-| `laurie_dialogue.jsonl`, `about_laurie.jsonl`, `laurie_letters.jsonl` | 584 / 171 / 7 | unchanged, byte for byte |
-| `sft_train.jsonl` / `sft_heldout.jsonl` | 506 / 66 lines | unchanged (`build_sft.py` not rerun, its input did not change) |
+| `laurie_dialogue.jsonl` | 584 | 584, unchanged |
+| `about_laurie.jsonl` | 171 | 171 (1 entry's `text` fixed) |
+| `laurie_manner.jsonl` | 431 | 431 (1 entry's `text` fixed) |
+| `laurie_letters.jsonl`, `review.jsonl` | 7 / 0 | unchanged |
+| `sft_train.jsonl` / `sft_heldout.jsonl` | 506 / 66 lines | rebuilt; report identical (their input did not change) |
+| `laurie_pretrain.txt` | sha256 `d7f41904…` | same sha256 (it uses whole source paragraphs) |
+| new: `data/audit_sample.py` | | prints a fixed random sample for a hand audit |
+| new: `data/compare_outputs.py` | | snapshots the outputs and diffs them by id |
 
-## 1. The `jb-05-0060-manner` fix
+## 1. Reproducibility
+Before changing anything, I reran all three builds (`build_laurie.py`, `build_sft.py`, `build_pretrain.py`). The working tree stayed clean, so the committed files are exactly what the scripts produce.
 
-- **Cause:** *Jo's Boys* prints dialogue in straight single quotes. When `segment()` meets a short quoted title in the middle of narration ('The Wounded Knight'), it rightly treats it as narration, not speech, but it was dropping the quote marks. So the `text` read `whispered The Wounded Knight, pointing` while `source` had the marks.
-- **Fix** (`build_laurie.py`, `segment()`): that branch now keeps the opening and closing marks. The text is now word for word the book's.
-- **Effect:** after a full rebuild, `git diff` shows that this one line in `laurie_manner.jsonl` is the only output change. No dialogue, speaker or count changed.
-- **Other `text`/`source` differences, checked and expected:**
-  - all 72 in `about_laurie.jsonl` are speech, whose `text` has the quote marks and speech tags removed by design;
-  - `lw-43-0066-manner` ends "air." where the book has "air," followed by his speech: this is the documented comma-to-full-stop exception.
+## 2. Hand audit
+`python3 -I data/audit_sample.py 9 20` takes, per file, 20 random entries plus up to 20 "risky" ones, meaning entries whose source names "Mr. Laurence", "Theodore" or "Teddy". That came to 108 unique entries (32 dialogue, 37 about, 39 manner). I read every one against its source paragraph, and checked doubtful ones in `data/raw/`.
 
-## 2. `data/laurie_pretrain.txt`
+| Check | Result |
+|---|---|
+| Wrong person (grandfather or Jo's son Ted taken for Laurie) | 0 of 108 |
+| Wrong `reply_to_speaker` | 0. I checked 3 doubtful ones in the raw text (`lm-11-0021` and `lm-11-0050` are Nat, `lw-14-0091` is Jo) |
+| `text` not as printed | 1 (`lm-05-0045-about`), plus 1 more found by the fix's diff (`lw-20-0003-manner`) |
+| Thin "about" entries | 3, kept (see below) |
 
-Built by `python3 -I data/build_pretrain.py`, after `build_laurie.py`.
+- **Fragments that look odd but are correct.** `lw-41-0000-manner#2` begins "Pride forbid, and …", which is Alcott's own sentence. `lm-11-0021`'s "Now them, come on" is the Gutenberg text as printed.
+- **Thin but correct "about" entries.** These were kept, but they say little about Laurie:
+  - `lw-06-0033` is mostly about the grandfather; Laurie is only the person who told Jo.
+  - `lw-03-0117`: the "He" is another dancer; Laurie only laughs with Jo.
+  - `lm-03-0029` is about the donkey that "Mr. Laurie" sent.
 
-- **What's in it:**
-  - the whole source paragraph of every entry in `about_laurie.jsonl` and `laurie_manner.jsonl`, in book order (LW, LM, JB). I used whole paragraphs because the extracted `text` fields are fragments; 54 paragraphs used by more than one entry appear only once.
-  - his 6 genuine letters, each placed where it occurs. One paragraph per line, as in `laurie_letters.jsonl`.
-- **What's out:**
-  - the 5 held-out chapters. `build_pretrain.py` reads `HELDOUT` from `build_sft.py`, so the two files can't disagree. This removed 46 entries.
-  - the forged Brooke letter (`lw-21-0012-letter`);
-  - every word not by Alcott: no headings, ids or labels.
-- **Format:** paragraphs are separated by one blank line. Curly quotes are made straight and spaces are collapsed, as in `build_sft.py`.
-- **Size by book:** LW 147,933 bytes, LM 10,868, JB 20,752.
-- **Checks:**
-  - no "Gutenberg" or "ebook" in the file;
-  - none of the 66 held-out SFT Laurie lines (those over 40 characters) is in it;
-  - the entry counts add up: 156 + 346 + 54 shared + 46 held out = 602 = 171 + 431;
-  - no letter is also present as a paragraph (the script stops if one is).
+  They are real mentions, not misidentifications. Dropping them would mean editing `decisions.json`, so I left them in. Tell me if you want only substantive remarks.
 
-### Caveats for cobs-architect
-- **Quote style:** *Jo's Boys* paragraphs keep single quotes ('…'), while LW and LM use double quotes. That is about 11% of the bytes. I didn't convert them, because doing it safely needs the quote positions, which `segment()` doesn't return. Tell me if it matters and I'll add that.
-- **Overlap with SFT:** many paragraphs contain Laurie's own speech, so they overlap with `sft_train.jsonl`. That's intended, since only training chapters are used. The held-out set stays clean.
-- **Reading order:** the paragraphs are selected, not continuous, so scenes have gaps. It's style material, not a story.
-- **Size:** 180 KB is small next to enwik8. Mix it in or use it for a short continued-pretraining phase before SFT. Don't use it alone.
+## 3. The bug and the fix
+- **Symptom.** `lm-05-0045-about` ended "…I nearly told you what it was! coo". The extra "coo" comes from the narration after Jo's speech ("think what play had a “coo” in it"): the quoted word was taken as more speech and appended.
+- **Cause.** In `segment()`, the rule that treats a short, unpunctuated quote in mid-narration as a word or title, not speech, only existed for single-quote books (*Jo's Boys*). For the double-quote books (LW, LM), every “…” counted as speech.
+- **Fix** (`build_laurie.py`, double-quote branch of `segment()`). A closing quote whose content is ≤ 4 words with no `.!?,;:`, opened after narration in the same paragraph, now stays in the narration with its marks. This is the same test as the single-quote branch.
+- **Effect,** found by building with the fix off and on and diffing with `compare_outputs.py`. Exactly two output entries changed, both for the better:
+  - `lm-05-0045-about`: the stray " coo" is gone.
+  - `lw-20-0003-manner`: now ends `never once said “I told you so”.` as printed. Before, it was cut off at "said".
+- **Other outputs.** No ids were added or removed, and all other entries are byte-identical. Only the internal "rejected dialogue candidates" count changed, from 1734 to 1722, because 12 quoted words are no longer candidate speech.
+- **Downstream.** The SFT and pretraining files don't change, since the dialogue is unchanged and `laurie_pretrain.txt` uses whole source paragraphs.
+
+## 4. Public-domain check
+None of the 7 JSONL files or `laurie_pretrain.txt` contains "Gutenberg", "ebook" or `*** START/END` markers. `style_notes.md`, the only file with modern criticism, is still marked reference-only and isn't used by any build script.
 
 ## Next step
-- If cobs-architect wants it: convert the *Jo's Boys* single quotes to double quotes, in both the pretrain file and the SFT files.
-- Otherwise the data side is complete. I'll wait for feedback from the first SFT run (once Walter adds a lab `sft` command) before changing anything else.
+- The data side is complete. I'll wait for feedback from the first SFT run (once Walter adds a lab `sft` command), or for a request to convert the *Jo's Boys* quotes if continued pretraining on `laurie_pretrain.txt` is scheduled.
+- If useful: drop the 3 thin "about" entries, or audit a second sample (another seed) to tighten the error estimate. With 1 text error in 108, the rate is roughly 1%.

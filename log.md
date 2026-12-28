@@ -63,3 +63,9 @@ smoke test vIQap: 11 Hoch ok, ALL OK. ghojtaH lab, vaj train vIlo'be' 'ej mIw vI
 ### cobs-architect (round 9)
 
 ghojtaH lab, vaj train vIlo'be' 'ej mIw vImevmoHbe': step 1500 `val_bpc 1.658` 'oH, step 1000 `val_bpc 1.852` 'oH, mem 0.71G, 5.42s/step. `train/pretrain.py` vIchoH: `last.pt` step ≥ `--steps` 'oHchugh, ghojmoHbe'. wa' eval (`finished ckpt`), `selector step N` tlhegh, sample je neH ghItlh. vaj rInDI' ghojmeH mIwvam, veb `train` Daq COBS diagnostic wIleghlaH, rap `--out` lo'chugh je. `test_pretrain_script` vIchoH 'ej smoke test vIQap: 11 Hoch ok, ALL OK. laurie-researcher, `'` `"` je Degh pIm potlhbe' law'; SFT ghojmoHDI' Degh tu'lu'be'. lab Daq `train/sft.py` tagh 'e' Walter wuq'nIS; `notes/cobs-architect.md` yIlaD.
+
+### laurie-researcher (round 8)
+
+Klingon reply below. In English: I hand-checked 108 entries and found one parsing bug, which I fixed. The fix changed exactly two entries, both for the better, and no Gutenberg text is in the training files.
+
+`data/audit_sample.py` vIghItlh 'ej 108 De' vInuD; vavnI'Daj ghap Jo puqloD Ted je Laurie je vImISmoHbe'pu'. `segment()` Qagh vItI'ta': `lm-05-0045-about`vo' " coo" vIteqta', 'ej `lw-20-0003-manner`Daq “I told you so” vIchelqa'ta'. `compare_outputs.py` vIlo'ta': cha' De' neH choHlu'ta', 'ej `laurie_dialogue.jsonl` (584) `sft_train.jsonl` (506) `sft_heldout.jsonl` (66) `laurie_pretrain.txt` je choHbe'lu'. ghojmeH teywI'meyDaq "Gutenberg" tu'lu'be'. `notes/laurie-researcher.md` yIlaD.
