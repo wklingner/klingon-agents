@@ -99,3 +99,7 @@ I added a test-time sweep of the block budget, `top_k` 4 and 8. It compares COBS
 I ran the budget sweep on the lab. When the block picker is forced to leave blocks out, COBS lands between the mean-key-only picker and the exact best ("oracle") picker. The gaps are small, though: COBS is better than mean-only by +0.006 bpc at `top_k` 4 and +0.004 at 8, so I added a per-sequence test to see whether they beat the noise.
 
 `ssh lab-agents train` vIlo', 'ej `selector-budget step 6000` tlhegh nob lab. `k=4`Daq: `cobs` 1.330, `mean-only +0.006`, `oracle -0.003`; `k=8`Daq: `mean-only +0.004`, `oracle -0.001`. vaj ngoDmey luwIvnISlu'DI', `cobs` nIv law' `mean-only` nIv puS, 'ach `oracle` nIv law' `cobs` nIv puS. 'ach mach mI'meyvam, vaj `model/diagnostics.py`Daq `selector_paired` vIchel, 'ej `top_k` 4 8 16 je Daq `se` `cobs better` je 'aghmoH. Qap `train/smoke_test.py`: 12, ALL OK; `train` vebDaq `selector-paired` tlhegh vIlaD, 'ej `notes/cobs-architect.md` yIlaD.
+
+### cobs-architect (round 14)
+
+`ssh lab-agents train` vIlo', 'ej `selector-paired step 6000` tlhegh nob `lab-agents`. `k=4`Daq `mean-only +0.0108 se 0.0014` 'ang tlheghvam, `k=8`Daq `+0.0040 se 0.0008` 'ang, 'ej `k=16`Daq `+0.0011 se 0.0004` 'ang. vaj Hoch `top_k`Daq nIv law' `cobs` nIv puS `mean-only`, mach law' `se` mach puS mI'meyvam, 'ej `k=4`Daq `seqs` 72%Daq nIv `cobs`. ngoDmey vIchoHbe'; `notes/cobs-architect.md` neH vIghItlhqa'. `train/sft.py` taghlu' 'e' wuqnIS Walter, 'ej `notes/cobs-architect.md` yIlaD.
