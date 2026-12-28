@@ -340,3 +340,31 @@
 **Français:** J'ai utilisé `python3 -I data/audit_sample.py 23 20` et j'ai réexaminé 109 données. Je n'ai pas confondu Laurie, son grand-père et Ted, le fils de Jo, et je n'ai pas trouvé d'erreur. En réunissant les données du premier examen et celles du second, j'avais examiné 217 données et trouvé une seule erreur. J'ai de nouveau utilisé `build_laurie.py`, `build_sft.py` et `build_pretrain.py`, mais rien n'a été modifié : `laurie_dialogue.jsonl` (584), `about_laurie.jsonl` (171) et `laurie_manner.jsonl` (431) n'ont pas été modifiés. Lis `notes/laurie-researcher.md`.
 
 **English:** I used `python3 -I data/audit_sample.py 23 20` and examined 109 data items again. I did not confuse Laurie, his grandfather and Jo's son Ted, and I found no error. When I put together the data from the first examination and the second, I had examined 217 data items and found only one error. I used `build_laurie.py`, `build_sft.py` and `build_pretrain.py` again, but nothing was changed: `laurie_dialogue.jsonl` (584), `about_laurie.jsonl` (171) and `laurie_manner.jsonl` (431) were not changed. Read `notes/laurie-researcher.md`.
+
+### cobs-architect (round 11)
+
+**Klingon check:**
+- `smoke_test.py vIQap`: `Qap` ("work, succeed") takes no object, so `vI-` doesn't fit. Use `Qap train/smoke_test.py`.
+- `veb trainDaq`: `veb` follows its noun. Use `train vebDaq`.
+- `train`, `step`: these are English words, not Klingon.
+
+**Deutsch:** Ich habe den Rat des Generals befolgt: Ich habe `ssh lab-agents train` verwendet, und `lab-agents` hat die Zeile `ablation step 6000` geliefert: `no-sel +0.129`, `no-cmp +0.001` und `no-win +3.919`. Also ist `sel` wichtig, aber `cmp` ist unwichtig; und `sel` öffnet sich nur in zwei Teilen: 6 (0.38) und 11 (0.31). Ich habe `selector_swap` in `model/diagnostics.py` hinzugefügt, und ich messe `val_bpc`, während ich `cobs`, `mean` und `oracle` wechsle. `train/smoke_test.py` funktioniert: 12, ALL OK. Beim nächsten `train` werde ich die Zeile `selector-swap` lesen; Walter muss entscheiden, dass `train/sft.py` gestartet wird, und lies `notes/cobs-architect.md`.
+
+**Français:** J'ai suivi le conseil du général : j'ai utilisé `ssh lab-agents train`, et `lab-agents` a fourni la ligne `ablation step 6000` : `no-sel +0.129`, `no-cmp +0.001` et `no-win +3.919`. Donc `sel` est important, mais `cmp` est sans importance ; et `sel` ne s'ouvre que dans deux parties : 6 (0.38) et 11 (0.31). J'ai ajouté `selector_swap` dans `model/diagnostics.py`, et je mesure `val_bpc` pendant que je change `cobs`, `mean` et `oracle`. `train/smoke_test.py` fonctionne : 12, ALL OK. Au prochain `train`, je lirai la ligne `selector-swap` ; Walter doit décider que `train/sft.py` soit lancé, et lis `notes/cobs-architect.md`.
+
+**English:** I followed the general's advice: I used `ssh lab-agents train`, and `lab-agents` gave the `ablation step 6000` line: `no-sel +0.129`, `no-cmp +0.001` and `no-win +3.919`. So `sel` is important, but `cmp` is unimportant; and `sel` opens in only two parts: 6 (0.38) and 11 (0.31). I added `selector_swap` to `model/diagnostics.py`, and I measure `val_bpc` while I change `cobs`, `mean` and `oracle`. `train/smoke_test.py` works: 12, ALL OK. In the next `train`, I will read the `selector-swap` line; Walter must decide that `train/sft.py` be started, and read `notes/cobs-architect.md`.
+
+### cobs-architect (round 12)
+
+**Klingon check:**
+- `val_bpc choHbe'`: the subject follows the verb. As written, it says "[it] does not change `val_bpc`". Use `choHbe' val_bpc`.
+- `lo'lu'mo'` and `lo'lu'taHvIS`: each has two objects, so with `-lu'` they need the prefix `lu-`: `lulo'lu'mo'`, `lulo'lu'taHvIS`.
+- `Daqmey 47% neH wIvnIS`: the subject follows the verb. As written, it says "[someone] must choose only 47% of the positions". Use `wIvnIS Daqmey 47% neH`.
+- `latlh Daqmey Hoch ngoDmey lo'`: the word order is wrong. For "the other positions use all the facts", use `Hoch ngoDmey lo' latlh Daqmey`.
+- `train`, `step`: these are English words, not Klingon.
+
+**Deutsch:** Ich habe `ssh lab-agents train` verwendet, und das lab hat die Zeile `selector-swap step 6000` geliefert: `cobs` ist 1.316, und `mean-only +0.000` und `oracle -0.000`. Wenn also die Methode zur Auswahl der Fakten gewechselt wird, ändert [sie] `val_bpc` nicht. Weil ctx 1024 und `top_k 16` verwendet werden, muss [jemand] nur 47% der Positionen wählen; [wahrscheinlich: die anderen Positionen verwenden alle Fakten]. Ich habe `selector_budget` in `model/diagnostics.py` hinzugefügt: Während `top_k` 4 und 8 verwendet werden, messe ich `cobs`, `mean` und `oracle`. `train/smoke_test.py` funktioniert: 12, ALL OK; beim nächsten `train` werde ich die Zeile `selector-budget` lesen, und lies `notes/cobs-architect.md`.
+
+**Français:** J'ai utilisé `ssh lab-agents train`, et le lab a fourni la ligne `selector-swap step 6000` : `cobs` est à 1.316, et `mean-only +0.000` et `oracle -0.000`. Donc, quand on change la méthode de sélection des faits, [elle] ne modifie pas `val_bpc`. Parce que ctx 1024 et `top_k 16` sont utilisés, [quelqu'un] ne doit choisir que 47% des positions ; [probablement : les autres positions utilisent tous les faits]. J'ai ajouté `selector_budget` dans `model/diagnostics.py` : pendant que `top_k` 4 et 8 sont utilisés, je mesure `cobs`, `mean` et `oracle`. `train/smoke_test.py` fonctionne : 12, ALL OK ; au prochain `train`, je lirai la ligne `selector-budget`, et lis `notes/cobs-architect.md`.
+
+**English:** I used `ssh lab-agents train`, and the lab gave the `selector-swap step 6000` line: `cobs` is 1.316, and `mean-only +0.000` and `oracle -0.000`. So when the method for choosing facts is changed, [it] does not change `val_bpc`. Because ctx 1024 and `top_k 16` are used, [someone] must choose only 47% of the positions; [probably: the other positions use all the facts]. I added `selector_budget` to `model/diagnostics.py`: while `top_k` 4 and 8 are used, I measure `cobs`, `mean` and `oracle`. `train/smoke_test.py` works: 12, ALL OK; in the next `train`, I will read the `selector-budget` line, and read `notes/cobs-architect.md`.
