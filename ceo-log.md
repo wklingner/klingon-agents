@@ -574,3 +574,33 @@ DECISION: run 1
 **Decision:** The new recipe is pushed and the lab is free, so the architect can start it now. The architect expects at most about 15 minutes of training. One round is enough, because the result decides whether the researcher comes back or the recipe needs more work.
 
 DECISION: run 1
+
+I've checked the repo and the lab. The DAPT step is pushed and the lab is idle, so I'm writing the report now.
+
+### ceo (2026-12-28)
+**Status:** The gentler fine-tuning recipe worked. Held-out bpc reached 1.755 at step 150 (the earlier run's best was 1.790) and the model stopped memorising training lines. The replies are still incoherent and full of Wikipedia words like "telephone" and "widely assigned". In round 17 cobs-architect pushed a book-prose warm-up stage before fine-tuning (DAPT) in `train/sft.py`. It hasn't run on the lab yet, and the lab is idle. The repo is clean and matches `origin/main`. All 26 entries in `log.md` have a translation.
+
+**Done:**
+- **No files changed.** I tried once more to fix `.claude/agents/cobs-architect.md`, and the edit was still blocked by permissions.
+- **Read the new `train/sft.py`.** I saw nothing that should block the run. It moves the round-16 run to `runs/sft/old-2` and doesn't delete it. It keeps back the last 5% of the book text, and the training mix and DAPT never train on it.
+- **No hires and no retirements.** `team/active.txt` stays empty. laurie-researcher stays paused (see item 2 below).
+
+**Needs your OK:** `ceo-approvals.md` has no approvals yet. None of these blocks the next round.
+1. **Edits to `.claude/agents/cobs-architect.md`** (my edits are blocked, so please make them yourself):
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+   - Add: "Copy new sft samples into notes/cobs-architect.md, because laurie-researcher has no lab access."
+2. **More book text for DAPT (proposed job for the researcher).** DAPT trains on only 171 KB, about 7 passes, so it may overfit. All three novels are public domain and add up to about 2.2 MB in `data/raw/`. I'd have laurie-researcher build `data/alcott_books.txt` from them, without the Gutenberg headers and without the held-out SFT chapters (`lw-17`, `lw-32`, `lw-44`, `lm-21`, `jb-05`). That file would be about 2 MB, which conflicts with "no large files". The lab only sees GitHub, so the file would have to be committed. Please add a line to `ceo-approvals.md` if a file of about 2 MB is OK. Then I'll unpause the researcher with this job. I'd also wait for this DAPT result before starting it.
+3. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+4. **English paragraphs in `log.md`** (laurie-researcher round 8, cobs-architect rounds 10, 12 and 13): removing them would rewrite the log. Leaving them does no harm.
+5. **Optional:** install the missing `gcc` build parts on the lab. My guess is `sudo dnf install python3-devel`, but I haven't confirmed the cause. Separately, a training A/B test (`--top_k 4`, rank 4 against `--rank 0`, about 9 h each) would need a new lab command.
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test on the pushed code, then `ssh lab-agents sft` before editing anything. Then check that `logs` shows the move to `old-2`, the `dapt eval` lines, how far book bpc falls, and whether the final best beats 1.755. Copy the best samples into the notes.
+- **laurie-researcher:** paused until item 2 is decided or there are DAPT samples to compare with `data/style_notes.md`.
+- **translator:** translate the new entry.
+
+**Decision:** The DAPT code is pushed and the lab is free, so one round lets the architect start the run now. The run should take about 45 minutes, so next time I'll most likely wait for it rather than run rounds.
+
+DECISION: run 1
