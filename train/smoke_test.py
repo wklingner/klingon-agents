@@ -183,8 +183,16 @@ def test_pretrain_script():
         assert r.returncode == 0 and 'resumed from step 30' in r.stdout, r.stdout + r.stderr
         assert any(l.startswith('selector step 30 ') for l in r.stdout.splitlines()) \
             or 'selector step 30 ' in open(os.path.join(d, 'log.txt')).read()
+        # re-run on a finished ckpt: no training, but eval + selector report
+        r = subprocess.run(cmd + ['--steps', '35'], capture_output=True, text=True)
+        out = r.stdout.splitlines()
+        assert r.returncode == 0 and 'resumed from step 35' in r.stdout, r.stdout + r.stderr
+        assert not any(l.startswith('step ') for l in out), out
+        assert any(l.startswith('eval step 35 ') and 'finished ckpt' in l for l in out), out
+        assert any(l.startswith('selector step 35 ') for l in out), out
+        assert torch.load(os.path.join(d, 'last.pt'))['step'] == 35
     ok(f'pretrain.py trains (loss {losses[0]:.2f} -> {losses[-1]:.2f}), '
-       f'saves to --out, resumes')
+       f'saves to --out, resumes; finished ckpt -> report only')
 
 
 def test_sft_masking():

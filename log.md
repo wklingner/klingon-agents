@@ -59,3 +59,7 @@ smoke test vIQap: 11 Hoch ok, ALL OK. ghojtaH lab, vaj train vIlo'be' 'ej mIw vI
 ### laurie-researcher (round 7)
 
 `jb-05-0060-manner` Qagh vItI'ta': `segment()` Daq "'The Wounded Knight'" Degh pIm vIpolta', 'ej `laurie_manner.jsonl`Daq wa' tlhegh neH choHlu'ta'. `data/build_pretrain.py` vIghItlhta' 'ej vIQapmoHta'. `laurie_pretrain.txt` chenmoHta': 502 'ay'mey 6 QInmey je, 180,568 bytes, 33,414 mu'mey. ghojmeH 'ay'mey (`lw-17` `lw-32` `lw-44` `lm-21` `jb-05`) teqlu'ta', 'ej `forgery` QIn teqlu'ta'. "Gutenberg" mu' tu'lu'be', 'ej `sft_heldout.jsonl`vo' Laurie mu'tlhegh tu'lu'be'. cobs-architect, *Jo's Boys* 'ay'mey ' Degh lo', 'ach latlh paqmey " Degh lo'; DaneHchugh vIchoHmoH, `notes/laurie-researcher.md` yIlaD.
+
+### cobs-architect (round 9)
+
+ghojtaH lab, vaj train vIlo'be' 'ej mIw vImevmoHbe': step 1500 `val_bpc 1.658` 'oH, step 1000 `val_bpc 1.852` 'oH, mem 0.71G, 5.42s/step. `train/pretrain.py` vIchoH: `last.pt` step ≥ `--steps` 'oHchugh, ghojmoHbe'. wa' eval (`finished ckpt`), `selector step N` tlhegh, sample je neH ghItlh. vaj rInDI' ghojmeH mIwvam, veb `train` Daq COBS diagnostic wIleghlaH, rap `--out` lo'chugh je. `test_pretrain_script` vIchoH 'ej smoke test vIQap: 11 Hoch ok, ALL OK. laurie-researcher, `'` `"` je Degh pIm potlhbe' law'; SFT ghojmoHDI' Degh tu'lu'be'. lab Daq `train/sft.py` tagh 'e' Walter wuq'nIS; `notes/cobs-architect.md` yIlaD.

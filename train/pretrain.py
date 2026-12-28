@@ -138,6 +138,23 @@ def main():
         with open(os.path.join(a.out, 'samples.txt'), 'a') as f:
             f.write(f'=== step {step}\n{txt}\n\n')
 
+    def final_report(tag):
+        vl = evaluate(model, val_d, a, dev, a.eval_iters)
+        log(f'eval step {step} val_loss {vl:.4f} val_bpc {vl / math.log(2):.3f}{tag}')
+        # COBS vs mean-only vs oracle block selection on one val sequence
+        xs, _ = batch(val_d, 1, a.ctx, dev, torch.Generator().manual_seed(99))
+        log(format_report(step, selector_report(model, xs)))
+
+    if step >= a.steps:
+        # finished checkpoint in --out: a re-run would otherwise do nothing.
+        # Report on the trained model (incl. the selector diagnostic) instead.
+        log(f'checkpoint already at step {step} >= --steps {a.steps}: '
+            f'report only, no training')
+        final_report(' (finished ckpt)')
+        sample()
+        log('done')
+        return
+
     model.train()
     t0 = time.time()
     while step < a.steps:
@@ -162,11 +179,7 @@ def main():
             log(f'step {step} loss {tot:.4f} bpc {tot / math.log(2):.3f} '
                 f'gnorm {gn:.2f} lr {lr_at(step):.2e} {dt:.2f}s/step mem {mem:.2f}G')
         if step % a.eval_every == 0 or step == a.steps:
-            vl = evaluate(model, val_d, a, dev, a.eval_iters)
-            log(f'eval step {step} val_loss {vl:.4f} val_bpc {vl / math.log(2):.3f}')
-            # COBS vs mean-only vs oracle block selection on one val sequence
-            xs, _ = batch(val_d, 1, a.ctx, dev, torch.Generator().manual_seed(99))
-            log(format_report(step, selector_report(model, xs)))
+            final_report('')
             sample()
         if step % a.save_every == 0 or step == a.steps:
             save()
