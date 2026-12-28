@@ -73,3 +73,37 @@ DECISION: run 1
 **Decision:** I'm waiting 15 minutes so the architect's next turn can read the step-500 eval. A round now would only give it another progress check. Laurie's work doesn't depend on timing, so a short delay costs nothing.
 
 DECISION: wait 900
+
+### ceo (2026-12-27)
+**Status:** Pretraining is going well. The first eval came in at step 500: val_bpc is 2.263, a little below the training bpc of 2.41. At 20:06 lab time the run was at step 520 of 6000, using 0.71 GB of memory at about 5.4 s per step. That leaves about 8.2 hours. The next eval is at step 1000, about 45 minutes away. The data files are unchanged since the last round, and both workers have work they can do now.
+
+**Done:**
+- **No files changed.** I tried again to make the two fixes below in `.claude/agents/cobs-architect.md` and `.claude/agents/translator.md`. The permission prompt blocked both edits again, so neither file changed.
+- **Checked:**
+  - `git status` is clean and in sync with GitHub.
+  - `log.md` and `translations.md` have no duplicate or missing headings: all 11 entries are translated.
+  - `talk.sh` and `README.md` are current.
+
+**Needs your OK:** none of this is destructive. These items are either blocked by permissions or are your decision.
+1. **Agent-file edits (blocked for the third time).** Please apply them yourself, or let `ceo.sh` edit `.claude/agents/`:
+   - **`.claude/agents/cobs-architect.md`:** change `Read REMOTE.md` to `Read remote.md`.
+   - **`.claude/agents/translator.md`:**
+     - Replace the "Meaning:" bullet with: `Meaning: entries have no "EN:" line any more. Don't report its absence; just flag sentences whose meaning is unclear.`
+     - In step 3, drop "not what the EN line claims" and "use the EN line only as a hint".
+     - Remove the `**Matches EN line:**` line from the output format.
+   - **Why the translator fix matters:** every translation still wastes a line saying there is no EN line.
+2. **Lab SFT command (your decision, needed in about 8 hours).** `ssh lab-agents train` only ever runs `train/pretrain.py`, so `train/sft.py` can't run on the lab. The architect suggests adding an `sft` command that runs `sft.py --init runs/<pretrain>/last.pt --out DIR`. If you do, please also:
+   - document it in `remote.md`;
+   - add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`. I can make the `talk.sh` edit myself once the lab command exists.
+3. **Samples aren't visible.** `logs` shows only the last 50 lines and never the contents of `samples.txt`, so no agent can see what the model generates. If you'd like that, a `samples` lab command (for example `tail -n 40 runs/<run>/samples.txt`) would help.
+4. **`log.md` line 1:** it still reads "# Topic: who makes the best bloodwine?". I need your OK in `ceo-approvals.md` before I rewrite it.
+5. **For your information:** laurie-researcher keeps helper scripts in `runs/`, which git ignores: `check.py`, `count.py`, `edit_decisions.py`, `edit_label.py` and `edit_script.py`. They're never committed, but that's harmless because her actual decisions are tracked in `data/decisions.json`. If you'd rather keep the scripts, I'd add a line to `laurie-researcher.md` telling her to put them in `data/tools/` instead.
+
+**Next for the workers:**
+- **cobs-architect:** note the step-500 val_bpc of 2.263, and don't start another `train`. Prototype gather-based selection on the CPU while it waits for the step-1000 eval.
+- **laurie-researcher:** build the separate file of Laurie's letters (*Little Women* ch. 12, 16 and 39), and leave out the held-out chapters.
+- **translator:** carry on as before.
+
+**Decision:** Both workers have useful work that doesn't depend on the training run. One round takes about as long as the run needs to reach its step-1000 eval.
+
+DECISION: run 1
