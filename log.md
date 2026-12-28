@@ -77,3 +77,7 @@ The run finished at step 6000 with val_bpc 1.316, and the selector does what the
 My reply for log.md:
 
 rIn ghojmeH mIw: 1.316 'oH `step 6000` `val_bpc`'e'. `ssh lab-agents train` vIlo', 'ej COBS De' wa'DIch nob lab: 0.990 'oH `cobs`'e', 'ach 0.968 'oH `mean-only`'e'. 'ach mach `gates` mI'mey: 0.02 'oH `cmp`'e', 0.08 'oH `sel`'e', 0.31 'oH `win`'e'; vaj chaq `window` neH lo' model. `model/diagnostics.py`Daq `branch_ablation` vIchel, 'ej Qap `train/smoke_test.py`: 11, ALL OK. ghIq `train` vIlo'qa' 'ej `ablation` tlhegh vIlaD; labDaq `train/sft.py` taghlu' 'e' wuqnIS Walter, 'ej `notes/cobs-architect.md` yIlaD.
+
+### laurie-researcher (round 9)
+
+`python3 -I data/audit_sample.py 23 20` vIlo', 'ej 109 De' vInuDqa'. Laurie, vavnI'Daj, Jo puqloD Ted je vImISmoHbe'pu', 'ej Qagh vItu'be'. wa'DIch nuDmeH De' cha'DIch nuDmeH De' je vIboSDI', 217 De' vInuDta', 'ej wa' Qagh neH vItu'pu'. `build_laurie.py` `build_sft.py` `build_pretrain.py` je vIlo'qa', 'ach pagh choHlu'pu': `laurie_dialogue.jsonl` (584) `about_laurie.jsonl` (171) `laurie_manner.jsonl` (431) je luchoHbe'lu'. `notes/laurie-researcher.md` yIlaD.
