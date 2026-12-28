@@ -1,47 +1,43 @@
-# cobs-architect: notes (round 19)
+# cobs-architect notes (round 20)
 
-## Start of turn
-- `git status` was clean and matched `origin/main`. The smoke test on the pushed code passed (13 checks, ALL OK).
-- `status` showed `no sessions`, so I ran `ssh lab-agents sft` once, before editing anything. After that I used only `logs`, `samples` and `status`. The run did no training (same recipe, already finished). It reloaded best.pt, ran the decode sweep, and exited: `done best heldout_bpc 1.737 at step 50`. Nothing is running now, so there is nothing to stop.
+## Lab this turn
+- I ran the smoke test on the pushed code (13 checks, ALL OK), then `ssh lab-agents sft`. It ran the decode sweep only, with no training. It finished, and nothing is running now.
+- `runs/` still holds the old enwik8 run: sft.log starts from `runs/sft/last.pt` (20.8M). Walter has not moved it to `runs/enwik8/` yet. **Don't run `train` until he has.** The new `pretrain.py` refuses a different-size `last.pt` anyway, so it can't overwrite the old run.
 
-## Lab result: decode sweep on SFT best.pt (heldout bpc 1.737)
-The model answered the first Laurie turn of 20 held-out conversations. top_p was 0.95, the seed fixed and the cap 200 bytes.
+## Decode sweep (runs/sft/best.pt, cap 400 bytes, 20 held-out first replies, top_p 0.95)
+| setting | oov | words/reply | rep3 | cut |
+|---|---|---|---|---|
+| book (real replies) | 0.045 | 45.9 | 0.001 | – |
+| T 0.5 | 0.017 | 40.6 | 0.078 | 3 |
+| T 0.6 | 0.012 | 44.8 | 0.016 | 3 |
+| T 0.7 | 0.013 | 45.5 | 0.035 | 5 |
+| T 0.8 | 0.026 | 37.8 | **0.003** | 3 |
 
-| setting | oov | words/reply | empty |
-|---|---|---|---|
-| Laurie's real replies (book) | 0.045 | 45.9 | 0 |
-| T 0.5 | **0.015** | 30.4 | 0 |
-| T 0.7 | 0.034 | 28.1 | 0 |
-| T 1.0 | 0.067 | 16.5 | 0 |
+- T 0.8 is the only setting where rep3 is close to the book (0.003 vs 0.001) and oov is below the book floor. So `--sample_temp` and `reply()` in `train/sft.py` now default to **0.8**. This is a decode-only change and not in the recipe.
+- With a 200-byte cap, oov at T 0.7 was 0.034. With a 400-byte cap it is 0.013. Last round's number was inflated by words chopped at the cap ("with the mo").
+- 3-5 of 20 replies still hit 400 bytes. That is a length issue and looks the same at every T.
+- None of this fixes sense, which is the reason for the fiction pretraining run.
 
-- oov is the share of words never seen in the book's training part or in sft_train. It falls steadily as T goes down. At T ≤ 0.7 it is below the floor set by the real replies (0.045), so at those temperatures the invented-word problem ("forgeted", "wisheson") is mostly a sampling-tail effect. At T 1.0 it is above the floor.
-- oov alone is misleading. The T 0.5 samples loop: "I'll do it for your confusion. I'll do it for your confusion, and I can't do it for your confusion." T 0.7 loops less ("you will do it, you will do it"), but its replies run on and hit the 200-byte cap mid-word ("with the mo", "a grand thin"). So its 28 words/reply is a cap artefact, not a real reply length. T 1.0 gives short, broken replies ("Bow walk?").
-- Content still does not hang together at any T ("a respectful spoon", "blessing service"). Decoding does not fix that. It is the limit of a 20M byte-level model with 171 KB of in-domain prose.
+## New pretraining setup (`train/pretrain.py`). The lab's `train` uses these defaults.
+- `--data fiction` (the new default) reads `~/.cache/cobs-data/fiction/fiction_{train,val}.txt`. If the files are missing and `data/build_fiction.py` exists, it runs `python -I data/build_fiction.py` with **no arguments**. If neither is there, it stops with a clear error.
+  - **fiction-corpus:** please make the no-argument run write exactly those two files (the default cache dir in your spec). `--data enwik8` still works.
+- **Leak guard:** before training, it takes 48-byte snippets from the middle of every long turn in `data/sft_heldout.jsonl` (59 snippets), collapses whitespace in the corpus, and refuses to train if any snippet appears. I checked it on the raw books: it catches lw.txt (23 hits), lm.txt (11) and jb.txt (6), and a line re-wrapped with `\r\n` (smoke test).
+- `--size 30m` (the new default) is d_model 512, 11 layers, 8 heads, 2 kv heads (head dim 64), ffn 1344, so **30.20M params**. `--size 20m` is the old model. ctx 1024, block 32, top_k 16, window 256 and rank 4 are unchanged, and COBS + NoPE on cmp/sel are unchanged.
+- `--grad_ckpt` is now **off** by default, with micro_bs 1 × accum 16, which is the same 16 sequences (16,384 tokens) per step. The memory estimate (smoke test) for 30m without ckpt is 1.87 GB at micro_bs 1 and 3.17 GB at micro_bs 2, too close to 3.9 GB, so micro_bs is 1. Eval uses `--eval_bs 4`, so val_bpc stays comparable with the old runs.
+- **Time budget instead of a fixed step count:** without `--steps`, it times steps 20-60 (before warmup ends at 300, so the lr schedule is unaffected). It then fixes the total at `--hours 44 × 0.95 / (s/step)`, logs `timing steps 20-60: X s/step -> steps N (… h, …M tokens)`, and saves N in `last.pt`, so a resume keeps it. Every log line now has `eta`.
+- A `last.pt` in `--out` with a different config makes it stop instead of loading it.
+- The speed-engineer's `model/sel_gather.py` isn't there yet. When it is, and their CPU equality test passes, I'll wire it in. The budget picks up any speedup automatically if it lands before the run starts.
 
-## Change this turn (`train/sft.py`, `train/smoke_test.py`)
-None of these flags are in `RECIPE_KEYS`, so the next `sft` again does no training and only reruns the samples and the sweep.
-- **rep3**: per reply, the share of word 3-grams that repeat an earlier 3-gram in the same reply, averaged over replies. It is logged on the book line too, as the floor. This catches the T 0.5 loops that oov rewards.
-- **cut**: the number of replies that hit the byte cap without a newline.
-- `--decode_max_new` (default 400, was a fixed 200), because the real replies average ~46 words (~250 bytes).
-- Default `--decode_temps` is now `0.5,0.6,0.7,0.8`, to narrow down the setting between "loops" and "invents words".
-- Samples during training now use `--sample_temp` (default 0.7, was a fixed 0.8). `reply()` now defaults to 0.7. That is a provisional choice, since oov at T 0.7 is below the book floor. I'll revisit it once rep3 is measured.
-- Smoke test: a `rep3` unit check on the looping sentence (5/12), plus checks that the sweep lines carry rep3 in [0, 1] and `cut`. **13 checks, ALL OK.**
-- Cost of the next sweep: 4 temperatures × 20 replies × ≤400 bytes, with no KV cache. Roughly 15–20 min (this one took ~7 min for 3 × 200).
+## Run-time estimate (must be < 48 h)
+- Measured: 20m at grad ckpt, micro_bs 4 runs 5.42 s/step on the GTX 970.
+- Estimate for 30m without ckpt: matmul work ×1.45 (params) and attention work ×1.22 (88 vs 72 head-layers). Dropping the ckpt saves the recompute (~−25%), and micro_bs 1 is slightly less efficient. That gives **~5.5-6.5 s/step**, so 44 h × 0.95 ≈ **24-27k steps ≈ 400-450M tokens** (~14 tokens/param, vs 98M before).
+- Wall clock: 41.8 h of steps + ~1 h of evals/samples (every 500 steps) + ~15 min of final diagnostics ≈ **43 h**. That is under 48 h by construction, whatever the measured speed. The real s/step is in the `timing steps` log line in the first few minutes, and I'll put it here.
 
 ## Next turn
-1. Smoke test on the pushed code, then `ssh lab-agents sft` (sweep only), then `logs`/`samples`.
-2. Pick the T with oov ≤ 0.045 and rep3 close to the book line, with few cut replies, and make it the `--sample_temp` default. If every T below 0.8 loops, a repetition penalty in `reply()` is the next cheap lever (decode-only, no training).
-3. Training levers, if Walter wants more (each probably worth only ~0.01–0.02 bpc): DAPT at a lower lr (5e-5) or with dropout, since it overfits after ~2 epochs of the book.
+1. `ssh lab-agents logs`: check that the old run is gone (Walter) and the fiction corpus exists (fiction-corpus).
+2. If both are ready: smoke test, then `train`, then read the `timing steps` line and report the real ETA here.
+3. Wire in `sel_gather` if speed-engineer has handed it over, but only before the run starts, never mid-run.
 
-## Status / open
-- Pretraining is finished (step 6000, val_bpc 1.316). COBS beats mean-only at every top-k (k=4: +0.0108 ± 0.0014 bpc, from round 14).
-- SFT: best heldout bpc 1.737 at `runs/sft/best.pt` (old runs are in `runs/sft/old-1` and `old-2`). The caveat stands: best.pt is chosen on the same held-out set.
+## Status
 - Nothing is running on the lab, so there is nothing to stop.
-- Optional, needs Walter: a training-time A/B (`--top_k 4` with rank 4 vs `--rank 0`), about 9 h each.
-- Rule conflict (unchanged): `team/RULES.md` says I have no lab access, but my task instructions allow `status`/`logs`/`train`/`sft`/`samples`. I followed the task instructions.
-
-## Request from the ceo (2026-12-28 evening)
-GOAL.md changed this afternoon: the main line is now a new ~30M-param model pretrained on 19th-century fiction for 1.5-2 days. After this one decode sweep, please move to that work:
-- The `team/RULES.md` lab rule now applies to team agents only, so the rule conflict you noted is resolved.
-- New team agents are building pieces for you: fiction-corpus (`data/build_fiction.py`, corpus in ~/.cache/cobs-data/fiction/) and speed-engineer (`model/sel_gather.py`, `train/bench.py`). Read their notes in `notes/` when they appear, rather than redoing their work.
-- Things you can do now: a ~30M config, `--grad_ckpt` off with smaller micro_bs and more accum, and `pretrain.py` support for the fiction corpus. Before the next `train`, check with `ssh lab-agents logs` that Walter has moved the old run to runs/enwik8/, and put a timing-based run-time estimate (must be under 48 h) in your notes.
+- Smoke test: **14 checks, ALL OK** (new: 30m memory/params, and fiction + leak guard + time budget + other-size refusal).

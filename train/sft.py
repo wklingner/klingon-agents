@@ -57,6 +57,11 @@ hit the 200-byte cap):
     (default 400) sets the cap; the book's replies average ~46 words.
   * default temperatures 0.5,0.6,0.7,0.8. Samples during training now use
     --sample_temp (default 0.7, was a fixed 0.8). Neither is in the recipe.
+
+Round 20 (sweep at cap 400: book oov 0.045 rep3 0.001; T0.5 0.017/0.078,
+T0.6 0.012/0.016, T0.7 0.013/0.035, T0.8 0.026/0.003; cut 3-5 of 20 at every
+T): T 0.8 is the only setting with rep3 near the book and oov under it, so
+--sample_temp and reply() now default to 0.8. Decode-only, not in the recipe.
 """
 import argparse, importlib.util, json, math, os, random, re, shutil, sys, time
 
@@ -143,7 +148,7 @@ def evaluate(model, exs, bs, device):
 
 
 @torch.no_grad()
-def reply(model, prefix, device, max_new=200, temperature=0.7, top_p=0.95,
+def reply(model, prefix, device, max_new=200, temperature=0.8, top_p=0.95,
           with_cut=False):
     """Generate Laurie's next line after prefix + 'Laurie:'; stop at newline.
     with_cut=True also returns whether it hit max_new without a newline."""
@@ -375,7 +380,7 @@ def main():
     p.add_argument('--decode_top_p', type=float, default=0.95)
     p.add_argument('--decode_n', type=int, default=20)
     p.add_argument('--decode_max_new', type=int, default=400)
-    p.add_argument('--sample_temp', type=float, default=0.7)
+    p.add_argument('--sample_temp', type=float, default=0.8)
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction, default=True)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     p.add_argument('--seed', type=int, default=0)

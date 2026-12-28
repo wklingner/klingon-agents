@@ -5,6 +5,7 @@ import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'train'))
 from model import Config, COBSLM, block_stats, cobs_scores, exact_log_mass  # noqa
 from model.attention import NSACobsAttention  # noqa
 
@@ -172,17 +173,16 @@ def test_full_size():
        f'{time.time() - t0:.1f}s, loss {loss.item():.3f}')
 
 
-def test_gpu_memory_estimate():
-    """Estimate training memory on the 4 GB card from saved activations.
+def gpu_memory_gb(c, B):
+    """(no ckpt, grad ckpt) training memory in GB, from saved activations.
 
     SDPA with a dense mask on an fp32 sm52 GPU falls back to the math kernel,
     so measure one block under the math backend and scale up.
     """
     from torch.nn.attention import sdpa_kernel, SDPBackend
-    c = Config()
     m = COBSLM(c)
     fixed = 16 * m.n_params()                 # weights, grads, Adam m and v
-    blk, B = m.blocks[0], 4                   # pretrain.py default micro_bs
+    blk = m.blocks[0]
     tot, seen = [0], set()
 
     def pack(t):
@@ -199,10 +199,89 @@ def test_gpu_memory_estimate():
     no_ckpt = fixed + c.n_layers * per_block
     # ckpt: block inputs kept, one block recomputed; x2 for backward temps
     ckpt = fixed + c.n_layers * io + 2 * per_block
-    gb = lambda b: b / 2**30
-    assert gb(ckpt) < 2.5, gb(ckpt)
-    ok(f'GPU memory estimate at micro_bs {B}, ctx {c.ctx}: grad ckpt '
-       f'{gb(ckpt):.2f} GB, no ckpt {gb(no_ckpt):.2f} GB (card 3.9 GB)')
+    return no_ckpt / 2**30, ckpt / 2**30
+
+
+def test_gpu_memory_estimate():
+    from pretrain import SIZES
+    no4, ck4 = gpu_memory_gb(Config(), 4)
+    assert ck4 < 2.5, ck4
+    c30 = Config(**SIZES['30m'])
+    n30 = COBSLM(c30).n_params() / 1e6
+    assert 28 < n30 < 32, n30
+    no1, _ = gpu_memory_gb(c30, 1)      # new pretrain default: no ckpt, micro_bs 1
+    no2, _ = gpu_memory_gb(c30, 2)
+    # + one block's backward temps; leave headroom on the 3.9 GB card
+    assert no1 < 2.6, no1
+    ok(f'GPU memory estimate, ctx 1024: 20m micro_bs 4 grad ckpt {ck4:.2f} GB, '
+       f'no ckpt {no4:.2f} GB | 30m ({n30:.2f}M) no ckpt micro_bs 1 {no1:.2f} GB, '
+       f'micro_bs 2 {no2:.2f} GB (card 3.9 GB)')
+
+
+def test_pretrain_fiction_budget():
+    """--data fiction loader, held-out leak guard, time-budgeted --steps."""
+    import pretrain
+    sn = pretrain.heldout_snippets()
+    assert len(sn) > 50 and all(len(x) == 48 for x in sn), len(sn)
+    clean = b'It was the best of times.\n' * 50
+    assert pretrain.leak_check(clean, sn) == len(sn)
+    # a held-out line, re-wrapped as Gutenberg would, must be caught
+    i = sn[3].index(b' ')
+    leaky = clean + sn[3][:i] + b'\r\n' + sn[3][i + 1:] + clean
+    try:
+        pretrain.leak_check(leaky, sn)
+        raise AssertionError('leak not caught')
+    except RuntimeError as e:
+        assert 'held-out SFT snippets' in str(e)
+    raw = [os.path.join(ROOT, 'data', 'raw', f'{b}.txt') for b in ('lw', 'lm', 'jb')]
+    for fn in (f for f in raw if os.path.exists(f)):   # each raw book is caught
+        with open(fn, 'rb') as f:
+            blob = f.read()
+        try:
+            pretrain.leak_check(blob, sn)
+            raise AssertionError(f'{fn} not caught')
+        except RuntimeError:
+            pass
+    with tempfile.TemporaryDirectory() as d:
+        fd = os.path.join(d, 'fiction')
+        os.makedirs(fd)
+        g = torch.Generator().manual_seed(0)
+        base = bytes(torch.randint(32, 127, (2048,), generator=g).tolist())
+        with open(os.path.join(fd, 'fiction_train.txt'), 'wb') as f:
+            f.write(base * 40)
+        with open(os.path.join(fd, 'fiction_val.txt'), 'wb') as f:
+            f.write(base * 4)
+        out = os.path.join(d, 'run')
+        cmd = [sys.executable, os.path.join(ROOT, 'train', 'pretrain.py'),
+               '--out', out, '--tiny', '--data', 'fiction', '--data_dir', d,
+               '--device', 'cpu', '--ctx', '128', '--micro_bs', '4', '--accum', '1',
+               '--warmup', '10', '--time_from', '2', '--time_to', '6',
+               '--hours', '0.0004', '--log_every', '5', '--eval_every', '1000',
+               '--eval_iters', '2', '--save_every', '1000', '--paired_iters', '2',
+               '--lr', '3e-3']
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert 'leak check: 0 of' in r.stdout, r.stdout
+        tl = [l for l in r.stdout.splitlines() if l.startswith('timing steps 2-6:')]
+        assert len(tl) == 1, r.stdout
+        total = int(tl[0].split('-> steps ')[1].split()[0])
+        s = torch.load(os.path.join(out, 'last.pt'))
+        assert s['step'] == total == s['steps'] and total >= 7, (s['step'], total)
+        assert ' eta ' in r.stdout and 'selector-paired step' in r.stdout
+        # resume without --steps keeps the saved total: report only
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        assert r.returncode == 0 and f'>= --steps {total}' in r.stdout, r.stdout + r.stderr
+        # a checkpoint of another size in --out is refused, not overwritten
+        r = subprocess.run(cmd + ['--rank', '2'], capture_output=True, text=True)
+        assert r.returncode != 0 and 'different model' in r.stderr, r.stdout + r.stderr
+        assert torch.load(os.path.join(out, 'last.pt'))['step'] == total
+        # missing corpus in a non-default dir: clear error
+        r = subprocess.run(cmd[:cmd.index('--data_dir') + 1] + [os.path.join(d, 'none')]
+                           + cmd[cmd.index('--data_dir') + 2:], capture_output=True, text=True)
+        assert r.returncode != 0 and 'build_fiction.py' in r.stderr, r.stderr
+    ok(f'pretrain --data fiction: leak guard ({len(sn)} held-out snippets, re-wrapped '
+       f'leak caught), budget timing -> {total} steps saved + kept on resume, '
+       f'other-size ckpt refused')
 
 
 def test_selector_report():
@@ -431,6 +510,7 @@ if __name__ == '__main__':
     test_gpu_memory_estimate()
     test_selector_report()
     test_pretrain_script()
+    test_pretrain_fiction_budget()
     test_sft_masking()
     test_sft_script()
     print('ALL OK')
