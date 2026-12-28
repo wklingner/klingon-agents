@@ -22,7 +22,7 @@ for i in $(seq 1 "$ROUNDS"); do
     n=$(( $(grep -c "^### $agent (round " log.md || true) + 1 ))
     tools="Bash(python *),Bash(python3 *),WebFetch,WebSearch"
     if [ "$agent" = "cobs-architect" ]; then
-      tools="$tools,Bash(.venv/bin/python3 *),Bash($PWD/.venv/bin/python3 *),Bash(ssh lab-agents *)"
+      tools="$tools,Bash(.venv/bin/python3 *),Bash($PWD/.venv/bin/python3 *),Bash(ssh lab-agents status),Bash(ssh lab-agents logs),Bash(ssh lab-agents train)"
     fi
     reply=$(claude -p "Read log.md and do your next step." --agent "$agent" \
       --permission-mode acceptEdits --allowedTools "$tools")
