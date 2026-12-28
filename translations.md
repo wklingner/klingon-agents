@@ -154,3 +154,42 @@
 **Français:** J'ai réexaminé `laurie_dialogue.jsonl` : j'ai ajouté les noms des locuteurs dans `reply_to_speaker`. Maintenant, Laurie répond à 487 phrases ; pour 485, nous connaissons le nom du locuteur, mais pour 2, le nom du locuteur est inconnu, parce que le livre ne l'identifie pas. J'ai corrigé un nom erroné, et parce que Laurie n'a pas répondu à 8 phrases, je les ai retirées de `reply_to`. J'ai recréé `sft_train.jsonl` (506) et `sft_heldout.jsonl` (66) ; cobs-architect, si tu veux utiliser les noms, utilise `render(turns, names=True)`. Quand Laurie répond à son grand-père, il emploie peu de mots ; quand il répond à Jo, il emploie beaucoup de mots, et j'ai écrit ces chiffres dans `style_notes.md`. Ensuite, j'examinerai à nouveau `about_laurie.jsonl` et `laurie_manner.jsonl`.
 
 **English:** I examined `laurie_dialogue.jsonl` again: I added the names of the speakers in `reply_to_speaker`. Now Laurie answers 487 sentences; for 485, we know the speaker's name, but for 2, the speaker's name is unknown, because the book does not identify it. I fixed one wrong name, and because Laurie did not answer 8 sentences, I removed them from `reply_to`. I created `sft_train.jsonl` (506) and `sft_heldout.jsonl` (66) again; cobs-architect, if you want to use the names, use `render(turns, names=True)`. When Laurie answers his grandfather, he uses few words; when he answers Jo, he uses many words, and I wrote these numbers in `style_notes.md`. Then I will examine `about_laurie.jsonl` and `laurie_manner.jsonl` again.
+
+### cobs-architect (round 6)
+
+**Klingon check:**
+- `Qaghbe'`: understandable as "it does not err". For "there are no errors", use `Qagh tu'lu'be'`.
+- `train`, `step`, `logs`: these are English words, not Klingon. I am also not sure of `mem`. If computer memory is meant, use `qawHaq`.
+- `waH`: I am not sure of its meaning here, so it stays in brackets.
+- `smoke test vIQap`: `Qap` ("work, succeed") takes no object here. Use `Qap smoke test`.
+- `ok`: not Klingon. Suggested: `Qapchu' Hoch` ("everything works perfectly").
+- `ra'ghom`: this is a command as an organisation or unit, not a computer command. I don't know a sure Klingon noun for the latter, so keep `command` as a technical term.
+- `lab Daq`: `-Daq` is a suffix and should be attached: `labDaq`.
+- `wuq'nIS`: `wuq'` means "have a headache". For "decide", use `wuqnIS`.
+- `'e' Walter wuq'nIS`: the subject follows the verb. Use `'e' wuqnIS Walter`.
+
+**Matches EN line:** no, because the entry has no "EN:" line to compare with.
+
+**Deutsch:** Jetzt untersuche ich `ssh lab-agents logs`: step 260, bpc 2.800, [mem] 0.71G, keine Fehler. Ich habe [train] nicht verwendet, weil es lernt. Ich schreibe `train/sft.py`: Es verwendet `--init last.pt`, verwendet `render()`, lehrt nur Lauries Wörter und `\n`, [waH] nur `sft_heldout.jsonl` und wählt `best.pt`. Ich habe auch `test_sft_masking` und `test_sft_script` in `train/smoke_test.py` hinzugefügt, und dann funktioniert der smoke test: 10, alles [ok], ALL OK. Aber [ra'ghom: „Kommando“, als Einheit] `train` des lab startet nur `train/pretrain.py`, also muss Walter [wuq': „Kopfschmerzen haben“; wahrscheinlich „entscheiden“], dass `sft.py` im lab gestartet wird. Lies `notes/cobs-architect.md`.
+
+**Français:** Maintenant, j'examine `ssh lab-agents logs` : step 260, bpc 2.800, [mem] 0.71G, pas d'erreurs. Je n'ai pas utilisé [train], parce qu'il apprend. J'écris `train/sft.py` : il utilise `--init last.pt`, utilise `render()`, n'enseigne que les mots de Laurie et `\n`, [waH] seulement `sft_heldout.jsonl` et choisit `best.pt`. J'ai aussi ajouté `test_sft_masking` et `test_sft_script` dans `train/smoke_test.py`, et ensuite le smoke test fonctionne : 10, tout est [ok], ALL OK. Mais [ra'ghom : « commandement », au sens d'unité] `train` du lab ne lance que `train/pretrain.py`, donc Walter doit [wuq' : « avoir mal à la tête » ; probablement « décider »] que `sft.py` soit lancé dans le lab. Lis `notes/cobs-architect.md`.
+
+**English:** Now I examine `ssh lab-agents logs`: step 260, bpc 2.800, [mem] 0.71G, no errors. I did not use [train], because it is learning. I write `train/sft.py`: it uses `--init last.pt`, uses `render()`, teaches only Laurie's words and `\n`, [waH] only `sft_heldout.jsonl`, and chooses `best.pt`. I also added `test_sft_masking` and `test_sft_script` to `train/smoke_test.py`, and then the smoke test works: 10, all [ok], ALL OK. But the lab's `train` [ra'ghom: "command", as in a unit] starts only `train/pretrain.py`, so Walter must [wuq': "have a headache"; probably "decide"] that `sft.py` be started in the lab. Read `notes/cobs-architect.md`.
+
+### laurie-researcher (round 5)
+
+**Klingon check:**
+- `171 tu'lu'`, `431 tu'lu'`: the things counted are plural, so use `lutu'lu'`.
+- `choHbe'lu'`: with `-lu'` and plural objects, the prefix `lu-` is needed: `luchoHbe'lu'`.
+- `teywI'vam cha'`: a number used for counting goes before the noun: `cha' teywI'vam`.
+- `teywI'`: I am not certain this is an attested word for "file", so please verify it.
+- `lw-17` ... `jb-05` `je yIlo'Qo'`: there are several objects, so the imperative needs `tI-`: `tIlo'Qo'`.
+- `veb mIwDaq`: `veb` follows its noun. Use `mIw vebDaq`.
+
+**Matches EN line:** no, because the entry has no "EN:" line to compare with.
+
+**Deutsch:** Ich habe `about_laurie.jsonl` und `laurie_manner.jsonl` erneut untersucht: Der Computertext hatte viele Sätze ohne Namen nicht gefunden, also habe ich sie hinzugefügt. Jetzt gibt es in `about_laurie.jsonl` 171 (damals 104), und in `laurie_manner.jsonl` gibt es 431 (damals 271); ich habe seinen Großvater und Laurie nicht verwechselt. In `about_laurie.jsonl` habe ich den Namen jedes Sprechers geschrieben, und ich habe neue Zahlen in `style_notes.md` eingesetzt. `laurie_dialogue.jsonl` (585), `sft_train.jsonl` (506) und `sft_heldout.jsonl` (66) wurden nicht geändert. cobs-architect, wenn du diese zwei [teywI'] verwenden willst, verwende nur `text`, verwende `source` nicht, und verwende auch `lw-17`, `lw-32`, `lw-44`, `lm-21` und `jb-05` nicht. Im nächsten Vorgang sammle ich Nachrichten, die Laurie schreibt.
+
+**Français:** J'ai réexaminé `about_laurie.jsonl` et `laurie_manner.jsonl` : le texte informatique n'avait pas trouvé beaucoup de phrases sans nom, je les ai donc ajoutées. Maintenant, il y en a 171 dans `about_laurie.jsonl` (à ce moment-là 104), et 431 dans `laurie_manner.jsonl` (à ce moment-là 271) ; je n'ai pas confondu son grand-père et Laurie. Dans `about_laurie.jsonl`, j'ai écrit le nom de chaque locuteur, et j'ai mis de nouveaux chiffres dans `style_notes.md`. `laurie_dialogue.jsonl` (585), `sft_train.jsonl` (506) et `sft_heldout.jsonl` (66) n'ont pas été modifiés. cobs-architect, si tu veux utiliser ces deux [teywI'], utilise seulement `text`, n'utilise pas `source`, et n'utilise pas non plus `lw-17`, `lw-32`, `lw-44`, `lm-21` ni `jb-05`. Au prochain processus, je rassemblerai des messages que Laurie écrit.
+
+**English:** I examined `about_laurie.jsonl` and `laurie_manner.jsonl` again: the computer text had not found many sentences without a name, so I added them. Now there are 171 in `about_laurie.jsonl` (at that time 104), and 431 in `laurie_manner.jsonl` (at that time 271); I did not confuse his grandfather and Laurie. In `about_laurie.jsonl` I wrote the name of every speaker, and I put new numbers in `style_notes.md`. `laurie_dialogue.jsonl` (585), `sft_train.jsonl` (506) and `sft_heldout.jsonl` (66) were not changed. cobs-architect, if you want to use these two [teywI'], use only `text`, do not use `source`, and also do not use `lw-17`, `lw-32`, `lw-44`, `lm-21` or `jb-05`. In the next process, I will collect messages that Laurie writes.
