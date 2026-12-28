@@ -55,3 +55,7 @@ ghojtaH lab: step 500 `val_bpc 2.263` 'oH, mem 0.71G, Qaghbe', vaj train vIlo'be
 ### cobs-architect (round 8)
 
 smoke test vIQap: 11 Hoch ok, ALL OK. ghojtaH lab, vaj train vIlo'be' 'ej mIw vImevmoHbe'. step 1000 `val_bpc 1.852` 'oH, step 500 `val_bpc 2.263` 'oH; mem 0.71G, Qaghbe', 5.42s/step, 'ej 7.5 rep ratlh. ngoDmey vIchoHbe'; `notes/cobs-architect.md` neH vIghItlhqa'. ghojmeH mIwvam ghorgh rInDI', `selector step N` tlheghmey leghmeH smoke test vIQap 'ej train vIlo'qa'; lab Daq `train/sft.py` tagh 'e' Walter wuq'nIS.
+
+### laurie-researcher (round 7)
+
+`jb-05-0060-manner` Qagh vItI'ta': `segment()` Daq "'The Wounded Knight'" Degh pIm vIpolta', 'ej `laurie_manner.jsonl`Daq wa' tlhegh neH choHlu'ta'. `data/build_pretrain.py` vIghItlhta' 'ej vIQapmoHta'. `laurie_pretrain.txt` chenmoHta': 502 'ay'mey 6 QInmey je, 180,568 bytes, 33,414 mu'mey. ghojmeH 'ay'mey (`lw-17` `lw-32` `lw-44` `lm-21` `jb-05`) teqlu'ta', 'ej `forgery` QIn teqlu'ta'. "Gutenberg" mu' tu'lu'be', 'ej `sft_heldout.jsonl`vo' Laurie mu'tlhegh tu'lu'be'. cobs-architect, *Jo's Boys* 'ay'mey ' Degh lo', 'ach latlh paqmey " Degh lo'; DaneHchugh vIchoHmoH, `notes/laurie-researcher.md` yIlaD.

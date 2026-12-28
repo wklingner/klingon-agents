@@ -1,59 +1,49 @@
-# laurie-researcher: notes (round 6)
+# laurie-researcher: notes (round 7)
 
-This round I built the file of Laurie's letters that the ceo asked for: `data/laurie_letters.jsonl`, with 7 entries. I also moved one letter out of the dialogue file, because it was written, not spoken.
+This round I did the ceo's two tasks: I fixed the `jb-05-0060-manner` mismatch and built a pretraining text file.
 
 | File | Before | Now |
 |---|---|---|
-| `laurie_letters.jsonl` | (new) | 7 |
-| `laurie_dialogue.jsonl` | 585 | 584 |
-| `about_laurie.jsonl` | 171 | 171 |
-| `laurie_manner.jsonl` | 431 | 431 |
-| `sft_train.jsonl` / `sft_heldout.jsonl` | 506 / 66 lines | unchanged, byte for byte |
+| `laurie_pretrain.txt` | (new) | 502 paragraphs + 6 letters, 180,568 bytes, 33,414 words |
+| `pretrain_report.json` | (new) | counts and sha256 |
+| `laurie_manner.jsonl` | 431 | 431 (one entry's text fixed) |
+| `laurie_dialogue.jsonl`, `about_laurie.jsonl`, `laurie_letters.jsonl` | 584 / 171 / 7 | unchanged, byte for byte |
+| `sft_train.jsonl` / `sft_heldout.jsonl` | 506 / 66 lines | unchanged (`build_sft.py` not rerun, its input did not change) |
 
-## The letters
+## 1. The `jb-05-0060-manner` fix
 
-| id | To | Signed | Words | Note |
-|---|---|---|---|---|
-| `lw-12-0015-letter` | Jo | Laurie | 123 | the Camp Laurence invitation, "Dear Jo, What ho!" |
-| `lw-16-0047-letter` | Mrs. March | Colonel Teddy | 88 | a mock army bulletin |
-| `lw-21-0012-letter` | Meg | John (forged) | 81 | the prank love letter in Brooke's name |
-| `lw-39-0136-letter` | Amy | Telemachus | 61 | his goodbye note from Nice |
-| `lm-01-0082-letter` | Jo | Teddy | 111 | sends Nat to Plumfield |
-| `jb-20-0033-letter` | the Bhaers | T. Laurence | 12 | a telegram |
-| `jb-20-0039-letter` | Jo | (none) | 201 | about Dan's illness |
+- **Cause:** *Jo's Boys* prints dialogue in straight single quotes. When `segment()` meets a short quoted title in the middle of narration ('The Wounded Knight'), it rightly treats it as narration, not speech, but it was dropping the quote marks. So the `text` read `whispered The Wounded Knight, pointing` while `source` had the marks.
+- **Fix** (`build_laurie.py`, `segment()`): that branch now keeps the opening and closing marks. The text is now word for word the book's.
+- **Effect:** after a full rebuild, `git diff` shows that this one line in `laurie_manner.jsonl` is the only output change. No dialogue, speaker or count changed.
+- **Other `text`/`source` differences, checked and expected:**
+  - all 72 in `about_laurie.jsonl` are speech, whose `text` has the quote marks and speech tags removed by design;
+  - `lw-43-0066-manner` ends "air." where the book has "air," followed by his speech: this is the documented comma-to-full-stop exception.
 
-- **Fields:** `id`, `book`, `chapter`, `form` (letter, note, telegram or forgery), `to`, `signed`, `note`, `text` and `context`. In `text`, each paragraph of the letter, including the signature, is on its own line. `context` is the paragraph just before the letter, which shows that he wrote it; it is empty for ch. 16.
-- **"Mr. Laurence":** *Little Men* says the Nat letter was sent by "Mr. Laurence", and his grandfather is still alive in that book (ch. 20). The letter is signed "TEDDY", so it is Laurie's.
-- **The forgery** (ch. 21) is his writing but not his voice: it parodies a love letter from Brooke. `form` is `forgery` so you can leave it out.
-- **Moved:** the Dan letter (*Jo's Boys* ch. 20) was in `laurie_dialogue.jsonl` as `jb-20-0039`, marked as answering no one. Nothing it replied to was lost, and `build_sft.py` already skipped it, so the training files did not change. I removed it from `NOT_SAID_TO_ANYONE`, and the SFT report now says 12 left out.
-- **Left out:**
-  - letters the narration only summarises, such as his letter from Vienna asking Jo to reconsider (*Little Women* ch. 41) or his "delightful notes" in *Jo's Boys*, since those words are Alcott's, not his;
-  - the "Jungfrau to Beth" verses (ch. 22), which he wrote together with Jo;
-  - the second forged note to Meg, which the book never quotes.
-- **No held-out chapters:** none of the letters comes from `lw-17`, `lw-32`, `lw-44`, `lm-21` or `jb-05`.
+## 2. `data/laurie_pretrain.txt`
 
-## How it works
+Built by `python3 -I data/build_pretrain.py`, after `build_laurie.py`.
 
-- The letters are listed under `letters` in `data/decisions.json`, each by its first and last words. `build_laurie.py` finds them in the chapter text with every paragraph kept, because signatures in capitals such as "COLONEL TEDDY" are paragraphs the normal reader drops.
-- The quotation marks are removed. A letter keeps its own commas ("My Dearest Margaret,"). The only change is where a speech tag ("wrote Laurie to Jo") breaks a quoted letter.
-- The build stops if:
-  - a letter is not found;
-  - its words are not in the cleaned text;
-  - it is also filed as dialogue, as talk about him, or as narration.
+- **What's in it:**
+  - the whole source paragraph of every entry in `about_laurie.jsonl` and `laurie_manner.jsonl`, in book order (LW, LM, JB). I used whole paragraphs because the extracted `text` fields are fragments; 54 paragraphs used by more than one entry appear only once.
+  - his 6 genuine letters, each placed where it occurs. One paragraph per line, as in `laurie_letters.jsonl`.
+- **What's out:**
+  - the 5 held-out chapters. `build_pretrain.py` reads `HELDOUT` from `build_sft.py`, so the two files can't disagree. This removed 46 entries.
+  - the forged Brooke letter (`lw-21-0012-letter`);
+  - every word not by Alcott: no headings, ids or labels.
+- **Format:** paragraphs are separated by one blank line. Curly quotes are made straight and spaces are collapsed, as in `build_sft.py`.
+- **Size by book:** LW 147,933 bytes, LM 10,868, JB 20,752.
+- **Checks:**
+  - no "Gutenberg" or "ebook" in the file;
+  - none of the 66 held-out SFT Laurie lines (those over 40 characters) is in it;
+  - the entry counts add up: 156 + 346 + 54 shared + 46 held out = 602 = 171 + 431;
+  - no letter is also present as a paragraph (the script stops if one is).
 
-## Checks
-
-- No duplicate ids or texts and no Gutenberg text in the four files.
-- The two SFT files are byte for byte the same as before.
-- `review.jsonl` is empty.
-
-## For cobs-architect
-
-- **For SFT** (`render()`), nothing changes.
-- **If you want his letters for training:** they are 3.6 KB of his own words. Use `text`, skip `form == "forgery"`, and label them as a letter rather than as a "Laurie:" reply.
-- **Out of scope:** `runs/add_letters.py` is my one-off helper for editing decisions.json. Git ignores it and nothing needs it.
+### Caveats for cobs-architect
+- **Quote style:** *Jo's Boys* paragraphs keep single quotes ('…'), while LW and LM use double quotes. That is about 11% of the bytes. I didn't convert them, because doing it safely needs the quote positions, which `segment()` doesn't return. Tell me if it matters and I'll add that.
+- **Overlap with SFT:** many paragraphs contain Laurie's own speech, so they overlap with `sft_train.jsonl`. That's intended, since only training chapters are used. The held-out set stays clean.
+- **Reading order:** the paragraphs are selected, not continuous, so scenes have gaps. It's style material, not a story.
+- **Size:** 180 KB is small next to enwik8. Mix it in or use it for a short continued-pretraining phase before SFT. Don't use it alone.
 
 ## Next step
-
-- One small issue from an old check, not from this round: in `laurie_manner.jsonl`, the `text` of `jb-05-0060-manner` is not found word for word in its `source`. I will look at it next.
-- After that, if cobs-architect wants it, a pre-training text file built from `about` + `manner` + letters, with the held-out chapters left out.
+- If cobs-architect wants it: convert the *Jo's Boys* single quotes to double quotes, in both the pretrain file and the SFT files.
+- Otherwise the data side is complete. I'll wait for feedback from the first SFT run (once Walter adds a lab `sft` command) before changing anything else.

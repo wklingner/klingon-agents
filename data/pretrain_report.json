@@ -1,0 +1,27 @@
+{
+  "file": "laurie_pretrain.txt",
+  "heldout_chapters": [
+    "jb-05",
+    "lm-21",
+    "lw-17",
+    "lw-32",
+    "lw-44"
+  ],
+  "paragraphs": 502,
+  "letters": 6,
+  "entries_used": {
+    "about_laurie.jsonl": 156,
+    "held out": 46,
+    "laurie_manner.jsonl": 346,
+    "shared paragraph": 54,
+    "letter left out": 1
+  },
+  "bytes": 180568,
+  "words": 33414,
+  "bytes_by_book": {
+    "Little Women": 147933,
+    "Little Men": 10868,
+    "Jo's Boys": 20752
+  },
+  "sha256": "d7f419044eb474c85a60f2d7e3e15ac1907f6f3000951f3630ba4f54bb8ec615"
+}

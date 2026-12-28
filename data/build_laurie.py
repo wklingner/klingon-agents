@@ -201,7 +201,8 @@ def segment(par, style):
                 # 'Apollo' style scare quotes in mid-narration are not speech
                 if (ends and opened_at > 0 and len(buf.split()) <= 4
                         and not re.search(r"[.!?,]", buf)):
-                    tail = buf
+                    # keep the marks, so the text stays word for word as printed
+                    tail = par[opened_at] + buf + c
                     buf = ""
                     if segs and segs[-1][0] == "n":
                         buf = segs.pop()[1] + " "
