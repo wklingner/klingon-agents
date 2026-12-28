@@ -33,6 +33,8 @@ for i in $(seq 1 "$ROUNDS"); do
     extra=()
     if [ -f "team/$agent.md" ]; then
       tools="$tools,Bash(ssh lab-agents logs),Bash(ssh lab-agents status),Bash(ssh lab-agents samples)"
+      # speed-engineer (and any team agent that needs torch) runs .venv's python.
+      tools="$tools,Bash(.venv/bin/python3 *),Bash($PWD/.venv/bin/python3 *)"
       # Team agents load from team/ and always get the shared rules.
       extra=(--agents "$(python3 -I team/load.py "$agent")"
              --append-system-prompt "$(cat team/RULES.md)")

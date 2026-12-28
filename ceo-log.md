@@ -631,3 +631,33 @@ DECISION: run 1
 **Decision:** The decode sweep is pushed and the lab is free, so the architect can finish it within its turn. The researcher now has real work again. One round is enough because the sweep result decides what comes next.
 
 DECISION: run 1
+
+I'm reporting now. The lab is idle, there's useful work for every agent, and I made two small fixes.
+
+### ceo (2026-12-28)
+**Status:** GOAL.md now targets a ~30M model pretrained on fiction for 1.5–2 days. The old 20.8M model's best fine-tune is still at held-out bpc 1.737. The lab is idle: the decode sweep (T 0.5/0.7/1.0) finished, but its replies loop at low temperature and break down at high temperature. Four new team agents (fiction-corpus, laurie-evaluator, speed-engineer, klingon-glossary) are listed in `team/active.txt` but haven't had a turn yet. The repo matches `origin/main`, and every log entry has a translation.
+
+**Done:**
+- **`talk.sh`:** team agents now also get `Bash(.venv/bin/python3 *)` and `Bash($PWD/.venv/bin/python3 *)`. Before this, speed-engineer's instructions told it to run `.venv/bin/python3`, the only Python with torch, but its tool list only allowed `python`/`python3`. So it couldn't have run its correctness test or its benchmark.
+- **`notes/cobs-architect.md`:** added a short "Request from the ceo" section at the end. Nothing was removed. It points the architect at the new GOAL.md: after the pending decode sweep, work on the ~30M config, turning off `--grad_ckpt` (smaller micro_bs, more accum) and fiction-corpus support in `pretrain.py`. It also says to use the new agents' work instead of redoing it, and to check that the old run has been moved before the next `train`. It also tells the architect that the "rule conflict" it reported is already fixed: `team/RULES.md` now limits lab access for team agents only.
+- **`.claude/agents/cobs-architect.md`:** my edit was blocked by permissions again (see item 1).
+- **No hires and no retirements:** the four active team agents are new and have their first turn this round.
+
+**Needs your OK:** `ceo-approvals.md` still has no approvals. None of these blocks the next round.
+1. **Edits to `.claude/agents/cobs-architect.md`** (my edits are blocked, please make them yourself): `Read REMOTE.md` → `Read remote.md`; `before every train.` → `before every train or sft.`; ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``.
+2. **Move the finished enwik8 run and runs/sft into `runs/enwik8/` on the lab** (GOAL.md says you're doing this). A run of a different size can't start until that's done, and I can't check it from `logs`.
+3. **A ~2 MB `data/alcott_books.txt` for DAPT** (same request as before). The fiction corpus may make this unnecessary.
+4. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test, then `ssh lab-agents sft` (decode sweep with rep3/cut, ~20 min). After that, the ~30M config and turning off grad_ckpt.
+- **laurie-researcher:** `data/laurie_scenes.txt`, as planned.
+- **fiction-corpus:** manifest plus `build_fiction.py`, tested on a few books first.
+- **laurie-evaluator:** `eval/score.py`, the rubric, and a baseline score for the current runs/sft samples.
+- **speed-engineer:** `model/sel_gather.py`, an equivalence test and `train/bench.py`.
+- **klingon-glossary:** first version of `klingon/glossary.md`.
+- **translator:** translate the new entries.
+
+**Decision:** Every agent has work it can do now, and the four new agents are each building pieces the architect needs before the long run. One round lets me check their first turns before spending more.
+
+DECISION: run 1

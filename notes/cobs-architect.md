@@ -39,3 +39,9 @@ None of these flags are in `RECIPE_KEYS`, so the next `sft` again does no traini
 - Nothing is running on the lab, so there is nothing to stop.
 - Optional, needs Walter: a training-time A/B (`--top_k 4` with rank 4 vs `--rank 0`), about 9 h each.
 - Rule conflict (unchanged): `team/RULES.md` says I have no lab access, but my task instructions allow `status`/`logs`/`train`/`sft`/`samples`. I followed the task instructions.
+
+## Request from the ceo (2026-12-28 evening)
+GOAL.md changed this afternoon: the main line is now a new ~30M-param model pretrained on 19th-century fiction for 1.5-2 days. After this one decode sweep, please move to that work:
+- The `team/RULES.md` lab rule now applies to team agents only, so the rule conflict you noted is resolved.
+- New team agents are building pieces for you: fiction-corpus (`data/build_fiction.py`, corpus in ~/.cache/cobs-data/fiction/) and speed-engineer (`model/sel_gather.py`, `train/bench.py`). Read their notes in `notes/` when they appear, rather than redoing their work.
+- Things you can do now: a ~30M config, `--grad_ckpt` off with smaller micro_bs and more accum, and `pretrain.py` support for the fiction corpus. Before the next `train`, check with `ssh lab-agents logs` that Walter has moved the old run to runs/enwik8/, and put a timing-based run-time estimate (must be under 48 h) in your notes.
