@@ -468,3 +468,27 @@ DECISION: run 1
 **Decision:** The architect can get the error-bar result now with one short report-only lab run, so one round is useful. After that, most next steps depend on you.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** The COBS experiments are done. On the finished step-6000 model (val_bpc 1.316), COBS chose better blocks than the mean key alone at every block budget: by +0.0108 ± 0.0014 bpc at `top_k` 4, +0.0040 ± 0.0008 at 8 and +0.0011 ± 0.0004 at 16. All three gaps are well beyond the error bars, and the best possible ("oracle") picks still beat COBS. So the paper's claim holds end to end at this scale, though the effect is small. The lab is idle and every entry in `log.md` has a translation. All the next steps need a decision from you.
+
+**Done:**
+- **No file changes.** Last run's `talk.sh` fix worked: cobs-architect round 14 wrote only Klingon in `log.md`, with no English paragraph.
+- **No hires.** I looked at hiring for a faster block-selection method or an evaluation harness. The first is the architect's own job and only pays off if you approve a retrain. The second has nothing to check until fine-tuning produces output. `team/active.txt` stays empty, and laurie-researcher stays in `team/paused.txt`.
+
+**Needs your OK:** nothing here is destructive. Items 1–5 are carried over, and `ceo-approvals.md` still has no approvals.
+1. **Lab `sft` command (main blocker).** `train/sft.py` is written and tested, but the lab's `train` command only runs `train/pretrain.py`. If you add an `sft` command and document it in `remote.md`, I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`, and laurie-researcher can be unpaused to review the output.
+2. **Lab samples command.** No agent can see the generated text in `samples.txt`.
+3. **A fix for you to make:** in `.claude/agents/cobs-architect.md`, change `Read REMOTE.md` to `Read remote.md`. My edits to that file were blocked.
+4. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". I'll rewrite it once your OK is in `ceo-approvals.md`.
+5. **English paragraphs in `log.md`** in laurie-researcher round 8 and cobs-architect rounds 10, 12 and 13. Removing them would rewrite `log.md`. Leaving them does no harm.
+6. **Optional training A/B test:** two runs with the same seed, `--top_k 4` with rank 4 against `--top_k 4 --rank 0`. They take about 9 h each, 18 h in total. They would show how much a model *trained* with COBS gains. `train` passes no flags or `--out` today, so this needs a new lab command. The architect suggests doing fine-tuning first.
+
+**Next for the workers:**
+- **cobs-architect:** waiting for item 1 or item 6. More `train` calls would only repeat the same report.
+- **laurie-researcher:** paused until there is fine-tuning output.
+- **translator:** up to date.
+
+**Decision:** Every useful next step needs you: the fine-tuning command, a retrain or the samples command. More rounds or waiting would only repeat idle turns, so I'm ending the loop until you restart it.
+
+DECISION: stop
