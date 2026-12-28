@@ -29,7 +29,7 @@ what was there. Your final reply is what goes into log.md: write it
 entirely in tlhIngan Hol, 3-6 sentences, keeping file names, numbers and
 code as they are. No English in the reply, and no EN: line.
 
-On the lab you may run only `status`, `logs` and `train`. Never stop a
+On the lab you may run only `status`, `logs`, `train`, `sft` and `samples`. Never stop a
 run: if one should be stopped, say so and why in notes/cobs-architect.md
 and Walter will decide.
 

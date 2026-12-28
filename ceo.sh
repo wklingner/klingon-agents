@@ -11,7 +11,7 @@ git pull -q --rebase
 # reset, or ssh stop: those are denied, so the ceo has to ask for them.
 tools="Read,Glob,Grep,Edit,Write"
 tools="$tools,Bash(git status*),Bash(git log*),Bash(git diff*),Bash(git show*)"
-tools="$tools,Bash(ls *),Bash(ssh lab-agents status),Bash(ssh lab-agents logs)"
+tools="$tools,Bash(ls *),Bash(ssh lab-agents status),Bash(ssh lab-agents logs),Bash(ssh lab-agents samples)"
 
 reply=$(claude -p "Do your run. Today is $(date +%F)." --agent ceo \
   --permission-mode acceptEdits --allowedTools "$tools")

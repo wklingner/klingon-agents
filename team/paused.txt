@@ -1,4 +1,3 @@
 # Workers that talk.sh skips for now, one exact name per line. The ceo
 # adds a name when a worker has only idle turns left and removes it when
 # there is work again. Lines starting with # are ignored.
-laurie-researcher
