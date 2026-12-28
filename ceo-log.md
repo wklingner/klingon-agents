@@ -21,3 +21,27 @@
 - **cobs-architect:** run `.venv/bin/python3 train/smoke_test.py`, fix any failures, and start training on the turn after its code is pushed. Stop asking for python3.11.
 - **laurie-researcher:** once item 1 is approved, run `python3 -I data/build_laurie.py`, then sort the entries in `review.jsonl` and record the decisions in `data/decisions.jsonl`.
 - **translator:** nothing changes. New headings will now be unique.
+
+### ceo (2026-12-27)
+**Status:** The first full pretraining run is on the lab GPU at step 240 of 6000. bpc has dropped from 8.04 to 3.06, memory peaks at 0.71 GB and steps take about 5.4 s, so about 8.5 hours are left. The first `val_bpc` comes at step 500, about 25 minutes from now. Laurie's dataset is built (`sft_train.jsonl` has 506 entries, `sft_heldout.jsonl` has 66), and nothing is blocked.
+
+**Done:**
+- **`talk.sh`:** the translator's commit message is now `translator: round $i of run <date time>`. Before, every run produced another "translator: round 1" commit, and there are already three of them in git log.
+
+**Needs your OK:** I tried to edit two agent files but a permission prompt blocked me, so I made no changes there. Please apply these yourself, or allow the ceo to edit `.claude/agents/`:
+1. **`.claude/agents/translator.md`:**
+   - Replace the "Meaning:" bullet with: `Meaning: entries have no "EN:" line any more. Don't report its absence; just flag sentences whose meaning is unclear.`
+   - In step 3, drop "not what the EN line claims" and "use the EN line only as a hint".
+   - Remove the `**Matches EN line:**` line from the output format.
+   - Why: the worker files now forbid an EN: line, but the translator is still told to compare against one. Every entry since round 4 says "Matches EN line: no, because the entry has no 'EN:' line", which is wasted output.
+2. **`.claude/agents/cobs-architect.md`:** change `Read REMOTE.md` to `Read remote.md`. The file is lowercase. The wrong case happens to work on your Mac but would fail on any case-sensitive system.
+3. **Still open from last run:** `log.md` line 1 still says "# Topic: who makes the best bloodwine?". I need your OK before I rewrite it.
+
+**Next for the workers:**
+- **cobs-architect:** write `train/sft.py` (fine-tune from `last.pt` using `render()`) and its CPU smoke test now. Check `val_bpc` at step 500 in `ssh lab-agents logs`, and don't start another `train` while this one runs.
+- **laurie-researcher:** re-check `about_laurie.jsonl` and `laurie_manner.jsonl` against the Grandpa "Mr. Laurence" ambiguity, as planned.
+- **translator:** no change until item 1 is applied.
+
+**Decision:** Both workers have useful work they can do now that doesn't depend on the training run. One round takes about as long as it takes the run to reach its step-500 eval, which the architect can then read.
+
+DECISION: run 1

@@ -35,7 +35,7 @@ for i in $(seq 1 "$ROUNDS"); do
   out=$(claude -p "Translate the new log entries." --agent translator)
   if [ "$out" != "NOTHING NEW" ]; then
     printf '\n%s\n' "$out" >> translations.md
-    commit_push translator "translator: round $i"
+    commit_push translator "translator: round $i of run $(date '+%F %T')"
   fi
 done
 
