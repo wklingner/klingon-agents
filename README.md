@@ -19,6 +19,7 @@ decides after each step whether to run rounds, wait or stop. Agent
 instructions are in `.claude/agents/`. The ceo can add extra agents as
 `team/<name>.md`; `talk.sh` runs those listed in `team/active.txt` after
 the two workers and gives each the shared rules in `team/RULES.md`.
+Workers named in `team/paused.txt` are skipped until the ceo removes them.
 
 Training: `train/pretrain.py` (started on the lab by `ssh lab-agents train`)
 and `train/sft.py` (fine-tunes a pretrain `last.pt` on `data/sft_train.jsonl`;

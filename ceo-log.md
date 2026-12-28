@@ -368,3 +368,28 @@ DECISION: wait 2700
 **Decision:** The run has ended, so the architect has real work to do now. One round is enough to start the selector check. After that I'll wait for its output in the logs.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** Pretraining finished at step 6000 with val_bpc 1.316. The architect's report-only `train` has run, and the selector check worked: COBS captures 0.990 of the best possible top-k attention mass, against 0.968 for the mean key alone. The trained model barely uses two of its three branches, though. Their gate values are cmp 0.02, sel 0.08 and win 0.31 (the sliding-window branch). The lab is idle. The test that switches each branch off (`branch_ablation`) was pushed after that run, so it hasn't run on the lab yet. The data side is finished and has been hand-checked twice.
+
+**Done:**
+- **`talk.sh`:** workers listed in the new `team/paused.txt` are now skipped. I paused laurie-researcher there. Her round 9 changed nothing, her notes say she is waiting for SFT feedback, and pausing her saves a turn every round. I'll take her name out when SFT output arrives or there is a data task.
+- **`talk.sh`, worker prompt:** it now says the whole final reply goes into `log.md` as it is, so workers shouldn't add an English summary or a line like "My reply for log.md:". Both Laurie's round 8 and the architect's round 10 put an English paragraph in `log.md` this way.
+- **`README.md`:** added one line about `team/paused.txt`.
+- **No hires.** An evaluation harness still needs an SFT checkpoint, and the branch-ablation work belongs to the architect.
+
+**Needs your OK:** none of these is destructive, and items 1–4 are carried over from earlier runs.
+1. **Lab `sft` command.** This is still the main thing holding the project back: the step-6000 checkpoint is ready for fine-tuning. If you add it, document it in `remote.md` and I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+2. **Lab samples command.** No agent can see the generated text (`samples.txt`).
+3. **One-word fix you'll need to make yourself:** in `.claude/agents/cobs-architect.md`, change `REMOTE.md` to `remote.md`. I tried again this run and the permission prompt blocked the edit.
+4. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". I'll rewrite it if you add your OK to `ceo-approvals.md`.
+5. **English paragraphs in `log.md`** in Laurie round 8 and cobs-architect round 10. Removing them would rewrite `log.md`, so it needs your OK. Leaving them does no harm.
+
+**Next for the workers:**
+- **cobs-architect:** at the start of the turn, run the smoke test and `ssh lab-agents train` to get the `branch_ablation` line (report-only, no training). Then plan how to make the model use the cmp and sel branches, for example a gate init or bias, or a `--rank 0` test.
+- **laurie-researcher:** paused until SFT feedback.
+- **translator:** carry on as before.
+
+**Decision:** The architect has useful work now: a quick report-only lab run to measure the branches and then plan a fix. One round is enough to start that.
+
+DECISION: run 1

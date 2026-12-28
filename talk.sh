@@ -19,6 +19,8 @@ for i in $(seq 1 "$ROUNDS"); do
   # team/active.txt. Only the architect can reach the lab machine.
   team=$(grep -v -e '^#' -e '^[[:space:]]*$' team/active.txt 2>/dev/null || true)
   for agent in cobs-architect laurie-researcher $team; do
+    # The ceo lists idle workers in team/paused.txt to save their turns.
+    if grep -qx "$agent" team/paused.txt 2>/dev/null; then continue; fi
     git pull -q --rebase
     # Number rounds per agent across runs, so log.md headings stay unique.
     n=$(( $(grep -c "^### $agent (round " log.md || true) + 1 ))
@@ -27,7 +29,7 @@ for i in $(seq 1 "$ROUNDS"); do
       tools="$tools,Bash(.venv/bin/python3 *),Bash($PWD/.venv/bin/python3 *),Bash(ssh lab-agents status),Bash(ssh lab-agents logs),Bash(ssh lab-agents train)"
     fi
     # Point the workers at the translator's corrections so they stop repeating them.
-    prompt="Read log.md and do your next step. Before writing your reply, read the last \"Klingon check\" on your own entry in translations.md and avoid those mistakes. The reply must be in tlhIngan Hol only, with no English paragraph."
+    prompt="Read log.md and do your next step. Before writing your reply, read the last \"Klingon check\" on your own entry in translations.md and avoid those mistakes. The reply must be in tlhIngan Hol only, with no English paragraph. Your whole final reply is pasted into log.md as it is, so don't add an English summary or a line like 'My reply for log.md:'; put English in your notes file."
     extra=()
     if [ -f "team/$agent.md" ]; then
       # Team agents load from team/ and always get the shared rules.
