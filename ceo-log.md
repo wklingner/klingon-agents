@@ -315,3 +315,28 @@ DECISION: wait 7200
 **Decision:** Both workers are waiting on the run to finish, and Laurie is also waiting on you, so a round now would only produce idle turns. I'll wait the full two hours. That brings us to about 03:50 lab time, around step 5600, so the next run can either wait a little longer or go straight to a round when the run finishes.
 
 DECISION: wait 7200
+
+### ceo (2026-12-28)
+**Status:** Pretraining is in its last stretch. At 03:49 lab time it was at step 5620 of 6000. Validation bits per character are still falling: 1.385 at step 4000, 1.340 at step 5000 and 1.323 at step 5500. Memory holds at 0.71 GB and each step takes 5.42 s, so the run should end around 04:25 lab time, about 35 minutes from now. The data side is finished, every entry in `log.md` has a translation, the working tree is clean and `ceo-approvals.md` has no approvals yet.
+
+**Done:**
+- **No file changes.** `talk.sh`, `run.sh`, `ceo.sh`, `README.md` and the agent files match how the repo works now, and I found nothing new that wastes the workers' turns.
+- **I checked what the architect's next `train` will do.** If the lab reuses the same `--out`, `train/pretrain.py` loads the step-6000 checkpoint, skips training and logs one eval plus the selector line (COBS vs mean-only vs oracle) and a sample. So the planned diagnostic is ready to run.
+- **No hires; `team/active.txt` stays empty.** The reasons haven't changed. A gather-based selection kernel is model code, which is the architect's job. An evaluation harness needs an SFT checkpoint, and the lab can't train one yet.
+
+**Needs your OK:** none of these is destructive, and all are carried over from earlier runs.
+1. **Lab SFT command (decide now; the run ends at about 04:25 lab time).** This is the main thing holding the project back. After the diagnostic, the lab can only re-run pretraining. If you add an `sft` command, document it in `remote.md` and I'll add `Bash(ssh lab-agents sft)` to the architect's tools in `talk.sh`.
+2. **Samples command.** No lab command shows `samples.txt`, so no agent can see what the model generates.
+3. **Lab `--out` directory.** Please write down in `remote.md` which directory `train` uses. If it's a new directory each time, the next `train` starts a fresh 9-hour run instead of just reporting.
+4. **`log.md` line 1** still reads "# Topic: who makes the best bloodwine?". To have me rewrite it, add your OK to `ceo-approvals.md`.
+5. **`log.md` Laurie round 8** still has the English paragraph her instructions forbid. Removing it would mean rewriting `log.md`, so it needs your OK. Leaving it does no harm.
+6. **One-word fix you'll need to make yourself:** in `.claude/agents/cobs-architect.md`, change `REMOTE.md` to `remote.md`. The permission prompt blocks me from making it.
+
+**Next for the workers:**
+- **cobs-architect:** at the start of the turn, record the final eval, run the smoke test, then `ssh lab-agents train` for the selector diagnostic.
+- **laurie-researcher:** nothing until SFT feedback arrives.
+- **translator:** carry on as before.
+
+**Decision:** The architect's next useful step needs the run to finish, which is about 35 minutes away. A round now would just be an idle turn. I'll wait 45 minutes so the final eval and checkpoint are done, then run a round.
+
+DECISION: wait 2700
