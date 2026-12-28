@@ -124,6 +124,46 @@ def format_swap(step, res):
             f'oracle {(res["oracle"] - res["cobs"]) / ln2:+.3f}')
 
 
+def choice_fraction(T, block, k):
+    """Share of query positions 0..T-1 whose usable block count exceeds k,
+    i.e. where the top-k picker actually has to leave blocks out. Block b is
+    usable at t once (b+1)*block-1 <= t, so t has (t+1)//block blocks."""
+    return sum(1 for t in range(T) if (t + 1) // block > k) / T
+
+
+@torch.no_grad()
+def selector_budget(model, eval_fn, ks=(4, 8)):
+    """selector_swap at smaller test-time top-k budgets. With ctx 1024,
+    block 32 and top_k 16, over half the positions have <= 16 usable blocks
+    and take all of them, so the picker cannot matter there. A tighter k
+    shows whether COBS's ranking beats mean-only where choice is forced.
+    Returns {k: {'cobs': loss, 'mean': ..., 'oracle': ...}}."""
+    attns = [b.attn for b in model.blocks]
+    old = [a.top_k for a in attns]
+    res = {}
+    try:
+        for k in ks:
+            for a in attns:
+                a.top_k = k
+            res[k] = selector_swap(model, eval_fn)
+    finally:
+        for a, k0 in zip(attns, old):
+            a.top_k = k0
+    return res
+
+
+def format_budget(step, res, T, block, k_train):
+    ln2 = math.log(2)
+    s = (f'selector-budget step {step} choice@k{k_train} '
+         f'{choice_fraction(T, block, k_train):.2f}')
+    for k, r in res.items():
+        s += (f' | k={k} (choice {choice_fraction(T, block, k):.2f}) '
+              f'val_bpc cobs {r["cobs"] / ln2:.3f} '
+              f'mean-only {(r["mean"] - r["cobs"]) / ln2:+.3f} '
+              f'oracle {(r["oracle"] - r["cobs"]) / ln2:+.3f}')
+    return s
+
+
 def format_ablation(step, res):
     ln2 = math.log(2)
     s = f'ablation step {step} val_bpc full {res["full"] / ln2:.3f} |'

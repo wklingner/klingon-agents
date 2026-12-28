@@ -177,6 +177,19 @@ def test_selector_report():
     assert abs(lossf() - res['full']) < 1e-5
     swl = format_swap(0, sw)
     assert swl.startswith('selector-swap step 0 val_bpc cobs ') and 'oracle ' in swl
+    # tighter test-time budget: picks forced, top_k restored afterwards
+    from model.diagnostics import selector_budget, format_budget, choice_fraction
+    assert choice_fraction(1024, 32, 16) == (1024 - 543) / 1024   # t >= 543
+    assert choice_fraction(1024, 32, 32) == 0.0
+    k0 = [b.attn.top_k for b in m.blocks]
+    bud = selector_budget(m, lossf, ks=(1,))
+    assert [b.attn.top_k for b in m.blocks] == k0
+    assert all(b.attn.selector == 'cobs' for b in m.blocks)
+    assert abs(lossf() - res['full']) < 1e-5
+    assert all(math.isfinite(v) for v in bud[1].values()), bud
+    assert abs(bud[1]['cobs'] - sw['cobs']) > 1e-6, (bud, sw)       # k matters
+    bl = format_budget(0, bud, 128, m.blocks[0].attn.block, k0[0])
+    assert bl.startswith('selector-budget step 0 choice@k') and '| k=1 ' in bl
     # oracle_scores == group-summed softmax of exact block log-masses
     qq, kq = torch.randn(1, 2, 2, 64, 8), torch.randn(1, 2, 64, 8)
     av = ((torch.arange(4) + 1) * 16 - 1)[None] <= torch.arange(64)[:, None]
@@ -187,7 +200,7 @@ def test_selector_report():
     # full-rank COBS must be at least as good as mean-only on average
     m.blocks[0].attn.rank = 0
     full = selector_report(m, torch.randint(0, 256, (1, 256)))[0]
-    ok(f'selector swap ok ({swl[21:]})')
+    ok(f'selector swap ok ({swl[21:]}); budget {bl[23:]}')
     ok(f'selector report: {line[16:]} | full-rank L0 cobs {full["cobs"]:.3f} '
        f'mean {full["mean"]:.3f}')
 
@@ -221,9 +234,11 @@ def test_pretrain_script():
         assert len(abl) == 1 and all(f'no-{b} ' in abl[0] for b in ('cmp', 'sel', 'win')), out
         swp = [l for l in out if l.startswith('selector-swap step 35 ')]
         assert len(swp) == 1 and 'mean-only ' in swp[0] and 'oracle ' in swp[0], out
+        bud = [l for l in out if l.startswith('selector-budget step 35 ')]
+        assert len(bud) == 1 and '| k=1 (choice ' in bud[0], out
         assert torch.load(os.path.join(d, 'last.pt'))['step'] == 35
     ok(f'pretrain.py trains (loss {losses[0]:.2f} -> {losses[-1]:.2f}), '
-       f'saves to --out, resumes; finished ckpt -> report + ablation + selector swap only')
+       f'saves to --out, resumes; finished ckpt -> report + ablation + selector swap + budget only')
 
 
 def test_sft_masking():

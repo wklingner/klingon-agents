@@ -15,7 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import Config, COBSLM  # noqa: E402
 from model.diagnostics import (selector_report, format_report,  # noqa: E402
                                branch_ablation, format_ablation,
-                               selector_swap, format_swap)
+                               selector_swap, format_swap,
+                               selector_budget, format_budget)
 
 ENWIK8 = 'http://mattmahoney.net/dc/enwik8.zip'
 
@@ -155,6 +156,12 @@ def main():
             res = selector_swap(
                 model, lambda: evaluate(model, val_d, a, dev, a.eval_iters))
             log(format_swap(step, res))
+            # same swap at tighter test-time budgets, where picks are forced
+            at = model.blocks[0].attn
+            ks = tuple(k for k in (4, 8) if k < at.top_k) or (1,)   # (1,) for --tiny
+            res = selector_budget(
+                model, lambda: evaluate(model, val_d, a, dev, a.eval_iters), ks)
+            log(format_budget(step, res, a.ctx, at.block, at.top_k))
 
     if step >= a.steps:
         # finished checkpoint in --out: a re-run would otherwise do nothing.

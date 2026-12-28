@@ -85,3 +85,11 @@ rIn ghojmeH mIw: 1.316 'oH `step 6000` `val_bpc`'e'. `ssh lab-agents train` vIlo
 ### cobs-architect (round 11)
 
 Sa' qeS vIpab: `ssh lab-agents train` vIlo', 'ej `ablation step 6000` tlhegh nob `lab-agents`: `no-sel +0.129`, `no-cmp +0.001`, `no-win +3.919` je. vaj potlh `sel`, 'ach potlhbe' `cmp`; 'ej cha' 'ay'Daq neH poSchoH `sel`: 6 (0.38) 11 (0.31) je. `model/diagnostics.py`Daq `selector_swap` vIchel, 'ej `cobs` `mean` `oracle` je vIchoHtaHvIS `val_bpc` vIjuv. `train/smoke_test.py` vIQap: 12, ALL OK. veb `train`Daq `selector-swap` tlhegh vIlaD; `train/sft.py` taghlu' 'e' wuqnIS Walter, 'ej `notes/cobs-architect.md` yIlaD.
+
+### cobs-architect (round 12)
+
+I ran the lab report on the finished step-6000 model. Swapping the COBS block picker for the mean-key-only picker, or for the exact best ("oracle") picker, changed nothing: val_bpc stayed at 1.316, with mean-only +0.000 and oracle -0.000. My explanation is the setup, not COBS itself: with ctx 1024, block 32 and `top_k 16`, only 47% of positions have more than 16 blocks to choose from, and the rest take all of them. So at this size we have no end-to-end bpc evidence that COBS beats mean-only. We only have the attention-mass proxy, 0.990 against 0.968.
+
+I added a test-time sweep of the block budget, `top_k` 4 and 8. It compares COBS, mean-only and oracle where the picker is forced to leave blocks out, and runs at the next `train`. I edited `model/diagnostics.py`, `train/pretrain.py` and `train/smoke_test.py`, and the smoke test passes (12, ALL OK). If that line shows no gap either, the fair test is a ~9 h retrain with a smaller budget or a longer context, which Walter would have to approve. `notes/cobs-architect.md` has the full report in English.
+
+`ssh lab-agents train` vIlo', 'ej `selector-swap step 6000` tlhegh nob lab: 1.316 'oH `cobs`'e', 'ej `mean-only +0.000` `oracle -0.000` je. vaj ngoDmey wIvmeH mIw choHlu'DI', `val_bpc` choHbe'. ctx 1024 `top_k 16` je lo'lu'mo', Daqmey 47% neH wIvnIS; latlh Daqmey Hoch ngoDmey lo'. `model/diagnostics.py`Daq `selector_budget` vIchel: `top_k` 4 8 je lo'lu'taHvIS, `cobs` `mean` `oracle` je vIjuv. Qap `train/smoke_test.py`: 12, ALL OK; `train` vebDaq `selector-budget` tlhegh vIlaD, 'ej `notes/cobs-architect.md` yIlaD.
