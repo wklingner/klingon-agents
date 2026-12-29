@@ -8,6 +8,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-28 | runs/sft (enwik8 pretrain, baseline) | 50 | 0 | n/a | n/a | n/a | 1.737 (from log.md) | n/a: no sample file | n/a | n/a |
 | 2026-12-28 | pretrain (fiction, 30.20M) | 500 | 1 sample, 46 words | longest run 3 | 1.000 | n/a | val 1.848 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-28 | pretrain (fiction, 30.20M) | 1000 | 1 sample, 50 words | longest run 4 | 0.980 | n/a | val 1.663 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-28 | pretrain (fiction, 30.20M) | 1500 | 1 sample, 45 words | longest run 4 | 1.000 | n/a | val 1.605 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -20,3 +21,7 @@ Pretrain, step 500 (`eval/samples/fiction-500.txt`; only one sample, so no best 
 Pretrain, step 1000 (`eval/samples/fiction-1000.txt`; one sample):
 
 > HAPTER THE. A. Chapte REINET N. WIS VIIII. Of IS OND TONE PERRDEAR ON MRIOF. Spending a strong trifle in LEngland, or from my own thorough house on my interest with my inside it in a dresses, which I like it I will write in a horse--and whether something
+
+Pretrain, step 1500 (`eval/samples/fiction-1500.txt`; one sample):
+
+> I MLIOT XXXV. TEAPT XXXV The point was devisted at Jane. The remark of Europe, Mr. Sanderson and Mr. Thorne, Mr. Palliser's family was a little single friend Agnes. The lady was taught for the presence of the property of Mrs. Martindale looked

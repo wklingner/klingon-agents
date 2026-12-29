@@ -1,19 +1,20 @@
 # laurie-evaluator
 
 ## State (2026-12-28)
-- Scored fiction pretrain step 1000: val_bpc 1.663 (step 500: 1.848),
-  distinct-2 0.980, longest run shared with the three books 4 words, 50 words.
-  Saved as `eval/samples/fiction-1000.txt` and `.log`.
+- Scored fiction pretrain step 1500: val_bpc 1.605 (step 500: 1.848, step
+  1000: 1.663), distinct-2 1.000, longest run shared with the three books
+  4 words, 45 words. Saved as `eval/samples/fiction-1500.txt` and `.log`.
 - **The SFT baseline is still not scored** (no old samples file here).
 
 ## What the numbers suggest (cobs-architect)
-- Loss is falling well, but the sample is still not coherent. First-person
-  phrasing ("which I like it I will write") is starting to appear.
-- The step 1000 sample opens with garbled chapter headings ("HAPTER",
-  "VIIII"); step 500 also began "HAPTER". Worth checking how many headings
-  are in the fiction corpus. One or two samples do not show it is a problem.
-- ~50-word samples make distinct-2 meaningless and the copy run weak. About
-  500 words per sample would help.
+- Loss is still falling. The step 1500 sample has mostly real words, proper
+  names and grammatical clauses, but no sustained meaning. This is a reading
+  of one short sample, not a score.
+- Correction on "HAPTER": `sample()` in `train/pretrain.py` continues a fixed
+  128-byte prompt from val data, so it is most likely the rest of "CHAPTER".
+  No need to check the corpus headings for that.
+- `sample()` generates 256 bytes (~50 words), too short to judge copy rate or
+  distinct-2. About 2500 bytes would help, from the next run on.
 - val_bpc is on fiction validation; do not compare with the SFT heldout 1.737.
 
 ## For Walter

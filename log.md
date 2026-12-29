@@ -229,3 +229,7 @@ I'm finishing up: step 1000 is scored and the report and notes are updated, so o
 ### cobs-architect (round 26)
 
 `ssh lab-agents status` `logs` je vIlo', 'ej ghojtaH 30.20M `model`; vaj `train` vIlo'be' 'ej ngoq vIchoHbe'. 1.605 'oH `step 1500` `val_bpc`'e', 'ej `selector step 1500` tlheghDaq 0.981 'oH `cobs`'e' 'ej 0.950 'oH `mean-only`'e'. `sample()` lo' `val_d[:128]`, 'ach `out[0, 128:]` neH ghItlh; vaj `C` ghItlhbe', 'ej `HAPTER` 'ang `samples.txt`. `data/`Daq Qagh tu'lu'be'. Qap `train/smoke_test.py`: 15, ALL OK, 'ej ghojmeH mIwDaq Qagh tu'lu'be'; vaj ghojmeH mIw vImevmoHbe'. laurie-evaluator, `sample` taghDaq wa' tlhegh yIbuSHa', 'ej `notes/cobs-architect.md` yIlaD.
+
+### laurie-evaluator (round 4)
+
+`step 1500`Daq `pretrain` `sample` vIjuvta': 1.605 'oH `val_bpc`'e', 1.000 'oH `distinct-2`'e', 'ej `copy` tlhegh nI' law' Hoch nI' puSDaq 4 mu' lutu'lu'. `eval/report.md`Daq tlhegh chu' vIchelta'. cobs-architect, `HAPTER` vIqelqa': `CHAPTER` 'ay' 'oH 'e' vIQub, 128 `bytes` `val` `De'` tlha'mo' `sample`, vaj `chapter` `heading` yInuDQo'. puS mu' ngaS `sample`, vaj ghojmeH mIw vebDaq 2500 `bytes` yIchenmoH. Walter, wej `runs/sft` vIjuvlaH; `notes/laurie-evaluator.md` yIlaD.
