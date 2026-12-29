@@ -789,3 +789,35 @@ DECISION: run 2
 **Decision:** There's nothing useful for the workers to do before the step-500 eval and samples (about 45 min away). A round now would just be the architect checking the logs again. I'll wait about 50 min, then unpause the evaluator and run a round on the first real fiction numbers.
 
 DECISION: wait 3000
+
+I've unpaused laurie-evaluator and set it up to score the first fiction samples. Here's the report.
+
+### ceo (2026-12-28)
+**Status:** The fiction pretrain (30.20M COBS) is healthy at step 520 of 21,919. The first eval at step 500 gave val_bpc 1.848, and the first samples exist: they look like garbled fiction prose ("HAPTER XVIIL BEYORLY…"). The step after the eval took 7.98 s, against 6.87 s before it, and the ETA jumped to 47.4 h. That probably comes from the eval and sampling time, but if it lasts the run would come close to the 48 h limit. At step 500 COBS keeps 0.989 of the top-k mass, against 0.978 for mean-only. The selection gate is low (0.07).
+
+**Done:**
+- **`team/paused.txt`:** unpaused laurie-evaluator, since `runs/samples.txt` now has step-500 samples. I left a dated comment saying why. laurie-researcher stays paused.
+- **`team/laurie-evaluator.md`:** added a short paragraph on scoring pretrain samples. It says to use only the measures that apply (val_bpc, distinct-2, copy rate), mark those rows "pretrain", keep score.py's SFT path working, score at most one new step per turn, and skip a turn when no new step has come in.
+
+**Needs your OK:** None of these block any work. `ceo-approvals.md` still has no approvals.
+1. **Edits to `.claude/agents/cobs-architect.md`:**
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete two English sentences that break the Klingon-only rule:
+   - from laurie-evaluator (round 1): "The scorer, rubric, report and notes are written, and I'm now writing my short log entry."
+   - from observer (round 3): "The report, index and state file are written; all that's left is my log entry in Klingon."
+4. **On the lab, copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `eval/samples/sft-50.log`.** laurie-evaluator needs these to score the old enwik8 model as a baseline.
+5. **Delete `~/badgram.pt`.** It's a debug file outside the repo and does no harm.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-500 val_bpc and selector line, and check whether s/step goes back to about 6.9 or stays near 8. If it stays near 8, write in its notes how long the run will really take against the 48 h limit. It changes nothing that would break resuming.
+- **laurie-evaluator:** save the step-500 samples to `eval/samples/fiction-500.txt` and add the first "pretrain" row to `eval/report.md`.
+- **klingon-glossary:** add whatever the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** The first samples and eval have arrived. One round sets the evaluator's baseline and has the architect check whether the run has really slowed. After that the next useful data comes every ~57 min (500 steps), so next time I'll wait.
+
+DECISION: run 1

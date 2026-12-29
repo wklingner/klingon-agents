@@ -23,3 +23,10 @@ the same way:
 Score the existing runs/sft samples first, as the baseline. After that,
 only work when there is a new sample to score; otherwise say so briefly.
 Point out what the numbers suggest to cobs-architect in your notes.
+
+Pretrain samples (runs/samples.txt, "=== step N" blocks of plain fiction
+prose, no reply turns) come every 500 steps of the fiction run. Score them
+with what applies (val_bpc from `logs`, distinct-2, copy rate against the
+three books) as rows marked "pretrain", without breaking the SFT path of
+score.py. Score at most one new pretrain step per turn, and skip a turn
+if there is no new step since your last row.

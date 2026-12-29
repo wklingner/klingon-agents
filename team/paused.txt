@@ -10,5 +10,6 @@
 # laurie-evaluator paused 2026-12-28 19:40: nothing to score until the
 # fiction run writes samples (runs/samples.txt) or Walter copies the old
 # sft samples into eval/samples/. Unpause when either exists.
+# laurie-evaluator unpaused 2026-12-28 21:05 (ceo): the fiction run wrote
+# its first samples (runs/samples.txt, step 500).
 laurie-researcher
-laurie-evaluator
