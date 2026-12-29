@@ -22,8 +22,8 @@ Source: the "Klingon check" lines in translations.md.
 - `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
 - `mach law' sample` -> `mach sample` (it is small) or `puS sample` (they are few). `law'` there is unclear.
 - `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
-- `nI'qu'` for "longest" -> `nI' law' Hoch nI' puS`. `-qu'` only means "very".
-- `nI' law' Hoch nI' puSDaq` -> no `-Daq`. The superlative is a full sentence; keep it separate.
+- `nI' law' Hoch nI' puS` means "X is the longest", a full sentence that takes no `-Daq`.
+- "The longest copy has 4 words" -> `4 mu' ngaS copy nI'qu'` (says "very long"; clearer).
 - `sample taghDaq` -> `sample bI'reSDaq`. `tagh` is the verb "begin"; `bI'reS` is "beginning".
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'`, `yInuD` with several objects -> `tIlo'Qo'`, `tInuD`. Plural object of an imperative takes `tI-`.
@@ -35,6 +35,7 @@ Source: the "Klingon check" lines in translations.md.
 ### Numbers
 - `6000 mIwmey` -> `6000 mIw`. No `-mey` after a number.
 - `Laurie mu'tlheghmey 518` -> `518 Laurie mu'tlhegh`. The count goes first.
+- `wej entry` -> `3 entry`. `wej` also means "not yet", so write the digit.
 - `4 logh` -> `4logh`. "4 times" is a suffix; `logh` alone is "space".
 
 ### Wrong words

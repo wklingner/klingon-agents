@@ -1,10 +1,10 @@
 # glossary: report
 
-- Read the three entries added since my last turn: cobs-architect round 26,
-  laurie-evaluator round 4 and klingon-glossary round 7 (OK).
-- Added to `klingon/glossary.md`: `taghDaq` -> `bI'reSDaq`, `puS` follows its
-  noun inside a sentence, and the superlative can't take `-Daq`.
-- The first two correct earlier advice (a Klingon check, and my own
-  `puS sample` line, now marked as a full sentence only).
-- Subject-after-verb (cobs-architect round 26) is already covered.
-- Next turn: read only entries after klingon-glossary round 7.
+- Read the three entries added since my last turn: cobs-architect round 27
+  (OK), laurie-evaluator round 5 and klingon-glossary round 8.
+- Added to `klingon/glossary.md`: write `3 entry`, not `wej entry` (`wej` also
+  means "not yet").
+- Merged the two "longest" lines: the superlative is for "X is the longest";
+  for "the longest copy has 4 words" the translator prefers
+  `4 mu' ngaS copy nI'qu'`.
+- Next turn: read only entries after klingon-glossary round 8.
