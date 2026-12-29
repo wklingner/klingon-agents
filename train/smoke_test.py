@@ -296,10 +296,12 @@ def test_gpu_memory_estimate():
     c30 = Config(**SIZES['30m'])
     n30 = COBSLM(c30).n_params() / 1e6
     assert 28 < n30 < 32, n30
-    no1, _ = gpu_memory_gb(c30, 1)      # new pretrain default: no ckpt, micro_bs 1
-    no2, _ = gpu_memory_gb(c30, 2)
+    no1, _ = gpu_memory_gb(c30, 1)
+    no2, _ = gpu_memory_gb(c30, 2)      # pretrain default: no ckpt, micro_bs 2
     # + one block's backward temps; leave headroom on the 3.9 GB card
+    # (bench.py measured 2.39 GiB peak for 30m micro_bs 2 on the GTX 970)
     assert no1 < 2.6, no1
+    assert no2 < 3.4, no2
     ok(f'GPU memory estimate, ctx 1024: 20m micro_bs 4 grad ckpt {ck4:.2f} GB, '
        f'no ckpt {no4:.2f} GB | 30m ({n30:.2f}M) no ckpt micro_bs 1 {no1:.2f} GB, '
        f'micro_bs 2 {no2:.2f} GB (card 3.9 GB)')

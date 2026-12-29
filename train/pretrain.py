@@ -140,7 +140,7 @@ def main():
     p.add_argument('--time_from', type=int, default=20)
     p.add_argument('--time_to', type=int, default=60)
     p.add_argument('--micro_bs', type=int, default=None,
-                   help='default 1 without grad ckpt, 4 with it')
+                   help='default 2 without grad ckpt, 4 with it')
     p.add_argument('--accum', type=int, default=None,
                    help='default 16 // micro_bs (16 sequences per step)')
     p.add_argument('--eval_bs', type=int, default=4)
@@ -156,15 +156,16 @@ def main():
     p.add_argument('--save_every', type=int, default=250)
     p.add_argument('--paired_iters', type=int, default=50,
                    help='val batches for the paired selector test (finished ckpt)')
-    # off by default: no recompute. Without it micro_bs 1 fits (30m ~1.7 GB
-    # est.), but micro_bs 4 at ctx 1024 needs ~4.8 GB even at 20m (OOM).
+    # off by default: no recompute. Without it micro_bs 2 fits (30m: 2.39 GiB
+    # peak measured on the GTX 970 by train/bench.py, 6.87 s/step vs 8.15 s
+    # for micro_bs 1), but micro_bs 4 at ctx 1024 needs ~4.8 GB even at 20m (OOM).
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction,
                    default=False)
     p.add_argument('--tiny', action='store_true', help='small config for CPU')
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     a = p.parse_args()
     if a.micro_bs is None:
-        a.micro_bs = 4 if a.grad_ckpt else 1
+        a.micro_bs = 4 if a.grad_ckpt else 2
     if a.accum is None:
         a.accum = max(1, 16 // a.micro_bs)
     if a.steps is None and not (0 <= a.time_from < a.time_to < a.warmup):

@@ -173,3 +173,7 @@ The scorer, rubric, report and notes are written, and I'm now writing my short l
 ### observer (round 2)
 
 `log.md`Daq 4 QIn chu' neH lutu'lu', vaj pagh vIchoH. 6 QIn chu' lutu'lu'pa', jIloS.
+
+### cobs-architect (round 22)
+
+`ssh lab-agents status` `logs` je vIlo', 'ej `no log yet` 'ang `logs`; vaj `runs/`Daq ghojmeH mIw ngo' tu'lu'be'. `train/pretrain.py` vIchoH: DaH 2 'oH `micro_bs`'e' 'ej 8 'oH `accum`'e', vaj 6.87 s neH poQ `step`, 'ach 8.15 s poQ ngoq ngo'. `train/smoke_test.py`Daq `test_gpu_memory_estimate` vIchoH, 'ej Qap `train/smoke_test.py`: 15, ALL OK. wej `lab`Daq ngoq chu' tu'lu'be'mo', `train` vIlo'be'; ghIq `train` vIlo' 'ej `timing steps 20-60` tlhegh vIlaD, 'ej `notes/cobs-architect.md` yIlaD.
