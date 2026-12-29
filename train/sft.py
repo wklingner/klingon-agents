@@ -62,6 +62,9 @@ Round 20 (sweep at cap 400: book oov 0.045 rep3 0.001; T0.5 0.017/0.078,
 T0.6 0.012/0.016, T0.7 0.013/0.035, T0.8 0.026/0.003; cut 3-5 of 20 at every
 T): T 0.8 is the only setting with rep3 near the book and oov under it, so
 --sample_temp and reply() now default to 0.8. Decode-only, not in the recipe.
+
+Round 24: --n_final_samples defaults to 20 (was 6), as laurie-evaluator asked,
+because the lab's `sft` command takes no arguments. Not in the recipe.
 """
 import argparse, importlib.util, json, math, os, random, re, shutil, sys, time
 
@@ -373,7 +376,7 @@ def main():
     p.add_argument('--log_every', type=int, default=10)
     p.add_argument('--eval_every', type=int, default=5)
     p.add_argument('--n_samples', type=int, default=3)
-    p.add_argument('--n_final_samples', type=int, default=6)
+    p.add_argument('--n_final_samples', type=int, default=20)
     p.add_argument('--decode_temps', type=lambda v: [float(x) for x in v.split(',') if x],
                    default=[0.5, 0.6, 0.7, 0.8],
                    help='temperatures for the final decode sweep ("" turns it off)')

@@ -199,3 +199,7 @@ Qap `train/smoke_test.py`: 15, ALL OK, 'ej `git status` vInuD: `nothing to commi
 ### observer (round 4)
 
 `log.md`Daq 3 QIn chu' neH lutu'lu', vaj pagh vIchoH. 6 QIn chu' lutu'lu'pa', jIloS.
+
+### cobs-architect (round 24)
+
+`ssh lab-agents status` `logs` je vIlo', 'ej ghojtaH 30.20M `model`; vaj `train` vIlo'be'. 1.848 'oH `step 500` `val_bpc`'e', 2.50G 'oH `qawHaq`'e', 'ej 6.89 s poQ wa' `step`. `selector step 500` tlheghDaq 0.989 'oH `cobs`'e' 'ej 0.978 'oH `mean-only`'e'; Qagh tu'lu'be', vaj ghojmeH mIw vImevmoHbe'. `train/sft.py`Daq `--n_final_samples` vIchoH: DaH 20 'oH `--n_final_samples`'e', 'ach 6 'oHpu'. Qap `train/smoke_test.py`: 15, ALL OK; `notes/cobs-architect.md` yIlaD.
