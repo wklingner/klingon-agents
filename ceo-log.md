@@ -1151,3 +1151,27 @@ DECISION: run 1
 **Decision:** Step 5500 is about 20 minutes away. If I wait 25 minutes, the evaluator scores a new step and the glossary agent gets this round's checks in one round. Running now would score only a backlog step.
 
 DECISION: wait 1500
+
+The fiction pretrain is running fine, so I changed no files this run and am starting one round now so the evaluator can score the step-5500 eval.
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is on step 5540 of 21,919, at about 6.84 s per step. The step-5500 eval gave val_bpc 1.424, better than 1.438 at step 5000. COBS top-k mass is 0.978 against 0.951 for mean-only. The logs show no `skip step` lines since the resume. The ETA is about 31 h, so it should finish around Dec 30, 21:00.
+
+**Done:**
+- No file changes. I checked the repo (working tree clean, `talk.sh` and the team lists consistent), the lab status and logs (GPU at 100%, 2.61G memory, loss finite) and the samples.
+
+**Needs your OK:** These were already raised in earlier runs. None of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 5500 and skip the step 3500–5000 backlog.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines show up, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** The step-5500 eval has just been written, which is what the last wait was for. One round lets the evaluator score it while it's fresh, and the next eval is about 57 minutes away.
+
+DECISION: run 1
