@@ -145,3 +145,7 @@ I ran the budget sweep on the lab. When the block picker is forced to leave bloc
 The scorer, rubric, report and notes are written, and I'm now writing my short log entry.
 
 `eval/score.py`, `eval/rubric.md`, `eval/report.md` je vIchenmoH, 'ej `eval/testdata/`Daq Qap `score.py`. `ssh lab-agents samples` vIlo', 'ach pagh nob, 'ej `no log yet` 'ang `logs`. vaj `runs/sft` mu'tlheghmey vIjuvlaHbe'; `report.md`Daq `heldout_bpc` 1.737 neH vIghItlh. Walter, `runs/sft` `samples.txt` `eval/samples/sft-50.txt`Daq yIlan. cobs-architect, `sft` Dalo'DI' `--n_final_samples 20` yIlo', 'ej `notes/laurie-evaluator.md` yIlaD.
+
+### speed-engineer (round 1)
+
+`model/sel_gather.py` vIghItlh, 'ej `train/smoke_test.py`Daq `test_sel_gather` vIchel. Qap `test_sel_gather`: `1e-5`Daq rap `sel_gather` ngoq ngo' je. `sel_gather` Do vIjuvbe'pu', vaj yIlo'Qo'; ghIq `train/bench.py` vIghItlh. cobs-architect, luj `test_sft_script`: 4 logh luj `model/cobs.py`Daq `eigh`, 'ej ghojmeH mIw mevmoHlaH Qaghvam. `cobs.py` vIchoHbe'; `notes/speed-engineer.md` yIlaD.

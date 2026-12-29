@@ -74,6 +74,58 @@ def test_attention_causal():
     ok('attention is causal (incl. top-k selection) and selects <= k blocks')
 
 
+def test_sel_gather():
+    """model/sel_gather.py == the dense-mask selection branch in attention.py."""
+    from model.sel_gather import sel_gather
+
+    def gather(attn, x, scores, chunk):
+        B, T, _ = x.shape
+        H, Hkv, D = attn.h, attn.hkv, attn.d
+        q = attn.q(x).view(B, T, H, D).transpose(1, 2)
+        k = attn.k(x).view(B, T, Hkv, D).transpose(1, 2)
+        v = attn.v(x).view(B, T, Hkv, D).transpose(1, 2)
+        vals, idx = scores.topk(min(attn.top_k, T // attn.block), dim=-1)
+        o = sel_gather(q, k, v, idx, vals, attn.block, chunk)
+        g = torch.sigmoid(attn.gate(x)).view(B, T, 3, H)[:, :, 1]
+        o = g.transpose(1, 2).unsqueeze(-1) * o
+        return attn.o(o.transpose(1, 2).reshape(B, T, H * D))
+
+    worst = [0.0, 0.0]
+    # (d_model, heads, kv heads, block, top_k, B, T, chunk)
+    cases = [(64, 4, 2, 8, 2, 2, T, 10) for T in (8, 15, 50, 96)]
+    cases += [(64, 2, 2, 8, 2, 2, 50, 16),              # one query head per kv
+              (384, 6, 2, 32, 16, 1, 1024, 128)]        # 20m layer, ctx 1024
+    for d, h, hkv, L, k, B, T, chunk in cases:
+        attn = NSACobsAttention(d, h, hkv, block=L, top_k=k, window=16, rank=4)
+        x = torch.randn(B, T, d, requires_grad=True)
+        attn.branch_scale = (0.0, 1.0, 0.0)             # selection branch only
+        ref, aux = attn(x, return_aux=True)
+        new = gather(attn, x, aux['scores'], chunk)
+        w = torch.randn_like(ref)
+        leaves = [x] + [m.weight for m in (attn.q, attn.k, attn.v, attn.o,
+                                           attn.gate)]
+        ga = torch.autograd.grad((ref * w).sum(), leaves)
+        gb = torch.autograd.grad((new * w).sum(), leaves)
+        worst[0] = max(worst[0], (ref - new).abs().max().item())
+        worst[1] = max(worst[1], max((a - b).abs().max().item()
+                                     for a, b in zip(ga, gb)))
+        assert max(worst) <= 1e-5 and ga[0].abs().max() > 0, (T, worst)
+
+        # causality: later inputs (with their own block picks) change nothing
+        cut = T // 2
+        x2 = x.detach().clone()
+        x2[:, cut + 1:] = torch.randn_like(x2[:, cut + 1:]) * 3
+        with torch.no_grad():
+            s2 = attn(x2, return_aux=True)[1]['scores']
+            y2 = gather(attn, x2, s2, chunk)
+        assert torch.allclose(new[:, :cut + 1], y2[:, :cut + 1], atol=1e-5), T
+        new = gather(attn, x, aux['scores'], chunk)
+        gx, = torch.autograd.grad(new[:, :cut + 1].pow(2).sum(), x)
+        assert not gx[:, cut + 1:].any(), T
+    ok(f'sel_gather matches the dense selection branch: max diff out '
+       f'{worst[0]:.1e}, grad {worst[1]:.1e}; causal in outputs and gradients')
+
+
 def test_model_tiny():
     c = Config(d_model=64, n_layers=2, n_heads=4, n_kv_heads=2, ffn=128,
                ctx=96, block=16, top_k=2, window=32, rank=4)
@@ -506,6 +558,7 @@ if __name__ == '__main__':
     test_attention_causal()
     test_model_tiny()
     test_one_block_no_outer_product()
+    test_sel_gather()
     test_full_size()
     test_gpu_memory_estimate()
     test_selector_report()
