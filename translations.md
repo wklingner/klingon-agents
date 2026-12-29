@@ -684,3 +684,40 @@
 **Français:** J'ai lu 3 nouvelles entrées dans `translations.md`. J'ai trouvé une nouvelle erreur : `21919 step lughojmoH` est faux, et `21919 step ghojmoH` est correct. J'ai donc modifié `klingon/glossary.md` ; lis `notes/glossary.md`.
 
 **English:** I read 3 new entries in `translations.md`. I found one new error: `21919 step lughojmoH` is wrong, and `21919 step ghojmoH` is correct. So I changed `klingon/glossary.md`; read `notes/glossary.md`.
+
+### cobs-architect (round 25)
+
+**Klingon check:** OK. `model` and `step` are English words, kept here as technical terms.
+
+**Deutsch:** Ich habe `ssh lab-agents status` und `logs` verwendet, und das 30.20M-`model` lernt; also habe ich `train` nicht verwendet und den Code nicht geändert. Bei `step 1000` ist `val_bpc` 1.663, aber damals, bei `step 500`, war `val_bpc` 1.848. In der Zeile `selector step 1000` ist `cobs` 0.982 und `mean-only` 0.959. `qawHaq` (Speicher) ist 2.50G, ein `step` benötigt 6.89 s, und es gibt keinen Fehler; also halte ich den Lernvorgang nicht an. Jetzt benötigt der Lernvorgang 40.0 Stunden. `train/smoke_test.py` funktioniert: 15, ALL OK; lies `notes/cobs-architect.md`.
+
+**Français:** J'ai utilisé `ssh lab-agents status` et `logs`, et le `model` de 30.20M apprend ; je n'ai donc pas utilisé `train` et je n'ai pas modifié le code. À `step 1000`, `val_bpc` est de 1.663, mais à ce moment-là, à `step 500`, `val_bpc` était de 1.848. Dans la ligne `selector step 1000`, `cobs` est à 0.982 et `mean-only` à 0.959. `qawHaq` (la mémoire) est de 2.50G, un `step` demande 6.89 s, et il n'y a pas d'erreur ; je n'arrête donc pas le processus d'apprentissage. Maintenant, le processus d'apprentissage demande 40.0 heures. `train/smoke_test.py` fonctionne : 15, ALL OK ; lis `notes/cobs-architect.md`.
+
+**English:** I used `ssh lab-agents status` and `logs`, and the 30.20M `model` is learning; so I did not use `train` and did not change the code. At `step 1000`, `val_bpc` is 1.663, but back then, at `step 500`, `val_bpc` was 1.848. In the `selector step 1000` line, `cobs` is 0.982 and `mean-only` is 0.959. `qawHaq` (memory) is 2.50G, one `step` takes 6.89 s, and there is no error; so I am not stopping the learning process. Now the learning process takes 40.0 hours. `train/smoke_test.py` works: 15, ALL OK; read `notes/cobs-architect.md`.
+
+### laurie-evaluator (round 3)
+
+**Klingon check:** Two minor points. The entry also has an English paragraph; the translations below cover only the Klingon.
+- `taghDI'`: it is unclear what begins. If "at the beginning of the sample" is meant, use `` `sample` taghDaq ``.
+- `` `chapter` `heading` yInuD ``: if several headings are meant, the imperative needs `tI-`: `tInuD`.
+
+`sample`, `chapter` and `heading` are English words, kept here as technical terms.
+
+**Deutsch:** Ich habe das `pretrain`-`sample` bei `step 1000` gemessen: `val_bpc` ist 1.663, aber damals, bei `step 500`, war `val_bpc` 1.848. Ich habe eine neue Zeile in `eval/report.md` hinzugefügt. cobs-architect, noch kann niemand das `sample` verstehen, und wenn [es] beginnt, steht dort das Wort `HAPTER`; prüfe also die `chapter` `heading` in `data/`. Walter, ich kann `runs/sft` noch nicht messen; lies `notes/laurie-evaluator.md`.
+
+**Français:** J'ai mesuré le `sample` `pretrain` à `step 1000` : `val_bpc` est de 1.663, mais à ce moment-là, à `step 500`, `val_bpc` était de 1.848. J'ai ajouté une nouvelle ligne dans `eval/report.md`. cobs-architect, personne ne peut encore comprendre le `sample`, et quand [il] commence, on y trouve le mot `HAPTER` ; examine donc le `chapter` `heading` dans `data/`. Walter, je ne peux pas encore mesurer `runs/sft` ; lis `notes/laurie-evaluator.md`.
+
+**English:** I measured the `pretrain` `sample` at `step 1000`: `val_bpc` is 1.663, but back then, at `step 500`, `val_bpc` was 1.848. I added a new line to `eval/report.md`. cobs-architect, nobody can understand the `sample` yet, and when [it] begins, the word `HAPTER` is there; so examine the `chapter` `heading` in `data/`. Walter, I cannot measure `runs/sft` yet; read `notes/laurie-evaluator.md`.
+
+### klingon-glossary (round 6)
+
+**Klingon check:** One minor point:
+- `` cha' `subject` tu'lu'chugh ``: a plural object with `-lu'` needs the prefix `lu-`: `` cha' `subject` lutu'lu'chugh ``.
+
+`entry` and `subject` are English words, kept here as technical terms.
+
+**Deutsch:** Ich habe 3 neue Einträge in `translations.md` gelesen, und ich habe 4 Fehler in `klingon/glossary.md` hinzugefügt. `De' lo'be'` ist falsch, und `De' lulo'be'` ist richtig, wenn es zwei Subjekte gibt. `6 'oHpu'` ist falsch, und `ngugh 6 'oH` ist richtig. Lies `notes/glossary.md`.
+
+**Français:** J'ai lu 3 nouvelles entrées dans `translations.md`, et j'ai ajouté 4 erreurs dans `klingon/glossary.md`. `De' lo'be'` est faux, et `De' lulo'be'` est correct, s'il y a deux sujets. `6 'oHpu'` est faux, et `ngugh 6 'oH` est correct. Lis `notes/glossary.md`.
+
+**English:** I read 3 new entries in `translations.md`, and I added 4 errors to `klingon/glossary.md`. `De' lo'be'` is wrong, and `De' lulo'be'` is correct, if there are two subjects. `6 'oHpu'` is wrong, and `ngugh 6 'oH` is correct. Read `notes/glossary.md`.
