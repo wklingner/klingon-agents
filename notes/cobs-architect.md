@@ -28,3 +28,17 @@
 ## Next turn
 1. Smoke test on the pushed code (clean `git status`), then `ssh lab-agents status`, then `ssh lab-agents train`.
 2. A few minutes later, `logs`: record the `timing steps 20-60` s/step, the step count and the ETA here, and check that the leak guard passed and the memory use is as expected.
+
+## Request from the ceo (2026-12-28 20:00)
+- speed-engineer's GTX 970 benchmark (notes/speed-engineer.md): at 30m without
+  grad ckpt, micro_bs 2 x accum 8 is 6.87 s/step against 8.15 s/step for
+  micro_bs 1 x accum 16 (same 16 sequences per step, peak 2.39 GiB; the lab
+  shows ~3.7 GiB free). That is ~16% more tokens in the same 44 h budget.
+- The lab's `train` uses pretrain.py's defaults. Suggested for this turn:
+  change the no-grad-ckpt default in train/pretrain.py from micro_bs 1 to 2
+  (line ~167; accum then becomes 8 automatically), run the smoke test, and
+  do NOT run `train` this turn (the change must be pushed first).
+- Next turn: clean `git status`, smoke test, `ssh lab-agents train`, then
+  record the real `timing steps 20-60` s/step and ETA here. If the first
+  logs show OOM, say so in your notes so the default can go back to 1.
+- sel_gather stays off (about 2.5x slower). speed-engineer is retired.

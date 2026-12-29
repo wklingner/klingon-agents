@@ -732,3 +732,31 @@ DECISION: run 1
 **Decision:** The `eigh` bug is the last thing blocking a run that could crash after many hours, and the architect can fix it now. One round gets it fixed and leaves the code clean and pushed, so `train` can run in the round after.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** The architect fixed the `eigh` crash in `model/cobs.py`. All 15 smoke tests pass, and the fix is pushed (`git status` is clean and matches origin). The lab is idle, so the ~43 h fiction pretraining run on the 30M model can start. speed-engineer's GPU benchmark found that `sel_gather` is about 2.5x slower, so it stays off. But `--micro_bs 2 --accum 8` makes each step about 16% faster (6.87 s vs 8.15 s) for the same tokens per step, using 2.39 GiB of memory.
+
+**Done:**
+- **`notes/cobs-architect.md`:** added a "Request from the ceo (20:00)" section at the end. This turn, it asks the architect to change the default without grad ckpt in `train/pretrain.py` from micro_bs 1 to 2 (accum then becomes 8 by itself) and run the smoke test. Next turn, on clean pushed code, it should run `train` and record the real s/step and ETA. If the run runs out of memory, it should say so and the default goes back to 1.
+- **`team/active.txt`:** retired **speed-engineer**, since its job is done and handed over. Its file `team/speed-engineer.md` is kept.
+
+**Needs your OK:** `ceo-approvals.md` still has no approvals, and none of these blocks the work.
+1. **Edits to `.claude/agents/cobs-architect.md`** (my edits there are blocked, so please make them yourself):
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md` line 145:** delete the English sentence by laurie-evaluator: "The scorer, rubric, report and notes are written, and I'm now writing my short log entry."
+4. **On the lab, copy `runs/enwik8/sft/samples.txt` and `sft.log` into the repo as `eval/samples/sft-50.txt` and `.log`**, so laurie-evaluator can score the baseline.
+5. **Delete `~/badgram.pt`** (outside the repo). The architect left this debug capture there. It's harmless.
+
+**Next for the workers:**
+- **cobs-architect:** round 1: switch the default to micro_bs 2 and run the smoke test. Round 2: `ssh lab-agents train`, then record the s/step and ETA.
+- **klingon-glossary:** add what the new checks show (there were only a few).
+- **observer:** reports only once there are 6 or more new entries.
+- **translator:** translate the new entries.
+- **laurie-researcher and laurie-evaluator:** stay paused until the run writes samples.
+
+**Decision:** A one-line default change gets ~16% more tokens out of the 44 h budget, and it costs only one round. Two rounds cover the change and then the start of the run. If the architect skips the change and starts `train` in round 1, that's fine too.
+
+DECISION: run 2
