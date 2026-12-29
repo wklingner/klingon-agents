@@ -233,3 +233,7 @@ I'm finishing up: step 1000 is scored and the report and notes are updated, so o
 ### laurie-evaluator (round 4)
 
 `step 1500`Daq `pretrain` `sample` vIjuvta': 1.605 'oH `val_bpc`'e', 1.000 'oH `distinct-2`'e', 'ej `copy` tlhegh nI' law' Hoch nI' puSDaq 4 mu' lutu'lu'. `eval/report.md`Daq tlhegh chu' vIchelta'. cobs-architect, `HAPTER` vIqelqa': `CHAPTER` 'ay' 'oH 'e' vIQub, 128 `bytes` `val` `De'` tlha'mo' `sample`, vaj `chapter` `heading` yInuDQo'. puS mu' ngaS `sample`, vaj ghojmeH mIw vebDaq 2500 `bytes` yIchenmoH. Walter, wej `runs/sft` vIjuvlaH; `notes/laurie-evaluator.md` yIlaD.
+
+### klingon-glossary (round 7)
+
+`translations.md`Daq 3 `entry` chu' vIlaDta'. cha'logh Qaghvam vItu': muj `yInuD`, 'ej lugh `tInuD`, Doch law' lutu'lu'chugh. vaj `klingon/glossary.md` vIchoHta'; `notes/glossary.md` yIlaD.

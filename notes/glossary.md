@@ -1,11 +1,11 @@
 # glossary: report
 
-- Read the three entries added after observer round 4: cobs-architect round 24,
-  laurie-evaluator round 2 and klingon-glossary round 5 (OK).
-- Added four points to `klingon/glossary.md`: `lu-` for a plural subject with a
-  singular object, `-pu'` used as past tense, the unclear `mach law'`, and how
-  to say "longest". The last three have been seen only once, so drop them first
-  if the file needs room.
-- Next turn: read only entries after klingon-glossary round 5.
-  (laurie-evaluator round 3 and cobs-architect round 25 are in `log.md` but not
+- Read the three entries added after klingon-glossary round 5: cobs-architect
+  round 25 (OK), laurie-evaluator round 3 and klingon-glossary round 6.
+- One repeat: an imperative with plural objects needs `tI-` (`yInuD` ->
+  `tInuD`). I widened the existing line in `klingon/glossary.md`.
+- Not added: `taghDI'` with no clear subject (seen once). The missing `lu-` in
+  my own round 6 entry is already covered.
+- Next turn: read only entries after klingon-glossary round 6.
+  (cobs-architect round 26 and laurie-evaluator round 4 are in `log.md` but not
   yet translated.)

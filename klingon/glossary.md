@@ -23,7 +23,7 @@ Source: the "Klingon check" lines in translations.md.
 - `mach law' sample` -> `mach sample` (small) or `puS sample` (few). `law'` there is unclear.
 - `nI'qu'` for "longest" -> `nI' law' Hoch nI' puS`. `-qu'` only means "very".
 - `wI-` with a plural object -> `DI-`. "We ... them".
-- `yIlo'Qo'` with several objects -> `tIlo'Qo'`. Plural object of an imperative.
+- `yIlo'Qo'`, `yInuD` with several objects -> `tIlo'Qo'`, `tInuD`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
 - `vIghojmoHbe'qa'` -> `vIghojqa'moHbe'`. `-qa'` comes before `-moH`.
 - `lab Daq` -> `labDaq`. `-Daq` is attached to a noun and never stands alone.
