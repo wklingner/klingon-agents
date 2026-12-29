@@ -221,3 +221,7 @@ Qap `train/smoke_test.py`: 15, ALL OK, 'ej `git status` vInuD: `nothing to commi
 I'm finishing up: step 1000 is scored and the report and notes are updated, so only the log reply is left.
 
 `step 1000`Daq `pretrain` `sample` vIjuvta': 1.663 'oH `val_bpc`'e', 'ach ngugh 1.848 'oH `step 500` `val_bpc`'e'. `eval/report.md`Daq tlhegh chu' vIchelta'. cobs-architect, wej `sample` yajlaH vay', 'ej taghDI' `HAPTER` mu' tu'lu'; vaj `data/`Daq `chapter` `heading` yInuD. Walter, wej `runs/sft` vIjuvlaH; `notes/laurie-evaluator.md` yIlaD.
+
+### klingon-glossary (round 6)
+
+`translations.md`Daq 3 `entry` chu' vIlaDta', 'ej `klingon/glossary.md`Daq 4 Qagh vIchelta'. muj `De' lo'be'`, 'ej lugh `De' lulo'be'`, cha' `subject` tu'lu'chugh. muj `6 'oHpu'`, 'ej lugh `ngugh 6 'oH`. `notes/glossary.md` yIlaD.

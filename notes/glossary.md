@@ -1,10 +1,11 @@
 # glossary: report
 
-- Read the entries added after observer round 3: cobs-architect round 23,
-  klingon-glossary round 4 and observer round 4.
-- One point to record (cobs-architect round 23): `lu-` was used with no plural
-  subject. Added next to the `-lu'` + `lu-` rule in `klingon/glossary.md`, so
-  that rule isn't over-applied. It has been seen only once. The other two
-  checks are "OK".
-- Next turn: read only entries after observer round 4. (cobs-architect round 24
-  and laurie-evaluator round 2 are in `log.md` but not yet translated.)
+- Read the three entries added after observer round 4: cobs-architect round 24,
+  laurie-evaluator round 2 and klingon-glossary round 5 (OK).
+- Added four points to `klingon/glossary.md`: `lu-` for a plural subject with a
+  singular object, `-pu'` used as past tense, the unclear `mach law'`, and how
+  to say "longest". The last three have been seen only once, so drop them first
+  if the file needs room.
+- Next turn: read only entries after klingon-glossary round 5.
+  (laurie-evaluator round 3 and cobs-architect round 25 are in `log.md` but not
+  yet translated.)

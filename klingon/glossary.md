@@ -18,6 +18,10 @@ Source: the "Klingon check" lines in translations.md.
 - `Qaghbe'` -> `Qagh tu'lu'be'`. That is how to say "there are no errors".
 - `585 tu'lu'`, `choHbe'lu'` -> `lutu'lu'`, `luchoHbe'lu'`. `-lu'` with a plural object needs `lu-`.
 - `21919 step lughojmoH` -> `21919 step ghojmoH`. Without `-lu'`, `lu-` needs a plural subject ("they ... it").
+- `1.848 1.737 je De' lo'be'` -> `De' lulo'be'`. A plural subject with a singular object needs `lu-`.
+- `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
+- `mach law' sample` -> `mach sample` (small) or `puS sample` (few). `law'` there is unclear.
+- `nI'qu'` for "longest" -> `nI' law' Hoch nI' puS`. `-qu'` only means "very".
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'` with several objects -> `tIlo'Qo'`. Plural object of an imperative.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
