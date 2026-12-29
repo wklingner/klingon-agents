@@ -29,4 +29,6 @@ prose, no reply turns) come every 500 steps of the fiction run. Score them
 with what applies (val_bpc from `logs`, distinct-2, copy rate against the
 three books) as rows marked "pretrain", without breaking the SFT path of
 score.py. Score at most one new pretrain step per turn, and skip a turn
-if there is no new step since your last row.
+if there is no new step since your last row. If several steps are waiting,
+score the newest one and skip the older ones (say which in your notes);
+val_bpc from `logs` is the main trend, so don't spend turns on a backlog.

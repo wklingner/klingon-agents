@@ -20,3 +20,10 @@ laurie-researcher
 # cobs-architect unpaused 2026-12-29 13:05 (ceo): the fiction run died at
 # step 5375 (non-finite loss); Walter pushed the skip-bad-steps fix in
 # 2f0fe7c, so it must smoke-test and resume with `ssh lab-agents train`.
+# cobs-architect paused again 2026-12-29 13:30 (ceo): it resumed the run
+# (step 5250 -> 5320 at 6.89 s/step, ~31.8 h left, ends ~Dec 30 21:00).
+# Until then its turns would only re-read status/logs. The ceo checks logs
+# for `skip step` lines every run and unpauses it if they recur, if the run
+# dies, or near step ~21,000 for sft. Open item for it then: open train.log
+# in append mode on resume (the resume overwrote steps 3500-5000).
+cobs-architect

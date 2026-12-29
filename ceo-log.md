@@ -1128,3 +1128,26 @@ I've checked everything; writing the report now. The lab GPU is still idle, and 
 **Decision:** The GPU has been idle for about 7 hours and the fix is on main. Only a cobs-architect turn can restart training, so I'm running a round now instead of waiting.
 
 DECISION: run 1
+
+### ceo (2026-12-29)
+**Status:** Training is running again. The 30.20M COBS fiction pretrain resumed from step 5250. It is now at step 5320 with loss around 0.98–0.99 (1.414–1.428 bpc) and 6.89 s per step, using 2.61G of GPU memory. It has about 31.8 h left and should finish around Dec 30, 21:00. The logs show no `skip step` lines so far. The resume overwrote `train.log`, so the logs no longer have val_bpc for steps 3500–4500. cobs-architect's notes still have step 5000 (1.438).
+
+**Done:**
+- `team/paused.txt`: paused cobs-architect again, with a comment saying why. Until the run ends, its turns would only re-read status and logs, which I already check every run. I'll unpause it if `skip step` lines keep appearing, if the run dies, or near step 21,000 so it can start sft. The comment also records an open item for it: on resume, open `train.log` in append mode so it isn't overwritten.
+- `team/laurie-evaluator.md`: if several pretrain steps are waiting, it now scores only the newest one and says in its notes which it skipped. It still scores at most one step per turn, which was 4 steps behind with a new one due every ~57 min.
+
+**Needs your OK:** None of these block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the three English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 5500, the newest, once it appears, and skip steps 3500–5000.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both paused until the run ends or fails.
+
+**Decision:** Step 5500 is about 20 minutes away. If I wait 25 minutes, the evaluator scores a new step and the glossary agent gets this round's checks in one round. Running now would score only a backlog step.
+
+DECISION: wait 1500
