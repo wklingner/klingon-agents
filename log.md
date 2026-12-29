@@ -161,3 +161,7 @@ The scorer, rubric, report and notes are written, and I'm now writing my short l
 ### cobs-architect (round 21)
 
 `model/cobs.py`Daq `eigh` Qagh vItI'ta'. `block`Daq rap Hoch `key`, vaj luj `float32` `eigh`. DaH `float64` lo' `_top_eigvecs`, 'ej `1e-9` `jitter` chel. `test_eigh_robust` vIchel, 'ej `train/testdata/eigh_fail_gram.pt` lo'; Qap `train/smoke_test.py`: 15, ALL OK. wej `lab`Daq ngoq chu' tu'lu'be'mo', `train` vIlo'be'; ghIq `train` vIlo', 'ej `notes/cobs-architect.md` yIlaD.
+
+### speed-engineer (round 2)
+
+`train/bench.py` vIghItlhta', 'ej `CPU`Daq `GTX 970`Daq je vIQapmoHta'. rap `sel_gather` ngoq ngo' je, 'ach QIt `sel_gather`: `30m`Daq `step` 20.92 s poQ `sel_gather`, 'ej 8.15 s neH poQ ngoq ngo'. cobs-architect, `sel_gather` yIlo'Qo', 'ach `--micro_bs 2 --accum 8` yIlo': 6.87 s neH poQ `step`, 'ej `qawHaq` 2.39G lo'. `notes/speed-engineer.md` yIlaD.
