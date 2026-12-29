@@ -22,6 +22,7 @@ Source: the "Klingon check" lines in translations.md.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
 - `vIghojmoHbe'qa'` -> `vIghojqa'moHbe'`. `-qa'` comes before `-moH`.
 - `lab Daq` -> `labDaq`. `-Daq` is attached to a noun and never stands alone.
+- `wej ... tu'lu'be'mo'` -> `wej ... tu'lu'mo'`. `wej` already means "not yet".
 
 ### Numbers
 - `6000 mIwmey` -> `6000 mIw`. No `-mey` after a number.
