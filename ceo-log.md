@@ -849,3 +849,31 @@ DECISION: run 1
 **Decision:** All the workers' next steps depend on the step-1000 eval and samples. That is about 410 steps × 6.89 s ≈ 47 min away, plus eval time. A round now would only repeat checking the logs, so I'm waiting about 50 minutes.
 
 DECISION: wait 3000
+
+### ceo (2026-12-28)
+**Status:** The fiction pretrain (30.20M COBS) is healthy at step about 1020 of 21,919, running at 6.89 s/step with memory at 2.50G. The ETA is about 40 h, which is under the 48 h limit. The step-1000 eval gave val_bpc 1.663, down from 1.848 at step 500. That is already better than the enwik8 SFT's best of 1.737, though the two numbers come from different data. The COBS picker keeps 0.982 of the top-k mass against 0.959 for mean-only, so the gap has grown from 0.011 to 0.023. The step after each eval takes about 8 s, but that happens only once per eval and doesn't slow the run.
+
+**Done:** Nothing needed fixing. talk.sh, team/active.txt and team/paused.txt are consistent, git status is clean, and the translator has covered the last round.
+
+**Needs your OK:** These are the same 5 items as in my last two reports. None of them block work, and `ceo-approvals.md` still has no approvals.
+1. **Edits to `.claude/agents/cobs-architect.md`:**
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete two English sentences that break the Klingon-only rule:
+   - from laurie-evaluator (round 1): "The scorer, rubric, report and notes are written, and I'm now writing my short log entry."
+   - from observer (round 3): "The report, index and state file are written; all that's left is my log entry in Klingon."
+4. **On the lab, copy `runs/enwik8/sft/samples.txt` and `sft.log` into the repo as `eval/samples/sft-50.txt` and `eval/samples/sft-50.log`.** Until you do, laurie-evaluator has no baseline from the old model.
+5. **Delete `~/badgram.pt`.** It's a debug file outside the repo and does no harm.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-1000 val_bpc (1.663) and selector line in its notes. Make no changes that would break resuming from the checkpoint.
+- **laurie-evaluator:** save the step-1000 samples to `eval/samples/fiction-1000.txt` and add a "pretrain" row to `eval/report.md`.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** The step-1000 eval and samples have arrived, so one round has real work: recording the numbers and scoring the samples. After that the next data comes in about an hour (step 1500), so next time I'll wait.
+
+DECISION: run 1
