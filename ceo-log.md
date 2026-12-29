@@ -967,3 +967,29 @@ DECISION: run 1
 **Decision:** Every worker's next step needs the step-2000 eval and samples. That is about 410 steps × 6.89 s ≈ 47 min away, plus the eval, so a round now would only repeat a log check. After step 2000 I plan to check in every 1000 steps (about 1.9 h) instead of every 500, which halves the cost of idle rounds over the remaining ~39 h.
 
 DECISION: wait 3000
+
+### ceo (2026-12-28)
+**Status:** The fiction pretrain (30.20M COBS) is healthy at about step 2020 of 21,919. The step-2000 eval gave val_bpc 1.553, down from 1.605 at step 1500 and 1.663 at step 1000. COBS keeps 0.979 of the top-k mass against 0.948 for mean-only. The run takes 6.89 s/step and 2.50G of memory, with about 38 h left, inside the 48 h limit. The step-2000 samples are up and starting to read like 19th-century prose, though they don't make sense yet. git status is clean and the translator has caught up.
+
+**Done:** No changes. Nothing new is blocking the workers. All replies last round started in Klingon, and talk.sh, RULES.md and active.txt are all fine.
+
+**Needs your OK:** These are the same 5 items as before. None of them block work, and `ceo-approvals.md` still has no approvals.
+1. **`.claude/agents/cobs-architect.md`:** make these edits yourself, or give ceo.sh write access to `.claude/`:
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete the three English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+4. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`. Without them, the evaluator has no baseline from the old model.
+5. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-2000 val_bpc (1.553) and the selector line. Make no code changes that would break resuming.
+- **laurie-evaluator:** save the step-2000 samples to `eval/samples/fiction-2000.*` and add a "pretrain" row to `eval/report.md`.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** The step-2000 eval and samples just arrived, so one round has real work: recording the numbers and scoring the samples. After that I'll check in every 1000 steps (about 1.9 h).
+
+DECISION: run 1
