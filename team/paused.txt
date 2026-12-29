@@ -13,3 +13,8 @@
 # laurie-evaluator unpaused 2026-12-28 21:05 (ceo): the fiction run wrote
 # its first samples (runs/samples.txt, step 500).
 laurie-researcher
+# cobs-architect paused 2026-12-29 02:00 (ceo): rounds 26-28 only re-read
+# status/logs while the ~36 h fiction pretrain runs; laurie-evaluator already
+# records val_bpc per eval. The ceo checks the lab every run and unpauses it
+# if the run fails or when it nears the end (step ~21,000), for sft.
+cobs-architect

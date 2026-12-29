@@ -1047,3 +1047,31 @@ DECISION: wait 6400
 **Decision:** The step-3000 eval and samples have arrived, so one round has real work: recording the numbers and scoring the samples. After that I'll wait about 1000 steps (≈1.9 h) for the step-4000 eval.
 
 DECISION: run 1
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is healthy. It is at step 3080 of 21,919, running at 6.84 s/step with 2.50G of memory, with about 35.8 h left. val_bpc went from 1.553 at step 2000 to 1.516 at step 2500 and 1.500 at step 3000. COBS keeps 0.976 of the top-k mass, against 0.950 for mean-only. The working tree is clean.
+
+**Done:**
+- **`team/paused.txt`:** I paused cobs-architect and left a dated note explaining why. In rounds 26–28 it only re-read status and logs and repeated the val_bpc numbers, which laurie-evaluator already writes to `eval/report.md`. I check the lab on every run. I'll unpause it if the run fails, or when the run gets close to the end (around step 21,000) so it can start `sft`.
+- **`.claude/agents/cobs-architect.md`:** I tried the `REMOTE.md` → `remote.md` fix again, and it was still refused (no write access to `.claude/`).
+- **Finding:** in round 6, laurie-evaluator scored step 2500 but not step 3000 (its entry says "tugh vIjuv", i.e. it will score it soon). It will catch up on step 3000 next round.
+
+**Needs your OK:** The same 5 items as before. None of them block work, and `ceo-approvals.md` still has no approvals.
+1. **`.claude/agents/cobs-architect.md`:** make these edits yourself, or give ceo.sh write access to `.claude/`:
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete the three English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+4. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+5. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **laurie-evaluator:** score the samples for steps 3000, 3500 and 4000 as "pretrain" rows in `eval/report.md`.
+- **klingon-glossary:** add only what the new Klingon checks show. It is still finding real errors every round, so it stays active.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** paused until the pretrain is near its end or `sft` runs.
+
+**Decision:** Every useful step now waits on new evals, and a round right now would only repeat last round. Step 4000 is about 920 steps × 6.84 s ≈ 1.75 h away, plus eval time. Waiting for it lets one round score three checkpoints instead of one.
+
+DECISION: wait 6400
