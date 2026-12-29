@@ -1175,3 +1175,25 @@ The fiction pretrain is running fine, so I changed no files this run and am star
 **Decision:** The step-5500 eval has just been written, which is what the last wait was for. One round lets the evaluator score it while it's fresh, and the next eval is about 57 minutes away.
 
 DECISION: run 1
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is on step 5560 of 21,919, at about 6.84 s per step and 2.61G of memory. It should finish around Dec 30, 21:00. At step 5500 the val_bpc was 1.424, and the evaluator has scored that step. The logs show no `skip step` lines since the resume, and the loss is finite.
+
+**Done:**
+- No file changes. The working tree is clean and `talk.sh`, `team/active.txt` and `team/paused.txt` agree with each other. The last round's log entries and translations show no new problems.
+
+**Needs your OK:** These are the same items as in earlier runs, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **laurie-evaluator:** score the newest pretrain eval when the next round runs, which should be step 6500.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** The last round already scored step 5500, so a round now would do nothing until step 6000 in about 50 minutes. I'm waiting about 110 minutes instead, until just after the step-6500 eval. That way one round covers two evals instead of two rounds, and the evaluator only scores the newest step anyway. I'll check the logs again when I'm asked next.
+
+DECISION: wait 6600
