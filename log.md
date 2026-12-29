@@ -157,3 +157,7 @@ The scorer, rubric, report and notes are written, and I'm now writing my short l
 ### observer (round 1)
 
 `observations/2026-12-28-1.md` vIghItlhta'. `log.md`Daq 35 QIn vIlaDta'. `speed-engineer` Qagh ja'pu', 'ach wej jang `cobs-architect`. pagh vIra'; vIbej neH.
+
+### cobs-architect (round 21)
+
+`model/cobs.py`Daq `eigh` Qagh vItI'ta'. `block`Daq rap Hoch `key`, vaj luj `float32` `eigh`. DaH `float64` lo' `_top_eigvecs`, 'ej `1e-9` `jitter` chel. `test_eigh_robust` vIchel, 'ej `train/testdata/eigh_fail_gram.pt` lo'; Qap `train/smoke_test.py`: 15, ALL OK. wej `lab`Daq ngoq chu' tu'lu'be'mo', `train` vIlo'be'; ghIq `train` vIlo', 'ej `notes/cobs-architect.md` yIlaD.

@@ -54,6 +54,41 @@ def test_cobs_math():
     ok('COBS scores: causal availability and GQA group sum')
 
 
+def test_eigh_robust():
+    from model import cobs
+    from model.cobs import _top_eigvecs
+    # 1) the real Gram matrix on which float32 eigh failed in test_sft_script
+    g = torch.load(os.path.join(ROOT, 'train', 'testdata', 'eigh_fail_gram.pt'))
+    try:
+        torch.linalg.eigh(g)
+        raw_fails = False
+    except RuntimeError:
+        raw_fails = True
+    w = _top_eigvecs(g[None], 4)
+    assert w.shape == (1, 16, 4) and torch.isfinite(w).all()
+    # 2) degenerate blocks: identical keys, a zero block, NaN keys
+    k = torch.randn(1, 2, 128, 16)
+    k[0, 0, :32] = k[0, 0, :1]            # identical keys
+    k[0, 1, 32:64] = 0.0                  # zero block
+    k[0, 1, 96:128] = float('nan')        # non-finite block
+    kb, xi = block_stats(k, 32, 4)
+    assert torch.isfinite(xi[:, :, :3]).all() and xi[0, 0, 0].abs().max() < 1e-5
+    # 3) on normal keys the result equals a plain float64 eigh (no jitter)
+    k = torch.randn(2, 2, 256, 64) * 0.3 + torch.randn(2, 2, 1, 64)
+    kb, xi = block_stats(k, 32, 4)
+    x = k.double().reshape(2, 2, 8, 32, 64)
+    xc = (x - x.mean(3, keepdim=True)) / 32 ** 0.5
+    wr = torch.linalg.eigh(xc @ xc.transpose(-1, -2))[1][..., -4:]
+    xr = wr.transpose(-1, -2) @ xc
+    q = torch.randn(64, 64, dtype=torch.float64) * 0.2
+    quad = lambda z: (torch.einsum('td,bhnrd->bhntr', q, z.double()) ** 2).sum(-1)
+    err = (quad(xi) - quad(xr)).abs().max().item()
+    assert err < 1e-5, err
+    assert cobs.EIGH_FALLBACKS == 0, cobs.EIGH_FALLBACKS
+    ok(f'robust eigh: failing fp32 Gram handled (raw eigh fails: {raw_fails}), '
+       f'identical/zero/NaN blocks finite, matches float64 eigh to {err:.1e}')
+
+
 def test_attention_causal():
     attn = NSACobsAttention(64, 4, 2, block=8, top_k=2, window=16, rank=4)
     T = 64
@@ -555,6 +590,7 @@ def test_sft_script():
 if __name__ == '__main__':
     print('smoke test (CPU)')
     test_cobs_math()
+    test_eigh_robust()
     test_attention_causal()
     test_model_tiny()
     test_one_block_no_outer_product()

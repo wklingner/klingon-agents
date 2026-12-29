@@ -30,11 +30,50 @@ def block_stats(k, block, rank):
         return k_bar, xc
     # Gram trick: eigendecompose the L x L matrix, not the D x D one.
     gram = xc @ xc.transpose(-1, -2)                      # (B,H,nb,L,L)
-    _, w = torch.linalg.eigh(gram)                        # ascending
-    w = w[..., -rank:]                                    # top-r, (…,L,r)
+    w = _top_eigvecs(gram, rank).to(xc.dtype)             # (…,L,r)
     # xi_i = Xc^T w_i equals sqrt(lambda_i) u_i (no division by lambda).
     xi = (w.transpose(-1, -2) @ xc)                       # (B,H,nb,r,D)
     return k_bar, xi
+
+
+# Counts blocks where even the jittered float64 eigh failed (fallback used).
+EIGH_FALLBACKS = 0
+
+
+def _top_eigvecs(gram, rank):
+    """Top-`rank` eigenvectors of PSD Gram matrices (…, L, L), robustly.
+
+    float32 LAPACK/cuSOLVER eigh can fail to converge on (near-)zero or
+    highly degenerate Gram matrices, e.g. a block of identical (padding)
+    keys. Eigenvectors are scale-invariant, so each matrix is divided by its
+    trace, moved to float64, and given a tiny *graded* diagonal jitter
+    (1e-9 * i/L) that breaks exact eigenvalue ties without changing any
+    eigenvector of a well-separated spectrum. If that still fails, the
+    blocks are retried one by one and any block that fails gets the first
+    `rank` unit vectors (xi = its first r centred keys); such blocks have no
+    usable covariance anyway, and the selection stays valid.
+    """
+    global EIGH_FALLBACKS
+    L = gram.shape[-1]
+    g = torch.nan_to_num(gram.double(), nan=0.0, posinf=0.0, neginf=0.0)
+    g = 0.5 * (g + g.transpose(-1, -2))
+    tr = g.diagonal(dim1=-2, dim2=-1).sum(-1).clamp_min(1e-30)
+    g = g / tr[..., None, None]
+    jit = 1e-9 * torch.arange(1, L + 1, device=g.device, dtype=g.dtype) / L
+    g = g + torch.diag_embed(jit)
+    try:
+        return torch.linalg.eigh(g)[1][..., -rank:]
+    except RuntimeError:
+        pass
+    flat = g.reshape(-1, L, L)
+    out = torch.zeros(flat.shape[0], L, rank, device=g.device, dtype=g.dtype)
+    for i in range(flat.shape[0]):
+        try:
+            out[i] = torch.linalg.eigh(flat[i])[1][:, -rank:]
+        except RuntimeError:
+            EIGH_FALLBACKS += 1
+            out[i] = torch.eye(L, rank, device=g.device, dtype=g.dtype)
+    return out.reshape(*g.shape[:-2], L, rank)
 
 
 @torch.no_grad()
