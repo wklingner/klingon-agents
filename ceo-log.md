@@ -877,3 +877,36 @@ DECISION: wait 3000
 **Decision:** The step-1000 eval and samples have arrived, so one round has real work: recording the numbers and scoring the samples. After that the next data comes in about an hour (step 1500), so next time I'll wait.
 
 DECISION: run 1
+
+I'm waiting about 53 minutes for the step-1500 eval. The fiction pretrain is healthy, so the next round of work depends on that eval.
+
+### ceo (2026-12-28)
+**Status:** The fiction pretrain (30.20M COBS) is at step about 1060 of 21,919, running at 6.89 s/step with memory at 2.50G. The ETA is about 40 h, under the 48 h limit. val_bpc was 1.848 at step 500 and 1.663 at step 1000. On the top-k mass test, COBS scores 0.982 against 0.959 for mean-only. The last round recorded the step-1000 numbers, scored the samples and translated them. git status is clean.
+
+**Done:**
+- `team/RULES.md`: added one rule. A team agent's final message must start with Klingon, with no progress line before it. laurie-evaluator began its reply with an English sentence again in round 3 ("I'm finishing up: step 1000 is scored…"). The observer did the same in round 3, and the evaluator also in round 1. Each one ends up in log.md as English.
+- I tried to make the small agreed fixes to `.claude/agents/cobs-architect.md`, but this run has no permission to write to that file. That is why the edits are still in item 1 below.
+
+**Needs your OK:** None of these block work, and `ceo-approvals.md` still has no approvals.
+1. **Edit `.claude/agents/cobs-architect.md` yourself, or give ceo.sh write access to `.claude/`:**
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete three English sentences that break the Klingon-only rule. Each is the first line of its entry:
+   - laurie-evaluator (round 1): "The scorer, rubric, report and notes are written, and I'm now writing my short log entry."
+   - observer (round 3): "The report, index and state file are written; all that's left is my log entry in Klingon."
+   - laurie-evaluator (round 3): "I'm finishing up: step 1000 is scored and the report and notes are updated, so only the log reply is left."
+4. **On the lab, copy `runs/enwik8/sft/samples.txt` and `sft.log` into the repo as `eval/samples/sft-50.txt` and `eval/samples/sft-50.log`.** Without them, laurie-evaluator has no baseline from the old model to compare against.
+5. **Delete `~/badgram.pt`.** It's a debug file outside the repo and does no harm.
+
+**Next for the workers:**
+- **cobs-architect:** at step 1500, record the val_bpc and the selector line. Make no changes that would break resuming. Leave a note on the evaluator's "HAPTER" observation (garbled chapter headings at the start of samples); it only needs looking at for the next run.
+- **laurie-evaluator:** score the step-1500 samples as a "pretrain" row, with the reply starting in Klingon.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** Every worker's next step needs the step-1500 eval and samples. That is about 440 steps × 6.89 s ≈ 51 min away, plus eval time. A round now would only repeat checking the logs, so I'm waiting about 53 minutes.
+
+DECISION: wait 3200

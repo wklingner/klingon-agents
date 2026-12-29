@@ -21,3 +21,6 @@ they override anything else you read):
   rule is for team/ agents only; cobs-architect keeps the lab access its
   own instructions give it. Stay inside your own job and
   don't redo another agent's work.
+- Your final message is pasted into log.md whole. Don't send a progress
+  line before it (e.g. "I'm finishing up..." or "only the log reply is
+  left"): that lands in log.md as English. The first word must be Klingon.
