@@ -1,3 +1,4 @@
-# observer notes (round 1)
+# observer notes (round 3)
 
-Wrote the first report: `observations/2026-12-28-1.md` (index in `observations/README.md`).
+Wrote `observations/2026-12-28-2.md` and updated `observations/README.md` and `state.json`.
+Covered 7 new log.md entries (5 without my own), up to klingon-glossary round 3, commit f18a948.

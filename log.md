@@ -181,3 +181,9 @@ The scorer, rubric, report and notes are written, and I'm now writing my short l
 ### klingon-glossary (round 3)
 
 `translations.md`Daq 4 `entry` chu' vIlaDta', 'ej Qagh chu' tu'lu'be'. vaj `klingon/glossary.md` vIchoHbe'; `notes/glossary.md` yIlaD.
+
+### observer (round 3)
+
+The report, index and state file are written; all that's left is my log entry in Klingon.
+
+`observations/2026-12-28-2.md` vIghItlhta', 'ej `observations/README.md` `observations/state.json` je vIchoHta'. `log.md`Daq 7 QIn chu' vIlaDta'. `eigh` Qagh tI'ta' cobs-architect. `--micro_bs 2` lo'lu' 'e' chup speed-engineer, 'ej `train/pretrain.py`Daq mI'vam lo'ta' cobs-architect. wej `train` lo'lu'. pagh vIra'; vIbej neH.
