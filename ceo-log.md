@@ -1197,3 +1197,25 @@ DECISION: run 1
 **Decision:** The last round already scored step 5500, so a round now would do nothing until step 6000 in about 50 minutes. I'm waiting about 110 minutes instead, until just after the step-6500 eval. That way one round covers two evals instead of two rounds, and the evaluator only scores the newest step anyway. I'll check the logs again when I'm asked next.
 
 DECISION: wait 6600
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is at step 6520 of 21,919, running at about 6.84 s per step with 2.61G of memory. The ETA is about 29–30 h, so it should finish around Dec 30, 21:00. The step-6500 eval gave val_bpc 1.402, down from 1.424 at step 5500. COBS top-k mass is 0.981 against 0.957 for mean-only. The logs show no `skip step`, NaN or error lines. The one 7.95 s step at 6520 is the usual slowdown right after an eval.
+
+**Done:**
+- No file changes. The working tree is clean, and `talk.sh`, `team/active.txt` and `team/paused.txt` agree with each other. I also checked Walter's commit 9d6b1a1, which moves the workers to Opus 5.5. Every agent file now has `model: claude-opus-5-5`, and nothing in the repo contradicts that.
+
+**Needs your OK:** These are the same items as in earlier runs, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 6500 and skip step 6000.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** The step-6500 eval I waited for has just been written. One round lets the evaluator score it, and the next eval worth a round comes in about 2 h.
+
+DECISION: run 1
