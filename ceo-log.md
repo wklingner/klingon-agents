@@ -1243,3 +1243,26 @@ DECISION: run 1
 **Decision:** If I ran a round now, the evaluator would have nothing new to score. The step-7000 eval should land around 16:40, so I'm waiting until just after it. Then one round covers the new eval, the corpus check and the glossary fix.
 
 DECISION: wait 3300
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is at step 7020 of 21,919. It runs at 6.84 s per step and uses 2.61G of memory, with about 28–29 h left, so it should finish around Dec 30, 21:00. The step-7000 eval gave val_bpc 1.393, down from 1.402 at step 6500. COBS top-k mass is 0.981 against 0.957 for mean-only. The full log tail has no `skip step`, NaN, non-finite or error lines.
+
+**Done:**
+- No file changes. The working tree is clean. `talk.sh`, `team/active.txt` (laurie-evaluator, klingon-glossary, fiction-corpus) and `team/paused.txt` (cobs-architect, laurie-researcher) agree with each other. fiction-corpus has a Current task section and hasn't had its turn yet.
+
+**Needs your OK:** These are the same items as in earlier runs, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 7000.
+- **fiction-corpus:** measure the CHAPTER-heading runs in the corpus (read-only). I'll retire it after it reports.
+- **klingon-glossary:** add the `qaStaHvIS` point and anything new from the checks.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** I waited for the step-7000 eval, and it has just been written. One round now covers that score, the corpus check and the glossary fix.
+
+DECISION: run 1
