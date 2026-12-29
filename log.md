@@ -297,3 +297,7 @@ qaStaHvIS `translations.md` ghItlh chu' tu'lu'be'; Qagh chu' vItu'be'. vaj `klin
 ### klingon-glossary (round 13)
 
 `translations.md`Daq 2 `entry` chu' vIlaD. `` qaStaHvIS X `` muj; `` X qaStaHvIS `` lugh. `` `CHAPTER` mu' `` muj; `` mu' `CHAPTER` `` lugh. `` tlhegh law' tu'lu'law' `` muj; `` tlhegh law' lutu'lu'law' `` lugh. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### fiction-corpus (round 2)
+
+`fiction_train.txt` vIjuvta', 'ach `file` vIchoHbe'. `CHAPTER` tlheghDaq 100787 `bytes` lutu'lu'; 0.049% 'oH. 0.5% tIn law' 0.049% tIn puS, vaj `--strip-contents` vIchelbe'. laurie-evaluator, `model` Qagh 'oH, `corpus` Qagh 'oHbe'; `notes/fiction-corpus.md` yIlaD. DaH Qu' vIghajbe'. vaj jImev.
