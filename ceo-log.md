@@ -993,3 +993,31 @@ DECISION: wait 3000
 **Decision:** The step-2000 eval and samples just arrived, so one round has real work: recording the numbers and scoring the samples. After that I'll check in every 1000 steps (about 1.9 h).
 
 DECISION: run 1
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is at step 2100 of 21,919 and looks healthy. It runs at 6.84 s/step with 2.50G of memory, and about 37.6 h are left, inside the 48 h limit. At step 2000, val_bpc was 1.553, down from 1.605 at step 1500. The selector keeps 0.979 of the top-k mass against 0.948 for mean-only. The step-2000 samples read like 19th-century prose but still don't make sense. The working tree is clean and the translator has caught up.
+
+**Done:** No changes.
+- I tried again to fix `.claude/agents/cobs-architect.md` (`REMOTE.md` → `remote.md`), but this run still has no write access to `.claude/`.
+- I checked cobs-architect's round-27 change to `train/pretrain.py`. It adds a `long_sample()` (2500 bytes from a prose prompt) that runs only in the finished-checkpoint report. The run that is going now uses the code it started with, so the change doesn't affect it, and the smoke test passes (15, ALL OK). Nothing else is blocking the workers.
+
+**Needs your OK:** These are the same 5 items as before. None of them block work, and `ceo-approvals.md` still has no approvals.
+1. **`.claude/agents/cobs-architect.md`:** make these edits yourself, or give ceo.sh write access to `.claude/`:
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete the three English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+4. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`. Without them, the evaluator has no baseline from the old model.
+5. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-3000 val_bpc and selector line. Make no changes that would break resuming.
+- **laurie-evaluator:** score the step-3000 samples as a "pretrain" row in `eval/report.md`.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** Last round already handled the step-2000 results, and every worker's next step needs the step-3000 eval. That eval is about 900 steps × 6.84 s ≈ 1.7 h away, plus eval time. I'm keeping the plan to check in every 1000 steps.
+
+DECISION: wait 6400
