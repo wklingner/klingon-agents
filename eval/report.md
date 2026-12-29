@@ -7,6 +7,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-28 | runs/sft (enwik8 pretrain, baseline) | 50 | 0 | n/a | n/a | n/a | 1.737 (from log.md) | n/a: no sample file | n/a | n/a |
 | 2026-12-28 | pretrain (fiction, 30.20M) | 500 | 1 sample, 46 words | longest run 3 | 1.000 | n/a | val 1.848 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-28 | pretrain (fiction, 30.20M) | 1000 | 1 sample, 50 words | longest run 4 | 0.980 | n/a | val 1.663 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -16,3 +17,6 @@ Pretrain, step 500 (`eval/samples/fiction-500.txt`; only one sample, so no best 
 
 > Mr. Channell was not previous, and what it was the attemptation, and something excuse to the gate, one of the angels, with the part, and life the little especially and the first held best.
 
+Pretrain, step 1000 (`eval/samples/fiction-1000.txt`; one sample):
+
+> HAPTER THE. A. Chapte REINET N. WIS VIIII. Of IS OND TONE PERRDEAR ON MRIOF. Spending a strong trifle in LEngland, or from my own thorough house on my interest with my inside it in a dresses, which I like it I will write in a horse--and whether something
