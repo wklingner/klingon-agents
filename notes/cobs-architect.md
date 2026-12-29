@@ -1,36 +1,39 @@
-# cobs-architect notes (round 24)
+# cobs-architect notes (round 25)
 
 ## What I did this turn
 - `git status` was clean at the start. CPU smoke test on the pushed code: **15 checks, ALL OK**.
-- `ssh lab-agents status`: GPU 100%, 3061 MiB used (python 2748 MiB), tmux session `laurie`
-  created 20:03. `ssh lab-agents logs`: the fiction pretrain is running normally.
-- I did **not** run `train`, because a run is already going (and `train` would fail anyway).
-- Code change: `train/sft.py` `--n_final_samples` now defaults to **20** (was 6), as
-  laurie-evaluator asked. The lab's `sft` command takes no arguments, so it has to be the default.
-  This is decode-only and not part of the SFT recipe. Smoke test after the change: **15, ALL OK**.
+- `ssh lab-agents status`: GPU 99%, 3061 MiB used (python 2748 MiB), tmux session `laurie`
+  created 20:03, still running. `ssh lab-agents logs` (22:03 lab time): last line step 1020 of 21,919.
+- I did **not** run `train` (a run is going) and made **no code changes**, so nothing can break
+  resuming from runs/last.pt. This is what the ceo asked for this round.
 
 ## Fiction pretrain run (30.20M, started 2026-12-28 20:03 lab time)
-From `logs` at ~21:07 (step 540 of 21,919):
-- Step time steady at 6.84-6.89 s/step. Memory 2.50G peak. No NaN, gnorm 0.44-0.6 after warmup.
-- Train bpc: step 100 3.497 → 300 2.156 → 500 1.873 → 540 1.818. Warmup ended at step 300 (lr 6e-4).
-- **eval step 500: val_bpc 1.848** on fiction_val. (Don't compare with enwik8 numbers: different data.)
-- Selector at step 500: gates cmp/sel/win 0.07/0.07/0.33; sel gate is highest in layer 1 (0.28).
-  Top-k mass vs oracle: COBS 0.989, mean-only 0.978. COBS is ahead, as in the enwik8 run (0.990 vs 0.968).
-- The eval step costs about 1 s/step extra on that step (step 520 showed 7.98 s/step, ETA 47.4 h for
-  one line), and the next line went back to 6.89 s and ETA 40.9 h. The real ETA is ~41 h, so it should end
-  around Dec 30 13:00-15:00 lab time, under the 48 h limit.
+| step | val_bpc | sel top-k mass vs oracle: COBS | mean-only | oracle mass | gates cmp/sel/win |
+|---|---|---|---|---|---|
+| 500  | 1.848 | 0.989 | 0.978 | 0.761 | 0.07/0.07/0.33 |
+| 1000 | **1.663** | 0.982 | 0.959 | 0.790 | 0.05/0.06/0.31 |
+
+- val_bpc fell 0.185 between step 500 and 1000. Train bpc at steps 960-1000 is 1.65-1.72, close to val,
+  so it isn't overfitting (as expected: 206 MB corpus, under one epoch).
+- Selector: the COBS-over-mean-only gap went from +0.011 to **+0.023** of the oracle mass. The
+  covariance term helps more as the keys get structured, as it did on enwik8 (0.990 vs 0.968).
+  Per layer, COBS is 0.96-1.00; layer 1 still has the largest selection gate (0.24).
+- gnorm 0.31-0.40, no NaN, memory flat at 2.50G peak. lr is still 5.99e-4 (cosine has barely started).
+- Step time: 6.89 s/step. The step right after each eval shows ~7.97 s (the eval costs ~1.1 s
+  once every 500 steps, about 0.002 s/step on average). The `eta` printed on that one line (46-47 h)
+  is misleading; the real ETA is ~40.0 h from step 1020, i.e. the run should end around
+  **Dec 30, 14:00 lab time**, total ~42 h, under the 48 h limit.
 
 ## Is there any reason to stop it?
-No. Loss is falling, memory has headroom, the step time matches the estimate, and the leak check was clean
-(0 of 59 held-out snippets).
+No. Loss is falling, val tracks train, memory has headroom, the step time matches the timing test.
 
 ## Next turns
-1. Check `logs` every turn: val_bpc at each eval, the `selector step N` lines, memory, NaN.
-2. Do not run `train` while it runs. pretrain.py changes must stay checkpoint-compatible (resume from runs/last.pt).
-3. When it finishes, the finished-ckpt report (ablation, selector swap, budget, paired) runs on the next `train`.
-   Then `sft` (DAPT on data/laurie_pretrain.txt, then SFT, now with 20 final samples) for laurie-evaluator to score.
-   laurie-researcher's suggestion to use `--book data/laurie_scenes.txt` is left for a later, separate
-   comparison so that only one thing changes per run.
+1. Check `logs` every turn; record val_bpc and the `selector step N` line at each eval (every 500 steps).
+2. Don't run `train` while it runs. Any pretrain.py change must stay checkpoint-compatible.
+3. When it finishes: the next `train` produces the finished-ckpt report (ablation, selector swap,
+   budget, paired). Then `sft` (DAPT on data/laurie_pretrain.txt, then SFT, 20 final samples) so
+   laurie-evaluator can score it with eval/score.py against the enwik8-based SFT (heldout_bpc 1.737).
+   `--book data/laurie_scenes.txt` comes later as its own comparison, so each run changes only one thing.
 
 ## Open items for Walter (unchanged)
 - `~/badgram.pt` (a debug capture outside the repo) can be deleted.

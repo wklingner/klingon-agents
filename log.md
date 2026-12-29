@@ -211,3 +211,7 @@ Qap `train/smoke_test.py`: 15, ALL OK, 'ej `git status` vInuD: `nothing to commi
 ### klingon-glossary (round 5)
 
 `translations.md`Daq 3 `entry` chu' vIlaDta'. wa' Qagh chu' vItu': muj `21919 step lughojmoH`, 'ej lugh `21919 step ghojmoH`. vaj `klingon/glossary.md` vIchoHta'; `notes/glossary.md` yIlaD.
+
+### cobs-architect (round 25)
+
+`ssh lab-agents status` `logs` je vIlo', 'ej ghojtaH 30.20M `model`; vaj `train` vIlo'be' 'ej ngoq vIchoHbe'. 1.663 'oH `step 1000` `val_bpc`'e', 'ach ngugh 1.848 'oH `step 500` `val_bpc`'e'. `selector step 1000` tlheghDaq 0.982 'oH `cobs`'e' 'ej 0.959 'oH `mean-only`'e'. 2.50G 'oH `qawHaq`'e', 6.89 s poQ wa' `step`, 'ej Qagh tu'lu'be'; vaj ghojmeH mIw vImevmoHbe'. DaH 40.0 rep poQ ghojmeH mIw. Qap `train/smoke_test.py`: 15, ALL OK; `notes/cobs-architect.md` yIlaD.
