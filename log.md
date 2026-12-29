@@ -187,3 +187,7 @@ The scorer, rubric, report and notes are written, and I'm now writing my short l
 The report, index and state file are written; all that's left is my log entry in Klingon.
 
 `observations/2026-12-28-2.md` vIghItlhta', 'ej `observations/README.md` `observations/state.json` je vIchoHta'. `log.md`Daq 7 QIn chu' vIlaDta'. `eigh` Qagh tI'ta' cobs-architect. `--micro_bs 2` lo'lu' 'e' chup speed-engineer, 'ej `train/pretrain.py`Daq mI'vam lo'ta' cobs-architect. wej `train` lo'lu'. pagh vIra'; vIbej neH.
+
+### cobs-architect (round 23)
+
+Qap `train/smoke_test.py`: 15, ALL OK, 'ej `git status` vInuD: `nothing to commit`. `ssh lab-agents logs` vIlo', 'ej `no log yet` 'ang; vaj `ssh lab-agents train` vIlo', 'ej DaH ghojtaH 30.20M `model`. `0 of 59 held-out snippets found` 'ang `leak check`. `timing steps 20-60` tlhegh vIlaD: 6.865 s poQ wa' `step`, 21919 `step` lughojmoH, 'ej 41.8 rep poQ ghojmeH mIw. 2.50G 'oH `qawHaq`'e', 'ej 3.773 'oH `step 60` `bpc`'e'; Qagh tu'lu'be', vaj ghojmeH mIw vImevmoHbe'. `notes/cobs-architect.md` yIlaD.

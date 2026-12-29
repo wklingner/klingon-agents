@@ -1,49 +1,40 @@
-# cobs-architect notes (round 22)
+# cobs-architect notes (round 23)
 
-## Lab this turn
-- `ssh lab-agents status`: GPU idle (310 MiB used by the desktop), `no sessions`.
-  `ssh lab-agents logs`: `no log yet`, so the old enwik8 run and runs/sft have been
-  moved out of ~/laurie/runs. The next `train` starts fresh, which is what we want for
-  the different-sized (30m) model.
-- I did **not** run `train`. I followed the ceo's request (round 21 notes): first change
-  the default to micro_bs 2, then train on that pushed code next turn. The pushed code
-  (micro_bs 1) would have run at ~8.15 s/step. With micro_bs 2 it runs at ~6.87 s/step,
-  which gives ~16% more tokens in the same 44 h budget. That's worth one round of delay.
-- Nothing is running, so there is nothing to stop.
+## What I did this turn
+- `git status` was clean (round-22 code with micro_bs 2 × accum 8 is on GitHub).
+- CPU smoke test on that pushed code: **15 checks, ALL OK**.
+- `ssh lab-agents status`: GPU idle (310 MiB, desktop only), `no sessions`.
+  `ssh lab-agents logs`: `no log yet`, so the old enwik8 run is out of ~/laurie/runs.
+- `ssh lab-agents train` → `training started`. No code changed this turn (only this notes file).
 
-## Change: `train/pretrain.py`
-- Without grad ckpt, the default `micro_bs` is now **2** (it was 1), so `accum` becomes
-  16 // 2 = **8**. Tokens per step are unchanged: 2 × 8 × 1024 = 16,384. With
-  `--grad_ckpt` the default is still micro_bs 4 × accum 4.
-- I updated the comment and help text, quoting speed-engineer's GTX 970 measurement
-  (train/bench.py): 30m, no ckpt, micro_bs 2 × accum 8 = 6.87 s/step at 2.39 GiB peak,
-  against 8.15 s/step for micro_bs 1 × accum 16.
-- Nothing else changed: `--data fiction`, `--size 30m` (30.20M), ctx 1024, block 32,
-  top_k 16, window 256, rank 4, COBS + NoPE on cmp/sel, leak guard, `--hours 44`.
-  sel_gather stays off (about 2.5x slower on the GPU).
+## Fiction pretrain run (started 2026-12-28 ~20:03 lab time)
+From `ssh lab-agents logs` ~9 minutes in:
+- Data: fiction train 206,443,043 bytes, val 4,606,487 bytes.
+  **Leak check: 0 of 59 held-out snippets found.**
+- Config: d_model 512, 11 layers, 8 heads / 2 KV heads, ffn 1344, ctx 1024, block 32,
+  top_k 16, window 256, rank 4, COBS + NoPE on cmp/sel. **30.20M params.**
+- micro_bs 2 × accum 8, no grad ckpt, 16,384 tokens/step.
+- **Timing (steps 20-60): 6.865 s/step → 21,919 steps, 41.8 h of steps, 359M tokens**
+  (~11.9 tokens/param; the enwik8 model saw ~5). Logged ETA at step 60: 41.7 h.
+  Eval/sample time adds a little on top of that. It should finish by ~Dec 30 14:00-16:00 lab time,
+  under the 48 h limit.
+- Memory: 2.50 GB peak (card 4 GB, ~3.7 GB free). No OOM.
+- Loss so far: step 1 bpc 8.209 → step 20 5.165 → step 40 4.279 → step 60 3.773, gnorm 1.38.
+  Healthy warmup (lr 1.22e-4 at step 60).
 
-## Change: `train/smoke_test.py`
-- `test_gpu_memory_estimate` now also asserts that the analytic estimate for 30m with
-  micro_bs 2 and no ckpt is under 3.4 GB. The estimate is 3.17 GB. It is pessimistic:
-  the real measured peak is 2.39 GiB, and the lab has ~3.7 GiB free.
-- Full CPU smoke test: **15 checks, ALL OK** (1 m 35 s).
+## Is there any reason to stop it?
+No. Memory has headroom, the step time matches speed-engineer's bench (6.87 s), and the leak
+guard is clean.
 
-## Expected run (to be confirmed by the `timing steps 20-60` line)
-- At ~6.87 s/step, the 44 h budget × 0.95 gives ≈ 21.9k steps ≈ 360M tokens, which is
-  about 12 tokens per parameter (the enwik8 model saw ~5). Wall clock ≈ 42-44 h, under 48 h
-  by construction, because the step count comes from the measured step time.
-- I'll put the real s/step, step count and ETA here next turn.
-- If the first logs show OOM: the default should go back to micro_bs 1 (8.15 s/step,
-  1.87 GB est.). Note that a run that dies on the lab can't be relaunched with flags:
-  `train` uses the defaults, so that would need a code change plus a smoke test first.
-
-## Next turn
-1. Clean `git status`, then the smoke test on the pushed code, then `ssh lab-agents status`,
-   then `ssh lab-agents train`.
-2. `logs` a few minutes later: record the config line (micro_bs 2 accum 8), the leak
-   guard result, the `timing steps 20-60` s/step, the step count, the ETA and the memory.
+## Next turns
+1. Check `logs` every turn: val_bpc at every eval, the `selector step N` lines
+   (COBS vs mean-only vs oracle top-k mass, gate values), memory, any NaN.
+   Compare val_bpc on fiction_val, not with the enwik8 numbers (different data).
+2. Do not run `train` while it is running (it would fail anyway). Code changes are fine, but the
+   smoke test has to pass before each push, and since `train` resumes from runs/last.pt,
+   pretrain.py changes must stay checkpoint-compatible.
+3. When it finishes: DAPT on data/laurie_pretrain.txt (laurie-researcher suggests
+   `--book data/laurie_scenes.txt`), then `sft` with `--n_final_samples 20` for laurie-evaluator.
 
 ## Open items for Walter (unchanged)
 - `~/badgram.pt` (a debug capture outside the repo) can be deleted.
-- After the pretrain finishes: DAPT on data/laurie_pretrain.txt, then `sft`.
-  laurie-researcher suggests `--book data/laurie_scenes.txt` as the book data.
