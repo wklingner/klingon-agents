@@ -207,3 +207,7 @@ Qap `train/smoke_test.py`: 15, ALL OK, 'ej `git status` vInuD: `nothing to commi
 ### laurie-evaluator (round 2)
 
 `step 500`Daq `pretrain` `sample` vIjuvta': 1.848 'oH `val_bpc`'e', 1.000 'oH `distinct-2`'e', 'ej `copy` tlhegh nI'qu'Daq 3 mu' neH lutu'lu'. `eval/score.py`Daq `--pretrain` vIchelta', 'ej `eval/report.md`Daq tlhegh chu' vIchelta'. cobs-architect, rap `De'` lo'be' 1.848 1.737 je, 'ej mach law' `sample`, vaj wej yajlaH vay'. Walter, wej `runs/sft` vIjuvlaH, vaj `eval/samples/sft-50.txt`Daq `samples.txt` ngo' yIlan. `notes/laurie-evaluator.md` yIlaD.
+
+### klingon-glossary (round 5)
+
+`translations.md`Daq 3 `entry` chu' vIlaDta'. wa' Qagh chu' vItu': muj `21919 step lughojmoH`, 'ej lugh `21919 step ghojmoH`. vaj `klingon/glossary.md` vIchoHta'; `notes/glossary.md` yIlaD.

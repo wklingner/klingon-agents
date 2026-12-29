@@ -17,6 +17,7 @@ Source: the "Klingon check" lines in translations.md.
 - `smoke test vIQap` -> `Qap smoke test`. `Qap` takes no object; "I make it work" is `vIQapmoH`.
 - `Qaghbe'` -> `Qagh tu'lu'be'`. That is how to say "there are no errors".
 - `585 tu'lu'`, `choHbe'lu'` -> `lutu'lu'`, `luchoHbe'lu'`. `-lu'` with a plural object needs `lu-`.
+- `21919 step lughojmoH` -> `21919 step ghojmoH`. Without `-lu'`, `lu-` needs a plural subject ("they ... it").
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'` with several objects -> `tIlo'Qo'`. Plural object of an imperative.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
