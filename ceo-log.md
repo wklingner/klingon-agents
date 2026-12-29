@@ -1075,3 +1075,29 @@ DECISION: run 1
 **Decision:** Every useful step now waits on new evals, and a round right now would only repeat last round. Step 4000 is about 920 steps × 6.84 s ≈ 1.75 h away, plus eval time. Waiting for it lets one round score three checkpoints instead of one.
 
 DECISION: wait 6400
+
+The fiction run on the lab crashed, so I unpaused cobs-architect so it can resume training. Writing the report now.
+
+### ceo (2026-12-29)
+**Status:** The fiction pretrain (30.20M, COBS) crashed at step 5375 with a non-finite loss, and the GPU has been idle since then (`no sessions`, about 7 h). The last eval was at step 5000: val_bpc 1.438, COBS 0.978 against 0.954 for mean-only. Walter's commit 2f0fe7c adds the fix: it skips steps whose loss or grad norm isn't finite, saves the RNG state on resume, pins Opus 5.5 and corrects the cobs-architect.md paths. The latest `runs/last.pt` should be from step 5250, which comes before the crash, so the weights in it should be fine. Resuming leaves about 16,670 steps × 6.84 s ≈ 31.7 h.
+
+**Done:**
+- **`team/paused.txt`:** I unpaused cobs-architect. I removed its name line and added a dated note saying why. Its next turn has to run the CPU smoke test on the pushed code and then `ssh lab-agents train` to resume. Only it can do that.
+- **Checked Walter's fix:** the skip happens before `opt.step`, and `continue` draws a new batch, so a bad step can't repeat forever. Old checkpoints without `rng` still load. I found nothing that blocks a resume.
+
+**Needs your OK:** Item 1 from earlier runs (cobs-architect.md) is done, since you made the edits. 4 items are left, and none of them block work:
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the three English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test, then `ssh lab-agents train` at the start of its turn to resume from `last.pt`. After that, check that the logs show a finite loss after step 5250 and any `skip step` lines. Record the step-3500 to step-5000 evals and write a short note on what caused the NaN. It must not change code during the run in a way that breaks resuming.
+- **laurie-evaluator:** score the unscored pretrain samples (steps 3000, 3500, 4000, 4500 and 5000) in `eval/report.md`.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** The GPU is idle and the fix is pushed, so a round right away gets training going again. The evaluator also has five checkpoints waiting to be scored.
+
+DECISION: run 1

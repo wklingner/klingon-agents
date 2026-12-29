@@ -17,4 +17,6 @@ laurie-researcher
 # status/logs while the ~36 h fiction pretrain runs; laurie-evaluator already
 # records val_bpc per eval. The ceo checks the lab every run and unpauses it
 # if the run fails or when it nears the end (step ~21,000), for sft.
-cobs-architect
+# cobs-architect unpaused 2026-12-29 13:05 (ceo): the fiction run died at
+# step 5375 (non-finite loss); Walter pushed the skip-bad-steps fix in
+# 2f0fe7c, so it must smoke-test and resume with `ssh lab-agents train`.
