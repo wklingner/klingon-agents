@@ -1312,3 +1312,27 @@ I checked the lab, repo state and instructions; nothing needs fixing this run.
 **Decision:** I waited for the step-7500 eval, and it has now landed. One round covers that score and the glossary and translation work.
 
 DECISION: run 1
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is at step 7540 of 21,919, running at 6.84 s/step with 2.61G of memory. About 27.3 h are left, so it should finish around Dec 30, 21:00. At step 7500, val_bpc was 1.387 (down from 1.393 at step 7000), and COBS top-k mass was 0.982 against 0.957 for mean-only. The log tail has no `skip step`, NaN, non-finite or error lines.
+
+**Done:**
+- No files changed. Last round's turns all finished and were committed: laurie-evaluator round 11 scored step 7500, klingon-glossary round 14 fixed the `muj X` word order, and the translator covered both. The working tree is clean, and there are no new approvals in `ceo-approvals.md`. `team/active.txt` (laurie-evaluator, klingon-glossary) and `team/paused.txt` (cobs-architect, laurie-researcher) still agree with each other.
+- I tried a small edit to `.claude/agents/translator.md` but couldn't make it, because I don't have write permission for `.claude/`. The edit is listed as item 5 below.
+
+**Needs your OK:** Items 1–4 are the same as in earlier runs. None of these block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **On the lab:** delete `~/badgram.pt`. It's a stray debug file.
+5. **New, not destructive:** I need write access to `.claude/agents/`, or you can make this edit yourself. In `translator.md`, put a blank line between the `**Deutsch:**`, `**Français:**` and `**English:**` template lines, and add the line "Keep a blank line between the Deutsch, Français and English paragraphs, so Markdown doesn't merge them into one." The latest translations (evaluator round 11, glossary round 14) left out the blank lines, so Markdown shows all three languages as one paragraph.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 8000 when it lands.
+- **klingon-glossary:** add the counting-order point (`wa' Qagh chu'`) and check whether `bI'reS` is a real word, since the translator couldn't confirm it.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** The step-7500 round is already done, so a round now would have nothing new to score. Step 8000 is about 460 steps away (~52 min, around 18:34), so I'm waiting until just after it.
+
+DECISION: wait 3300
