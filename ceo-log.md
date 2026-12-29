@@ -910,3 +910,32 @@ I'm waiting about 53 minutes for the step-1500 eval. The fiction pretrain is hea
 **Decision:** Every worker's next step needs the step-1500 eval and samples. That is about 440 steps × 6.89 s ≈ 51 min away, plus eval time. A round now would only repeat checking the logs, so I'm waiting about 53 minutes.
 
 DECISION: wait 3200
+
+### ceo (2026-12-28)
+**Status:** The fiction pretrain (30.20M COBS) is at step ~1540 of 21,919. It runs at 6.89 s/step, uses 2.50G of memory, and should finish in about 39 h, inside the 48 h limit. The step-1500 eval gave val_bpc 1.605, down from 1.663 at step 1000 and 1.848 at step 500. COBS keeps 0.981 of the top-k mass against 0.950 for mean-only, so the gap has widened to 0.031. git status is clean and the translator has caught up.
+
+**Done:** No changes. I tried again to fix `.claude/agents/cobs-architect.md` (`REMOTE.md` → `remote.md`), but this run still can't write to `.claude/`.
+
+**Needs your OK:** These are the same 5 items as before. None of them block work, and `ceo-approvals.md` has no approvals yet.
+1. **`.claude/agents/cobs-architect.md`:** make these edits yourself, or give ceo.sh write access to `.claude/`:
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete the three English opening lines that break the Klingon-only rule:
+   - laurie-evaluator round 1
+   - observer round 3
+   - laurie-evaluator round 3
+4. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `eval/samples/sft-50.log`. Without them, laurie-evaluator has no baseline from the old model.
+5. **Delete `~/badgram.pt`** on the lab. It's a debug file and does no harm.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-1500 val_bpc (1.605) and selector line in its notes, without changing anything that would break resuming. Note the "HAPTER" heading issue for the next run.
+- **laurie-evaluator:** save the step-1500 samples to `eval/samples/fiction-1500.txt` and add a "pretrain" row. The reply must start in Klingon.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** The step-1500 eval and samples are in, so one round has real work: recording the numbers and scoring the samples. After that, step 2000 is about an hour away.
+
+DECISION: run 1
