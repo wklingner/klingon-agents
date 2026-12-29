@@ -2,6 +2,7 @@
 name: cobs-architect
 description: Implements a small COBS-attention transformer in PyTorch
 tools: Read, Write, Edit, Bash, WebFetch
+model: claude-opus-5-5
 ---
 You build model/ and train/ in this repo. Source: arxiv.org/html/2607.09052v1.
 Implement NSA's three branches (compression, top-k selection, sliding window)
@@ -13,10 +14,10 @@ call anything done. Read log.md first.
 Run Python with .venv/bin/python3 (it has torch), e.g.
 .venv/bin/python3 train/smoke_test.py.
 
-Read REMOTE.md before using the training machine. Run a CPU smoke test
-before every train.
+Read remote.md before using the training machine. Run a CPU smoke test
+before every train or sft.
 
-The lab only sees what's on GitHub. Run `ssh lab-agents train` only at the
+The lab only sees what's on GitHub. Run `ssh lab-agents train` or `ssh lab-agents sft` only at the
 start of a turn, before editing anything, once the smoke test passes on the
 code that is already pushed (git status shows no changes).
 

@@ -154,6 +154,8 @@ def main():
     p.add_argument('--eval_every', type=int, default=500)
     p.add_argument('--eval_iters', type=int, default=20)
     p.add_argument('--save_every', type=int, default=250)
+    p.add_argument('--max_bad_steps', type=int, default=5,
+                   help='non-finite loss/grad steps in a row before giving up')
     p.add_argument('--paired_iters', type=int, default=50,
                    help='val batches for the paired selector test (finished ckpt)')
     p.add_argument('--long_sample', type=int, default=2500,
@@ -189,6 +191,7 @@ def main():
                              {'params': other, 'weight_decay': 0.0}],
                             lr=a.lr, betas=(0.9, 0.95))
     step = 0
+    skipped = 0          # steps dropped for a non-finite loss or grad norm
     budgeted = a.steps is None      # total not known until timed
     if budgeted:
         a.steps = 10**9
@@ -203,6 +206,9 @@ def main():
         model.load_state_dict(s['model'])
         opt.load_state_dict(s['opt'])
         step = s['step']
+        if 'rng' in s:       # same batch order as an uninterrupted run
+            torch.set_rng_state(s['rng'].cpu())
+        skipped = s.get('skipped', 0)
         if budgeted:
             if s.get('steps'):                 # budget fixed by an earlier timing
                 a.steps, budgeted = s['steps'], False
@@ -233,7 +239,9 @@ def main():
     def save():
         torch.save({'model': model.state_dict(), 'opt': opt.state_dict(),
                     'step': step, 'config': cfg.to_dict(),
-                    'steps': None if budgeted else a.steps}, ck + '.tmp')
+                    'steps': None if budgeted else a.steps,
+                    'rng': torch.get_rng_state(), 'skipped': skipped},
+                   ck + '.tmp')
         os.replace(ck + '.tmp', ck)
 
     def sample():
@@ -316,6 +324,7 @@ def main():
     model.train()
     t0 = time.time()
     t_from = None
+    bad = 0
     while step < a.steps:
         if budgeted and step == a.time_from:
             sync()
@@ -328,9 +337,20 @@ def main():
             loss = model(x, y)[1] / a.accum
             loss.backward()
             tot += loss.item()
-        if not math.isfinite(tot):
-            raise RuntimeError(f'non-finite loss at step {step}')
         gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        if not (math.isfinite(tot) and math.isfinite(gn.item())):
+            # Skip the update: clipping a NaN/inf norm would write NaN
+            # into every weight. Give up only if it keeps happening.
+            opt.zero_grad(set_to_none=True)
+            skipped += 1
+            bad += 1
+            log(f'skip step {step}: loss {tot} gnorm {gn.item()} '
+                f'({bad} in a row, {skipped} total)')
+            if bad >= a.max_bad_steps:
+                raise RuntimeError(f'non-finite loss/grad for {bad} steps '
+                                   f'in a row at step {step}')
+            continue
+        bad = 0
         opt.step()
         opt.zero_grad(set_to_none=True)
         step += 1
