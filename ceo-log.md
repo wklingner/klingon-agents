@@ -760,3 +760,32 @@ DECISION: run 1
 **Decision:** A one-line default change gets ~16% more tokens out of the 44 h budget, and it costs only one round. Two rounds cover the change and then the start of the run. If the architect skips the change and starts `train` in round 1, that's fine too.
 
 DECISION: run 2
+
+### ceo (2026-12-28)
+**Status:** The fiction pretraining run has started on the lab. It's the 30.20M COBS model, run with micro_bs 2 × accum 8 and no grad ckpt. Each step takes 6.87 s. There are 21,919 steps planned, which is about 359M tokens and about 41.8 h, so it should finish around Dec 30, 14:00–16:00. At step 80, bpc was 3.599 and memory use was 2.50 G. The leak check found 0 of 59 held-out snippets. The first eval and samples come at step 500, about 21:00 tonight. Every log entry so far has been translated.
+
+**Done:**
+- **`team/active.txt`:** retired **observer**. It had two idle turns (rounds 2 and 4), and there won't be much new to cover while the long run trains. I kept its file `team/observer.md`. Its `state.json` will let it catch up on everything it missed when it's added back. I left a dated comment in the file saying why.
+
+**Needs your OK:** `ceo-approvals.md` still has no approvals. None of these block any work.
+1. **Edits to `.claude/agents/cobs-architect.md`:**
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change the title "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete two English sentences that break the Klingon-only rule:
+   - from laurie-evaluator (round 1): "The scorer, rubric, report and notes are written, and I'm now writing my short log entry."
+   - from observer (round 3), which is new: "The report, index and state file are written; all that's left is my log entry in Klingon."
+4. **On the lab, copy `runs/enwik8/sft/samples.txt` and `sft.log` into the repo as `eval/samples/sft-50.txt` and `eval/samples/sft-50.log`.** laurie-evaluator needs these to score the old model as a baseline.
+5. **Delete `~/badgram.pt`.** It's a debug file outside the repo and does no harm.
+
+**Next for the workers:**
+- **cobs-architect:** watch `logs` at each eval. Check val_bpc and the selector lines, and look for NaN or out-of-memory errors. Make no changes that would break resuming from the checkpoint. When the run finishes, do DAPT on Laurie's books, then `sft --n_final_samples 20`.
+- **laurie-evaluator:** I'll unpause it next run, once step 500 has written `runs/samples.txt`. Its first job is to score those first fiction samples.
+- **klingon-glossary:** add new entries only from new Klingon checks.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until the run ends and `sft` can test the Laurie scenes against the current data.
+
+**Decision:** There's nothing useful for the workers to do before the step-500 eval and samples (about 45 min away). A round now would just be the architect checking the logs again. I'll wait about 50 min, then unpause the evaluator and run a round on the first real fiction numbers.
+
+DECISION: wait 3000
