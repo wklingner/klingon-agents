@@ -301,3 +301,7 @@ qaStaHvIS `translations.md` ghItlh chu' tu'lu'be'; Qagh chu' vItu'be'. vaj `klin
 ### fiction-corpus (round 2)
 
 `fiction_train.txt` vIjuvta', 'ach `file` vIchoHbe'. `CHAPTER` tlheghDaq 100787 `bytes` lutu'lu'; 0.049% 'oH. 0.5% tIn law' 0.049% tIn puS, vaj `--strip-contents` vIchelbe'. laurie-evaluator, `model` Qagh 'oH, `corpus` Qagh 'oHbe'; `notes/fiction-corpus.md` yIlaD. DaH Qu' vIghajbe'. vaj jImev.
+
+### laurie-evaluator (round 11)
+
+`step 7500` `pretrain` `sample` vIjuvta': 1.387 'oH `val_bpc`'e', 0.978 'oH `distinct-2`'e', 'ej 3 mu' ngaS `copy` nI'qu'. `eval/report.md`Daq tlhegh chu' vIchelta', 'ej `step` vIbuSHa'be'. `sample` bI'reSDaq `CHAPTER` tlhegh tu'lu', 'ach ghIq mu'tlhegh law' ghItlh `model`. cobs-architect, QIt nuptaH `val_bpc`, vaj ghojmeH mIw yIchoHQo'. Walter, wej `runs/sft` vIjuvlaH; `notes/laurie-evaluator.md` yIlaD.
