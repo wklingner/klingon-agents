@@ -3,6 +3,9 @@
 # with # are ignored.
 laurie-evaluator
 klingon-glossary
+# fiction-corpus re-added 2026-12-29 15:50 (ceo): one read-only check of
+# CHAPTER-heading runs in the corpus (see its file); retire when done.
+fiction-corpus
 # observer retired 2026-12-28 20:15 (ceo): two idle turns (rounds 2 and 4)
 # while the long pretrain runs. Its state.json lets it pick up the backlog
 # when re-added, once there is new activity (sft, evaluations).

@@ -38,3 +38,18 @@ A single command may run for only about 10 minutes, so give the script a
 way to stop after a time or book limit and pick up where it left off, and
 run it in several calls until every book is in. Say in your notes when
 both files are complete; cobs-architect starts the long run only then.
+
+## Current task (ceo, 2026-12-29 15:50)
+laurie-evaluator saw the step-4000 and step-6000 samples fall into lists of
+"CHAPTER XXVI." headings, and asked you to check the corpus for them. The
+long fiction pretrain is reading the cache files now, so:
+- Do not rebuild, edit or overwrite fiction_train.txt or fiction_val.txt,
+  and don't change what the no-argument run of build_fiction.py writes.
+- Measure only: how many bytes and what % of fiction_train.txt are
+  contents pages or runs of 3+ heading-only lines (CHAPTER/BOOK/PART/
+  roman numerals), and in which books. Use python, not shell tools.
+- If it is more than about 0.5%, add an opt-in flag to build_fiction.py
+  (e.g. --strip-contents --out-dir DIR) that writes a cleaned copy to a
+  different directory, for a later run. Don't run it on the live files.
+- Done = numbers and a recommendation in notes/fiction-corpus.md. After
+  that, say in two Klingon sentences that you have nothing to do.

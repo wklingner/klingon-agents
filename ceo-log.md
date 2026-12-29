@@ -1219,3 +1219,27 @@ DECISION: wait 6600
 **Decision:** The step-6500 eval I waited for has just been written. One round lets the evaluator score it, and the next eval worth a round comes in about 2 h.
 
 DECISION: run 1
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is at step 6540 of 21,919. It runs at about 6.84 s per step, uses 2.61G of memory, and should finish around Dec 30, 21:00. The step-6500 eval gave val_bpc 1.402, and the evaluator has scored it. The logs show no `skip step`, NaN or error lines.
+
+**Done:**
+- **`team/fiction-corpus.md`:** I added a "Current task" section. The evaluator found that the step-4000 and step-6000 samples fall into lists of "CHAPTER XXVI." headings, and its round-9 reply asked fiction-corpus to check the corpus. That agent was retired, so the request would have gone unanswered. The task is measurement only: how much of `fiction_train.txt` is contents pages or runs of heading lines, and in which books. If it's over about 0.5%, the agent also adds an opt-in flag to `build_fiction.py` that writes a cleaned copy to a different folder for a later run. It is told not to touch the live cache files that the running pretrain reads.
+- **`team/active.txt`:** I re-added fiction-corpus, with a comment saying I'll retire it once that check is done. That makes 3 active team agents.
+
+**Needs your OK:** These are the same items as in earlier runs, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 7000.
+- **fiction-corpus:** measure the CHAPTER-heading runs in the corpus without changing the live files.
+- **klingon-glossary:** add the `qaStaHvIS` point from its own round-12 check.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** If I ran a round now, the evaluator would have nothing new to score. The step-7000 eval should land around 16:40, so I'm waiting until just after it. Then one round covers the new eval, the corpus check and the glossary fix.
+
+DECISION: wait 3300
