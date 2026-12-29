@@ -10,6 +10,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-28 | pretrain (fiction, 30.20M) | 1000 | 1 sample, 50 words | longest run 4 | 0.980 | n/a | val 1.663 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-28 | pretrain (fiction, 30.20M) | 1500 | 1 sample, 45 words | longest run 4 | 1.000 | n/a | val 1.605 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 2000 | 1 sample, 50 words | longest run 4 | 1.000 | n/a | val 1.553 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-29 | pretrain (fiction, 30.20M) | 2500 | 1 sample, 48 words | longest run 3 | 1.000 | n/a | val 1.516 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -30,3 +31,7 @@ Pretrain, step 1500 (`eval/samples/fiction-1500.txt`; one sample):
 Pretrain, step 2000 (`eval/samples/fiction-2000.txt`; one sample):
 
 > HAPTER XXIX. A Nun in Castle Indians and Archbishop Pagan, Come, and John Court, and Voices in Charlesby. A horrid man, with my readers, shall I go to bed together by the old way of July Fothering there such things as the heart of me in the Park. I return
+
+Pretrain, step 2500 (`eval/samples/fiction-2500.txt`; one sample):
+
+> HAPTER III HORrow and Isabel, my countenance was violetted at her own cards, and the railroad in her green street was leading her figure to the little ground. After sudden the relation of the two ladies with neglect for her to be cleared in front of in a
