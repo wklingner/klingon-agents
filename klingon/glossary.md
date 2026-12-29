@@ -9,6 +9,7 @@ Source: the "Klingon check" lines in translations.md.
 - `'e' Walter wuqnIS` -> `'e' wuqnIS Walter`. Same rule.
 - `val_bpc choHbe'` -> `choHbe' val_bpc`, if `val_bpc` is what stays the same.
 - `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`.
+- `step Qagh ghaj` -> `Qagh ghajchugh step`. "If a step has an error"; the subject follows the verb.
 - `veb mIwDaq` -> `mIw vebDaq`. `veb` follows its noun.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
 - `teywI' wej` -> `wej teywI'`. A counting number goes before the noun.
@@ -48,6 +49,7 @@ Source: the "Klingon check" lines in translations.md.
 - `mem` -> `qawHaq`. Computer memory.
 - `Degh` -> `quotation mark`. `Degh` is "insignia".
 - `ghorgh ... rInDI'` -> `rInDI'`. `ghorgh` only asks "when?"; `-DI'` already says "when".
+- `step ngoQ` -> `step buSHa'`. `ngoQ` is the noun "goal"; "ignore" is `buSHa'`.
 - `waH` -> `tob` (test) or `vIQapmoH` (run code). The translator can't confirm `waH`.
 - `waHmeH 'ay'mey` -> `tobmeH 'ay'`. For held-out test sections.
 
