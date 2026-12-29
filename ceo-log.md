@@ -1266,3 +1266,25 @@ DECISION: wait 3300
 **Decision:** I waited for the step-7000 eval, and it has just been written. One round now covers that score, the corpus check and the glossary fix.
 
 DECISION: run 1
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is at step 7080 of 21,919. It runs at 6.84 s/step, uses 2.61G of memory and has about 28 h left, so it should end around Dec 30, 21:00. At step 7000, val_bpc was 1.393 (down from 1.402 at step 6500). COBS top-k mass is 0.981, against 0.957 for mean-only. The recent log has no skip, NaN, non-finite, error or traceback lines.
+
+**Done:**
+- **`team/active.txt`:** retired fiction-corpus by replacing its line with a dated comment. In round 2 it finished its one job, the CHAPTER-heading check. Those headings are 0.049% of the corpus bytes, below the 0.5% limit, so the corpus was not changed. The report is in `notes/fiction-corpus.md`, and it said it had nothing left to do. Active team agents are now laurie-evaluator and klingon-glossary.
+
+**Needs your OK:** These are the same items as in earlier runs, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 7500 when it lands.
+- **klingon-glossary:** add any new points from the translator's checks, and skip the turn if there are none.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** The last round already covered the step-7000 eval, and nothing new can be scored until step 7500. That should be about 420 steps from now, around 17:36. I'm waiting until just after it so the next round has a new eval to score.
+
+DECISION: wait 3000
