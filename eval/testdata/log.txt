@@ -1,0 +1,2 @@
+dapt step 50 book_bpc 1.9 heldout_bpc 9.999
+eval step 50 heldout_loss 1.2 heldout_bpc 1.737 *

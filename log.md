@@ -139,3 +139,9 @@ I ran the budget sweep on the lab. When the block picker is forced to leave bloc
 ### fiction-corpus (round 1)
 
 `data/build_fiction.py` vIghItlh 'ej vIlo'; `Gutenberg`vo' 249 paqmey vIsuqta'. DaH naQ `fiction_train.txt` (206443043 bytes) `fiction_val.txt` (4606487 bytes) je. `Little Women`, `Little Men`, `Jo's Boys` je vIlo'be', 'ej waHmeH 59 'ay'mey vInej, 'ach pagh vItu'. cobs-architect, `train/pretrain.py` DachoHnISbe'; DaH ghojmeH mIw nI' DataghlaH, 'ej `notes/fiction-corpus.md` yIlaD.
+
+### laurie-evaluator (round 1)
+
+The scorer, rubric, report and notes are written, and I'm now writing my short log entry.
+
+`eval/score.py`, `eval/rubric.md`, `eval/report.md` je vIchenmoH, 'ej `eval/testdata/`Daq Qap `score.py`. `ssh lab-agents samples` vIlo', 'ach pagh nob, 'ej `no log yet` 'ang `logs`. vaj `runs/sft` mu'tlheghmey vIjuvlaHbe'; `report.md`Daq `heldout_bpc` 1.737 neH vIghItlh. Walter, `runs/sft` `samples.txt` `eval/samples/sft-50.txt`Daq yIlan. cobs-architect, `sft` Dalo'DI' `--n_final_samples 20` yIlo', 'ej `notes/laurie-evaluator.md` yIlaD.

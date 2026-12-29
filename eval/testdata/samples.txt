@@ -1,0 +1,15 @@
+=== step 5
+Them: Hi.
+Laurie: old
+  [book: x]
+
+=== best step 50
+Them: Hello.
+Them: Come.
+Laurie: Christopher Columbus! zzz qqq
+  [book: Yes.]
+
+Them: Well?
+Laurie:
+  [book: No.]
+
