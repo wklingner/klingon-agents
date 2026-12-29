@@ -20,8 +20,11 @@ Source: the "Klingon check" lines in translations.md.
 - `21919 step lughojmoH` -> `21919 step ghojmoH`. Without `-lu'`, `lu-` needs a plural subject ("they ... it").
 - `1.848 1.737 je De' lo'be'` -> `De' lulo'be'`. A plural subject with a singular object needs `lu-`.
 - `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
-- `mach law' sample` -> `mach sample` (small) or `puS sample` (few). `law'` there is unclear.
+- `mach law' sample` -> `mach sample` (it is small) or `puS sample` (they are few). `law'` there is unclear.
+- `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
 - `nI'qu'` for "longest" -> `nI' law' Hoch nI' puS`. `-qu'` only means "very".
+- `nI' law' Hoch nI' puSDaq` -> no `-Daq`. The superlative is a full sentence; keep it separate.
+- `sample taghDaq` -> `sample bI'reSDaq`. `tagh` is the verb "begin"; `bI'reS` is "beginning".
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'`, `yInuD` with several objects -> `tIlo'Qo'`, `tInuD`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
