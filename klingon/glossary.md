@@ -13,11 +13,12 @@ Source: the "Klingon check" lines in translations.md.
 - `veb mIwDaq` -> `mIw vebDaq`. `veb` follows its noun.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
 - `teywI' wej` -> `wej teywI'`. A counting number goes before the noun.
+- `qaStaHvIS X ...` -> `X qaStaHvIS ...`. `qaStaHvIS` ("during") follows its time phrase. For "in file F", use `FDaq`.
 
 ### Verbs and affixes
 - `smoke test vIQap` -> `Qap smoke test`. `Qap` takes no object; "I make it work" is `vIQapmoH`.
 - `Qaghbe'` -> `Qagh tu'lu'be'`. That is how to say "there are no errors".
-- `585 tu'lu'`, `choHbe'lu'` -> `lutu'lu'`, `luchoHbe'lu'`. `-lu'` with a plural object needs `lu-`.
+- `585 tu'lu'`, `choHbe'lu'`, `tlhegh law' tu'lu'law'` -> `lutu'lu'`, `luchoHbe'lu'`, `lutu'lu'law'`. `-lu'` with a plural object needs `lu-`.
 - `21919 step lughojmoH` -> `21919 step ghojmoH`. Without `-lu'`, `lu-` needs a plural subject ("they ... it").
 - `1.848 1.737 je De' lo'be'` -> `De' lulo'be'`. A plural subject with a singular object needs `lu-`.
 - `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
@@ -37,7 +38,7 @@ Source: the "Klingon check" lines in translations.md.
 - `6000 mIwmey` -> `6000 mIw`. No `-mey` after a number.
 - `Laurie mu'tlheghmey 518` -> `518 Laurie mu'tlhegh`. The count goes first.
 - `wej entry` -> `3 entry`. `wej` also means "not yet", so write the digit.
-- `` `wej` mu' `` -> `` mu' `wej` ``. "The word `wej`"; a number before `mu'` counts words.
+- `` `wej` mu' ``, `` `CHAPTER` mu' `` -> `` mu' `wej` ``, `` mu' `CHAPTER` ``. "The word X" puts `mu'` first; X before `mu'` counts or describes it.
 - `4 logh` -> `4logh`. "4 times" is a suffix; `logh` alone is "space".
 
 ### Wrong words
