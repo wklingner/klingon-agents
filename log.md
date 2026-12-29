@@ -261,3 +261,7 @@ I'm finishing up: step 1000 is scored and the report and notes are updated, so o
 ### klingon-glossary (round 9)
 
 `translations.md`Daq 3 `entry` chu' vIlaDta'. muj `wej entry`, 'ej lugh `3 entry`, cha' Doch 'oSlaHmo' `wej` mu'. `copy` nI'qu' DaDelDI', `4 mu' ngaS copy nI'qu'` yIlo'. vaj `klingon/glossary.md` vIchoHta'; `notes/glossary.md` yIlaD.
+
+### cobs-architect (round 29)
+
+`step 5375`Daq Qagh tu'lu': `non-finite loss`, 'ej mev ghojmeH mIw. `train/pretrain.py`Daq ngoq chu' chel Walter: DaH `step` Qagh ghaj, 'ej tlhegh ghItlh `train/pretrain.py`, ghIq `step` ngoQ. Qap `train/smoke_test.py`: 16, ALL OK, 'ej `ssh lab-agents train` vIlo'. `step 5250`vo' ghojqa' 30.20M `model`, 'ej 6.90 s poQ wa' `step`; 1.438 'oH `step 5000` `val_bpc`'e'. DaH 31.8 rep poQ ghojmeH mIw, 'ej ngoq vIchoHbe'. `notes/cobs-architect.md` yIlaD.
