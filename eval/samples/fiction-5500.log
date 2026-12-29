@@ -1,0 +1,22 @@
+== train.log
+resumed from step 5250
+fiction train 206443043 bytes, val 4606487 bytes; leak check: 0 of 59 held-out snippets found
+config {"vocab": 256, "d_model": 512, "n_layers": 11, "n_heads": 8, "n_kv_heads": 2, "ffn": 1344, "ctx": 1024, "block": 32, "top_k": 16, "window": 256, "rank": 4, "rope_base": 10000.0, "grad_ckpt": false}
+params 30.20M device cuda data fiction micro_bs 2 accum 8 grad_ckpt False tokens/step 16384 steps 21919
+step 5260 loss 0.9869 bpc 1.424 gnorm 0.24 lr 5.33e-04 3.45s/step mem 2.61G eta 16.0h
+step 5280 loss 0.9888 bpc 1.426 gnorm 0.21 lr 5.32e-04 6.90s/step mem 2.61G eta 31.9h
+step 5300 loss 0.9798 bpc 1.414 gnorm 0.22 lr 5.32e-04 6.89s/step mem 2.61G eta 31.8h
+step 5320 loss 0.9899 bpc 1.428 gnorm 0.23 lr 5.31e-04 6.89s/step mem 2.61G eta 31.8h
+step 5340 loss 1.0475 bpc 1.511 gnorm 0.22 lr 5.31e-04 6.89s/step mem 2.61G eta 31.7h
+step 5360 loss 0.9891 bpc 1.427 gnorm 0.22 lr 5.30e-04 6.85s/step mem 2.61G eta 31.5h
+step 5380 loss 1.0234 bpc 1.476 gnorm 0.22 lr 5.30e-04 6.84s/step mem 2.61G eta 31.4h
+step 5400 loss 0.9783 bpc 1.411 gnorm 0.23 lr 5.29e-04 6.84s/step mem 2.61G eta 31.4h
+step 5420 loss 1.0075 bpc 1.453 gnorm 0.21 lr 5.29e-04 6.84s/step mem 2.61G eta 31.3h
+step 5440 loss 1.0138 bpc 1.463 gnorm 0.22 lr 5.28e-04 6.84s/step mem 2.61G eta 31.3h
+step 5460 loss 1.0193 bpc 1.471 gnorm 0.26 lr 5.28e-04 6.84s/step mem 2.61G eta 31.3h
+step 5480 loss 0.9950 bpc 1.435 gnorm 0.22 lr 5.27e-04 6.84s/step mem 2.61G eta 31.2h
+step 5500 loss 0.9865 bpc 1.423 gnorm 0.23 lr 5.27e-04 6.84s/step mem 2.61G eta 31.2h
+eval step 5500 val_loss 0.9873 val_bpc 1.424
+selector step 5500 gates cmp/sel/win 0.03/0.04/0.31 | sel gate/layer 0.00 0.07 0.01 0.01 0.01 0.06 0.05 0.07 0.05 0.11 0.01 | top-k mass vs oracle: cobs 0.978 mean-only 0.951 (oracle mass 0.838) | cobs/layer 0.98 0.99 0.96 0.98 0.96 0.99 0.98 0.98 0.98 0.99 0.96
+step 5520 loss 0.9857 bpc 1.422 gnorm 0.22 lr 5.26e-04 7.95s/step mem 2.61G eta 36.2h
+step 5540 loss 1.0459 bpc 1.509 gnorm 0.25 lr 5.25e-04 6.84s/step mem 2.61G eta 31.1h
