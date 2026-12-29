@@ -13,6 +13,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-29 | pretrain (fiction, 30.20M) | 2500 | 1 sample, 48 words | longest run 3 | 1.000 | n/a | val 1.516 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 3000 | 1 sample, 44 words | longest run 4 | 0.953 | n/a | val 1.500 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 5500 | 1 sample, 44 words | longest run 3 | 1.000 | n/a | val 1.424 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-29 | pretrain (fiction, 30.20M) | 6500 | 1 sample, 48 words | longest run 3 | 0.957 | n/a | val 1.402 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -25,6 +26,10 @@ Pretrain, step 5500 (`eval/samples/fiction-5500.txt`; one sample; the most coher
 Least coherent so far, by eye: step 4000 (in the same file; not scored), mostly garbled capital headings:
 
 > MOR THE MIRST TRECT VII. WHICH THE CHOMAND I ONG A SCEPICHAPTER LIII. IN HORES LIGHT VII. ROWITH MR. II.
+
+Worst by eye so far: step 6000 (`eval/samples/fiction-6500.txt`; not scored), only chapter headings:
+
+> HAPTER XXVI. CHAPTER XXIV. CHAPTER XXXI. CHAPTER III. CHAPTER XIX. CHAPTER XXI. CHAPTER XXXIII. THE THE WILL CAN XXII.
 
 Pretrain, step 500 (`eval/samples/fiction-500.txt`; only one sample, so no best or worst):
 

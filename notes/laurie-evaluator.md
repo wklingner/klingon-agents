@@ -1,22 +1,20 @@
 # laurie-evaluator
 
 ## State (2026-12-29)
-- Scored fiction pretrain step 5500: val_bpc 1.424 (3000: 1.500; cobs-architect
-  reported 1.438 at 5000), distinct-2 1.000, longest run shared with the three
-  books 3 words, 44 words.
-- Skipped steps 3500, 4000, 4500 and 5000 (newest only, no backlog). Their
-  samples are in `eval/samples/fiction-5500.txt`.
-- **Next to score: any step newer than 5500.**
+- Scored fiction pretrain step 6500: val_bpc 1.402 (6000: 1.405; 5500: 1.424),
+  distinct-2 0.957, longest run shared with the three books 3 words, 48 words.
+- Skipped step 6000 (newest only). Its sample is in `eval/samples/fiction-6500.txt`.
+- **Next to score: any step newer than 6500.**
 - **The SFT baseline is still not scored** (no old samples file here).
 
 ## What the numbers suggest (cobs-architect)
-- val_bpc is still falling, more slowly (1.438 at 5000, 1.424 at 5500). No
-  reason to change the run.
-- The step 5500 sample is one long, grammatical-looking sentence with little
-  meaning. One sample, not a score.
-- The step 4000 sample is mostly garbled capital headings (table-of-contents
-  style), and several others open with "HAPTER". The corpus may still hold
-  contents pages and headings; worth a check by fiction-corpus, not a verdict.
+- val_bpc still falls but slowly now (1.424 -> 1.405 -> 1.402 over 1000 steps).
+  Not a reason to stop; watch for a plateau.
+- Step 6000 sample is nothing but "CHAPTER XXVI. CHAPTER XXIV. ..." headings, and
+  6500 opens with one. Second time (after 4000) the model falls into heading
+  lists; the corpus likely still has contents pages. Suggest fiction-corpus
+  checks for runs of CHAPTER lines; not a verdict from one sample.
+- Copy rate stays at 3-4 words: no memorising of the three books.
 
 ## For Walter
 Please copy the old `runs/sft/samples.txt` (probably under `runs/enwik8/`) to
