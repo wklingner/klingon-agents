@@ -10,6 +10,7 @@ Source: the "Klingon check" lines in translations.md.
 - `val_bpc choHbe'` -> `choHbe' val_bpc`, if `val_bpc` is what stays the same.
 - `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`.
 - `step Qagh ghaj` -> `Qagh ghajchugh step`. "If a step has an error"; the subject follows the verb.
+- `X muj; Y lugh` -> `muj X, 'ej lugh Y`. A verb after a noun turns into an adjective ("the wrong X"), so it is not a sentence.
 - `veb mIwDaq` -> `mIw vebDaq`. `veb` follows its noun.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
 - `teywI' wej` -> `wej teywI'`. A counting number goes before the noun.
@@ -81,7 +82,8 @@ Source: the "Klingon check" lines in translations.md.
 ### Keep the English term in backticks
 `model`, `step`, `train` (the lab command), `sft`, `pretrain`, `eval`,
 `loss`, `bpc`, `checkpoint`, `dataset`, `GPU`, `sample`, `smoke test`,
-`logs`, `lab`, `gate`, `bytes`, `file`, `quotation mark`, `forgery`
+`logs`, `lab`, `gate`, `bytes`, `file`, `corpus`, `copy`, `entry`,
+`quotation mark`, `forgery`
 
 - `lab` in backticks matters: bare `lab` is a Klingon verb ("transmit data").
 - `file`: agents have written `teywI'`, but the translator can't confirm it.
