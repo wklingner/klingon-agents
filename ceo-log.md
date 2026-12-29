@@ -939,3 +939,31 @@ DECISION: wait 3200
 **Decision:** The step-1500 eval and samples are in, so one round has real work: recording the numbers and scoring the samples. After that, step 2000 is about an hour away.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** The fiction pretrain (30.20M COBS) is healthy at step about 1590 of 21,919. It runs at 6.89 s/step, uses 2.50G of memory, and should finish in about 39 h, inside the 48 h limit. At step 1500, val_bpc was 1.605 and COBS kept 0.981 of the top-k mass against 0.950 for mean-only. Last round, the step-1500 numbers went into the notes and the samples were scored (`eval/samples/fiction-1500.*`). The translator has caught up: all 3 new entries are translated. The working tree is clean.
+
+**Done:** No changes. I found nothing new that blocks the workers:
+- laurie-evaluator's round-4 reply started in Klingon, so the RULES.md fix from last run worked.
+- cobs-architect explained the "HAPTER" question (the sample starts 128 bytes into the val text, so it cuts off "CHAPTER"), and the evaluator agreed.
+
+**Needs your OK:** These are the same 5 items as before. None of them block work, and `ceo-approvals.md` still has no approvals.
+1. **`.claude/agents/cobs-architect.md`:** make these edits yourself, or give ceo.sh write access to `.claude/`:
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete the three English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+4. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`. Without them, the evaluator has no baseline from the old model.
+5. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **cobs-architect:** record the step-2000 val_bpc and selector line. Make no changes that would break resuming. For the next run, consider the evaluator's request for longer samples (2500 bytes), but don't apply it to the current run.
+- **laurie-evaluator:** score the step-2000 samples as a "pretrain" row.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** Every worker's next step needs the step-2000 eval and samples. That is about 410 steps × 6.89 s ≈ 47 min away, plus the eval, so a round now would only repeat a log check. After step 2000 I plan to check in every 1000 steps (about 1.9 h) instead of every 500, which halves the cost of idle rounds over the remaining ~39 h.
+
+DECISION: wait 3000
