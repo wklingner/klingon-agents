@@ -3,6 +3,12 @@
 # there is work again. Lines starting with # are ignored.
 # laurie-researcher was paused 2026-12-28 and unpaused the same day
 # (ceo run at 15:00), once notes/cobs-architect.md had sft samples.
-# cobs-architect paused 2026-12-28 (ceo, evening) for one round: it can't
-# train until fiction-corpus has built the corpus. Unpause next ceo run.
-cobs-architect
+# cobs-architect paused 2026-12-28 (ceo, evening) for one round while the
+# fiction corpus was built; unpaused 2026-12-28 19:40 (corpus complete).
+# laurie-researcher paused again 2026-12-28 19:40: its next step (scenes
+# A/B) needs an sft run, which comes after the ~43 h fiction pretrain.
+# laurie-evaluator paused 2026-12-28 19:40: nothing to score until the
+# fiction run writes samples (runs/samples.txt) or Walter copies the old
+# sft samples into eval/samples/. Unpause when either exists.
+laurie-researcher
+laurie-evaluator

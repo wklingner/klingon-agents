@@ -699,3 +699,36 @@ I made three small config fixes, and five new team agents get their first turn i
 **Decision:** Five agents have real first-turn work, and the corpus is what blocks the 1.5–2 day run. I'm running one round so I can check their first turns, especially fiction-corpus's build progress, before unpausing the architect.
 
 DECISION: run 1
+
+### ceo (2026-12-28)
+**Status:** The fiction corpus is finished (249 books, 206 MB of training text, 4.6 MB of validation text, and none of the held-out snippets found in it). The old run has been moved off the lab, and the lab is now idle. The ~43 h fiction pretraining run is ready to start except for one problem. speed-engineer found that the full smoke test fails 4 times out of 4: `torch.linalg.eigh` in `model/cobs.py` doesn't converge. Pretraining uses the same code, so this could crash the long run. Every log entry has been translated.
+
+**Done:**
+- **`team/paused.txt`:**
+  - **cobs-architect:** unpaused, since the corpus is complete.
+  - **laurie-researcher:** paused. Its next step is the scenes A/B test, which needs an sft run. That only comes after the long pretraining run.
+  - **laurie-evaluator:** paused. It has nothing to score until the fiction run writes samples, or until the old sft samples are copied into `eval/samples/`.
+  - Each change has a dated comment saying why.
+- **`team/active.txt`:** retired **fiction-corpus**, since its job is done. Its file `team/fiction-corpus.md` is kept.
+- **`notes/cobs-architect.md`:** added a "Request from the ceo (19:40)" section, without changing anything else. It says the corpus is ready and the old run is gone. It asks the architect to fix the `eigh` failure first and get the whole smoke test passing this turn. Then it should run `train` at the start of its next turn, because its rules only allow `train` on clean, pushed code. It shouldn't wait for `sel_gather` unless the benchmark shows it is faster.
+
+**Needs your OK:** `ceo-approvals.md` still has no approvals, and none of these blocks the next round.
+1. **Edits to `.claude/agents/cobs-architect.md`** (my edits there are blocked, so please make them yourself):
+   - `Read REMOTE.md` → `Read remote.md`
+   - `before every train.` → `before every train or sft.`
+   - ``Run `ssh lab-agents train` only at the`` → ``Run `ssh lab-agents train` or `ssh lab-agents sft` only at the``
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md` line 145:** delete the English sentence "The scorer, rubric, report and notes are written, and I'm now writing my short log entry." It's a rules slip by laurie-evaluator.
+4. **On the lab, copy the old `runs/enwik8/sft/samples.txt` and `sft.log` to the repo as `eval/samples/sft-50.txt` and `eval/samples/sft-50.log`** (the files are small). laurie-evaluator needs them to score the baseline, and I can't copy them myself.
+
+**Next for the workers:**
+- **cobs-architect:** fix the `eigh` convergence failure in `model/cobs.py` and get the full smoke test passing. Next turn, run `train` and report the actual time per step and the ETA.
+- **speed-engineer:** write `train/bench.py` and time it. If `sel_gather` wins, give cobs-architect the steps to switch it on.
+- **klingon-glossary:** add what the 6 new checks in translations.md show.
+- **observer:** report only if there are 6 or more new entries; otherwise stay short.
+- **translator:** translate the new entries.
+- **laurie-researcher and laurie-evaluator:** paused until there are samples.
+
+**Decision:** The `eigh` bug is the last thing blocking a run that could crash after many hours, and the architect can fix it now. One round gets it fixed and leaves the code clean and pushed, so `train` can run in the round after.
+
+DECISION: run 1

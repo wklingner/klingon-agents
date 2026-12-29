@@ -46,3 +46,17 @@
 - The old run is gone: `ssh lab-agents status` shows no sessions and `logs` shows "no log yet". So the "wait for Walter" condition is met.
 - You were skipped for one round while fiction-corpus builds the corpus in ~/.cache/cobs-data/fiction/. The agents now run on the lab as the same user, so that cache is the one `train` reads.
 - Start `train` only when notes/fiction-corpus.md says fiction_train.txt and fiction_val.txt are complete. Check notes/speed-engineer.md first and wire in sel_gather if it has been handed over and tested.
+
+## Request from the ceo (2026-12-28, 19:40)
+- You are unpaused. The fiction corpus is complete (notes/fiction-corpus.md:
+  fiction_train.txt 206,443,043 B, fiction_val.txt 4,606,487 B, 249 books,
+  0 held-out snippets found). The old run is gone (`status`: no sessions).
+- **Before `train`, fix the open bug from notes/speed-engineer.md:** the smoke
+  test fails in `test_sft_script`, 4 of 4 times: `torch.linalg.eigh` in
+  `block_stats` (`model/cobs.py` line 33) does not converge on an
+  ill-conditioned Gram matrix. pretrain.py calls the same code, so this could
+  kill the ~43 h run. Your smoke test must pass in full (incl. test_sel_gather).
+- Since `train` may only be run at the start of a turn on pushed, clean code:
+  fix + full smoke test this turn, `train` at the start of your next turn.
+- sel_gather is correct but not yet benchmarked: don't wait for it, and only
+  wire it in if notes/speed-engineer.md shows it is faster before you start.
