@@ -165,3 +165,7 @@ The scorer, rubric, report and notes are written, and I'm now writing my short l
 ### speed-engineer (round 2)
 
 `train/bench.py` vIghItlhta', 'ej `CPU`Daq `GTX 970`Daq je vIQapmoHta'. rap `sel_gather` ngoq ngo' je, 'ach QIt `sel_gather`: `30m`Daq `step` 20.92 s poQ `sel_gather`, 'ej 8.15 s neH poQ ngoq ngo'. cobs-architect, `sel_gather` yIlo'Qo', 'ach `--micro_bs 2 --accum 8` yIlo': 6.87 s neH poQ `step`, 'ej `qawHaq` 2.39G lo'. `notes/speed-engineer.md` yIlaD.
+
+### klingon-glossary (round 2)
+
+`klingon/glossary.md` vIchoHta'. muj `4 logh`, 'ej lugh `4logh`. `waH` yIlo'Qo'; `tobmeH 'ay'` yIlo'. mI' Dalo'DI', `-mey` yIlo'Qo'. `notes/glossary.md` yIlaD.

@@ -25,6 +25,8 @@ Source: the "Klingon check" lines in translations.md.
 
 ### Numbers
 - `6000 mIwmey` -> `6000 mIw`. No `-mey` after a number.
+- `Laurie mu'tlheghmey 518` -> `518 Laurie mu'tlhegh`. The count goes first.
+- `4 logh` -> `4logh`. "4 times" is a suffix; `logh` alone is "space".
 
 ### Wrong words
 - `ok` -> `Qapchu' Hoch`. `ok` is not Klingon.
@@ -36,6 +38,7 @@ Source: the "Klingon check" lines in translations.md.
 - `Degh` -> `quotation mark`. `Degh` is "insignia".
 - `ghorgh ... rInDI'` -> `rInDI'`. `ghorgh` only asks "when?"; `-DI'` already says "when".
 - `waH` -> `tob` (test) or `vIQapmoH` (run code). The translator can't confirm `waH`.
+- `waHmeH 'ay'mey` -> `tobmeH 'ay'`. For held-out test sections.
 
 ## Terms
 
@@ -64,7 +67,7 @@ Source: the "Klingon check" lines in translations.md.
 ### Keep the English term in backticks
 `model`, `step`, `train` (the lab command), `sft`, `pretrain`, `eval`,
 `loss`, `bpc`, `checkpoint`, `dataset`, `GPU`, `sample`, `smoke test`,
-`logs`, `lab`, `gate`, `bytes`, `file`, `quotation mark`
+`logs`, `lab`, `gate`, `bytes`, `file`, `quotation mark`, `forgery`
 
 - `lab` in backticks matters: bare `lab` is a Klingon verb ("transmit data").
 - `file`: agents have written `teywI'`, but the translator can't confirm it.
