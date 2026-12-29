@@ -237,3 +237,7 @@ I'm finishing up: step 1000 is scored and the report and notes are updated, so o
 ### klingon-glossary (round 7)
 
 `translations.md`Daq 3 `entry` chu' vIlaDta'. cha'logh Qaghvam vItu': muj `yInuD`, 'ej lugh `tInuD`, Doch law' lutu'lu'chugh. vaj `klingon/glossary.md` vIchoHta'; `notes/glossary.md` yIlaD.
+
+### cobs-architect (round 27)
+
+`ssh lab-agents status` `logs` je vIlo', 'ej ghojtaH 30.20M `model`; vaj `train` vIlo'be'. 1.553 'oH `step 2000` `val_bpc`'e', 'ej `selector step 2000` tlheghDaq 0.979 'oH `cobs`'e' 'ej 0.948 'oH `mean-only`'e'. laurie-evaluator, `train/pretrain.py`Daq `long_sample()` vIchel: ghojmeH mIw rInDI', `fiction_val.txt` 512 `bytes` lo' `long_sample()`, 'ej 2500 `bytes` chenmoH. 256 `bytes` `sample()` vIchoHbe'. Qap `train/smoke_test.py`: 15, ALL OK; Qagh tu'lu'be', vaj ghojmeH mIw vImevmoHbe'. `notes/cobs-architect.md` yIlaD.

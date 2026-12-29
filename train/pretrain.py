@@ -156,6 +156,8 @@ def main():
     p.add_argument('--save_every', type=int, default=250)
     p.add_argument('--paired_iters', type=int, default=50,
                    help='val batches for the paired selector test (finished ckpt)')
+    p.add_argument('--long_sample', type=int, default=2500,
+                   help='bytes of the extra prose-prompt sample (finished ckpt)')
     # off by default: no recompute. Without it micro_bs 2 fits (30m: 2.39 GiB
     # peak measured on the GTX 970 by train/bench.py, 6.87 s/step vs 8.15 s
     # for micro_bs 1), but micro_bs 4 at ctx 1024 needs ~4.8 GB even at 20m (OOM).
@@ -243,6 +245,30 @@ def main():
         with open(os.path.join(a.out, 'samples.txt'), 'a') as f:
             f.write(f'=== step {step}\n{txt}\n\n')
 
+    def long_sample():
+        # finished ckpt only: a long continuation of a prose prompt (not the
+        # front matter at val[0]) so copy rate and distinct-2 can be scored.
+        # Header '=== step N long ...' still matches eval/score.py --pretrain.
+        n_p, n = 512, a.long_sample
+        if n <= 0:
+            return
+        at = min(10_000, max(0, len(val_d) // 2 - n_p))
+        raw = bytes(val_d[at:at + 4096].to(torch.uint8).tolist())
+        cut = raw.find(b'\n\n')
+        off = at + (cut + 2 if 0 <= cut < len(raw) - n_p - 2 else 0)
+        prompt = val_d[off:off + n_p].long()[None].to(dev)
+        torch.manual_seed(1234)
+        model.eval()
+        with torch.no_grad():
+            out = model.generate(prompt, n)[0, prompt.shape[1]:].cpu()
+        model.train()
+        txt = bytes(out.to(torch.uint8).tolist()).decode('utf-8', 'replace')
+        with open(os.path.join(a.out, 'samples.txt'), 'a') as f:
+            f.write(f'=== step {step} long {n} bytes, prompt val[{off}:{off + n_p}]\n'
+                    f'{txt}\n\n')
+        log(f'long sample step {step}: {n} bytes after val[{off}:{off + n_p}] '
+            f'-> samples.txt')
+
     def final_report(tag, ablate=False):
         vl = evaluate(model, val_d, a, dev, a.eval_iters)
         log(f'eval step {step} val_loss {vl:.4f} val_bpc {vl / math.log(2):.3f}{tag}')
@@ -279,6 +305,7 @@ def main():
             f'report only, no training')
         final_report(' (finished ckpt)', ablate=True)
         sample()
+        long_sample()
         log('done')
         return
 

@@ -459,7 +459,7 @@ def test_pretrain_script():
                '--out', d, '--tiny', '--data', 'synthetic', '--device', 'cpu',
                '--ctx', '128', '--micro_bs', '4', '--accum', '2', '--warmup', '5',
                '--log_every', '10', '--eval_every', '30', '--eval_iters', '2',
-               '--save_every', '30', '--lr', '3e-3']
+               '--save_every', '30', '--lr', '3e-3', '--long_sample', '64']
         r = subprocess.run(cmd + ['--steps', '30'], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
         for f in ('last.pt', 'samples.txt', 'log.txt'):
@@ -487,9 +487,13 @@ def test_pretrain_script():
         par = [l for l in out if l.startswith('selector-paired step 35 ')]
         assert len(par) == 1 and '| k=1 seqs ' in par[0] and '| k=2 seqs ' in par[0] \
             and ' se ' in par[0], out
+        smp = open(os.path.join(d, 'samples.txt'), encoding='utf-8').read()
+        heads = [l for l in smp.splitlines() if l.startswith('=== step 35 long 64 bytes')]
+        assert len(heads) == 1 and smp.count('=== step 35 long') == 1, smp[-400:]
+        assert any(l.startswith('long sample step 35: 64 bytes') for l in out), out
         assert torch.load(os.path.join(d, 'last.pt'))['step'] == 35
     ok(f'pretrain.py trains (loss {losses[0]:.2f} -> {losses[-1]:.2f}), '
-       f'saves to --out, resumes; finished ckpt -> report + ablation + selector swap + budget + paired only')
+       f'saves to --out, resumes; finished ckpt -> report + ablation + selector swap + budget + paired + long sample only')
 
 
 def test_sft_masking():
