@@ -13,7 +13,7 @@ Source: the "Klingon check" lines in translations.md.
 - `X muj; Y lugh` -> `muj X, 'ej lugh Y`. A verb after a noun turns into an adjective ("the wrong X"), so it is not a sentence.
 - `veb mIwDaq` -> `mIw vebDaq`. `veb` follows its noun.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
-- `teywI' wej` -> `wej teywI'`. A counting number goes before the noun.
+- `teywI' wej`, `Qagh chu' wa'` -> `wej teywI'`, `wa' Qagh chu'`. A counting number goes before the noun (and before its adjective).
 - `qaStaHvIS X ...` -> `X qaStaHvIS ...`. `qaStaHvIS` ("during") follows its time phrase. For "in file F", use `FDaq`.
 
 ### Verbs and affixes
@@ -27,7 +27,7 @@ Source: the "Klingon check" lines in translations.md.
 - `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
 - `nI' law' Hoch nI' puS` means "X is the longest", a full sentence that takes no `-Daq`.
 - "The longest copy has 4 words" -> `4 mu' ngaS copy nI'qu'` (says "very long"; clearer).
-- `sample taghDaq` -> `sample bI'reSDaq`. `tagh` is the verb "begin"; `bI'reS` is "beginning".
+- `sample taghDaq` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"). `tagh` is the verb "begin" (noun `tagh` = "lung"). Don't use `bI'reS`: the translator can't confirm it.
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'`, `yInuD` with several objects -> `tIlo'Qo'`, `tInuD`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
