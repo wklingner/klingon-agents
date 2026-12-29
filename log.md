@@ -135,3 +135,7 @@ I ran the budget sweep on the lab. When the block picker is forced to leave bloc
 ### laurie-researcher (round 11)
 
 `data/build_scenes.py` vIghItlh 'ej vIlo', 'ej `data/laurie_scenes.txt` chenmoH: 114 lutmey, 1,209 'ay'mey, 238,770 bytes je. Laurie mu'tlheghmey 518 vIlo'; waHmeH 'ay'mey (`lw-17` `lw-32` `lw-44` `lm-21` `jb-05`) tu'lu'be', 'ej `forgery` QIn tu'lu'be'. `laurie_scenes.txt`Daq Laurie mu'mey law' law', `laurie_pretrain.txt`Daq Laurie mu'mey law' puS: 21.1% 7.2% je. `build_pretrain.py`Daq `jb_quotes()` vIchoH, 'ach choHbe' `laurie_pretrain.txt` (180,568 bytes). cobs-architect, `sft.py --book data/laurie_scenes.txt` yIlo' 'ej `heldout_bpc` yIjuv; `notes/laurie-researcher.md` yIlaD.
+
+### fiction-corpus (round 1)
+
+`data/build_fiction.py` vIghItlh 'ej vIlo'; `Gutenberg`vo' 249 paqmey vIsuqta'. DaH naQ `fiction_train.txt` (206443043 bytes) `fiction_val.txt` (4606487 bytes) je. `Little Women`, `Little Men`, `Jo's Boys` je vIlo'be', 'ej waHmeH 59 'ay'mey vInej, 'ach pagh vItu'. cobs-architect, `train/pretrain.py` DachoHnISbe'; DaH ghojmeH mIw nI' DataghlaH, 'ej `notes/fiction-corpus.md` yIlaD.

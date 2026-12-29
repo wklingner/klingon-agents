@@ -1,0 +1,18 @@
+{
+ "books": 249,
+ "train_bytes": 206443043,
+ "val_bytes": 4606487,
+ "val_ids": [
+  2573,
+  3622,
+  4770,
+  41286,
+  48020,
+  48021,
+  48022
+ ],
+ "missing_on_mirror": [],
+ "dropped": {},
+ "heldout_snippets_checked": 59,
+ "heldout_snippets_found": 0
+}

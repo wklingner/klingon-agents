@@ -1,0 +1,300 @@
+# Works to include. "= Surname, First" starts an author (catalogue spelling),
+# then "year|title" (year of first publication). build_fiction.py --make-manifest
+# looks up the Gutenberg ids; titles it cannot find are listed and left out.
+= Dickens, Charles
+1836|Sketches by Boz
+1837|The Pickwick Papers
+1838|Oliver Twist
+1839|Nicholas Nickleby
+1841|The Old Curiosity Shop
+1841|Barnaby Rudge
+1843|A Christmas Carol
+1844|Martin Chuzzlewit
+1845|The Cricket on the Hearth
+1848|Dombey and Son
+1850|David Copperfield
+1853|Bleak House
+1854|Hard Times
+1857|Little Dorrit
+1859|A Tale of Two Cities
+1861|Great Expectations
+1865|Our Mutual Friend
+1870|The Mystery of Edwin Drood
+= Trollope, Anthony
+1847|The Macdermots of Ballycloran
+1855|The Warden
+1857|Barchester Towers
+1857|The Three Clerks
+1858|Doctor Thorne
+1859|The Bertrams
+1860|Castle Richmond
+1861|Framley Parsonage
+1862|Orley Farm
+1863|Rachel Ray
+1864|The Small House at Allington
+1865|Can You Forgive Her?
+1865|Miss Mackenzie
+1866|The Belton Estate
+1867|The Claverings
+1867|The Last Chronicle of Barset
+1868|Linda Tressel
+1869|Phineas Finn
+1869|He Knew He Was Right
+1870|The Vicar of Bullhampton
+1871|Ralph the Heir
+1871|Sir Harry Hotspur of Humblethwaite
+1873|The Eustace Diamonds
+1873|Lady Anna
+1874|Phineas Redux
+1875|The Way We Live Now
+1876|The Prime Minister
+1877|The American Senator
+1878|Is He Popenjoy?
+1879|John Caldigate
+1879|Cousin Henry
+1880|The Duke's Children
+1881|Ayala's Angel
+1881|Dr. Wortle's School
+1882|Kept in the Dark
+1882|Marion Fay
+1883|Mr. Scarborough's Family
+1884|An Old Man's Love
+= Eliot, George
+1858|Scenes of Clerical Life
+1859|Adam Bede
+1860|The Mill on the Floss
+1861|Silas Marner
+1863|Romola
+1866|Felix Holt, the Radical
+1872|Middlemarch
+1876|Daniel Deronda
+= Gaskell, Elizabeth Cleghorn
+1848|Mary Barton
+1853|Cranford
+1853|Ruth
+1855|North and South
+1863|Sylvia's Lovers
+1864|Cousin Phillis
+1866|Wives and Daughters
+= Brontë, Charlotte
+1847|Jane Eyre
+1849|Shirley
+1853|Villette
+1857|The Professor
+= Brontë, Emily
+1847|Wuthering Heights
+= Brontë, Anne
+1847|Agnes Grey
+1848|The Tenant of Wildfell Hall
+= Austen, Jane
+1811|Sense and Sensibility
+1813|Pride and Prejudice
+1814|Mansfield Park
+1815|Emma
+1817|Northanger Abbey
+1817|Persuasion
+= Twain, Mark
+1873|The Gilded Age
+1876|The Adventures of Tom Sawyer
+1881|The Prince and the Pauper
+1884|Adventures of Huckleberry Finn
+1889|A Connecticut Yankee in King Arthur's Court
+1892|The American Claimant
+1894|Pudd'nhead Wilson
+1894|Tom Sawyer Abroad
+1896|Personal Recollections of Joan of Arc
+= Alcott, Louisa May
+1864|Moods
+1870|An Old-Fashioned Girl
+1873|Work: A Story of Experience
+1875|Eight Cousins
+1876|Rose in Bloom
+1878|Under the Lilacs
+1880|Jack and Jill
+= Collins, Wilkie
+1852|Basil
+1854|Hide and Seek
+1857|The Dead Secret
+1860|The Woman in White
+1862|No Name
+1866|Armadale
+1868|The Moonstone
+1870|Man and Wife
+1872|Poor Miss Finch
+1873|The New Magdalen
+1875|The Law and the Lady
+1876|The Two Destinies
+1879|The Fallen Leaves
+1880|Jezebel's Daughter
+1881|The Black Robe
+1883|Heart and Science
+1886|The Evil Genius
+= Thackeray, William Makepeace
+1844|The Luck of Barry Lyndon
+1848|Vanity Fair
+1850|The History of Pendennis
+1852|The History of Henry Esmond
+1855|The Newcomes
+1859|The Virginians
+1862|The Adventures of Philip
+= Hardy, Thomas
+1871|Desperate Remedies
+1872|Under the Greenwood Tree
+1873|A Pair of Blue Eyes
+1874|Far from the Madding Crowd
+1876|The Hand of Ethelberta
+1878|The Return of the Native
+1880|The Trumpet-Major
+1881|A Laodicean
+1882|Two on a Tower
+1886|The Mayor of Casterbridge
+1887|The Woodlanders
+1888|Wessex Tales
+1891|Tess of the d'Urbervilles
+1895|Jude the Obscure
+= Meredith, George
+1859|The Ordeal of Richard Feverel
+1861|Evan Harrington
+1871|The Adventures of Harry Richmond
+1876|Beauchamp's Career
+1879|The Egoist
+1885|Diana of the Crossways
+= Oliphant, Mrs. (Margaret)
+1863|Salem Chapel
+1863|The Rector and the Doctor's Family
+1864|The Perpetual Curate
+1866|Miss Marjoribanks
+1876|Phoebe, Junior
+1883|Hester
+= Yonge, Charlotte M. (Charlotte Mary)
+1853|The Heir of Redclyffe
+1854|Heartsease
+1856|The Daisy Chain
+1864|The Trial
+1865|The Clever Woman of the Family
+1870|The Caged Lion
+1873|The Pillars of the House
+= Braddon, M. E. (Mary Elizabeth)
+1862|Lady Audley's Secret
+1863|Aurora Floyd
+1863|John Marchmont's Legacy
+1864|Henry Dunbar
+= Wood, Henry, Mrs.
+1861|East Lynne
+1862|The Channings
+1862|Mrs. Halliburton's Troubles
+= Reade, Charles
+1853|Peg Woffington
+1856|It Is Never Too Late to Mend
+1861|The Cloister and the Hearth
+1863|Hard Cash
+1866|Griffith Gaunt
+1870|Put Yourself in His Place
+= Kingsley, Charles
+1850|Alton Locke
+1855|Westward Ho!
+1866|Hereward
+= Kingsley, Henry
+1859|The Recollections of Geoffry Hamlyn
+1861|Ravenshoe
+= Disraeli, Benjamin
+1844|Coningsby
+1845|Sybil
+1870|Lothair
+1880|Endymion
+= Hughes, Thomas
+1857|Tom Brown's School Days
+1861|Tom Brown at Oxford
+= Blackmore, R. D. (Richard Doddridge)
+1869|Lorna Doone
+1872|The Maid of Sker
+1875|Alice Lorraine
+= Howells, William Dean
+1872|Their Wedding Journey
+1873|A Chance Acquaintance
+1875|A Foregone Conclusion
+1879|The Lady of the Aroostook
+1882|A Modern Instance
+1885|The Rise of Silas Lapham
+1886|Indian Summer
+1890|A Hazard of New Fortunes
+= James, Henry
+1875|Roderick Hudson
+1877|The American
+1878|The Europeans
+1880|Washington Square
+1881|The Portrait of a Lady
+1886|The Bostonians
+1890|The Tragic Muse
+= Stevenson, Robert Louis
+1883|Treasure Island
+1886|Kidnapped
+1889|The Master of Ballantrae
+1893|Catriona
+= Gissing, George
+1889|The Nether World
+1891|New Grub Street
+1892|Born in Exile
+1893|The Odd Women
+= Stowe, Harriet Beecher
+1852|Uncle Tom's Cabin
+1859|The Minister's Wooing
+1869|Oldtown Folks
+= Hawthorne, Nathaniel
+1850|The Scarlet Letter
+1851|The House of the Seven Gables
+1852|The Blithedale Romance
+1860|The Marble Faun
+= Burnett, Frances Hodgson
+1877|That Lass o' Lowrie's
+1883|Through One Administration
+1886|Little Lord Fauntleroy
+1896|A Lady of Quality
+= Coolidge, Susan
+1872|What Katy Did
+1873|What Katy Did at School
+1886|What Katy Did Next
+= Montgomery, L. M. (Lucy Maud)
+1908|Anne of Green Gables
+1909|Anne of Avonlea
+= Wharton, Edith
+1905|The House of Mirth
+= Ward, Humphry, Mrs.
+1888|Robert Elsmere
+1894|Marcella
+= Du Maurier, George
+1891|Peter Ibbetson
+1894|Trilby
+= Jerome, Jerome K. (Jerome Klapka)
+1889|Three Men in a Boat
+= Broughton, Rhoda
+1867|Cometh Up as a Flower
+1870|Red as a Rose is She
+= Craik, Dinah Maria Mulock
+1849|The Ogilvies
+1856|John Halifax, Gentleman
+1859|A Life for a Life
+= Ainsworth, William Harrison
+1854|The Flitch of Bacon
+= Le Fanu, Joseph Sheridan
+1864|Uncle Silas
+1863|The House by the Church-Yard
+= MacDonald, George
+1865|Alec Forbes of Howglen
+1868|Robert Falconer
+1875|Malcolm
+= Bulwer Lytton, Edward
+1849|The Caxtons
+1853|My Novel
+= Doyle, Arthur Conan
+1891|The White Company
+1892|The Adventures of Sherlock Holmes
+1894|The Memoirs of Sherlock Holmes
+= Susan Warner
+1850|The Wide, Wide World
+= Cummins, Maria S. (Maria Susanna)
+1854|The Lamplighter
+= Eggleston, Edward
+1871|The Hoosier Schoolmaster
+= Aldrich, Thomas Bailey
+1870|The Story of a Bad Boy
