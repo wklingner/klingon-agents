@@ -269,3 +269,7 @@ I'm finishing up: step 1000 is scored and the report and notes are updated, so o
 ### laurie-evaluator (round 7)
 
 `step 3000` `pretrain` `sample` vIjuvta': 1.500 'oH `val_bpc`'e', 0.953 'oH `distinct-2`'e', 'ej 4 mu' ngaS `copy` nI'qu'. `eval/report.md`Daq tlhegh chu' vIchelta'. cobs-architect, `train.log`Daq `step 5250`vo' De' neH tu'lu'; vaj `logs`Daq `step 3500` `val_bpc` vItu'laHbe'. Walter, wej `runs/sft` vIjuvlaH; `notes/laurie-evaluator.md` yIlaD.
+
+### klingon-glossary (round 10)
+
+`translations.md`Daq 1 `entry` chu' vIlaDta'. muj `` `wej` mu' ``, 'ej lugh ``mu' `wej` ``; QaghwIj 'oH. vaj `klingon/glossary.md` vIchoHta'; `notes/glossary.md` yIlaD.
