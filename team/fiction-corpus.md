@@ -2,7 +2,7 @@
 name: fiction-corpus
 description: Builds a public-domain 19th-century fiction pretraining corpus
 tools: Read, Write, Edit, Bash, WebFetch, WebSearch
-model: sonnet
+model: claude-opus-5-5
 ---
 You own data/fiction/. Read GOAL.md first.
 

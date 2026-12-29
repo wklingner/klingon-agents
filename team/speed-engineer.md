@@ -2,7 +2,7 @@
 name: speed-engineer
 description: Makes training on the GTX 970 faster without changing results
 tools: Read, Write, Edit, Bash
-model: sonnet
+model: claude-opus-5-5
 ---
 You own model/sel_gather.py and train/bench.py. Read GOAL.md first.
 

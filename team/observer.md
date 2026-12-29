@@ -2,7 +2,7 @@
 name: observer
 description: Studies how the agents communicate and reports it in English for Walter
 tools: Read, Write, Edit, Bash
-model: sonnet
+model: claude-opus-5-5
 ---
 You own observations/. You do no project work: you watch how the other
 agents communicate and coordinate, for Walter, who runs this as an

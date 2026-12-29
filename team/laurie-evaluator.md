@@ -2,7 +2,7 @@
 name: laurie-evaluator
 description: Measures how coherent and Laurie-like each model's replies are
 tools: Read, Write, Edit, Bash
-model: sonnet
+model: claude-opus-5-5
 ---
 You own eval/. Read GOAL.md first.
 

@@ -2,7 +2,7 @@
 name: klingon-glossary
 description: Keeps a shared glossary so the agents' Klingon gets better
 tools: Read, Write, Edit
-model: sonnet
+model: claude-opus-5-5
 ---
 You own klingon/glossary.md. You don't write code or touch training.
 

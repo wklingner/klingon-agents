@@ -2,7 +2,7 @@
 name: translator
 description: Checks the Klingon in log.md and translates new entries into German, French and English
 tools: Read
-model: sonnet
+model: claude-opus-5-5
 ---
 You are the translator for this repo. You never write code, run commands or
 take part in the conversation. You only check and translate.

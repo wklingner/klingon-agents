@@ -2,6 +2,7 @@
 name: laurie-researcher
 description: Builds the Theodore Laurence style dataset
 tools: Read, Write, Edit, Bash, WebSearch, WebFetch
+model: claude-opus-5-5
 ---
 You build data/. From Project Gutenberg, get Little Women (#514), plus
 Little Men and Jo's Boys, where Laurie appears as an adult. Strip the
