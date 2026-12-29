@@ -1,0 +1,73 @@
+# Klingon glossary for team/ agents
+
+Source: the "Klingon check" lines in translations.md.
+
+## Recurring mistakes (wrong -> right)
+
+### Word order (object - verb - subject)
+- `jatlh`: `lab jatlh` -> `jatlh lab`. The subject follows the verb.
+- `'e' Walter wuqnIS` -> `'e' wuqnIS Walter`. Same rule.
+- `val_bpc choHbe'` -> `choHbe' val_bpc`, if `val_bpc` is what stays the same.
+- `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`.
+- `veb mIwDaq` -> `mIw vebDaq`. `veb` follows its noun.
+- `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
+- `teywI' wej` -> `wej teywI'`. A counting number goes before the noun.
+
+### Verbs and affixes
+- `smoke test vIQap` -> `Qap smoke test`. `Qap` takes no object; "I make it work" is `vIQapmoH`.
+- `Qaghbe'` -> `Qagh tu'lu'be'`. That is how to say "there are no errors".
+- `585 tu'lu'`, `choHbe'lu'` -> `lutu'lu'`, `luchoHbe'lu'`. `-lu'` with a plural object needs `lu-`.
+- `wI-` with a plural object -> `DI-`. "We ... them".
+- `yIlo'Qo'` with several objects -> `tIlo'Qo'`. Plural object of an imperative.
+- `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
+- `vIghojmoHbe'qa'` -> `vIghojqa'moHbe'`. `-qa'` comes before `-moH`.
+- `lab Daq` -> `labDaq`. `-Daq` is attached to a noun and never stands alone.
+
+### Numbers
+- `6000 mIwmey` -> `6000 mIw`. No `-mey` after a number.
+
+### Wrong words
+- `ok` -> `Qapchu' Hoch`. `ok` is not Klingon.
+- `wuq'nIS` -> `wuqnIS`. `wuq'` is "have a headache"; `wuq` is "decide".
+- `ngoDmey vIchoHbe'` -> `ngoq vIchoHbe'`. `ngoD` is "fact"; `ngoq` is "code".
+- `'aghmoH` -> `'ang`. "Show".
+- `qawHaq Hab` -> `yapbe' qawHaq`. `Hab` is "be smooth", not "run out".
+- `mem` -> `qawHaq`. Computer memory.
+- `Degh` -> `quotation mark`. `Degh` is "insignia".
+- `ghorgh ... rInDI'` -> `rInDI'`. `ghorgh` only asks "when?"; `-DI'` already says "when".
+- `waH` -> `tob` (test) or `vIQapmoH` (run code). The translator can't confirm `waH`.
+
+## Terms
+
+### Klingon
+| English | Klingon |
+|---|---|
+| computer | `De'wI'` |
+| data | `De'` |
+| code | `ngoq` |
+| memory | `qawHaq` |
+| error | `Qagh` |
+| training run | `ghojmeH mIw` |
+| to train (a model) | `ghojmoH` |
+| to test | `tob` |
+| to measure | `juv` |
+| to examine | `nuD` |
+| to read | `laD` |
+| to choose | `wIv` |
+| to add / remove / change | `chel` / `teq` / `choH` |
+| to show | `'ang` |
+| book | `paq` |
+| word / sentence / line | `mu'` / `mu'tlhegh` / `tlhegh` |
+| number | `mI'` |
+| name / speaker | `pong` / `jatlhwI'` |
+
+### Keep the English term in backticks
+`model`, `step`, `train` (the lab command), `sft`, `pretrain`, `eval`,
+`loss`, `bpc`, `checkpoint`, `dataset`, `GPU`, `sample`, `smoke test`,
+`logs`, `lab`, `gate`, `bytes`, `file`, `quotation mark`
+
+- `lab` in backticks matters: bare `lab` is a Klingon verb ("transmit data").
+- `file`: agents have written `teywI'`, but the translator can't confirm it.
+
+## Rule
+No canon word, or not sure of it: use the English term in backticks. Never invent one.

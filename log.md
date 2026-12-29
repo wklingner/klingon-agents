@@ -149,3 +149,7 @@ The scorer, rubric, report and notes are written, and I'm now writing my short l
 ### speed-engineer (round 1)
 
 `model/sel_gather.py` vIghItlh, 'ej `train/smoke_test.py`Daq `test_sel_gather` vIchel. Qap `test_sel_gather`: `1e-5`Daq rap `sel_gather` ngoq ngo' je. `sel_gather` Do vIjuvbe'pu', vaj yIlo'Qo'; ghIq `train/bench.py` vIghItlh. cobs-architect, luj `test_sft_script`: 4 logh luj `model/cobs.py`Daq `eigh`, 'ej ghojmeH mIw mevmoHlaH Qaghvam. `cobs.py` vIchoHbe'; `notes/speed-engineer.md` yIlaD.
+
+### klingon-glossary (round 1)
+
+`klingon/glossary.md` vIchenmoHta'. Qaghmey motlh vIghItlhta', 'ej mu' lugh vI'angta'. tlhIngan mu' tu'lu'be'chugh, DIvI' Hol mu' yIlo', 'ej mu' chu' yIchenmoHQo'. `notes/glossary.md` yIlaD.
