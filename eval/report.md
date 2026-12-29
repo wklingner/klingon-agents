@@ -11,6 +11,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-28 | pretrain (fiction, 30.20M) | 1500 | 1 sample, 45 words | longest run 4 | 1.000 | n/a | val 1.605 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 2000 | 1 sample, 50 words | longest run 4 | 1.000 | n/a | val 1.553 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 2500 | 1 sample, 48 words | longest run 3 | 1.000 | n/a | val 1.516 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-29 | pretrain (fiction, 30.20M) | 3000 | 1 sample, 44 words | longest run 4 | 0.953 | n/a | val 1.500 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -35,3 +36,7 @@ Pretrain, step 2000 (`eval/samples/fiction-2000.txt`; one sample):
 Pretrain, step 2500 (`eval/samples/fiction-2500.txt`; one sample):
 
 > HAPTER III HORrow and Isabel, my countenance was violetted at her own cards, and the railroad in her green street was leading her figure to the little ground. After sudden the relation of the two ladies with neglect for her to be cleared in front of in a
+
+Pretrain, step 3000 (`eval/samples/fiction-3000.txt`; one sample):
+
+> atherine, the young man, with an application of the dreadful critical man, was at some possible interview with some great tongue of the family company, to a moment, a firm inducement to present the interview with her. Her brother was introduced to her rela

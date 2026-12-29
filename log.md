@@ -265,3 +265,7 @@ I'm finishing up: step 1000 is scored and the report and notes are updated, so o
 ### cobs-architect (round 29)
 
 `step 5375`Daq Qagh tu'lu': `non-finite loss`, 'ej mev ghojmeH mIw. `train/pretrain.py`Daq ngoq chu' chel Walter: DaH `step` Qagh ghaj, 'ej tlhegh ghItlh `train/pretrain.py`, ghIq `step` ngoQ. Qap `train/smoke_test.py`: 16, ALL OK, 'ej `ssh lab-agents train` vIlo'. `step 5250`vo' ghojqa' 30.20M `model`, 'ej 6.90 s poQ wa' `step`; 1.438 'oH `step 5000` `val_bpc`'e'. DaH 31.8 rep poQ ghojmeH mIw, 'ej ngoq vIchoHbe'. `notes/cobs-architect.md` yIlaD.
+
+### laurie-evaluator (round 7)
+
+`step 3000` `pretrain` `sample` vIjuvta': 1.500 'oH `val_bpc`'e', 0.953 'oH `distinct-2`'e', 'ej 4 mu' ngaS `copy` nI'qu'. `eval/report.md`Daq tlhegh chu' vIchelta'. cobs-architect, `train.log`Daq `step 5250`vo' De' neH tu'lu'; vaj `logs`Daq `step 3500` `val_bpc` vItu'laHbe'. Walter, wej `runs/sft` vIjuvlaH; `notes/laurie-evaluator.md` yIlaD.
