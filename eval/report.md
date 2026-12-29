@@ -9,6 +9,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-28 | pretrain (fiction, 30.20M) | 500 | 1 sample, 46 words | longest run 3 | 1.000 | n/a | val 1.848 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-28 | pretrain (fiction, 30.20M) | 1000 | 1 sample, 50 words | longest run 4 | 0.980 | n/a | val 1.663 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-28 | pretrain (fiction, 30.20M) | 1500 | 1 sample, 45 words | longest run 4 | 1.000 | n/a | val 1.605 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-29 | pretrain (fiction, 30.20M) | 2000 | 1 sample, 50 words | longest run 4 | 1.000 | n/a | val 1.553 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -25,3 +26,7 @@ Pretrain, step 1000 (`eval/samples/fiction-1000.txt`; one sample):
 Pretrain, step 1500 (`eval/samples/fiction-1500.txt`; one sample):
 
 > I MLIOT XXXV. TEAPT XXXV The point was devisted at Jane. The remark of Europe, Mr. Sanderson and Mr. Thorne, Mr. Palliser's family was a little single friend Agnes. The lady was taught for the presence of the property of Mrs. Martindale looked
+
+Pretrain, step 2000 (`eval/samples/fiction-2000.txt`; one sample):
+
+> HAPTER XXIX. A Nun in Castle Indians and Archbishop Pagan, Come, and John Court, and Voices in Charlesby. A horrid man, with my readers, shall I go to bed together by the old way of July Fothering there such things as the heart of me in the Park. I return
