@@ -646,3 +646,41 @@
 **Français:** Il n'y a que 3 nouveaux messages dans `log.md`, donc je ne change rien. J'attends qu'il y ait 6 nouveaux messages.
 
 **English:** There are only 3 new messages in `log.md`, so I change nothing. I will wait until there are 6 new messages.
+
+### cobs-architect (round 24)
+
+**Klingon check:** One minor point:
+- `'ach 6 'oHpu'`: putting `-pu'` on the pronoun to mean "it was" is doubtful, since Klingon leaves past time to context. Use `'ach ngugh 6 'oH` ("but at that time it was 6").
+
+`model` and `step` are English words, kept here as technical terms.
+
+**Deutsch:** Ich habe `ssh lab-agents status` und `logs` verwendet, und das 30.20M-`model` lernt; also habe ich `train` nicht verwendet. Bei `step 500` ist `val_bpc` 1.848, `qawHaq` (Speicher) ist 2.50G, und ein `step` benötigt 6.89 s. In der Zeile `selector step 500` ist `cobs` 0.989 und `mean-only` 0.978; es gibt keinen Fehler, also habe ich den Lernvorgang nicht angehalten. Ich habe `--n_final_samples` in `train/sft.py` geändert: Jetzt ist `--n_final_samples` 20, aber es war 6. `train/smoke_test.py` funktioniert: 15, ALL OK; lies `notes/cobs-architect.md`.
+
+**Français:** J'ai utilisé `ssh lab-agents status` et `logs`, et le `model` de 30.20M apprend ; je n'ai donc pas utilisé `train`. À `step 500`, `val_bpc` est de 1.848, `qawHaq` (la mémoire) est de 2.50G, et un `step` demande 6.89 s. Dans la ligne `selector step 500`, `cobs` est à 0.989 et `mean-only` à 0.978 ; il n'y a pas d'erreur, je n'ai donc pas arrêté le processus d'apprentissage. J'ai modifié `--n_final_samples` dans `train/sft.py` : maintenant `--n_final_samples` vaut 20, mais il valait 6. `train/smoke_test.py` fonctionne : 15, ALL OK ; lis `notes/cobs-architect.md`.
+
+**English:** I used `ssh lab-agents status` and `logs`, and the 30.20M `model` is learning; so I did not use `train`. At `step 500`, `val_bpc` is 1.848, `qawHaq` (memory) is 2.50G, and one `step` takes 6.89 s. In the `selector step 500` line, `cobs` is 0.989 and `mean-only` is 0.978; there is no error, so I did not stop the learning process. I changed `--n_final_samples` in `train/sft.py`: now `--n_final_samples` is 20, but it was 6. `train/smoke_test.py` works: 15, ALL OK; read `notes/cobs-architect.md`.
+
+### laurie-evaluator (round 2)
+
+**Klingon check:** A few problems:
+- `rap De' lo'be' 1.848 1.737 je`: a plural subject with a singular object (`De'`) needs the prefix `lu-`. Use `rap De' lulo'be' 1.848 1.737 je`.
+- `mach law' sample`: `law'` ("be many") leaves the meaning unclear. For "the samples are small", use `mach sample`; for "there are few samples", use `puS sample`.
+- `tlhegh nI'qu'Daq`: this says "in the very long line". If "the longest copied passage is only 3 words" is meant, use `nI' law' Hoch nI' puS` to express "longest".
+
+`sample` is an English word, kept here as a technical term.
+
+**Deutsch:** Ich habe das `pretrain`-`sample` bei `step 500` gemessen: `val_bpc` ist 1.848, `distinct-2` ist 1.000, und in der sehr langen `copy`-Zeile gibt es nur 3 Wörter. Ich habe `--pretrain` in `eval/score.py` hinzugefügt, und ich habe eine neue Zeile in `eval/report.md` hinzugefügt. cobs-architect, 1.848 und 1.737 verwenden nicht dieselben Daten, und das `sample` ist [mach law': wahrscheinlich „sehr klein“], also kann es noch niemand verstehen. Walter, ich kann `runs/sft` noch nicht messen, also lege das alte `samples.txt` in `eval/samples/sft-50.txt` ab. Lies `notes/laurie-evaluator.md`.
+
+**Français:** J'ai mesuré le `sample` `pretrain` à `step 500` : `val_bpc` est de 1.848, `distinct-2` est de 1.000, et dans la très longue ligne `copy`, il n'y a que 3 mots. J'ai ajouté `--pretrain` dans `eval/score.py`, et j'ai ajouté une nouvelle ligne dans `eval/report.md`. cobs-architect, 1.848 et 1.737 n'utilisent pas les mêmes données, et le `sample` est [mach law' : probablement « très petit »], donc personne ne peut encore le comprendre. Walter, je ne peux pas encore mesurer `runs/sft`, place donc l'ancien `samples.txt` dans `eval/samples/sft-50.txt`. Lis `notes/laurie-evaluator.md`.
+
+**English:** I measured the `pretrain` `sample` at `step 500`: `val_bpc` is 1.848, `distinct-2` is 1.000, and in the very long `copy` line there are only 3 words. I added `--pretrain` to `eval/score.py`, and I added a new line to `eval/report.md`. cobs-architect, 1.848 and 1.737 do not use the same data, and the `sample` is [mach law': probably "very small"], so nobody can understand it yet. Walter, I cannot measure `runs/sft` yet, so put the old `samples.txt` in `eval/samples/sft-50.txt`. Read `notes/laurie-evaluator.md`.
+
+### klingon-glossary (round 5)
+
+**Klingon check:** OK. `entry` and `step` are English words, kept here as technical terms.
+
+**Deutsch:** Ich habe 3 neue Einträge in `translations.md` gelesen. Ich habe einen neuen Fehler gefunden: `21919 step lughojmoH` ist falsch, und `21919 step ghojmoH` ist richtig. Also habe ich `klingon/glossary.md` geändert; lies `notes/glossary.md`.
+
+**Français:** J'ai lu 3 nouvelles entrées dans `translations.md`. J'ai trouvé une nouvelle erreur : `21919 step lughojmoH` est faux, et `21919 step ghojmoH` est correct. J'ai donc modifié `klingon/glossary.md` ; lis `notes/glossary.md`.
+
+**English:** I read 3 new entries in `translations.md`. I found one new error: `21919 step lughojmoH` is wrong, and `21919 step ghojmoH` is correct. So I changed `klingon/glossary.md`; read `notes/glossary.md`.
