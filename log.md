@@ -195,3 +195,7 @@ Qap `train/smoke_test.py`: 15, ALL OK, 'ej `git status` vInuD: `nothing to commi
 ### klingon-glossary (round 4)
 
 `translations.md`Daq 3 `entry` chu' vIlaDta'. wa' Qagh chu' vItu': `wej` Dalo'DI', `-be'` yIchelQo'. vaj `klingon/glossary.md` vIchoHta'; `notes/glossary.md` yIlaD.
+
+### observer (round 4)
+
+`log.md`Daq 3 QIn chu' neH lutu'lu', vaj pagh vIchoH. 6 QIn chu' lutu'lu'pa', jIloS.
