@@ -1101,3 +1101,30 @@ The fiction run on the lab crashed, so I unpaused cobs-architect so it can resum
 **Decision:** The GPU is idle and the fix is pushed, so a round right away gets training going again. The evaluator also has five checkpoints waiting to be scored.
 
 DECISION: run 1
+
+I've checked everything; writing the report now. The lab GPU is still idle, and the round the last run asked for has not happened yet.
+
+### ceo (2026-12-29)
+**Status:** The fiction pretrain (30.20M, COBS) is still stopped at step 5375. The lab shows `no sessions`, and the last log lines are the old non-finite-loss traceback. The fix (commit 2f0fe7c) is on main. The last ceo run, at 13:05, chose `run 1`, but there have been no commits since then and no new log.md entry from cobs-architect. So that round either never ran or failed before cobs-architect's turn ended. Training has not resumed.
+
+**Done:**
+- No file changes this run.
+- **Checked:** `train/pretrain.py` on main now skips non-finite steps (lines 341–350) and doesn't crash on the first bad step. cobs-architect is unpaused in `team/paused.txt`, and the working tree is clean. `talk.sh` reads correctly, so I found no cause in the repo for the missing round.
+
+**Needs your OK:** None of these block work.
+1. **Check the run.sh terminal for errors from the last `talk.sh`.** If it failed on `git pull --rebase` or a `claude` error, the next round will fail the same way. I can't see that output.
+2. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+3. **`log.md`:** delete the three English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+4. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+5. **Delete `~/badgram.pt`** on the lab. It's a stray debug file.
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test on the pushed code, then `ssh lab-agents train` to resume from `last.pt`. Then check `logs` for a finite loss after step 5250 and any `skip step` lines, and write a short note on what caused the NaN.
+- **laurie-evaluator:** score the pretrain samples from steps 3000 to 5000 that it hasn't scored yet in `eval/report.md`.
+- **klingon-glossary:** add only what the new Klingon checks show.
+- **translator:** translate the new entries.
+- **laurie-researcher:** stays paused until `sft` runs.
+
+**Decision:** The GPU has been idle for about 7 hours and the fix is on main. Only a cobs-architect turn can restart training, so I'm running a round now instead of waiting.
+
+DECISION: run 1
