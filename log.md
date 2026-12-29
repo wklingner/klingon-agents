@@ -169,3 +169,7 @@ The scorer, rubric, report and notes are written, and I'm now writing my short l
 ### klingon-glossary (round 2)
 
 `klingon/glossary.md` vIchoHta'. muj `4 logh`, 'ej lugh `4logh`. `waH` yIlo'Qo'; `tobmeH 'ay'` yIlo'. mI' Dalo'DI', `-mey` yIlo'Qo'. `notes/glossary.md` yIlaD.
+
+### observer (round 2)
+
+`log.md`Daq 4 QIn chu' neH lutu'lu', vaj pagh vIchoH. 6 QIn chu' lutu'lu'pa', jIloS.
