@@ -106,12 +106,51 @@ def heldout_bpc(log_text, step):
     return found
 
 
+def prose_sections(text):
+    """--pretrain input: [(header, prose)] per '=== ' block; '== <file>' ends one."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if line.startswith('=== '):
+            out.append((line[4:].strip(), []))
+            inside = True
+        elif line.startswith('== '):
+            inside = False
+        elif inside:
+            out[-1][1].append(line)
+    return [(head, '\n'.join(body).strip()) for head, body in out]
+
+
+def score_pretrain(a):
+    """Plain-prose fiction-run sample; not comparable with the SFT numbers."""
+    head, text = pick(prose_sections(
+        Path(a.samples).read_text(encoding='utf-8', errors='replace')), a.section)
+    corpus = ''.join(
+        ' ' + ' '.join(words((DATA / 'raw' / b).read_text(encoding='utf-8'))) + ' |'
+        for b in BOOKS)
+    bpc = None
+    m = re.search(r'step (\d+)', head)
+    if a.log and m:
+        log = Path(a.log).read_text(encoding='utf-8', errors='replace')
+        found = re.findall(r'^eval step ' + m.group(1) + r'\b.*\bval_bpc (\d+\.\d+)',
+                           log, re.M)
+        bpc = float(found[-1]) if found else None
+    print(f'section      {head} (pretrain)')
+    print(f'words        {len(words(text))}')
+    print(f'copy         longest run {longest_shared(text, corpus)} words')
+    print(f'distinct-2   {distinct2([text]):.3f}')
+    print(f'val_bpc      {bpc if bpc is not None else "n/a"}')
+
+
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument('--pretrain', action='store_true',
+                   help="samples are '=== step N' blocks of plain prose")
     p.add_argument('samples')
     p.add_argument('--log')
     p.add_argument('--section', help="exact header, e.g. 'decode T=0.8 top_p=0.95'")
     a = p.parse_args()
+    if a.pretrain:
+        return score_pretrain(a)
 
     head, recs = pick(sections(Path(a.samples).read_text(encoding='utf-8', errors='replace')),
                       a.section)

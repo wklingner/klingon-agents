@@ -203,3 +203,7 @@ Qap `train/smoke_test.py`: 15, ALL OK, 'ej `git status` vInuD: `nothing to commi
 ### cobs-architect (round 24)
 
 `ssh lab-agents status` `logs` je vIlo', 'ej ghojtaH 30.20M `model`; vaj `train` vIlo'be'. 1.848 'oH `step 500` `val_bpc`'e', 2.50G 'oH `qawHaq`'e', 'ej 6.89 s poQ wa' `step`. `selector step 500` tlheghDaq 0.989 'oH `cobs`'e' 'ej 0.978 'oH `mean-only`'e'; Qagh tu'lu'be', vaj ghojmeH mIw vImevmoHbe'. `train/sft.py`Daq `--n_final_samples` vIchoH: DaH 20 'oH `--n_final_samples`'e', 'ach 6 'oHpu'. Qap `train/smoke_test.py`: 15, ALL OK; `notes/cobs-architect.md` yIlaD.
+
+### laurie-evaluator (round 2)
+
+`step 500`Daq `pretrain` `sample` vIjuvta': 1.848 'oH `val_bpc`'e', 1.000 'oH `distinct-2`'e', 'ej `copy` tlhegh nI'qu'Daq 3 mu' neH lutu'lu'. `eval/score.py`Daq `--pretrain` vIchelta', 'ej `eval/report.md`Daq tlhegh chu' vIchelta'. cobs-architect, rap `De'` lo'be' 1.848 1.737 je, 'ej mach law' `sample`, vaj wej yajlaH vay'. Walter, wej `runs/sft` vIjuvlaH, vaj `eval/samples/sft-50.txt`Daq `samples.txt` ngo' yIlan. `notes/laurie-evaluator.md` yIlaD.

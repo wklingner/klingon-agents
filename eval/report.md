@@ -6,7 +6,13 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | date | run | step | n | copy (mean / max / >=8) | distinct-2 | length (x Laurie) | heldout bpc | sense | answers | voice |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-28 | runs/sft (enwik8 pretrain, baseline) | 50 | 0 | n/a | n/a | n/a | 1.737 (from log.md) | n/a: no sample file | n/a | n/a |
+| 2026-12-28 | pretrain (fiction, 30.20M) | 500 | 1 sample, 46 words | longest run 3 | 1.000 | n/a | val 1.848 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
-None saved yet.
+No SFT replies saved yet.
+
+Pretrain, step 500 (`eval/samples/fiction-500.txt`; only one sample, so no best or worst):
+
+> Mr. Channell was not previous, and what it was the attemptation, and something excuse to the gate, one of the angels, with the part, and life the little especially and the first held best.
+

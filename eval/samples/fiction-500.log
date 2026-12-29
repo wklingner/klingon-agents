@@ -1,0 +1,37 @@
+== train.log
+fiction train 206443043 bytes, val 4606487 bytes; leak check: 0 of 59 held-out snippets found
+config {"vocab": 256, "d_model": 512, "n_layers": 11, "n_heads": 8, "n_kv_heads": 2, "ffn": 1344, "ctx": 1024, "block": 32, "top_k": 16, "window": 256, "rank": 4, "rope_base": 10000.0, "grad_ckpt": false}
+params 30.20M device cuda data fiction micro_bs 2 accum 8 grad_ckpt False tokens/step 16384 steps budget 44.0 h
+step 1 loss 5.6902 bpc 8.209 gnorm 54.73 lr 4.00e-06 7.09s/step mem 2.28G
+step 20 loss 3.5801 bpc 5.165 gnorm 2.73 lr 4.20e-05 6.53s/step mem 2.50G
+step 40 loss 2.9662 bpc 4.279 gnorm 2.84 lr 8.20e-05 6.87s/step mem 2.50G
+timing steps 20-60: 6.865s/step -> steps 21919 (41.8 h of steps, 359M tokens)
+step 60 loss 2.6152 bpc 3.773 gnorm 1.38 lr 1.22e-04 6.87s/step mem 2.50G eta 41.7h
+step 80 loss 2.4946 bpc 3.599 gnorm 0.66 lr 1.62e-04 6.84s/step mem 2.50G eta 41.5h
+step 100 loss 2.4240 bpc 3.497 gnorm 0.58 lr 2.02e-04 6.86s/step mem 2.50G eta 41.6h
+step 120 loss 2.4085 bpc 3.475 gnorm 0.59 lr 2.42e-04 6.86s/step mem 2.50G eta 41.6h
+step 140 loss 2.3161 bpc 3.341 gnorm 0.96 lr 2.82e-04 6.86s/step mem 2.50G eta 41.5h
+step 160 loss 2.1463 bpc 3.097 gnorm 1.05 lr 3.22e-04 6.87s/step mem 2.50G eta 41.5h
+step 180 loss 1.9934 bpc 2.876 gnorm 0.85 lr 3.62e-04 6.87s/step mem 2.50G eta 41.5h
+step 200 loss 1.8636 bpc 2.689 gnorm 0.95 lr 4.02e-04 6.87s/step mem 2.50G eta 41.5h
+step 220 loss 1.7433 bpc 2.515 gnorm 0.80 lr 4.42e-04 6.87s/step mem 2.50G eta 41.4h
+step 240 loss 1.7090 bpc 2.466 gnorm 1.19 lr 4.82e-04 6.88s/step mem 2.50G eta 41.4h
+step 260 loss 1.6588 bpc 2.393 gnorm 0.81 lr 5.22e-04 6.87s/step mem 2.50G eta 41.3h
+step 280 loss 1.5860 bpc 2.288 gnorm 1.26 lr 5.62e-04 6.88s/step mem 2.50G eta 41.4h
+step 300 loss 1.4945 bpc 2.156 gnorm 0.74 lr 6.00e-04 6.88s/step mem 2.50G eta 41.3h
+step 320 loss 1.4731 bpc 2.125 gnorm 0.60 lr 6.00e-04 6.89s/step mem 2.50G eta 41.3h
+step 340 loss 1.4979 bpc 2.161 gnorm 0.89 lr 6.00e-04 6.89s/step mem 2.50G eta 41.3h
+step 360 loss 1.4362 bpc 2.072 gnorm 0.61 lr 6.00e-04 6.89s/step mem 2.50G eta 41.3h
+step 380 loss 1.3344 bpc 1.925 gnorm 0.54 lr 6.00e-04 6.89s/step mem 2.50G eta 41.2h
+step 400 loss 1.3803 bpc 1.991 gnorm 0.57 lr 6.00e-04 6.89s/step mem 2.50G eta 41.2h
+step 420 loss 1.3680 bpc 1.974 gnorm 0.59 lr 6.00e-04 6.89s/step mem 2.50G eta 41.2h
+step 440 loss 1.3726 bpc 1.980 gnorm 0.56 lr 6.00e-04 6.89s/step mem 2.50G eta 41.1h
+step 460 loss 1.3603 bpc 1.963 gnorm 0.55 lr 6.00e-04 6.89s/step mem 2.50G eta 41.1h
+step 480 loss 1.3269 bpc 1.914 gnorm 0.53 lr 6.00e-04 6.89s/step mem 2.50G eta 41.0h
+step 500 loss 1.2984 bpc 1.873 gnorm 0.56 lr 6.00e-04 6.89s/step mem 2.50G eta 41.0h
+eval step 500 val_loss 1.2812 val_bpc 1.848
+selector step 500 gates cmp/sel/win 0.07/0.07/0.33 | sel gate/layer 0.04 0.28 0.10 0.06 0.06 0.05 0.04 0.03 0.07 0.07 0.01 | top-k mass vs oracle: cobs 0.989 mean-only 0.978 (oracle mass 0.761) | cobs/layer 0.97 1.00 0.99 0.99 0.99 1.00 0.99 0.99 0.99 0.98 0.98
+step 520 loss 1.3031 bpc 1.880 gnorm 0.46 lr 6.00e-04 7.98s/step mem 2.50G eta 47.4h
+step 540 loss 1.2600 bpc 1.818 gnorm 0.44 lr 6.00e-04 6.89s/step mem 2.50G eta 40.9h
+step 560 loss 1.2999 bpc 1.875 gnorm 0.46 lr 6.00e-04 6.89s/step mem 2.50G eta 40.9h
+step 580 loss 1.2573 bpc 1.814 gnorm 0.41 lr 6.00e-04 6.89s/step mem 2.50G eta 40.8h
