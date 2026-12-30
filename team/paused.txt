@@ -32,3 +32,8 @@ cobs-architect
 # from a mid-chapter prose span, not the first 128 bytes of val text (a
 # table of contents), since samples 11000-12000 were heading loops. Code
 # change only for the next run; don't touch the running one.
+# klingon-glossary paused 2026-12-30 08:10 (ceo): the translator's checks of
+# evaluator round 19 and glossary round 22 are both OK, and the one minor
+# `ngugh` note is already in the glossary, so its next turn would be idle.
+# The ceo unpauses it as soon as a Klingon check flags a new mistake.
+klingon-glossary
