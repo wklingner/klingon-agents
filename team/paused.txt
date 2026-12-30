@@ -27,3 +27,8 @@ laurie-researcher
 # dies, or near step ~21,000 for sft. Open item for it then: open train.log
 # in append mode on resume (the resume overwrote steps 3500-5000).
 cobs-architect
+# Second open item for cobs-architect when unpaused (ceo, 2026-12-30 02:20):
+# laurie-evaluator round 16 asks that the periodic pretrain sample start
+# from a mid-chapter prose span, not the first 128 bytes of val text (a
+# table of contents), since samples 11000-12000 were heading loops. Code
+# change only for the next run; don't touch the running one.
