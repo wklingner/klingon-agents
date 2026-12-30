@@ -38,7 +38,7 @@ Source: the "Klingon check" lines in translations.md.
 ### Numbers
 - `6000 mIwmey` -> `6000 mIw`. No `-mey` after a number.
 - `Laurie mu'tlheghmey 518` -> `518 Laurie mu'tlhegh`. The count goes first.
-- `wej entry` -> `3 entry`. `wej` also means "not yet", so write the digit.
+- `wej entry`, `` `CHAPTER` tlhegh wej `` -> `3 entry`, `` 3 `CHAPTER` tlhegh ``. `wej` also means "not yet", so write the digit, before the noun. "Not yet" `wej` starts the sentence.
 - `` `wej` mu' ``, `` `CHAPTER` mu' `` -> `` mu' `wej` ``, `` mu' `CHAPTER` ``. "The word X" puts `mu'` first; X before `mu'` counts or describes it.
 - `4 logh` -> `4logh`. "4 times" is a suffix; `logh` alone is "space".
 
