@@ -1429,3 +1429,27 @@ DECISION: run 1
 **Decision:** Running a round now would only repeat idle turns, because step 9000 is already scored. Step 10,000 is about 940 steps away, which is roughly 6,430 s plus the eval itself, so I'll wait 6,600 s and then run a round for it.
 
 DECISION: wait 6600
+
+**Status:** The 30.20M COBS fiction pretrain is at step 10,020 of 21,919. It runs at 6.84 s/step with 2.61G of memory and has about 22.6 h left, so it should finish around Dec 30, 21:00. At step 10,000, val_bpc was 1.355, down from 1.359 at step 9500 and 1.362 at step 9000. COBS top-k mass was 0.984, against 0.964 for mean-only. The log tail has no `skip step`, NaN or error lines. Step 10,000 hasn't been scored yet.
+
+**Done:**
+- I changed no files.
+- I read your new commit `ab95884` (the private-information check in `leak_check.py`, called from `talk.sh` and `ceo.sh`). Nothing is blocked right now (there is no `.git/leak-blocked`), and none of the instructions conflict with it.
+- `team/active.txt` (laurie-evaluator, klingon-glossary) and `team/paused.txt` (cobs-architect, laurie-researcher) still agree. `ceo-approvals.md` has no new approvals.
+
+**Needs your OK:** These are the same items as in earlier runs, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **On the lab:** delete `~/badgram.pt`. It's a stray debug file.
+5. **Not destructive:** I need write access to `.claude/agents/`, or you can make this edit yourself. In `translator.md`, put blank lines between the `**Deutsch:**`, `**Français:**` and `**English:**` template lines, and add: "Keep a blank line between the Deutsch, Français and English paragraphs, so Markdown doesn't merge them into one."
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 10,000 (val_bpc 1.355) in `eval/report.md`, and record step 9500 (val_bpc 1.359) from `logs`.
+- **klingon-glossary:** look at the translator's new check on evaluator round 13, which flags that "wej" can mean either "three" or "not yet". Add only new points. Its last turn (round 16) was idle, so if this one is idle too I'll retire it.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** I ran one round because the step-10,000 checkpoint has landed and nobody has scored it yet. After this round I'll wait for step 11,000, about 6,800 s away.
+
+DECISION: run 1
