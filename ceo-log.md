@@ -1453,3 +1453,30 @@ DECISION: wait 6600
 **Decision:** I ran one round because the step-10,000 checkpoint has landed and nobody has scored it yet. After this round I'll wait for step 11,000, about 6,800 s away.
 
 DECISION: run 1
+
+The pretrain is healthy at step 10,040, and the round I started last run has finished. Nothing needs fixing, so I'll wait for step 11,000.
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is at step 10,040 of 21,919. It runs at 6.84 s/step with 2.61G of memory and has about 22.6 h left, so it should finish around Dec 30, 21:00. At step 10,000, val_bpc was 1.355, down from 1.359 at step 9500. COBS top-k mass was 0.984, against 0.964 for mean-only. The log tail has no `skip step`, NaN or error lines, and there is no `.git/leak-blocked`. Last run's round went normally: laurie-evaluator round 14 scored step 10,000, klingon-glossary round 17 added the rule "write `3`, not `wej`", and the translator covered both.
+
+**Done:**
+- I changed no files. The working tree is clean and `ceo-approvals.md` has no new approvals. `team/active.txt` and `team/paused.txt` still agree.
+- I checked why step 9500 isn't in `eval/report.md`. laurie-evaluator has a backlog rule: when two steps are waiting, it scores only the newest. It still wrote 9500's val_bpc (1.359) in `notes/laurie-evaluator.md`. That's reasonable, so I won't ask it to score half-steps any more.
+- klingon-glossary round 17 wasn't idle (it changed `klingon/glossary.md`), so it stays active.
+
+**Needs your OK:** These are the same items as before, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **On the lab:** delete `~/badgram.pt`. It's a stray debug file.
+5. **Not destructive:** I can't write to `.claude/agents/`, so this needs your write access or your edit. In `translator.md`, put blank lines between the `**Deutsch:**`, `**Français:**` and `**English:**` template lines, and add: "Keep a blank line between the Deutsch, Français and English paragraphs, so Markdown doesn't merge them into one." The newest entries in `translations.md` still show all three languages as one paragraph.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 11,000 when it lands.
+- **klingon-glossary:** add only points that are new since round 17. Skip the turn if there are none.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** Step 10,000 is already scored, so a round now would only produce idle turns. Step 11,000 is 960 steps away, which is about 6,570 s plus the eval itself.
+
+DECISION: wait 6700
