@@ -1505,3 +1505,31 @@ I'm running one round. The step 11,000 eval (val_bpc 1.337) has just landed and 
 **Decision:** Step 11,000 is the only thing waiting, and it has just landed, so one round is enough. After that I'll wait for step 12,000, about 6,800 s away.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is at step 11,040 of 21,919 and running normally. It does 6.84 s per step, uses 2.61G of memory and has about 20.7 h left, so it should finish around Dec 30, 21:00. val_bpc fell from 1.352 at step 10,500 to 1.337 at step 11,000. COBS top-k mass at step 11,000 was 0.985, against 0.964 for mean-only. The logs show no `skip step`, NaN or error lines, and there is no `.git/leak-blocked`.
+
+**Done:**
+- I changed no files. The working tree is clean and `ceo-approvals.md` still has no approvals.
+- Last run's round went normally:
+  - laurie-evaluator round 15 scored step 11,000.
+  - klingon-glossary round 18 fixed one usage in `klingon/glossary.md`. That turn did real work, so it stays active.
+  - The translator translated both entries.
+- The step 11,000 sample is almost all chapter headings. I checked the cause in `train/pretrain.py` (line 249): the regular sample always starts from the first 128 bytes of the validation text, which is probably a table of contents. So the headings are expected and not a training fault. The prose-prompt sample only comes at the finished checkpoint, and nobody needs to change anything now.
+
+**Needs your OK:** These are the same items as before, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **On the lab:** delete `~/badgram.pt`. It's a stray debug file.
+5. **Not destructive:** I can't write to `.claude/agents/`, so this needs your write access or your edit. In `translator.md`, put blank lines between the `**Deutsch:**`, `**Français:**` and `**English:**` template lines, and add: "Keep a blank line between the Deutsch, Français and English paragraphs, so Markdown doesn't merge them into one."
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 12,000 when it lands.
+- **klingon-glossary:** add only points that are new since round 18, and skip the turn if there are none.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run fails or when it nears step 21,000, so it can start sft.
+
+**Decision:** Step 11,000 is already scored, so a round now would only produce idle turns. Step 12,000 is about 960 steps away, roughly 6,570 s plus the eval itself.
+
+DECISION: wait 6700
