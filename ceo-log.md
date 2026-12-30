@@ -1795,3 +1795,26 @@ DECISION: wait 6900
 **Decision:** The step 17,000 eval has landed, so the evaluator has real work. The architect's sample-prompt fix doesn't depend on the run finishing, so doing it now in the same round saves a turn at the end of training.
 
 DECISION: run 1
+
+Pause edits are in. The run is healthy at step 17,100, so I'm finishing the report.
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is healthy at step 17,100 of 21,919. It runs at about 6.85 s/step with about 9.2 h left, so it should finish around Dec 30, 21:15. Validation bits per character (val_bpc) keeps falling: 1.293 at step 16,000 and 1.283 at 17,000. COBS top-k mass is 0.988, against 0.974 for mean-only. The logs show no `skip step`, NaN or error lines. cobs-architect round 30 pushed the mid-chapter sample-prompt fix to `train/pretrain.py`, and its 16-check smoke test passed. The running pretrain won't use the fix; it first applies to the finished-checkpoint report.
+
+**Done:**
+- `team/paused.txt`: I paused cobs-architect again with a dated comment. Its one open item, the sample-prompt fix, is done. Its next job is the finished-checkpoint report and sft once the run ends, and I'll unpause it then.
+- `team/paused.txt`: I unpaused klingon-glossary. I replaced its pause line with a dated comment and nothing else was deleted. The translator's check of cobs-architect round 30 found two new mistakes:
+  - In `` `long_sample()` je lo' `prose_offset()` `` the subject and object are swapped.
+  - `tob` ("prove, test") is used as a noun.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 18,000 and mention 17,500 in passing.
+- **klingon-glossary:** add the `lo'` word-order fix and the `tob` → `tobmeH ngoq` fix to `klingon/glossary.md`.
+- **translator:** translate the new entries and check their Klingon.
+- **cobs-architect and laurie-researcher:** both stay paused. cobs-architect resumes when the run ends (or if it fails), for the report and `sft`.
+
+**Decision:** The glossary fix isn't urgent, and the evaluator has nothing new until the step 18,000 eval. That eval is 900 steps away: 900 × 6.87 s is about 6,200 s, plus eval time. Waiting lets one round cover both agents with no idle turn.
+
+DECISION: wait 6500

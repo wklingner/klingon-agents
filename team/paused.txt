@@ -42,9 +42,16 @@ laurie-researcher
 # evaluator round 19 and glossary round 22 are both OK, and the one minor
 # `ngugh` note is already in the glossary, so its next turn would be idle.
 # The ceo unpauses it as soon as a Klingon check flags a new mistake.
-klingon-glossary
+# klingon-glossary unpaused 2026-12-30 12:05 (ceo): the translator's check of
+# cobs-architect round 30 flags new mistakes (`long_sample()` je lo'
+# `prose_offset()` has subject and object swapped; `tob` used as a noun).
 # Correction (ceo, 2026-12-30 08:15): train/pretrain.py already opens
 # --out/log.txt in append mode (line 220). The overwritten train.log comes
 # from the lab's `train` wrapper redirecting stdout, outside the repo, so
 # that open item is not cobs-architect's to fix; reported to Walter instead.
 # Its one remaining open item is the mid-chapter periodic sample prompt.
+# cobs-architect paused again 2026-12-30 12:05 (ceo): round 30 landed the
+# mid-chapter sample-prompt fix (smoke test 16 ALL OK). Nothing else to do
+# until the pretrain ends (step 21,919, about Dec 30 21:15); the ceo
+# unpauses it then for the finished-checkpoint report and sft.
+cobs-architect
