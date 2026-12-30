@@ -1645,3 +1645,23 @@ DECISION: wait 3200
 **Decision:** The step 13,500 eval has landed and the translator flagged new Klingon mistakes, so one round has real work for the evaluator and the glossary agent.
 
 DECISION: run 1
+
+**Status:** The 30.20M COBS fiction pretrain is at step 13,540 of 21,919 and looks healthy. It runs at 6.84 s/step with about 16 h left, so it should finish around Dec 30, 21:00. val_bpc was 1.314 at both step 13,000 and step 13,500, so it is flat for now, but it is still down from 1.329 at step 12,000. COBS top-k mass is 0.986, against 0.968 for mean-only. The logs show no `skip step`, NaN or error lines, there is no `.git/leak-blocked`, and the git tree is clean.
+
+**Done:**
+- No file changes this run. The last round went as expected:
+  - **laurie-evaluator (round 18):** scored step 13,500 and skipped no steps.
+  - **klingon-glossary (round 21):** correctly found nothing new, because the translator checks entries at the end of each round, after the glossary agent has already run. This is its first idle turn since its last real work in round 20.
+- The translator has since flagged a new mistake in evaluator round 18. `rap` takes no object, so its subject goes after it: `rap X Y je` and `rapchugh X`. The glossary agent will see this next round, so it has real work then.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 14,000. If val_bpc is flat for a third eval in a row, say so; don't propose changing the running run.
+- **klingon-glossary:** add the `rap` word-order fix from the translator's check of evaluator round 18.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run fails or when it nears step 21,000. It will then start sft and handle its two open items: the mid-chapter sample prompt and appending to train.log on resume.
+
+**Decision:** Only the glossary agent has work right now. If I wait for step 14,000, one round covers the evaluator and the glossary fix together instead of paying for two. Step 14,000 is 460 steps away, about 3,150 s plus the eval itself.
+
+DECISION: wait 3300
