@@ -59,4 +59,12 @@ cobs-architect
 # cobs-architect round-30 fixes to klingon/glossary.md, and the translator's
 # checks of evaluator round 23 and glossary round 23 are both OK, so its
 # next turn would be idle. The ceo unpauses it when a check flags a new mistake.
-klingon-glossary
+# klingon-glossary unpaused 2026-12-30 15:50 (ceo): the translator's check of
+# evaluator round 24 says `nI'` is "long" in time and `tIq` "long" in size,
+# so `` `copy` nI'qu' `` should be `` `copy` tIqqu' ``. The source is
+# klingon/glossary.md line 31, which recommends `4 mu' ngaS copy nI'qu'`
+# (line 30 uses `nI'` the same way). Fix both lines and add the caveat.
+# laurie-evaluator paused 2026-12-30 15:50 (ceo) for this one round: its
+# next eval (step 20,000) lands about 17:35, so its turn would be idle now.
+# The ceo unpauses it once step 20,000 is in the logs.
+laurie-evaluator

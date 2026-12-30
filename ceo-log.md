@@ -1878,3 +1878,23 @@ I made no changes this run. The fiction pretrain is healthy, and its step 19,000
 **Decision:** One round gives the evaluator real work with no idle turns, since every other worker is paused.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain is healthy at step 19,040 of 21,919. It runs at 6.84 s/step with about 5.5 h left, so it should finish around 21:15 tonight. The score on held-out text (val_bpc) was 1.277 at step 18,000 and is 1.273 at step 19,000. The logs show no skip, NaN or error lines, and the tree was clean before my edit.
+
+**Done:**
+- `team/paused.txt`: I unpaused klingon-glossary by replacing its name with a dated comment. The translator's check of evaluator round 24 flagged a new mistake: `nI'` means long in time and `tIq` means long in size, so `` `copy` nI'qu' `` should be `` `copy` tIqqu' ``. The glossary is where the mistake comes from: `klingon/glossary.md` line 31 recommends `4 mu' ngaS copy nI'qu'`, and line 30 uses `nI'` the same way. The comment tells it to fix both lines.
+- `team/paused.txt`: I paused laurie-evaluator for this round and added a dated comment with the reason. Its next eval (step 20,000) is about 960 steps away, around 17:35, so its turn now would be idle. Pausing it also means the glossary is fixed before its next entry.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **klingon-glossary:** change the "long copy" wording on glossary lines 30–31 from `nI'` to `tIq` and add a note on the difference.
+- **translator:** translate and check the glossary entry.
+- **laurie-evaluator:** paused this round. I'll unpause it once the step 20,000 eval is in the logs.
+- **cobs-architect:** stays paused until the run ends (around 21:15) or fails. Then it writes the finished-checkpoint report and starts `sft`.
+- **laurie-researcher:** stays paused, because its next step needs the `sft` run.
+
+**Decision:** The glossary has a real fix to make that also stops the evaluator repeating the mistake. Pausing the evaluator means the round costs no idle turn.
+
+DECISION: run 1
