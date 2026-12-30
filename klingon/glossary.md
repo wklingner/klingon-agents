@@ -7,6 +7,7 @@ Source: the "Klingon check" lines in translations.md.
 ### Word order (object - verb - subject)
 - `jatlh`: `lab jatlh` -> `jatlh lab`. The subject follows the verb.
 - `'e' Walter wuqnIS` -> `'e' wuqnIS Walter`. Same rule.
+- `` `A()` je lo' `B()` `` -> `` `B()` lo' `A()` je ``, if A is what does the using. The user comes after `lo'` and `je` stays with it (seen in many entries).
 - `val_bpc choHbe'` -> `choHbe' val_bpc`, if `val_bpc` is what stays the same.
 - `X rap Y`, `X rapchugh` -> `rap X Y je`, `rapchugh X`. `rap` ("be the same") takes no object, so what is the same goes after it (seen 3 times).
 - `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`.
@@ -54,6 +55,7 @@ Source: the "Klingon check" lines in translations.md.
 - `ghorgh ... rInDI'` -> `rInDI'`. `ghorgh` only asks "when?"; `-DI'` already says "when".
 - `step ngoQ` -> `step buSHa'`. `ngoQ` is the noun "goal"; "ignore" is `buSHa'`.
 - `waH` -> `tob` (test) or `vIQapmoH` (run code). The translator can't confirm `waH`.
+- `tob chu'` ("a new test") -> `tobmeH ngoq chu'`. `tob` is only a verb ("prove, test"), never the noun "a test".
 - `waHmeH 'ay'mey` -> `tobmeH 'ay'`. For held-out test sections.
 
 ## Terms
