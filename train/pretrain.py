@@ -244,14 +244,24 @@ def main():
                    ck + '.tmp')
         os.replace(ck + '.tmp', ck)
 
+    def prose_offset(n_p):
+        # start of a paragraph in mid-val prose, not the front matter / table
+        # of contents at val[0] (which made every periodic sample a CHAPTER list)
+        at = min(10_000, max(0, len(val_d) // 2 - n_p))
+        raw = bytes(val_d[at:at + 4096].to(torch.uint8).tolist())
+        cut = raw.find(b'\n\n')
+        return at + (cut + 2 if 0 <= cut < len(raw) - n_p - 2 else 0)
+
     def sample():
+        n_p = 128
+        off = prose_offset(n_p)
         model.eval()
-        prompt = val_d[:128].long()[None].to(dev)
-        out = model.generate(prompt, 256)[0, 128:].cpu()
+        prompt = val_d[off:off + n_p].long()[None].to(dev)
+        out = model.generate(prompt, 256)[0, prompt.shape[1]:].cpu()
         model.train()
         txt = bytes(out.to(torch.uint8).tolist()).decode('utf-8', 'replace')
         with open(os.path.join(a.out, 'samples.txt'), 'a') as f:
-            f.write(f'=== step {step}\n{txt}\n\n')
+            f.write(f'=== step {step} prompt val[{off}:{off + n_p}]\n{txt}\n\n')
 
     def long_sample():
         # finished ckpt only: a long continuation of a prose prompt (not the
@@ -260,10 +270,7 @@ def main():
         n_p, n = 512, a.long_sample
         if n <= 0:
             return
-        at = min(10_000, max(0, len(val_d) // 2 - n_p))
-        raw = bytes(val_d[at:at + 4096].to(torch.uint8).tolist())
-        cut = raw.find(b'\n\n')
-        off = at + (cut + 2 if 0 <= cut < len(raw) - n_p - 2 else 0)
+        off = prose_offset(n_p)
         prompt = val_d[off:off + n_p].long()[None].to(dev)
         torch.manual_seed(1234)
         model.eval()

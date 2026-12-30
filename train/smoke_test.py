@@ -490,6 +490,9 @@ def test_pretrain_script():
         smp = open(os.path.join(d, 'samples.txt'), encoding='utf-8').read()
         heads = [l for l in smp.splitlines() if l.startswith('=== step 35 long 64 bytes')]
         assert len(heads) == 1 and smp.count('=== step 35 long') == 1, smp[-400:]
+        # periodic samples start mid-val at a paragraph, not at val[0] (front matter)
+        per = [l for l in smp.splitlines() if l.startswith('=== step ') and ' long ' not in l]
+        assert per and all(' prompt val[' in l and ' prompt val[0:' not in l for l in per), per
         assert any(l.startswith('long sample step 35: 64 bytes') for l in out), out
         assert torch.load(os.path.join(d, 'last.pt'))['step'] == 35
     ok(f'pretrain.py trains (loss {losses[0]:.2f} -> {losses[-1]:.2f}), '
