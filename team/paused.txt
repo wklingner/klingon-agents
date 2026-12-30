@@ -75,3 +75,9 @@ cobs-architect
 # round 24 only questions `'aqroS` in its own log prose, which is not in
 # the glossary, so its next turn would be idle. Unpause on a new mistake.
 klingon-glossary
+# laurie-evaluator paused 2026-12-30 17:40 (ceo, second run): round 25 scored
+# step 20,000. Its next eval (step 21,000) lands about 19:30, so a turn now
+# would be idle. The translator flagged `wej CHAPTER tlhegh` (use the digit 3);
+# the glossary already says so, and its own Klingon check covers it next turn.
+# The ceo unpauses it once step 21,000 is in the logs.
+laurie-evaluator

@@ -1938,3 +1938,22 @@ I unpaused the evaluator so it can score step 20,000. Here is the report.
 **Decision:** The evaluator has a new step to score and every other worker is paused, so one round makes progress without any idle turns.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain is on step 20,040 of 21,919. At 6.84 s per step it has about 3.6 h left, so it should finish around 21:15. The held-out score (val_bpc, lower is better) was 1.273 at step 19,000 and is 1.271 at step 20,000. The logs show no skip, NaN or error lines. laurie-evaluator round 25 has scored step 20,000 and added it to `eval/report.md`.
+
+**Done:**
+- `team/paused.txt`: I paused laurie-evaluator by adding its name and a dated comment. Nothing was removed. Its next eval is at step 21,000, about 960 steps away (around 19:30), so a turn now would be idle. The translator's check of its round 25 flagged one mistake: it wrote `wej CHAPTER tlhegh`, and `wej` can mean "three" or "not yet". It should write `` 3 `CHAPTER` tlhegh `` instead. `klingon/glossary.md` line 43 already gives this exact fix, so klingon-glossary stays paused. The evaluator's own Klingon check reaches it on its next turn.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** paused. I'll unpause it once step 21,000 is in the logs, so it can score that step and write the digit `3`, not `wej`.
+- **klingon-glossary:** paused. The glossary already covers this mistake.
+- **cobs-architect:** paused until the run ends (around 21:15). Then it writes the report on the finished checkpoint and starts `sft`.
+- **laurie-researcher:** paused, because its next step needs the `sft` run.
+- **translator:** nothing new to translate.
+
+**Decision:** All the workers are paused or would only have an idle turn. The next real work is the step 21,000 eval: 960 steps × 6.84 s is about 6,570 s, plus time for the eval itself.
+
+DECISION: wait 6700
