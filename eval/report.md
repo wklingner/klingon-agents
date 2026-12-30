@@ -20,6 +20,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-29 | pretrain (fiction, 30.20M) | 9000 | 1 sample, 47 words | longest run 4 | 0.978 | n/a | val 1.362 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 10000 | 1 sample, 51 words | longest run 4 | 1.000 | n/a | val 1.355 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 11000 | 1 sample, 45 words | longest run 3 | 1.000 | n/a | val 1.337 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-30 | pretrain (fiction, 30.20M) | 12000 | 1 sample, 39 words (11500 skipped) | longest run 2 | 0.658 | n/a | val 1.329 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -76,3 +77,7 @@ Pretrain, step 10000 (`eval/samples/fiction-10000.txt`; one sample; one heading 
 Pretrain, step 11000 (`eval/samples/fiction-11000.txt`; one sample; almost all chapter headings, like step 6000; 10500 skipped, also mostly headings):
 
 > CHAPTER XI. THE HISPARY OF THE MANIOTHER FROM THE DEATH THIRTY-EIGHT. CHAPTER XXIII. CHAPTER XVI. CHAPTER XLIV. AN AND HOW CHAPTER XL. ETHE HEARD
+
+Pretrain, step 12000 (`eval/samples/fiction-12000.txt`; one sample; only chapter headings, a loop; 11500 skipped, also a heading loop; worst pretrain sample by distinct-2):
+
+> hapter XXVIII Book I Chapter III. Chapter XVII Busy XI. Chapter XII. Chapter XVIII. Chapter XXIV. She XVIII. Chapter XXIV. Chapter XXIV.
