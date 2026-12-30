@@ -29,6 +29,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M) | 16000 | 1 sample, 43 words (15500 skipped) | longest run 3 | 1.000 | n/a | val 1.293 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 17000 | 1 sample, 43 words (16500 skipped) | longest run 4 | 0.976 | n/a | val 1.283 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 18000 | 1 sample, 45 words (17500 skipped) | longest run 3 | 0.909 | n/a | val 1.277 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-30 | pretrain (fiction, 30.20M) | 19000 | 1 sample, 46 words (18500 skipped) | longest run 3 | 1.000 | n/a | val 1.273 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -121,3 +122,7 @@ Pretrain, step 16000 (`eval/samples/fiction-16000.txt`; one sample; two headings
 Pretrain, step 17000 (`eval/samples/fiction-17000.txt`; one sample; one heading, then the most sentence-like prose so far, with character names from other novels (Mrs. Jervis, Phillis); 16500 skipped):
 
 > The Life of the Daughter of All Infinite English filled Mrs. Jervis and Phillis with the same constitution, the most demonstrative and very modest predecessor of all the people that ever went abroad.
+
+Pretrain, step 19000 (`eval/samples/fiction-19000.txt`; one sample; one heading, then a long period-style sentence with invented names; 18500 skipped, mostly headings):
+
+> The Folks who managed it to succeed the Good Neverbends and the Warrens as they draw their London home to the Shadows of Olympus, and perhaps even the Holidays who had a great many excellent compliments and delicacies in the city of British
