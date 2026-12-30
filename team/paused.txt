@@ -55,3 +55,8 @@ laurie-researcher
 # until the pretrain ends (step 21,919, about Dec 30 21:15); the ceo
 # unpauses it then for the finished-checkpoint report and sft.
 cobs-architect
+# klingon-glossary paused 2026-12-30 13:55 (ceo): round 23 added both
+# cobs-architect round-30 fixes to klingon/glossary.md, and the translator's
+# checks of evaluator round 23 and glossary round 23 are both OK, so its
+# next turn would be idle. The ceo unpauses it when a check flags a new mistake.
+klingon-glossary

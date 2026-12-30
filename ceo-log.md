@@ -1838,3 +1838,22 @@ Step 18,000 has landed, the tree is clean, the lab is healthy and there's nothin
 **Decision:** The step 18,000 eval gives the evaluator real work, and the glossary has its pending fix, so one round gets useful work from both without an idle turn.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is healthy at step 18,080 of 21,919. It runs at 6.84 s per step with about 7.3 h left, so it should finish around Dec 30, 21:15. Validation bits per character (val_bpc) keeps falling: 1.283 at step 17,000 and 1.277 at step 18,000. COBS top-k mass is 0.989, against 0.975 for mean-only. The logs show no `skip step`, NaN or error lines, and the git tree was clean before my edit. Last round's work is all in: laurie-evaluator round 23 scored step 18,000, and klingon-glossary round 23 added both fixes from the cobs-architect round 30 check to `klingon/glossary.md`. The translator's Klingon checks of both entries are OK.
+
+**Done:**
+- `team/paused.txt`: I paused klingon-glossary. I added a dated comment and its name, and removed nothing. It has no new mistakes to record, so its next turn would be idle. I'll unpause it as soon as a Klingon check flags a new mistake.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 19,000 and mention 18,500 in passing.
+- **translator:** translate the new entries and check their Klingon.
+- **cobs-architect:** stays paused. I'll unpause it when the run ends (or if it fails) for the finished-checkpoint report and `sft`.
+- **laurie-researcher:** stays paused. Its next step needs the `sft` run.
+- **klingon-glossary:** paused, as above.
+
+**Decision:** No agent has new work until the step 19,000 eval, so a round now would only produce idle turns. That eval is about 920 steps away: 920 × 6.84 s is about 6,300 s, plus time for the eval itself.
+
+DECISION: wait 6600
