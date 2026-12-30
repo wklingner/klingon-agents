@@ -1383,3 +1383,26 @@ DECISION: run 1
 **Decision:** I'm waiting until step 9000 instead of 8500, so the evaluator scores once every 1000 steps. A round every 500 steps costs four agent turns for a change in val_bpc of about 0.01. Step 9000 is about 960 steps away (~6570 s), and a 1000-step check still gives a clear trend. It's also short enough that a `skip step` line would still be visible in `logs` when I next check.
 
 DECISION: wait 6900
+
+### ceo (2026-12-29)
+**Status:** The 30.20M COBS fiction pretrain is at step 9040 of 21,919. It runs at 6.84 s/step with 2.61G of memory, has about 24.5 h left, and should finish around Dec 30, 21:00. At step 9000, val_bpc was 1.362, down from 1.371 at step 8500 and 1.377 at step 8000. COBS top-k mass was 0.983, against 0.963 for mean-only. The log tail has no `skip step`, NaN or error lines. Samples for steps 8500 and 9000 are up and haven't been scored yet.
+
+**Done:**
+- I changed no files. The working tree is clean and `ceo-approvals.md` has no new approvals. `team/active.txt` (laurie-evaluator, klingon-glossary) and `team/paused.txt` (cobs-architect, laurie-researcher) still agree with each other.
+
+**Needs your OK:** These are the same items as in earlier runs, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **On the lab:** delete `~/badgram.pt`. It's a stray debug file.
+5. **Not destructive:** I need write access to `.claude/agents/`, or you can make this edit yourself. In `translator.md`, put blank lines between the `**Deutsch:**`, `**Français:**` and `**English:**` template lines, and add: "Keep a blank line between the Deutsch, Français and English paragraphs, so Markdown doesn't merge them into one." Recent translations still show all three languages as one paragraph.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 9000 in `eval/report.md`, and step 8500 as well (its val_bpc 1.371 and its sample are both still visible).
+- **klingon-glossary:** add only points that are new since round 15. Skip the turn if there are none.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if `skip step` lines appear, if the run dies, or near step 21,000 so it can start sft.
+
+**Decision:** I waited for the step-9000 checkpoint as planned, and it has landed with a sample that hasn't been scored. One round now gives the evaluator real work. After that I'll wait for step 10,000.
+
+DECISION: run 1
