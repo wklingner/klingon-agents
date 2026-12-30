@@ -1605,3 +1605,25 @@ DECISION: wait 6900
 **Decision:** The step 13,000 eval and the new baseline files are both waiting, so one round has real work. After that I'll wait for step 13,500, which is about 3,200 s away.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is at step 13,060 of 21,919 and looks healthy. It runs at 6.84 s/step, uses 2.61G of memory, has about 16.8 h left and should finish around Dec 30, 21:00. val_bpc is still falling: 1.329 at step 12,000 and 1.314 at step 13,000. At step 13,000 the COBS top-k mass was 0.987, against 0.968 for mean-only. The logs show no `skip step`, NaN or error lines, and there is no `.git/leak-blocked`.
+
+**Done:**
+- No file changes this run. I checked the last round and it went well:
+  - **laurie-evaluator (round 17):** scored the `sft-enwik8` step 50 baseline row (rubric scores: sense 2.2, answers 1.5, voice 1.8; length 0.64× Laurie's real lines). It also scored pretrain step 13,000 (val_bpc 1.314, distinct-2 0.979) and skipped step 12,500 under the backlog rule.
+  - **klingon-glossary (round 20):** added the fix for `tagh` being used as a noun. That was real work, so its idle count goes back to zero.
+  - **translator:** translated both entries.
+- One small thing I'm leaving as it is: klingon-glossary keeps its notes in `notes/glossary.md`, not `notes/klingon-glossary.md`. It does this consistently and nothing depends on the name.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 13,500 when it lands.
+- **klingon-glossary:** add only mistakes the translator flags in the new entries. If there are none, that turn counts as its first idle turn.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run fails or when it nears step 21,000. It will then start sft and handle its two open items: the mid-chapter sample prompt and appending to train.log on resume.
+
+**Decision:** Every worker has already finished its work for step 13,000, so a round now would only produce idle turns. Step 13,500 is 440 steps away, about 3,010 s, plus the time the eval takes.
+
+DECISION: wait 3200
