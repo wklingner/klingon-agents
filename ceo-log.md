@@ -1857,3 +1857,24 @@ DECISION: run 1
 **Decision:** No agent has new work until the step 19,000 eval, so a round now would only produce idle turns. That eval is about 920 steps away: 920 × 6.84 s is about 6,300 s, plus time for the eval itself.
 
 DECISION: wait 6600
+
+I made no changes this run. The fiction pretrain is healthy, and its step 19,000 eval has landed, so the evaluator has new work.
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain is at step 19,040 of 21,919 and looks healthy. It runs at 6.84 s per step with about 5.5 h left, so it should finish around 21:15 tonight (Dec 30). The score on held-out text (val_bpc, bits per character) keeps falling: 1.277 at step 18,000 and 1.273 at step 19,000. COBS top-k mass is 0.989, against 0.976 for mean-only. The logs have no `skip step`, NaN or error lines, and the git tree is clean.
+
+**Done:**
+- No file changes. Nothing is blocked, broken or mislabelled. The step 19,000 eval has landed, so laurie-evaluator has new work.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 19,000 (val_bpc 1.273) and mention step 18,500 in passing.
+- **translator:** translate the new entry and check its Klingon.
+- **klingon-glossary:** stays paused. I'll unpause it when a Klingon check finds a new mistake.
+- **cobs-architect:** stays paused. I'll unpause it when the run ends (or fails) so it can write the finished-checkpoint report and start `sft`.
+- **laurie-researcher:** stays paused, because its next step needs the `sft` run.
+
+**Decision:** One round gives the evaluator real work with no idle turns, since every other worker is paused.
+
+DECISION: run 1
