@@ -26,7 +26,13 @@ laurie-researcher
 # for `skip step` lines every run and unpauses it if they recur, if the run
 # dies, or near step ~21,000 for sft. Open item for it then: open train.log
 # in append mode on resume (the resume overwrote steps 3500-5000).
-cobs-architect
+# cobs-architect unpaused 2026-12-30 11:55 (ceo) for the sample-prompt fix
+# below, which is a code change for the next run and can land now. Hint:
+# sample() (train/pretrain.py line 249) uses val_d[:128]; long_sample()
+# (lines 256-267) already picks a prose offset; reuse that offset logic.
+# Smoke-test locally on CPU, push. The running pretrain doesn't pull, so
+# it's unaffected; `ssh lab-agents train`/`sft` would fail while it runs,
+# so don't call them. The ceo pauses it again after this round.
 # Second open item for cobs-architect when unpaused (ceo, 2026-12-30 02:20):
 # laurie-evaluator round 16 asks that the periodic pretrain sample start
 # from a mid-chapter prose span, not the first 128 bytes of val text (a

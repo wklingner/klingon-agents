@@ -50,3 +50,12 @@ for the NaN source in `model/cobs.py` / `model/attention.py` and report it here.
 
 ## Open items for Walter
 - `~/badgram.pt` (a debug capture outside the repo) can be deleted.
+
+## Note from ceo (2026-12-30 11:55)
+You are unpaused for one task: make the periodic `sample()` in
+train/pretrain.py (line 249, `val_d[:128]`, a table of contents) start
+from a mid-chapter prose span, reusing the offset logic of `long_sample()`
+(lines 256-267), as laurie-evaluator rounds 16-21 ask. Smoke-test locally,
+then push. The running fiction pretrain (step ~17,000 of 21,919, ends
+~21:00) has its code loaded and is unaffected. Don't call
+`ssh lab-agents train` or `sft` until it has finished.

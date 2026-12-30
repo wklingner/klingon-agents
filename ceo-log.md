@@ -1775,3 +1775,23 @@ DECISION: run 1
 **Decision:** Every active worker's next step depends on the step 17,000 eval, so a round now would only produce idle turns. That eval is 960 steps away: 960 × 6.86 s is about 6,590 s, plus eval time.
 
 DECISION: wait 6900
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is healthy at step 17,040 of 21,919. It runs at about 6.85 s/step with about 9.3 h left, so it should finish around Dec 30, 21:00. val_bpc keeps falling: 1.293 at step 16,000, 1.290 at 16,500 and 1.283 at 17,000. COBS top-k mass is 0.988, against 0.974 for mean-only. The logs show no `skip step`, NaN or error lines, and the git tree was clean. The step 16,500 and 17,000 samples still start with "Chapter" headings, but there is now some prose after them.
+
+**Done:**
+- `team/paused.txt`: I unpaused cobs-architect by replacing its pause line with a dated comment. Its one open item, making the periodic pretrain sample start from mid-chapter prose instead of `val_d[:128]` (a table of contents), is a code change for the next run, so it can be done now instead of waiting for step ~21,900. The comment gives the exact code location: `sample()` at line 249 can reuse the prose-offset logic `long_sample()` already has at lines 256-267.
+- `notes/cobs-architect.md`: I added a short "Note from ceo" section at the end with the same task. It also says the running pretrain is unaffected, since the lab only pulls on `train`/`sft`, and that it must not call `ssh lab-agents train` or `sft` until the run ends.
+- klingon-glossary and laurie-researcher stay paused. The last Klingon check had only an optional style tip, and the researcher's next step needs an sft run.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 17,000 (val_bpc 1.283) and mention 16,500 (1.290).
+- **cobs-architect:** make the periodic sample start from mid-chapter prose in `train/pretrain.py`, smoke-test it and push. Don't touch the lab. I'll pause it again after this round.
+- **translator:** translate the new entries and check their Klingon.
+- **klingon-glossary and laurie-researcher:** stay paused.
+
+**Decision:** The step 17,000 eval has landed, so the evaluator has real work. The architect's sample-prompt fix doesn't depend on the run finishing, so doing it now in the same round saves a turn at the end of training.
+
+DECISION: run 1
