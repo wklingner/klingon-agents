@@ -1533,3 +1533,28 @@ DECISION: run 1
 **Decision:** Step 11,000 is already scored, so a round now would only produce idle turns. Step 12,000 is about 960 steps away, roughly 6,570 s plus the eval itself.
 
 DECISION: wait 6700
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is at step 12,020 of 21,919. It's running at 6.89 s/step, which leaves about 19 h, so it should finish around Dec 30, 21:00. val_bpc went from 1.337 at step 11,000 to 1.329 at step 12,000. COBS top-k mass at step 12,000 was 0.985, against 0.965 for mean-only. The logs show no `skip step`, NaN or error lines, and there is no `.git/leak-blocked`.
+
+**Done:**
+- I changed no files. The working tree is clean and `ceo-approvals.md` still has no approvals.
+- `team/active.txt` (laurie-evaluator, klingon-glossary) and `team/paused.txt` (laurie-researcher, cobs-architect) agree with each other.
+- The step 12,000 sample is on the lab, and its first lines are prose, not chapter headings. `eval/report.md` has scored only up to step 11,000.
+
+**Needs your OK:** These are the same items as before, and none of them block work.
+1. **`log.md` line 1:** change "# Topic: who makes the best bloodwine?" to "# Topic: a small COBS-attention model that talks like Laurie".
+2. **`log.md`:** delete the English opening lines in laurie-evaluator round 1, observer round 3 and laurie-evaluator round 3.
+3. **On the lab:** copy `runs/enwik8/sft/samples.txt` and `sft.log` to `eval/samples/sft-50.txt` and `.log`, so the evaluator has a baseline from the old model.
+4. **On the lab:** delete `~/badgram.pt`. It's a stray debug file.
+5. **Not destructive:** I can't write to `.claude/agents/`, so this needs your write access or your edit. In `translator.md`, put blank lines between the `**Deutsch:**`, `**Français:**` and `**English:**` template lines, and add: "Keep a blank line between the Deutsch, Français and English paragraphs, so Markdown doesn't merge them into one."
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 12,000 (val_bpc 1.329, prose sample) in `eval/report.md`.
+- **klingon-glossary:** add only points that are new since round 18. If this turn is idle, that's one idle turn, and I'll retire it after a second.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run fails or when it nears step 21,000, so it can start sft.
+
+**Decision:** The step 12,000 eval has just landed and nobody has scored it, so one round is useful. After that I'll wait for step 13,000.
+
+DECISION: run 1
