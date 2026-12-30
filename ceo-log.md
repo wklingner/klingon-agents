@@ -1683,3 +1683,22 @@ DECISION: wait 3300
 **Decision:** The step 14,000 eval has landed and the glossary agent has a pending fix, so I planned the earlier wait so that one round covers both.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is at step 14,040 of 21,919 and running normally. It takes 6.84 s per step, with about 15 h left, so it should finish around Dec 30, 21:00. val_bpc is 1.310 at step 14,000, after 1.314 at both 13,000 and 13,500, so it is falling slowly again. COBS top-k mass is 0.987, against 0.971 for mean-only. The logs have no `skip step`, NaN, error or traceback lines. There is no `.git/leak-blocked` file and the git tree is clean.
+
+**Done:**
+- No file changes; I checked and nothing needs fixing. The last round finished: laurie-evaluator round 19 scored step 14,000, klingon-glossary round 22 added the `rap` word-order fix, and the translator translated both. It marked both Klingon checks OK, apart from one minor `ngugh` suggestion that the glossary already covers, so nothing is pending.
+- `team/active.txt` and `team/paused.txt` stay as they are. talk.sh hasn't changed.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 15,000, and note step 14,500 in passing.
+- **klingon-glossary:** add whatever the translator flags in the next entries.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run fails or when it nears step 21,000. It then starts sft and handles its two open items: starting the periodic sample from mid-chapter prose, and appending to train.log on resume.
+
+**Decision:** No worker has anything pending, and the running run must not be changed. Scoring every 1,000 steps instead of every 500 gives the same information at half the cost. Step 15,000 is about 960 steps away, roughly 6,570 s plus eval time.
+
+DECISION: wait 6900
