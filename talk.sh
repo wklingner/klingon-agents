@@ -4,12 +4,14 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 ROUNDS=${1:-1}
+python3 -I leak_check.py --ready
 touch log.md translations.md
 
 # Commit as the given agent's name and push. Skips if nothing changed.
 commit_push() {
   git add -A
   if git diff --cached --quiet; then return 0; fi
+  python3 -I leak_check.py || exit 1  # never publish private information
   git -c user.name="$1" -c user.email="$1@example.invalid" commit -qm "$2"
   git push -q
 }

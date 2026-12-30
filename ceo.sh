@@ -4,6 +4,7 @@
 # Walter approves destructive actions by adding a line to ceo-approvals.md.
 set -euo pipefail
 cd "$(dirname "$0")"
+python3 -I leak_check.py --ready
 touch ceo-log.md ceo-approvals.md
 git pull -q --rebase
 
@@ -20,6 +21,7 @@ printf '%s\n' "$reply"
 
 git add -A
 if ! git diff --cached --quiet; then
+  python3 -I leak_check.py || exit 1  # never publish private information
   git -c user.name="ceo-bot" -c user.email="ceo-bot@example.invalid" \
     commit -qm "ceo-bot: admin run $(date +%F)" \
     -m "Added by the ceo bot (ceo.sh), not by Walter. See ceo-log.md."

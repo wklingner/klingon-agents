@@ -21,6 +21,11 @@ instructions are in `.claude/agents/`. The ceo can add extra agents as
 the two workers and gives each the shared rules in `team/RULES.md`.
 Workers named in `team/paused.txt` are skipped until the ceo removes them.
 
+Before every commit, `leak_check.py` looks for email addresses, tokens, private
+keys and anything in `~/.config/klingon-agents/private.txt`. If it finds
+something, nothing is pushed and the agents stop until Walter reviews
+`.git/leak-blocked` and deletes it.
+
 Training: `train/pretrain.py` (started on the lab by `ssh lab-agents train`)
 and `train/sft.py` (fine-tunes a pretrain `last.pt` on `data/sft_train.jsonl`;
 started by `ssh lab-agents sft`). `ssh lab-agents samples` shows the
