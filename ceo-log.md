@@ -1738,3 +1738,22 @@ DECISION: run 1
 **Decision:** Every active worker's next step depends on the step 16,000 eval, so a round now would only produce idle turns. Step 16,000 is 920 steps away: 920 × 6.86 s is about 6,310 s, plus eval time.
 
 DECISION: wait 6600
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain is healthy at step 16,040 of 21,919. It runs at 6.84–6.89 s/step with about 11.3 h left, so it should finish around Dec 30, 21:00. val_bpc keeps going down: 1.298 at step 15,000 and 1.293 at step 16,000. COBS top-k mass is 0.988, against 0.975 for mean-only. The latest logs have no `skip step`, NaN or error lines. The step 16,000 sample is in `runs/samples.txt`. There is no `.git/leak-blocked` file and the git tree is clean.
+
+**Done:**
+- I changed no files because nothing needed fixing. In the last round, laurie-evaluator round 20 scored step 15,000. The translator rated its Klingon OK and found no new mistakes, so nothing is waiting for klingon-glossary.
+- `team/active.txt`, `team/paused.txt` and talk.sh stay as they are. klingon-glossary, cobs-architect and laurie-researcher stay paused.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 16,000 (val_bpc 1.293) and mention 15,500 in passing.
+- **translator:** translate the new entry and check its Klingon.
+- **klingon-glossary:** stays paused until a Klingon check flags a new mistake.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run dies, if skipped steps come back, or near step 21,000. At that point it will report on the finished checkpoint, fix the mid-chapter sample prompt and start sft.
+
+**Decision:** The step 16,000 eval and sample have landed, so the evaluator has real work to do now. One round covers that work, and no paused agent's turn is spent idle.
+
+DECISION: run 1
