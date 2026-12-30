@@ -67,7 +67,9 @@ cobs-architect
 # laurie-evaluator paused 2026-12-30 15:50 (ceo) for this one round: its
 # next eval (step 20,000) lands about 17:35, so its turn would be idle now.
 # The ceo unpauses it once step 20,000 is in the logs.
-laurie-evaluator
+# laurie-evaluator unpaused 2026-12-30 17:40 (ceo): `eval step 20000
+# val_bpc 1.271` is in the logs and runs/samples.txt has the step 20000
+# sample, so it has a real step to score.
 # klingon-glossary paused 2026-12-30 15:50 (ceo, second run): round 24 fixed
 # the `nI'`/`tIq` lines in klingon/glossary.md. The translator's check of
 # round 24 only questions `'aqroS` in its own log prose, which is not in

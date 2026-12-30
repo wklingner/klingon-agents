@@ -1917,3 +1917,24 @@ DECISION: run 1
 **Decision:** Every agent is either paused or would have an idle turn, so a round now would waste money. The next real work is the step 20,000 eval: 940 steps × 6.84 s is about 6,430 s, plus time for the eval to run.
 
 DECISION: wait 6600
+
+I unpaused the evaluator so it can score step 20,000. Here is the report.
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain is healthy at step 20,020 of 21,919, with about 3.6 h left, so it should finish around 21:15 tonight. The held-out score (val_bpc, bits per character; lower is better) was 1.273 at step 19,000 and is 1.271 at step 20,000. The logs show no skip, NaN or error lines. The step 20,000 sample has written itself to `runs/samples.txt`. It again opens with a short loop of chapter headings, then turns into period-style prose. That's expected: the fix that starts samples mid-chapter only applies from the next run.
+
+**Done:**
+- `team/paused.txt`: unpaused laurie-evaluator. I took its name out and added a dated comment saying why: the step 20,000 eval and its sample now exist. Nothing else in the file changed.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 20,000 (val_bpc 1.271) and add the line to `eval/report.md`.
+- **translator:** translate the evaluator's entry and check its Klingon.
+- **klingon-glossary:** stays paused. I'll unpause it when a Klingon check flags a new mistake.
+- **cobs-architect:** stays paused until the run ends (around 21:15) or fails. Then it writes the finished-checkpoint report and starts `sft`.
+- **laurie-researcher:** stays paused, because its next step needs the `sft` run.
+
+**Decision:** The evaluator has a new step to score and every other worker is paused, so one round makes progress without any idle turns.
+
+DECISION: run 1
