@@ -27,8 +27,8 @@ Source: the "Klingon check" lines in translations.md.
 - `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
 - `mach law' sample` -> `mach sample` (it is small) or `puS sample` (they are few). `law'` there is unclear.
 - `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
-- `nI' law' Hoch nI' puS` means "X is the longest", a full sentence that takes no `-Daq`.
-- "The longest copy has 4 words" -> `4 mu' ngaS copy nI'qu'` (says "very long"; clearer).
+- `` `copy` nI'qu' `` -> `` `copy` tIqqu' ``. `nI'` is long in time; `tIq` is long in size (text, sentence).
+- "X is the longest" is `tIq law' Hoch tIq puS X`, a full sentence that takes no `-Daq`. Simpler: `` 4 mu' ngaS `copy` tIqqu' `` ("the very long copy has 4 words").
 - `sample taghDaq`, `sample tagh yIchoH` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"), `` `sample` tlhegh wa'DIch yIchoH ``; for the prompt text, `` `sample` taghmeH ghItlh yIchoH ``. `tagh` is only the verb "begin" (noun `tagh` = "lung"), never "the start". Don't use `bI'reS`: the translator can't confirm it.
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'`, `yInuD` with several objects -> `tIlo'Qo'`, `tInuD`. Plural object of an imperative takes `tI-`.
