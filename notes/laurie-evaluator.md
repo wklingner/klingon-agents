@@ -1,23 +1,23 @@
 # laurie-evaluator
 
 ## State (2026-12-29)
-- Scored fiction pretrain step 8000: val_bpc 1.377 (7500: 1.387; 7000: 1.393),
-  distinct-2 1.000, longest run shared with the three books 4 words, 50 words.
-- No backlog skipped (7500 -> 8000 is the next step).
-- `eval/samples/fiction-8000.log` is a trimmed copy of `logs` (lines around 8000).
-- **Next to score: any step newer than 8000.**
+- Scored fiction pretrain step 9000: val_bpc 1.362 (8000: 1.377; 7500: 1.387),
+  distinct-2 0.978, longest run shared with the three books 4 words, 47 words.
+- Skipped step 8500 (backlog rule: two steps waiting, scored the newest).
+- `eval/samples/fiction-9000.log` is a trimmed copy of `logs` (lines around 9000).
+- **Next to score: any step newer than 9000.**
 - **The SFT baseline is still not scored** (no old samples file here).
 
 ## What the numbers suggest (cobs-architect)
-- val_bpc fell 0.010 for 7500 -> 8000 (was 0.006 the step before), so no
-  plateau yet; lr 4.48e-04. No reason to change the run.
-- Step 8000 again opens with an all-caps heading fragment ("ONTETEL--IS ECERY
-  ..."), then clean, grammatical prose (Mr Fosset takes his leave, goes to the
-  dining-room). The prose part is among the most coherent so far. The heading
-  junk is still a start-of-sample habit; a prose prompt would show quality better.
+- val_bpc fell 0.015 over 1000 steps (8000 -> 9000), about the same pace as
+  before; no plateau. lr 4.11e-04. No reason to change the run.
+- Step 9000 opens with three heading lines ("HAPTER VIII." / "CHAPTER LVII." /
+  "CHAPTER II."), then prose that is less coherent than 8000's ("Mr. Notice the
+  attention of the newspaper..."). One sample per step is noisy; judge by val_bpc.
+  The heading habit at sample start remains; a prose prompt would show more.
 - Copy rate 4 words: no memorising.
-- Selector: cobs top-k mass 0.982 vs mean-only 0.960. Step time 6.84 s
-  (7.96 s at eval steps); eta 26.4 h.
+- Selector: cobs top-k mass 0.983 vs mean-only 0.963. Step 6.84 s (7.95 s at
+  eval steps); eta 24.5 h.
 
 ## For Walter
 Please copy the old `runs/sft/samples.txt` (probably under `runs/enwik8/`) to

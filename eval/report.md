@@ -17,6 +17,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-29 | pretrain (fiction, 30.20M) | 7000 | 1 sample, 48 words | longest run 4 | 0.957 | n/a | val 1.393 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 7500 | 1 sample, 46 words | longest run 3 | 0.978 | n/a | val 1.387 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 8000 | 1 sample, 50 words | longest run 4 | 1.000 | n/a | val 1.377 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-29 | pretrain (fiction, 30.20M) | 9000 | 1 sample, 47 words | longest run 4 | 0.978 | n/a | val 1.362 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -61,3 +62,7 @@ Pretrain, step 3000 (`eval/samples/fiction-3000.txt`; one sample):
 Pretrain, step 7000 (`eval/samples/fiction-7000.txt`; one sample; heading, then period-style prose):
 
 > ONTAN IV. MISS PUBLEY'S HOWE In the first place of these life was the most important period of such dealings as the readers of the world. The Arrival of the Almaniac Lane esteems the chief man of the County his fortunes and most personal fears.
+
+Pretrain, step 9000 (`eval/samples/fiction-9000.txt`; one sample; three heading lines, then loose prose; 8500 skipped):
+
+> Chapter XXVII. What a little advantage I am to avoid to tell Clair, Mr. Nogo Stokes departed, Mr. Notice the attention of the newspaper in which the Royal Night was set at the Royal College.

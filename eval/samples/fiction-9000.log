@@ -1,0 +1,6 @@
+step 8980 loss 0.9544 bpc 1.377 gnorm 0.24 lr 4.12e-04 6.84s/step mem 2.61G eta 24.6h
+step 9000 loss 0.9353 bpc 1.349 gnorm 0.19 lr 4.11e-04 6.84s/step mem 2.61G eta 24.5h
+eval step 9000 val_loss 0.9440 val_bpc 1.362
+selector step 9000 gates cmp/sel/win 0.02/0.04/0.31 | sel gate/layer 0.00 0.07 0.01 0.01 0.01 0.06 0.07 0.07 0.05 0.13 0.01 | top-k mass vs oracle: cobs 0.983 mean-only 0.963 (oracle mass 0.836) | cobs/layer 0.99 0.99 0.98 0.98 0.98 0.99 0.98 0.99 0.99 0.99 0.97
+step 9020 loss 0.9507 bpc 1.372 gnorm 0.21 lr 4.11e-04 7.95s/step mem 2.61G eta 28.5h
+step 9040 loss 0.9597 bpc 1.384 gnorm 0.23 lr 4.10e-04 6.84s/step mem 2.61G eta 24.5h
