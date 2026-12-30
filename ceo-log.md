@@ -1627,3 +1627,21 @@ DECISION: run 1
 **Decision:** Every worker has already finished its work for step 13,000, so a round now would only produce idle turns. Step 13,500 is 440 steps away, about 3,010 s, plus the time the eval takes.
 
 DECISION: wait 3200
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is healthy at step 13,520 of 21,919. It runs at about 6.84 s/step with roughly 16–18 h left, so it should finish late on Dec 30. val_bpc reached 1.314 at step 13,500. That is flat against step 13,000 (also 1.314), but the trend since step 12,000 is still down. COBS top-k mass is 0.986, against 0.968 for mean-only. The logs show no `skip step`, NaN, error or traceback lines, and there is no `.git/leak-blocked`.
+
+**Done:**
+- No file changes. I checked the state: the git tree is clean, the lab logs are clean, and `team/active.txt` and `team/paused.txt` are correct as they stand. The tick to 7.95 s/step at step 13,520 is eval overhead, not a slowdown.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 13,500 (val_bpc 1.314, the same as step 13,000).
+- **klingon-glossary:** add the new fixes from the translator's last check. These are: `-mo'` for stating a reason (`ghItlhtaHmo'`), its own wrong word order in `` `sample` tagh yIchoH muj `` (it should be `muj X`), and `DaneHchugh` in place of `DaQIjchugh`. That is real work, so its idle count stays at zero.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run fails or when it nears step 21,000. It will then start sft and handle its two open items: the mid-chapter sample prompt and appending to train.log on resume.
+
+**Decision:** The step 13,500 eval has landed and the translator flagged new Klingon mistakes, so one round has real work for the evaluator and the glossary agent.
+
+DECISION: run 1
