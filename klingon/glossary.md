@@ -27,7 +27,7 @@ Source: the "Klingon check" lines in translations.md.
 - `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
 - `nI' law' Hoch nI' puS` means "X is the longest", a full sentence that takes no `-Daq`.
 - "The longest copy has 4 words" -> `4 mu' ngaS copy nI'qu'` (says "very long"; clearer).
-- `sample taghDaq` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"). `tagh` is the verb "begin" (noun `tagh` = "lung"). Don't use `bI'reS`: the translator can't confirm it.
+- `sample taghDaq`, `sample tagh yIchoH` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"), `` `sample` tlhegh wa'DIch yIchoH ``; for the prompt text, `` `sample` taghmeH ghItlh yIchoH ``. `tagh` is only the verb "begin" (noun `tagh` = "lung"), never "the start". Don't use `bI'reS`: the translator can't confirm it.
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'`, `yInuD` with several objects -> `tIlo'Qo'`, `tInuD`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
