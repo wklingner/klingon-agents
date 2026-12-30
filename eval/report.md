@@ -23,6 +23,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M) | 12000 | 1 sample, 39 words (11500 skipped) | longest run 2 | 0.658 | n/a | val 1.329 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | sft-enwik8 (old enwik8 model, SFT baseline; `eval/samples/sft-50.txt`) | 50 | 6 | 3.0 / 4 / 0 | 0.991 | 0.64 | 1.737 | 2.2: one clean short line, the rest phrases that do not join | 1.5: at most echoes a word ("March", "shore" after "at sea") | 1.8: first person, but "films", "freely soul"; no marks of his voice |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 13000 | 1 sample, 49 words (12500 skipped) | longest run 2 | 0.979 | n/a | val 1.314 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-30 | pretrain (fiction, 30.20M) | 13500 | 1 sample, 41 words | longest run 3 | 0.625 | n/a | val 1.314 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -95,3 +96,7 @@ SFT baseline sft-enwik8, step 50 (`eval/samples/sft-50.txt`, section `best step 
 Worst (word salad with a modern word; his real line there is "How is the little dear?"):
 
 > Laurie: He's not standing anywhere in his hand, with the sake of his began to be so such a fellow, for he'll be ready to please a set of sorts of films about company people.
+
+Pretrain, step 13500 (`eval/samples/fiction-13500.txt`; one sample; a loop of chapter headings and "CONTENTS", lowest pretrain distinct-2 so far):
+
+> Chapter III. Chapter IV. CONTENTS. CHAPTER I. CHAPTER IV. CHAPTER IV. CHAPTER IV. CHAPTER IX. CHAPTER XVIII. CHAPTER II. CHAPTER IV.
