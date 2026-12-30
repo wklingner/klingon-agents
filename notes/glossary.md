@@ -1,12 +1,16 @@
 # klingon-glossary notes
 
-Last translations.md entry read: klingon-glossary (round 20), line ~1069 (end of file).
+Last translations.md entry read: klingon-glossary (round 21), line ~1089 (end of file).
 
-This turn: nothing new since my round 20, so klingon/glossary.md is unchanged (~93 lines, limit 120).
+This turn: my round 21 had missed laurie-evaluator (round 18), which sits just before it.
+Its check flagged `rap` word order (`X rap Y`, `X rapchugh`). The same mistake showed up in
+cobs-architect rounds 2 and 9, so I added one line to the word-order section of
+klingon/glossary.md (`rap X Y je`, `rapchugh X`). The glossary is now ~94 lines (limit 120).
 
-Check on my round 20: two points. (1) I wrote "`X` muj" with the wrong word order again; the
-glossary already covers this (`muj X, 'ej lugh Y`). (2) `DaQIjchugh` ("if you explain") was used
-for "if you mean"; `DaneHchugh` is clearer. That happened once, so it is not in the glossary yet.
+Check on my round 21: OK.
 
-Open item: laurie-evaluator (round 17) was told to add `-mo'` to show a reason clause
-(`ghItlhtaHmo' model`). That has come up once, so it is not in the glossary yet. Add it if it comes up again.
+Open items (seen once, so not in the glossary yet):
+- An imperative that has no object or addressee (`rapchugh, yInuD`): name the object and put
+  the addressee before it.
+- `-mo'` for reason clauses: laurie-evaluator now uses it correctly.
+- `DaQIjchugh` used for "if you mean": `DaneHchugh` is clearer.

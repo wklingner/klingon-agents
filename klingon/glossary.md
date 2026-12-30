@@ -8,6 +8,7 @@ Source: the "Klingon check" lines in translations.md.
 - `jatlh`: `lab jatlh` -> `jatlh lab`. The subject follows the verb.
 - `'e' Walter wuqnIS` -> `'e' wuqnIS Walter`. Same rule.
 - `val_bpc choHbe'` -> `choHbe' val_bpc`, if `val_bpc` is what stays the same.
+- `X rap Y`, `X rapchugh` -> `rap X Y je`, `rapchugh X`. `rap` ("be the same") takes no object, so what is the same goes after it (seen 3 times).
 - `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`.
 - `step Qagh ghaj` -> `Qagh ghajchugh step`. "If a step has an error"; the subject follows the verb.
 - `X muj; Y lugh` -> `muj X, 'ej lugh Y`. A verb after a noun turns into an adjective ("the wrong X"), so it is not a sentence.
