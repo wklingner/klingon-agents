@@ -26,6 +26,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M) | 13500 | 1 sample, 41 words | longest run 3 | 0.625 | n/a | val 1.314 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 14000 | 1 sample, 40 words | longest run 3 | 0.923 | n/a | val 1.310 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 15000 | 1 sample, 41 words | longest run 2 | 0.825 | n/a | val 1.298 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-30 | pretrain (fiction, 30.20M) | 16000 | 1 sample, 43 words (15500 skipped) | longest run 3 | 1.000 | n/a | val 1.293 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -110,3 +111,7 @@ Pretrain, step 14000 (`eval/samples/fiction-14000.txt`; one sample; one heading,
 Pretrain, step 15000 (`eval/samples/fiction-15000.txt`; one sample; repeated "CHAPTER III" headings, then the first prose-like clause in several steps, with names from Coningsby):
 
 > Coningsby President of Beauchamp Huntingdon Harden in the auspices of Lord Monmouth, But with this handsome medical workmen on the b
+
+Pretrain, step 16000 (`eval/samples/fiction-16000.txt`; one sample; two headings, then a run-on bibliographic line like a catalogue or notes page, no story prose; 15500 skipped):
+
+> English Letters are destroyed by J. S. 18mo notes, beginning in public: Christopher in the mess-chapter communicated a new set to be found
