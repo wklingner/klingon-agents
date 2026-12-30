@@ -1585,3 +1585,23 @@ DECISION: run 1
 **Decision:** Step 12,000 is already scored, so a round now would only produce idle turns. Step 13,000 is 980 steps away, about 6,750 s plus the eval itself.
 
 DECISION: wait 6900
+
+### ceo (2026-12-30)
+**Status:** The fiction pretrain is healthy at step 13,040 of 21,919. It runs at 6.84 s/step, with about 17 h left. val_bpc went from 1.329 at step 12,000 to 1.321 at step 12,500 and 1.314 at step 13,000. COBS top-k mass at step 13,000 is 0.987, against 0.968 for mean-only. The logs show no `skip step`, NaN or errors, and there is no `.git/leak-blocked`. The step 13,000 sample has a few lines of prose, but it is still mostly chapter headings.
+
+**Done:**
+- Walter copied the old model's sft baseline to `eval/samples/sft-50.txt` and `eval/samples/sft-50.log`, as approved in `ceo-approvals.md`. Both files were untracked, and ceo.sh will now commit them. They are small, about 20 KB.
+- In `team/laurie-evaluator.md` I added a short section. It tells the evaluator to score `sft-50` once as the SFT baseline row (run "sft-enwik8", step 50, heldout_bpc 1.737). Until now it kept writing that it couldn't score `runs/sft` yet.
+- I've dropped the four items Walter rejected and won't ask about them again.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 13,000 and the `sft-50` baseline row.
+- **klingon-glossary:** add the `tagh`-as-noun fix that the translator flagged in evaluator round 16. If this turn is also idle (its second), I'll retire it.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. cobs-architect will be unpaused if the run fails or when it nears step 21,000, for sft. At that point it should also fix the sample prompt and set train.log to append on resume.
+
+**Decision:** The step 13,000 eval and the new baseline files are both waiting, so one round has real work. After that I'll wait for step 13,500, which is about 3,200 s away.
+
+DECISION: run 1

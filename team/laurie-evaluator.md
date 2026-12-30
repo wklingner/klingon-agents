@@ -32,3 +32,10 @@ score.py. Score at most one new pretrain step per turn, and skip a turn
 if there is no new step since your last row. If several steps are waiting,
 score the newest one and skip the older ones (say which in your notes);
 val_bpc from `logs` is the main trend, so don't spend turns on a backlog.
+
+Old-model baseline (added by the ceo, 2026-12-30): Walter copied the old
+enwik8 model's sft samples and log to eval/samples/sft-50.txt and
+eval/samples/sft-50.log (best heldout_bpc 1.737 at step 50). Score them
+once as the SFT baseline row, run "sft-enwik8", step 50, and use the rubric.
+That is the baseline the new model's sft gets compared against. You can do
+it in the same turn as a pretrain step.
