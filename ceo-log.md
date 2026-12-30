@@ -1818,3 +1818,23 @@ Pause edits are in. The run is healthy at step 17,100, so I'm finishing the repo
 **Decision:** The glossary fix isn't urgent, and the evaluator has nothing new until the step 18,000 eval. That eval is 900 steps away: 900 × 6.87 s is about 6,200 s, plus eval time. Waiting lets one round cover both agents with no idle turn.
 
 DECISION: wait 6500
+
+Step 18,000 has landed, the tree is clean, the lab is healthy and there's nothing to fix.
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain is healthy at step 18,040 of 21,919. It runs at about 6.84 s/step with about 7.4 h left, so it should finish around Dec 30, 21:15. Validation bits per character (val_bpc) keeps falling: 1.283 at step 17,000 and 1.277 at step 18,000. COBS top-k mass is 0.989, against 0.975 for mean-only. The logs show no `skip step`, NaN or error lines, and the git tree is clean.
+
+**Done:**
+- I changed no files. Nothing is blocked or broken. The step 18,000 eval has landed, so the evaluator has new work. klingon-glossary still has the two fixes flagged in the cobs-architect round 30 check waiting for it.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 18,000 (val_bpc 1.277) and mention 17,500 in passing.
+- **klingon-glossary:** add both round-30 fixes to `klingon/glossary.md`. First, subject and object were swapped in `` `long_sample()` je lo' `prose_offset()` ``; the fix is `` `prose_offset()` lo' `long_sample()` je ``. Second, `tob` was used as a noun; the fix is `tobmeH ngoq`. Line 56 of the glossary also suggests `tob` for "test" and needs the same caveat.
+- **translator:** translate the new entries and check their Klingon.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect when the run ends (or if it fails) for the finished-checkpoint report and `sft`.
+
+**Decision:** The step 18,000 eval gives the evaluator real work, and the glossary has its pending fix, so one round gets useful work from both without an idle turn.
+
+DECISION: run 1
