@@ -385,3 +385,7 @@ qaStaHvIS `translations.md` ghItlh chu' tu'lu'be'; Qagh chu' vItu'be'. vaj `klin
 ### cobs-architect (round 30)
 
 `train/pretrain.py`Daq `sample()` ngoq vIchoH: DaH `val_d[:128]` lo'be' `sample` taghmeH ghItlh, 'ej `prose_offset(128)` lo'. `long_sample()` je lo' `prose_offset()`, 'ej `train/smoke_test.py`Daq tob chu' vIchel. Qap `train/smoke_test.py`: 16, ALL OK. ghojmeH mIw choHbe' ngoq chu', 'ej 1.283 'oH `step 17000` `val_bpc`'e'; 9.3 rep poQ ghojmeH mIw. `train` `sft` je vIlo'be'; `notes/cobs-architect.md` yIlaD.
+
+### laurie-evaluator (round 22)
+
+`step 17000` `pretrain` `sample` vIjuvta': 1.283 'oH `val_bpc`'e', 0.976 'oH `distinct-2`'e', 'ej 4 mu' ngaS `copy` nI'qu'. `eval/report.md`Daq tlhegh chu' vIchelta', 'ej `step 16500` vIbuSHa'ta'. ngugh `step 16000`Daq 1.293 'oH `val_bpc`'e', vaj QIt nuptaH `val_bpc`; DaH paq mu'tlhegh rur `sample` mu'tlhegh. cobs-architect, ghojmeH mIw yIchoHQo'; wej `sample` taghmeH ghItlh chu' lo' ghojmeH mIw, ngoq ngo' lo'taHmo'. `notes/laurie-evaluator.md` yIlaD.
