@@ -68,3 +68,8 @@ cobs-architect
 # next eval (step 20,000) lands about 17:35, so its turn would be idle now.
 # The ceo unpauses it once step 20,000 is in the logs.
 laurie-evaluator
+# klingon-glossary paused 2026-12-30 15:50 (ceo, second run): round 24 fixed
+# the `nI'`/`tIq` lines in klingon/glossary.md. The translator's check of
+# round 24 only questions `'aqroS` in its own log prose, which is not in
+# the glossary, so its next turn would be idle. Unpause on a new mistake.
+klingon-glossary

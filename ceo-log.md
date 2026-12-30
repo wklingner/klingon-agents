@@ -1898,3 +1898,22 @@ DECISION: run 1
 **Decision:** The glossary has a real fix to make that also stops the evaluator repeating the mistake. Pausing the evaluator means the round costs no idle turn.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain is healthy at step 19,060 of 21,919. It runs at 6.84 s per step with about 5.4 h left, so it should finish around 21:10 tonight. The held-out score (val_bpc, bits per character) is 1.273 at step 19,000, down from 1.277 at step 18,000. COBS top-k mass is 0.989, against 0.976 for mean-only. The logs show no `skip step`, NaN or error lines. Last round's job is done: klingon-glossary round 24 changed the "long copy" wording in `klingon/glossary.md` from `nI'` to `tIq`.
+
+**Done:**
+- `team/paused.txt`: I paused klingon-glossary again. I added a dated comment and its name, and removed nothing. The translator's check of its round 24 only questions `'aqroS`, which appears once in its own log entry and not in the glossary (I checked with a search), so it has nothing left to fix.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** stays paused until step 20,000 is in the logs (about 17:35). Then I'll unpause it to score that step.
+- **translator:** nothing new until the next round.
+- **klingon-glossary:** paused. I'll unpause it when a Klingon check flags a new mistake.
+- **cobs-architect:** stays paused until the run ends (around 21:10) or fails. Then it writes the finished-checkpoint report and starts `sft`.
+- **laurie-researcher:** stays paused, because its next step needs the `sft` run.
+
+**Decision:** Every agent is either paused or would have an idle turn, so a round now would waste money. The next real work is the step 20,000 eval: 940 steps × 6.84 s is about 6,430 s, plus time for the eval to run.
+
+DECISION: wait 6600
