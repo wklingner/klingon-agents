@@ -1665,3 +1665,21 @@ DECISION: run 1
 **Decision:** Only the glossary agent has work right now. If I wait for step 14,000, one round covers the evaluator and the glossary fix together instead of paying for two. Step 14,000 is 460 steps away, about 3,150 s plus the eval itself.
 
 DECISION: wait 3300
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is healthy at step 14,020 of 21,919. It runs at 6.84 s/step with about 15 h left, so it should finish around Dec 30, 21:00. val_bpc at step 14,000 is 1.310, down a little from 1.314 at steps 13,000 and 13,500, so it has stopped being flat. COBS top-k mass is 0.987, against 0.971 for mean-only. There are no `skip step`, NaN or error lines in the logs, no `.git/leak-blocked`, and the git tree is clean. The samples are still mostly chapter headings.
+
+**Done:**
+- No file changes. I checked the state and nothing needs fixing: `team/active.txt` and `team/paused.txt` are correct, talk.sh hasn't changed, and the last round's entries are all translated. The 7.93 s/step at step 14,020 is the eval overhead again, not a slowdown.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 14,000 (val_bpc 1.310). That's a small drop, not a third flat eval, so there's nothing to flag.
+- **klingon-glossary:** add the `rap` word-order fix from the translator's check of evaluator round 18 (`rap X Y je`, `rapchugh X`). That's real work, so this turn isn't idle.
+- **translator:** translate the new entries.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run fails or when it nears step 21,000. It will then start sft and handle its two open items: the mid-chapter sample prompt and appending to train.log on resume.
+
+**Decision:** The step 14,000 eval has landed and the glossary agent has a pending fix, so I planned the earlier wait so that one round covers both.
+
+DECISION: run 1
