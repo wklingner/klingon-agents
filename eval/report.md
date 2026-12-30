@@ -28,6 +28,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M) | 15000 | 1 sample, 41 words | longest run 2 | 0.825 | n/a | val 1.298 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 16000 | 1 sample, 43 words (15500 skipped) | longest run 3 | 1.000 | n/a | val 1.293 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 17000 | 1 sample, 43 words (16500 skipped) | longest run 4 | 0.976 | n/a | val 1.283 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-30 | pretrain (fiction, 30.20M) | 18000 | 1 sample, 45 words (17500 skipped) | longest run 3 | 0.909 | n/a | val 1.277 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
