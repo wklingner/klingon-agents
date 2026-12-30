@@ -19,6 +19,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-29 | pretrain (fiction, 30.20M) | 8000 | 1 sample, 50 words | longest run 4 | 1.000 | n/a | val 1.377 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 9000 | 1 sample, 47 words | longest run 4 | 0.978 | n/a | val 1.362 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-29 | pretrain (fiction, 30.20M) | 10000 | 1 sample, 51 words | longest run 4 | 1.000 | n/a | val 1.355 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-30 | pretrain (fiction, 30.20M) | 11000 | 1 sample, 45 words | longest run 3 | 1.000 | n/a | val 1.337 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -71,3 +72,7 @@ Pretrain, step 9000 (`eval/samples/fiction-9000.txt`; one sample; three heading 
 Pretrain, step 10000 (`eval/samples/fiction-10000.txt`; one sample; one heading line, then one long period sentence; 9500 skipped):
 
 > And not at all after his friend Philip was seated in England for the Presence of the Protestant, who was as young as a ruler in common windows, and who had made so proper a particular pillar of life which had been pretty in a day or two.
+
+Pretrain, step 11000 (`eval/samples/fiction-11000.txt`; one sample; almost all chapter headings, like step 6000; 10500 skipped, also mostly headings):
+
+> CHAPTER XI. THE HISPARY OF THE MANIOTHER FROM THE DEATH THIRTY-EIGHT. CHAPTER XXIII. CHAPTER XVI. CHAPTER XLIV. AN AND HOW CHAPTER XL. ETHE HEARD
