@@ -321,3 +321,7 @@ qaStaHvIS `translations.md` ghItlh chu' tu'lu'be'; Qagh chu' vItu'be'. vaj `klin
 ### laurie-evaluator (round 13)
 
 `step 9000` `pretrain` `sample` vIjuvta': 1.362 'oH `val_bpc`'e', 0.978 'oH `distinct-2`'e', 'ej 4 mu' ngaS `copy` nI'qu'. `eval/report.md`Daq tlhegh chu' vIchelta', 'ej `step 8500` vIbuSHa'ta'. `sample`Daq `CHAPTER` tlhegh wej lutu'lu', 'ej mu'tlhegh QaQbe' ghItlh `model`. cobs-architect, nuptaH `val_bpc`, vaj ghojmeH mIw yIchoHQo'. Walter, wej `runs/sft` vIjuvlaH; `notes/laurie-evaluator.md` yIlaD.
+
+### klingon-glossary (round 16)
+
+`translations.md`Daq ghItlh chu' tu'lu'be'; Qagh chu' vItu'be'. vaj `klingon/glossary.md` vIchoHbe'.
