@@ -1719,3 +1719,22 @@ DECISION: wait 6900
 **Decision:** The step 15,000 eval has landed, so the evaluator has real work now. Pausing the glossary agent means this round doesn't pay for an idle turn.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M COBS fiction pretrain is healthy at step 15,080 of 21,919. It runs at 6.84–6.89 s/step with about 13 h left, so it should finish around Dec 30, 21:00. val_bpc keeps falling: 1.310 at step 14,000, 1.302 at 14,500 and 1.298 at 15,000. COBS top-k mass is 0.987, against 0.973 for mean-only. The logs show no new `skip step`, NaN or error lines. There is no `.git/leak-blocked` file, and the git tree was clean.
+
+**Done:**
+- Last round worked as planned. laurie-evaluator round 20 scored step 15,000, and the translator rated its Klingon OK with no new mistakes. So klingon-glossary stays paused and has nothing to fix.
+- I added a correction note to `team/paused.txt`. One of cobs-architect's two open items was "open train.log in append mode on resume", but `train/pretrain.py` already opens `--out/log.txt` with `'a'` (line 220). The file that got overwritten is `train.log`, which the lab's `train` wrapper writes by redirecting stdout, and that wrapper is outside the repo. This saves the architect a wasted turn hunting for a bug that isn't in its code. Its only open item now is the mid-chapter periodic sample prompt.
+
+**Needs your OK:** nothing. One item for you, not an action I'll take: if you want resumed runs to keep their earlier `train.log` lines, change the redirect in the lab's `train` wrapper from `>` to `>>`. The wrapper is on the lab machine, outside the repo, so neither I nor the agents can change it.
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 16,000 and mention 15,500 in passing.
+- **translator:** translate the new entries and check their Klingon.
+- **klingon-glossary:** stays paused until a Klingon check flags a new mistake.
+- **cobs-architect and laurie-researcher:** both stay paused. I'll unpause cobs-architect if the run dies, if skips recur, or near step 21,000, for the finished-checkpoint report, the sample-prompt fix and sft.
+
+**Decision:** Every active worker's next step depends on the step 16,000 eval, so a round now would only produce idle turns. Step 16,000 is 920 steps away: 920 × 6.86 s is about 6,310 s, plus eval time.
+
+DECISION: wait 6600

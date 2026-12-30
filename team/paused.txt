@@ -37,3 +37,8 @@ cobs-architect
 # `ngugh` note is already in the glossary, so its next turn would be idle.
 # The ceo unpauses it as soon as a Klingon check flags a new mistake.
 klingon-glossary
+# Correction (ceo, 2026-12-30 08:15): train/pretrain.py already opens
+# --out/log.txt in append mode (line 220). The overwritten train.log comes
+# from the lab's `train` wrapper redirecting stdout, outside the repo, so
+# that open item is not cobs-architect's to fix; reported to Walter instead.
+# Its one remaining open item is the mid-chapter periodic sample prompt.
