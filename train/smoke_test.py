@@ -508,15 +508,35 @@ def test_sft_masking():
              {'who': 'them', 'name': 'Bob', 'text': 'Oh?'},
              {'who': 'laurie', 'text': 'Yes, \u00e9t\u00e9!'}]
     for names in (False, True):
-        x, y = sft.to_example(turns, names, bs, 1024)
+        x, y, w = sft.to_example(turns, names, bs, 1024)
         text = bs.render(turns, names).encode('utf-8')
         assert bytes(x.tolist()) == text[:-1]
         trained = bytes(b for b in y.tolist() if b != sft.IGNORE)
         assert trained == ' Next door.\n Yes, \u00e9t\u00e9!\n'.encode('utf-8'), trained
+        assert torch.equal(w, (y != sft.IGNORE).float())       # off: weight 1 on trained bytes
+        # Round 43: reply-start weight on the first 4 bytes of each reply to a Them line
+        x2, y2, w2 = sft.to_example(turns, names, bs, 1024, 3.0, 4)
+        assert torch.equal(x2, x) and torch.equal(y2, y)
+        heavy = bytes(b for b, v in zip(y.tolist(), w2.tolist()) if v == 3.0)
+        assert heavy == b' Nex Yes', heavy
+        assert set(w2[y == sft.IGNORE].tolist()) == {0.0}
+    # a reply that opens the scene or follows his own line is not a reply start
+    solo = [{'who': 'laurie', 'text': 'Hello all.'}, {'who': 'laurie', 'text': 'Again.'},
+            {'who': 'them', 'name': 'Jo', 'text': 'Hm.'}, {'who': 'laurie', 'text': 'Ok then.'}]
+    _, y3, w3 = sft.to_example(solo, False, bs, 1024, 2.0, 3)
+    assert bytes(b for b, v in zip(y3.tolist(), w3.tolist()) if v == 2.0) == b' Ok'
+    # weighted loss with all weights 1 equals the plain summed loss
+    class Uni(torch.nn.Module):
+        def forward(self, idx):
+            return torch.linspace(0, 1, 256).expand(*idx.shape, 256)
+    xs, ys, ws = sft.collate([sft.to_example(turns, False, bs, 1024)], 'cpu')
+    l, c, lw = sft.loss_sum(Uni(), xs, ys, ws)
+    assert torch.allclose(l, lw) and c.item() == len(trained)
     # "Laurie:" label itself and "Them"/"Jo" lines are never targets
     loop = "I'll do it for your confusion. I'll do it for your confusion."
     assert sft.rep3(loop) == 5 / 12 and sft.rep3('a b c d') == 0.0 and sft.rep3('hi') == 0.0
-    ok('SFT loss mask covers only Laurie\'s replies + newline (both label forms); rep3 metric')
+    ok('SFT loss mask covers only Laurie\'s replies + newline (both label forms); '
+       'reply-start weights only after a Them line; rep3 metric')
 
 
 def test_sft_ensure_book():
@@ -605,6 +625,10 @@ def test_sft_script():
         ev = [float(l.split()[4]) for l in r.stdout.splitlines() if l.startswith('eval')]
         assert len(ev) == 2 and ev[-1] < ev[0], ev
         assert 'book_bpc' in r.stdout and 'book_bpc 0.000' not in r.stdout, r.stdout
+        # default recipe has the reply-start weight (round 43) and logs its share
+        rc = torch.load(os.path.join(out, 'last.pt'))['recipe']
+        assert rc['boundary_w'] == 3.0 and rc['boundary_bytes'] == 32, rc
+        assert 'boundary: ' in r.stdout and 'of the train loss' in r.stdout, r.stdout
         r = subprocess.run(cmd + ['--steps', '5'], capture_output=True, text=True)
         assert r.returncode == 0 and 'step 4' in r.stdout.splitlines()[0], r.stdout + r.stderr
         smp = open(os.path.join(out, 'samples.txt'), encoding='utf-8').read()
@@ -700,6 +724,16 @@ def test_sft_script():
         d_new = torch.load(os.path.join(out, 'dapt.pt'))['model']
         assert all(torch.equal(d_old[k], d_new[k]) for k in d_old)
         assert torch.load(os.path.join(out, 'last.pt'))['recipe']['lr'] == 5e-4
+        # --boundary_w 1 (off): an SFT-only change, so dapt.pt comes back, and the
+        # boundary keys leave the recipe (it equals a pre-round-43 recipe)
+        r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '1',
+                           '--book', os.path.join(ROOT, 'data', 'laurie_pretrain.txt'),
+                           '--lr', '5e-4', '--boundary_w', '1'], capture_output=True, text=True)
+        assert r.returncode == 0 and 'moved it to' in r.stdout, r.stdout + r.stderr
+        assert 'dapt: reusing' in r.stdout and 'dapt eval step' not in r.stdout, r.stdout
+        assert 'boundary: ' not in r.stdout, r.stdout
+        rc = torch.load(os.path.join(out, 'last.pt'))['recipe']
+        assert 'boundary_w' not in rc and 'boundary_bytes' not in rc, rc
         # early stop: lr 0 never improves on the first eval -> stops one eval later
         out2 = os.path.join(d, 'sft2')
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'train', 'sft.py'),

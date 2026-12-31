@@ -66,6 +66,17 @@ T): T 0.8 is the only setting with rep3 near the book and oov under it, so
 Round 24: --n_final_samples defaults to 20 (was 6), as laurie-evaluator asked,
 because the lab's `sft` command takes no arguments. Not in the recipe.
 
+Round 43 (six SFT recipes all at heldout_bpc 1.351-1.373, answers 1.9-2.4):
+  * --boundary_w / --boundary_bytes: the first --boundary_bytes target bytes
+    of each Laurie reply that follows a Them line (the space and the start of
+    his text, where the reply has to take up the line before it) get loss
+    weight --boundary_w; every other trained byte has weight 1. The training
+    loss is sum(w * ce) / sum(w), so its scale stays the same and only the
+    share of the reply start grows. The held-out eval stays unweighted, so
+    heldout_bpc is comparable with earlier runs. Both flags are SFT recipe
+    keys (not DAPT keys, so dapt.pt is reused); with --boundary_w 1 they are
+    left out of the recipe, so it equals the pre-round-43 recipe.
+
 Round 34 (T 0.5 still loops, rep3 0.057-0.073): after the plain sweep, an
 extra sweep at --decode_block_temps (0.5,0.6) forbids any byte that would
 repeat a --decode_block (24) byte run already in the reply (no-repeat
@@ -93,42 +104,58 @@ def load_build_sft():
     return mod
 
 
-def encode(turns, names, bs_mod):
-    """Bytes of render(turns, names) and per-byte 'train on this' flags.
+def encode(turns, names, bs_mod, boundary_bytes=0):
+    """Bytes of render(turns, names), per-byte 'train on this' flags and
+    per-byte 'reply start' flags.
 
     flag[i] is True when byte i is part of Laurie's reply after "Laurie:"
     (the space, his text and the newline). Checked against render().
+    start[i] is True for the first boundary_bytes bytes of a Laurie reply
+    whose previous turn is not his (the reply to a Them line).
     """
-    data, flags = bytearray(), []
+    data, flags, start = bytearray(), [], []
+    prev = None
     for t in turns:
         lab = bs_mod.label(t, names)
         head = (lab + ':').encode('utf-8')
         body = (' ' + t['text'] + '\n').encode('utf-8')
         data += head + body
-        flags += [False] * len(head) + [t['who'] == 'laurie'] * len(body)
+        lau = t['who'] == 'laurie'
+        flags += [False] * len(head) + [lau] * len(body)
+        k = min(boundary_bytes, len(body)) if lau and prev not in (None, 'laurie') else 0
+        start += [False] * len(head) + [True] * k + [False] * (len(body) - k)
+        prev = t['who']
     data += b'\n'
     flags.append(False)
+    start.append(False)
     assert bytes(data) == bs_mod.render(turns, names).encode('utf-8')
-    return bytes(data), flags
+    return bytes(data), flags, start
 
 
-def to_example(turns, names, bs_mod, ctx):
-    data, flags = encode(turns, names, bs_mod)
-    data, flags = data[:ctx + 1], flags[:ctx + 1]
+def to_example(turns, names, bs_mod, ctx, boundary_w=1.0, boundary_bytes=0):
+    """(x, y, w): inputs, targets (IGNORE off Laurie's replies) and per-target
+    loss weights (boundary_w on reply-start bytes, 1 on other trained bytes,
+    0 elsewhere)."""
+    data, flags, start = encode(turns, names, bs_mod, boundary_bytes)
+    data, flags, start = data[:ctx + 1], flags[:ctx + 1], start[:ctx + 1]
     x = torch.tensor(list(data[:-1]), dtype=torch.long)
     y = torch.tensor(list(data[1:]), dtype=torch.long)
     m = torch.tensor(flags[1:], dtype=torch.bool)   # flag of the target byte
+    s = torch.tensor(start[1:], dtype=torch.bool)
     y[~m] = IGNORE
-    return x, y
+    w = m.float()
+    w[s & m] = boundary_w
+    return x, y, w
 
 
 def collate(exs, device):
-    T = max(len(x) for x, _ in exs)
+    T = max(len(e[0]) for e in exs)
     xs = torch.zeros(len(exs), T, dtype=torch.long)       # pad byte 0 at end
     ys = torch.full((len(exs), T), IGNORE, dtype=torch.long)
-    for i, (x, y) in enumerate(exs):
-        xs[i, :len(x)], ys[i, :len(y)] = x, y
-    return xs.to(device), ys.to(device)
+    ws = torch.zeros(len(exs), T)
+    for i, (x, y, w) in enumerate(exs):
+        xs[i, :len(x)], ys[i, :len(y)], ws[i, :len(w)] = x, y, w
+    return xs.to(device), ys.to(device), ws.to(device)
 
 
 def load_rows(path):
@@ -136,13 +163,17 @@ def load_rows(path):
         return [json.loads(l) for l in f if l.strip()]
 
 
-def loss_sum(model, xs, ys):
-    """Summed loss and count of trained bytes (padding-independent)."""
+def loss_sum(model, xs, ys, ws=None):
+    """Summed loss and count of trained bytes (padding-independent).
+    With ws, also the weighted sum sum(w * ce) (third value)."""
     logits = model(xs)
-    l = torch.nn.functional.cross_entropy(
+    ce = torch.nn.functional.cross_entropy(
         logits.reshape(-1, logits.size(-1)), ys.reshape(-1),
-        ignore_index=IGNORE, reduction='sum')
-    return l, (ys != IGNORE).sum()
+        ignore_index=IGNORE, reduction='none')
+    n = (ys != IGNORE).sum()
+    if ws is None:
+        return ce.sum(), n
+    return ce.sum(), n, (ce * ws.reshape(-1)).sum()
 
 
 @torch.no_grad()
@@ -150,7 +181,8 @@ def evaluate(model, exs, bs, device):
     model.eval()
     tot, n = 0.0, 0
     for i in range(0, len(exs), bs):
-        l, c = loss_sum(model, *collate(exs[i:i + bs], device))
+        xs, ys, _ = collate(exs[i:i + bs], device)
+        l, c = loss_sum(model, xs, ys)       # unweighted: comparable bpc
         tot, n = tot + l.item(), n + c.item()
     model.train()
     return tot / max(n, 1)
@@ -331,7 +363,10 @@ def ensure_book(path, target=None, script=None, report=None):
 # What makes two runs "the same run" (steps/patience may change on resume).
 RECIPE_KEYS = ('lr', 'warmup', 'wd', 'micro_bs', 'accum', 'names',
                'mix', 'mix_bs', 'mix_ctx', 'seed', 'book_heldout',
-               'dapt_steps', 'dapt_lr', 'dapt_bs', 'dapt_accum', 'dapt_ctx', 'book')
+               'dapt_steps', 'dapt_lr', 'dapt_bs', 'dapt_accum', 'dapt_ctx', 'book',
+               'boundary_w', 'boundary_bytes')
+# Left out of the recipe when off (boundary_w 1), so older runs still match.
+BOUNDARY_KEYS = ('boundary_w', 'boundary_bytes')
 RUN_FILES = ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt')
 # The recipe keys DAPT depends on. A new recipe that differs only in SFT keys
 # (lr, patience, mix, ...) gets the archived run's dapt.pt back and skips DAPT,
@@ -495,6 +530,10 @@ def main():
     # (Laurie lines 7.3% of the train part vs 2.8%), against the third-person
     # fault. Compare only heldout_bpc with 1.351: the book's held-out tail changed.
     p.add_argument('--book', default=LAURIE_MIX)
+    # Round 43: extra loss weight on the start of each reply to a Them line.
+    p.add_argument('--boundary_w', type=float, default=3.0,
+                   help='loss weight of the first --boundary_bytes bytes of a reply (1: off)')
+    p.add_argument('--boundary_bytes', type=int, default=32)
     p.add_argument('--book_heldout', type=float, default=0.05,
                    help='last fraction of the book kept out of DAPT and --mix')
     p.add_argument('--dapt_steps', type=int, default=150,
@@ -536,6 +575,9 @@ def main():
     dev = a.device
     last = os.path.join(a.out, 'last.pt')
     recipe = {k: getattr(a, k) for k in RECIPE_KEYS}
+    if a.boundary_w == 1 or a.boundary_bytes <= 0:
+        for k in BOUNDARY_KEYS:
+            del recipe[k]
     # store the book path relative to the repo, so lab and local paths compare
     bk = os.path.abspath(a.book)
     recipe['book'] = os.path.relpath(bk, ROOT) if bk.startswith(ROOT + os.sep) else bk
@@ -578,7 +620,8 @@ def main():
     train_rows, held_rows = load_rows(a.train), load_rows(a.heldout)
     overlap = {r['id'] for r in train_rows} & {r['id'] for r in held_rows}
     assert not overlap, f'held-out rows in training set: {sorted(overlap)[:5]}'
-    train = [to_example(r['turns'], a.names, bs_mod, cfg.ctx) for r in train_rows]
+    train = [to_example(r['turns'], a.names, bs_mod, cfg.ctx, a.boundary_w, a.boundary_bytes)
+             for r in train_rows]
     held = [to_example(r['turns'], a.names, bs_mod, cfg.ctx) for r in held_rows]
 
     logf = open(os.path.join(a.out, 'log.txt'), 'a')
@@ -610,10 +653,15 @@ def main():
         assert len(book) > mix_ctx + 1, 'book text too short for --mix_ctx'
         log(f'mix {a.mix} x {a.mix_bs} chunks of {mix_ctx} bytes from {a.book} '
             f'({len(book)} bytes)')
-    log(f'train {len(train_rows)} conversations '
-        f'{sum((y != IGNORE).sum().item() for _, y in train)} trained bytes; '
+    n_tr = sum((y != IGNORE).sum().item() for _, y, _ in train)
+    n_bd = sum(((w != 1) & (y != IGNORE)).sum().item() for _, y, w in train)
+    log(f'train {len(train_rows)} conversations {n_tr} trained bytes; '
         f'heldout {len(held_rows)} conversations '
-        f'{sum((y != IGNORE).sum().item() for _, y in held)} bytes')
+        f'{sum((y != IGNORE).sum().item() for _, y, _ in held)} bytes')
+    if 'boundary_w' in recipe:
+        w_bd = n_bd * a.boundary_w
+        log(f'boundary: {n_bd} reply-start bytes ({n_bd / max(n_tr, 1):.1%}) at weight '
+            f'{a.boundary_w:g}, {w_bd / max(w_bd + n_tr - n_bd, 1):.1%} of the train loss')
 
     dapt_pt = os.path.join(a.out, 'dapt.pt')
     if step == 0 and a.dapt_steps > 0:
@@ -668,11 +716,13 @@ def main():
             if len(order) < a.micro_bs:
                 order += rng.sample(range(len(train)), len(train))
             parts.append([train[order.pop()] for _ in range(a.micro_bs)])
-        n_all = sum((y != IGNORE).sum().item() for part in parts for _, y in part)
-        for part in parts:        # mean over all trained bytes in the step
-            l, c = loss_sum(model, *collate(part, dev))
-            (l / n_all).backward()
-            tot, cnt = tot + l.item(), cnt + c.item()
+        # weighted mean over all trained bytes in the step: sum(w*ce) / sum(w)
+        # (w is 1 on every trained byte unless --boundary_w is on)
+        w_all = sum(w.sum().item() for part in parts for _, _, w in part)
+        for part in parts:
+            l, c, lw = loss_sum(model, *collate(part, dev))
+            (lw / w_all).backward()
+            tot, cnt = tot + l.item(), cnt + c.item()   # logged bpc: unweighted
         tot /= max(cnt, 1)
         bl = 0.0
         if a.mix > 0:
