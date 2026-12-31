@@ -3,8 +3,12 @@
 
     python3 -I data/build_laurie.py     (first: downloads data/raw/, writes the jsonl)
     python3 -I data/build_exchanges.py
+    python3 -I data/build_exchanges.py --them   (variant: every label but Laurie -> Them)
 
-Writes exchanges.txt and exchanges_report.json.
+Writes exchanges.txt and exchanges_report.json, or with --them
+exchanges_them.txt and exchanges_them_report.json (the same lines; only the
+labels differ, so it matches the plain SFT layout, --names off; "Them: " is
+longer than "Jo: ", so a few blocks split differently: 1,135 vs 1,132).
 
 Why: the scenes A/B (laurie_scenes.txt vs laurie_pretrain.txt for DAPT) tied at
 heldout_bpc 1.373 vs 1.370, and the replies still do not answer the line before
@@ -39,7 +43,8 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = "exchanges.txt"
+THEM = "--them" in sys.argv[1:]
+OUT = "exchanges_them.txt" if THEM else "exchanges.txt"
 MIN_SPEAKER = 5          # a name needs this many tagged lines to become a label
 CTX = 1024               # a run is split so each block fits sft.py's context
 
@@ -131,7 +136,8 @@ def main():
     keep = {l for l, c in count.items() if c >= MIN_SPEAKER} | {"Laurie", "Them"}
     blocks, per_book = [], collections.Counter()
     for title, run in runs:
-        run = [(l if l in keep else "Them", t) for l, t in run]
+        run = [(l if l in keep and (l == "Laurie" or not THEM) else "Them", t)
+               for l, t in run]
         cur = []
         for lab, t in run:
             line = "%s: %s\n" % (lab, t)
@@ -170,7 +176,7 @@ def main():
                   laurie_line_share=round(laurie_lines / len(lines), 3),
                   heldout_leaks=0,
                   sha256=hashlib.sha256(body.encode("utf-8")).hexdigest())
-    (HERE / "exchanges_report.json").write_text(json.dumps(report, indent=2) + "\n",
+    (HERE / OUT.replace(".txt", "_report.json")).write_text(json.dumps(report, indent=2) + "\n",
                                                 encoding="utf-8")
     print(json.dumps(report, indent=2))
 
