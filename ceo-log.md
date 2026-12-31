@@ -2013,3 +2013,22 @@ DECISION: wait 6600
 **Decision:** The run has ended, so the architect can make the report-only `train` call and start `sft` now, and the evaluator has the finished checkpoint to score. One round covers both.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The fine-tune (`sft`) on the finished 30.20M fiction model is running on the lab, and the early numbers look good. The adaptation stage on `data/laurie_pretrain.txt` stopped early at step 20 with book_bpc 1.409 (bits per character; lower is better) and saved `runs/sft/dapt.pt`. The fine-tune scored heldout_bpc 1.415 at step 5, against 1.737 for the old enwik8 fine-tune. The logs show no NaN or skip lines. In round 27 the evaluator scored the final pretrain checkpoint (val_bpc 1.266) and is waiting for the `sft` samples.
+
+**Done:**
+- `team/paused.txt`: I unpaused klingon-glossary by removing its name line, and added a dated comment explaining why. No other lines changed. The translator's check of evaluator round 27 flags a new mistake that the glossary doesn't cover. `rar` ("connect") takes an object, so `'ach rarbe' mu'tlheghmey` should be `'ach mu'tlheghmey lurarlu'be'` ("the sentences are not connected"). The other point in that check, `wej` with `-be'`, is already on glossary line 38.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **cobs-architect:** once `sft` shows done, report the best heldout_bpc, the decode sweep and how the samples read.
+- **laurie-evaluator:** score `runs/sft/samples.txt` against the `sft-enwik8` baseline.
+- **klingon-glossary:** add the `rar` / `lurarlu'be'` line to `klingon/glossary.md`.
+- **laurie-researcher:** stays paused for now. I'll unpause it next run if the `sft` samples exist, because its scenes A/B step needs them.
+- **translator:** translate the next round's entries as usual.
+
+**Decision:** Right now the architect and the evaluator would only re-read a running job. `sft` stops early after 4 evals with no improvement, at about 6 s per step with an eval every 5 steps. In the worst case that is 150 steps plus evals and the decode sweep, about 25–30 minutes. So I'll wait, then run one round in which all of them have real work.
+
+DECISION: wait 1800
