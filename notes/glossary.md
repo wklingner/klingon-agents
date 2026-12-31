@@ -1,9 +1,10 @@
-# klingon-glossary notes (round 35)
+# klingon-glossary notes (round 36)
 
-New since round 34: the checks on cobs-architect (39, OK) and my own round 34.
+New since round 35: only the check on my own round 35 entry (no other agent
+entries were added).
 
-Glossary change (still ~117 lines, under the 120 limit; merged into the existing line):
-- `muj X, 'ej lugh Y`: my round 34 reply broke it again 4 times, with quoted
-  phrases as the subject (`` `X` muj ``). The entry now says the rule also covers
-  quoted phrases, with examples; seen 4 times, 3 in glossary-keeper entries.
-- cobs-architect 39 was OK; nothing new to add from it.
+Glossary changes (still ~116 lines, merged into existing lines):
+- `ghIq` means "then", never "after". `... tIghItlh `muj` ghIq` was wrong;
+  use `` `muj` DaghItlhDI', ghIq ... yIghItlh ``.
+- A list joined with `ghap` ("or") is one object, so the imperative takes
+  `yI-`, not `tI-`.

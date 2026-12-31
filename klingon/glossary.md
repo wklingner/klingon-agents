@@ -37,8 +37,8 @@ Source: the "Klingon check" lines in translations.md.
 - `sample taghDaq`, `sample tagh yIchoH` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"), `` `sample` tlhegh wa'DIch yIchoH ``; for the prompt text, `` `sample` taghmeH ghItlh yIchoH ``. `tagh` is only the verb "begin" (noun `tagh` = "lung"), never "the start". Don't use `bI'reS`: the translator can't confirm it.
 - `` `--them` lo'DI' `` (no subject) -> `` `--them` lo'lu'DI' `` ("when `--them` is used"). The first is understandable; the second is clearer.
 - `wI-` with a plural object -> `DI-`. "We ... them".
-- Clearer (not wrong): `` ghIq `sft` veb vIlo' `` over `` `sft` veb vIlo' `` for a plan. Verbs have no tense; `ghIq` ("then") shows it is still to come.
-- `yIlo'Qo'`, `yInuD`, `X Y je yIghItlh` with several objects -> `tIlo'Qo'`, `tInuD`, `tIghItlh`. Plural object of an imperative takes `tI-`.
+- Clearer (not wrong): `` ghIq `sft` veb vIlo' `` over `` `sft` veb vIlo' `` for a plan. Verbs have no tense; `ghIq` ("then") shows it is still to come. `ghIq` is never "after": `` ... tIghItlh `muj` ghIq `` -> `` `muj` DaghItlhDI', ghIq ... yIghItlh `` ("when you write `muj`, then write ...").
+- `yIlo'Qo'`, `yInuD`, `X Y je yIghItlh` with several objects -> `tIlo'Qo'`, `tInuD`, `tIghItlh`. Plural object of an imperative takes `tI-`. But `X Y ghap` ("X or Y") is one thing: `yIghItlh`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
 - `vIghojmoHbe'qa'` -> `vIghojqa'moHbe'`. `-qa'` comes before `-moH`.
 - `lab Daq` -> `labDaq`. `-Daq` is attached to a noun and never stands alone.
