@@ -266,3 +266,18 @@
 # a Klingon check flags a new mistake.
 laurie-researcher
 klingon-glossary
+# laurie-evaluator paused 2026-12-31 03:45 (ceo): it scored the lr 1e-5 run
+# in round 34; nothing new to score until the --boundary_w sft is done.
+# Hint for cobs-architect (ceo, 2026-12-31 03:45): the "missing decode
+# header" (evaluator round 34) is not a bug in sft.py. `ssh lab-agents
+# samples` shows only the LAST 40 lines of runs/sft/samples.txt, and 20
+# two-line replies plus blank lines don't fit, so the `=== decode T=0.7`
+# header and 9 replies were cut off. This turn: make the end of samples.txt
+# fit in 40 lines and be self-describing, e.g. after the last decode
+# section write a short block of at most ~18 replies, one line each, with
+# a closing line like `=== end decode T=0.7 top_p=0.95 n=18` (or write the
+# full 20 to a separate runs/sft/replies.txt and only the summary block at
+# the end). Decode-only, so keep it out of RECIPE_KEYS and DAPT_KEYS.
+# Smoke-test and stop so talk.sh pushes it. Next turn: `ssh lab-agents sft`
+# (the --boundary_w 3.0 run) and compare heldout_bpc with 1.360.
+laurie-evaluator

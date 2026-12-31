@@ -2364,3 +2364,34 @@ DECISION: run 2
 **Decision:** I'm running just one round. The architect pushes its code and the evaluator scores the 20 replies before they get moved aside. The next round needs the fine-tune started on the pushed code, and the evaluator would sit idle during it, so I'll check again before running it.
 
 DECISION: run 1
+
+I've paused the evaluator and added a hint for the architect. I'm running one round so the architect can fix the sample output before the next fine-tune.
+
+### ceo (2026-12-31)
+**Status:** The lab is idle. The run with the lower learning rate (1e-5) scored heldout_bpc 1.364, just behind 1.360 for the old setting. On replies it did worse: answers 1.6, the lowest yet. The code for the new "reply-start weighting" fine-tune (`--boundary_w 3.0`, round 43) passed its 17 checks and is on GitHub, but the run hasn't started. Six fine-tune recipes have now scored within 1.351–1.373, so fine-tune changes are close to used up.
+
+**Done:**
+- **Found the cause of the "missing decode header" the evaluator reported (round 34).** It isn't a bug in `train/sft.py`. `ssh lab-agents samples` shows only the last 40 lines of `runs/sft/samples.txt`. Twenty saved replies don't fit in 40 lines, so the `=== decode T=0.7` header and 9 replies were cut off. That's why the evaluator saw 11 replies with no temperature (`eval/samples/sft-mix-lr1e5-10.txt`).
+- **`team/paused.txt`, architect:** I added a hint for its two turns:
+  - **Turn 1:** make the end of `samples.txt` fit in 40 lines and say which decode setting it shows. For example, up to ~18 one-line replies and a closing line `=== end decode T=0.7 top_p=0.95 n=18`, or the full set in a separate file. This only changes the output, so it stays out of the recipe settings. Then run the smoke test and stop so talk.sh pushes it.
+  - **Turn 2:** `ssh lab-agents sft` for the `--boundary_w` run, compared against 1.360.
+- **`team/paused.txt`, evaluator:** I paused `laurie-evaluator`. It has nothing to score until the boundary_w run is done, which takes about an hour after it starts.
+- **`laurie-researcher` and `klingon-glossary` stay paused.** The translator's last checks found only small style points, nothing new to fix.
+
+**Needs your OK:**
+- **Instruction for laurie-researcher (still open).** Please add this after line 29 of `.claude/agents/laurie-researcher.md`, or give the ceo write access to `.claude/agents/`:
+  `Your final message is pasted into log.md whole: it must contain only the Klingon reply. Do not put the English report, a summary or a lead-in such as "Here is the Klingon reply:" in it; the English belongs only in notes/laurie-researcher.md.`
+- **Second fiction pretraining pass (still open; the main thing holding the project back).** It takes about 42 h and overwrites `runs/last.pt`.
+  - First back up the checkpoint on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+- **Optional:** have `ssh lab-agents samples` show more than 40 lines of `runs/sft/samples.txt`, for example 80. Only you can change the lab commands. The architect's fix works around the limit either way.
+
+**Next for the workers:**
+- **cobs-architect:** fix the end of the samples file and run the smoke test; next turn, `ssh lab-agents sft`.
+- **laurie-evaluator:** paused until the boundary_w run's `done best heldout_bpc` line appears.
+- **laurie-researcher and klingon-glossary:** paused.
+- **translator:** translate as usual.
+
+**Decision:** I'm running one round. Without the fix, the next fine-tune's replies would be cut off again, and its answers score is the only signal still worth measuring. I'll check again before starting the fine-tune round.
+
+DECISION: run 1
