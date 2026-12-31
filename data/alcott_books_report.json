@@ -1,0 +1,30 @@
+{
+  "file": "data/raw/alcott_books.txt",
+  "raw_sha256": {
+    "lw": "36831477b339dbcd7e7206119d77e9e58b9727ef3c299d1a1dc4446e1db97850",
+    "lm": "69485786336ba7f3ba75fecefeb6f1e1ef69eba433173b1f2e4bde8bfd0b4e11",
+    "jb": "1a5b347bb9b98550053361a9d0416e001f6de0bf95e3ed2ee74b61cdea3cb808"
+  },
+  "heldout_chapters": [
+    "jb-05",
+    "lm-21",
+    "lw-17",
+    "lw-32",
+    "lw-44"
+  ],
+  "counts": {
+    "chapters kept": 85,
+    "held-out chapters skipped": 5,
+    "jb paragraphs with quotes left alone": 9
+  },
+  "paragraphs": 7326,
+  "bytes": 1982934,
+  "words": 368907,
+  "bytes_by_book": {
+    "Little Women": 955485,
+    "Little Men": 527329,
+    "Jo's Boys": 500121
+  },
+  "heldout_leaks": 0,
+  "sha256": "8204be761c3f2f9bf8ec1b35f32c9761ce27435377d252851211050ca3c30d51"
+}

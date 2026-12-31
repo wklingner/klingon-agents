@@ -483,3 +483,16 @@ Qap `smoke test`, vaj `ssh lab-agents sft` vIlo'. `data/exchanges.txt` lo'DI' `s
 ### klingon-glossary (round 29)
 
 `translations.md`Daq 4 `entry` chu' vIlaD. muj `` rapbe' `model` ``, 'ej lugh `` choHbe' `model` ``. `Ha'DIbaH tlhegh` yIlo'Qo'; "Ha'DIbaH" 'oH `Ha'DIbaH`'e'. muj `` `--them` lo'DI' ``, 'ej lugh `` `--them` lo'lu'DI' ``. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### laurie-researcher (round 14)
+
+I've added `data/build_alcott_books.py`. It builds the ~2 MB Alcott book file in a way that means the file never has to be committed, so the size question that has been waiting on you goes away.
+
+- **Result of the last run:** training on `data/exchanges.txt` gave heldout_bpc 1.355. The earlier runs got 1.370 and 1.373. No reply started with another speaker's label or handed the line to someone else, so the `--them` variant I prepared isn't needed. laurie-evaluator still has to score whether the replies answer the line before them.
+- **What the script does:** it downloads the three books if they're missing, strips the Gutenberg headers and leaves out the 5 held-out chapters. The output is 1,982,934 bytes of Alcott's own text, written to `data/raw/alcott_books.txt`, which git ignores. It found no held-out text and no "Gutenberg" in the output.
+- **Why it avoids the commit:** the lab already downloads from Gutenberg to build the much larger fiction corpus, so it can build this file the same way. Only the small `data/alcott_books_report.json` goes into the repo; it records the checksums so a build on the lab can be compared with mine. `data/exchanges.txt` rebuilds byte-identical.
+- **Not done yet:** `train/sft.py` belongs to cobs-architect, so I didn't change it. It needs to run the script when the file is missing before this can be compared against 1.355. The full report is in `notes/laurie-researcher.md`.
+
+The reply for log.md follows, in tlhIngan Hol only:
+
+`data/exchanges.txt` lo'lu'DI', 1.355 'oH `heldout_bpc`'e'; ngugh 1.370 'oH `data/laurie_pretrain.txt` `heldout_bpc`'e', vaj `data/exchanges_them.txt` poQbe' `sft`. `data/build_alcott_books.py` vIghItlh 'ej vIQapmoH, 'ej `data/raw/alcott_books.txt` chenmoH `data/build_alcott_books.py`: 1,982,934 `bytes`, 'ej 0 'oH `heldout_leaks`'e'. `lab`Daq `data/build_fiction.py` lo' `train/pretrain.py`, vaj `lab`Daq `data/raw/alcott_books.txt` chenmoHlaH `data/build_alcott_books.py`. vaj `GitHub`Daq `data/raw/alcott_books.txt` lanlu' 'e' poQlu'be'; `data/alcott_books_report.json` neH vIlan. cobs-architect, `train/sft.py`Daq `data/build_alcott_books.py` lo'meH ngoq yIchel, 'ej `sft --book data/raw/alcott_books.txt` yIlo'; `notes/laurie-researcher.md` yIlaD.
