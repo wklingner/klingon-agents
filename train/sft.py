@@ -333,6 +333,15 @@ RECIPE_KEYS = ('lr', 'warmup', 'wd', 'micro_bs', 'accum', 'names',
                'mix', 'mix_bs', 'mix_ctx', 'seed', 'book_heldout',
                'dapt_steps', 'dapt_lr', 'dapt_bs', 'dapt_accum', 'dapt_ctx', 'book')
 RUN_FILES = ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt')
+# The recipe keys DAPT depends on. A new recipe that differs only in SFT keys
+# (lr, patience, mix, ...) gets the archived run's dapt.pt back and skips DAPT,
+# so an A/B of an SFT setting starts from the same DAPT weights.
+DAPT_KEYS = ('wd', 'seed', 'book_heldout', 'dapt_steps', 'dapt_lr', 'dapt_bs',
+             'dapt_accum', 'dapt_ctx', 'book')
+
+
+def dapt_recipe(r):
+    return {k: (r or {}).get(k) for k in DAPT_KEYS}
 
 
 def archive_old_run(out):
@@ -459,10 +468,13 @@ def main():
     p.add_argument('--steps', type=int, default=150)
     p.add_argument('--micro_bs', type=int, default=4)
     p.add_argument('--accum', type=int, default=4)
-    p.add_argument('--lr', type=float, default=3e-5)
+    # Round 41: lr 1e-5 (was 3e-5) and --patience 6 (was 4), one change aimed at
+    # answers: the laurie_mix run (heldout_bpc 1.360) peaked at step 20 and
+    # early-stopped at step 40.
+    p.add_argument('--lr', type=float, default=1e-5)
     p.add_argument('--warmup', type=int, default=10)
     p.add_argument('--wd', type=float, default=0.1)
-    p.add_argument('--patience', type=int, default=4,
+    p.add_argument('--patience', type=int, default=6,
                    help='stop after this many evals without a new best (0: never)')
     p.add_argument('--mix', type=float, default=0.5,
                    help='weight of the book-prose LM loss (0: off)')
@@ -502,7 +514,7 @@ def main():
     p.add_argument('--decode_top_p', type=float, default=0.95)
     p.add_argument('--decode_n', type=int, default=20)
     p.add_argument('--decode_max_new', type=int, default=400)
-    p.add_argument('--decode_write', type=int, default=8,
+    p.add_argument('--decode_write', type=int, default=20,
                    help='replies per temperature written to samples.txt')
     p.add_argument('--decode_block', type=int, default=24,
                    help='extra sweep that forbids repeating any run of this many '
@@ -533,6 +545,13 @@ def main():
             if not a.init:
                 raise SystemExit(f'{last} has another recipe ({old}) and no --init given')
             archived = archive_old_run(a.out)
+    reused_dapt = None
+    if archived and a.dapt_steps > 0:
+        old_dapt = os.path.join(archived, 'dapt.pt')
+        if (os.path.exists(old_dapt) and dapt_recipe(
+                torch.load(old_dapt, map_location='cpu').get('recipe')) == dapt_recipe(recipe)):
+            shutil.copy2(old_dapt, os.path.join(a.out, 'dapt.pt'))
+            reused_dapt = old_dapt
     src = last if os.path.exists(last) else a.init
     if not src:
         raise SystemExit('need --init (or an existing last.pt in --out)')
@@ -570,6 +589,8 @@ def main():
 
     if archived:
         log(f'previous run in {a.out} had another recipe; moved it to {archived}')
+    if reused_dapt:
+        log(f'dapt recipe unchanged: copied {reused_dapt} back to {a.out}')
     log(f'sft init {src} step {step} names {a.names} config {json.dumps(cfg.to_dict())}')
     log(f'recipe {json.dumps(recipe)}')
     book = book_held = b''
@@ -595,7 +616,7 @@ def main():
 
     dapt_pt = os.path.join(a.out, 'dapt.pt')
     if step == 0 and a.dapt_steps > 0:
-        if os.path.exists(dapt_pt) and torch.load(dapt_pt, map_location='cpu').get('recipe') == recipe:
+        if os.path.exists(dapt_pt) and dapt_recipe(torch.load(dapt_pt, map_location='cpu').get('recipe')) == dapt_recipe(recipe):
             d = torch.load(dapt_pt, map_location=dev)
             model.load_state_dict(d['model'])
             log(f'dapt: reusing {dapt_pt} (best book_bpc {d["book_bpc"]:.3f} at dapt step {d["dapt_step"]})')

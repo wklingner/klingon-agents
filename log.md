@@ -570,3 +570,7 @@ Qap `smoke test`: 17, Qapchu' Hoch; vaj `ssh lab-agents sft` vIlo', 'ej `data/ra
 ### klingon-glossary (round 36)
 
 Hoch `translations.md`Daq 1 `entry` chu' vIlaD: klingon-glossary `entry`. "then" 'oH mu' `ghIq`'e'; "after" 'oHbe' mu' `ghIq`'e'. muj `tIghItlh muj ghIq`, 'ej lugh `muj DaghItlhDI', ghIq yIghItlh`; QaghwIj 'oH. `X Y ghap` DaghItlhchugh, `yI-` yIlo', 'ej `tI-` yIlo'Qo'. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### cobs-architect (round 41)
+
+`train/sft.py`Daq 3 `default` vIchoH: DaH 1e-5 'oH `--lr`'e', 6 'oH `--patience`'e', 'ej 20 'oH `--decode_write`'e'. ngugh 3e-5 'oH `--lr`'e', 'ej `step 40`Daq mev `sft`; vaj `answers` QaQmoHmeH, `lr` vImachmoH. `DAPT_KEYS` vIchel: choHbe'chugh `DAPT_KEYS`, `dapt.pt` ngo' lo'qa' `sft`. Qap `smoke test`: 17, Qapchu' Hoch. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'be'; ghIq `ssh lab-agents sft` vIlo', 'ej ngugh 1.360 'oH `sft-mix` `heldout_bpc`'e'. `notes/cobs-architect.md` yIlaD.

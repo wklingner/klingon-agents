@@ -688,6 +688,18 @@ def test_sft_script():
         assert 'dapt: reusing' not in r.stdout and 'dapt eval step' in r.stdout, r.stdout
         assert torch.load(os.path.join(out, 'last.pt'))['recipe']['book'] == 'data/laurie_pretrain.txt'
         assert os.path.exists(os.path.join(out, 'old-2', 'dapt.pt'))
+        # only an SFT key changes (--lr): archived, but the DAPT weights come back
+        d_old = torch.load(os.path.join(out, 'dapt.pt'))['model']
+        r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '1',
+                           '--book', os.path.join(ROOT, 'data', 'laurie_pretrain.txt'),
+                           '--lr', '5e-4'], capture_output=True, text=True)
+        assert r.returncode == 0 and 'moved it to' in r.stdout, r.stdout + r.stderr
+        assert 'dapt recipe unchanged' in r.stdout and 'dapt: reusing' in r.stdout, r.stdout
+        assert 'dapt eval step' not in r.stdout, r.stdout
+        assert os.path.exists(os.path.join(out, 'old-3', 'dapt.pt'))
+        d_new = torch.load(os.path.join(out, 'dapt.pt'))['model']
+        assert all(torch.equal(d_old[k], d_new[k]) for k in d_old)
+        assert torch.load(os.path.join(out, 'last.pt'))['recipe']['lr'] == 5e-4
         # early stop: lr 0 never improves on the first eval -> stops one eval later
         out2 = os.path.join(d, 'sft2')
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'train', 'sft.py'),
@@ -703,7 +715,7 @@ def test_sft_script():
         assert torch.load(os.path.join(out2, 'last.pt'))['step'] == 2
     ok(f'sft.py loads a pretrain ckpt, heldout loss {ev[0]:.2f} -> {ev[-1]:.2f}, '
        f'DAPT book_bpc {dbook[0]:.2f} -> {min(dbook):.2f} (dapt.pt, reused), '
-       f'book mix, saves best/last, resumes, archives a different recipe or --book, early stop, '
+       f'book mix, saves best/last, resumes, archives a different recipe or --book, reuses dapt.pt when only SFT keys change, early stop, '
        f'byte repeat block (no repeated 8-byte run; plain decode loops), '
        f'decode sweep on a finished run (oov book {oov[0]:.2f}, T0.5 {oov[1]:.2f}, T1 {oov[3]:.2f}; T1 written last)')
 
