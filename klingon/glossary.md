@@ -18,7 +18,7 @@ Source: the "Klingon check" lines in translations.md.
 - `teywI' wej`, `Qagh chu' wa'` -> `wej teywI'`, `wa' Qagh chu'`. A counting number goes before the noun (and before its adjective).
 - `` 8 neH `replies` `` -> `` 8 `replies` neH ``. `neH` ("only") follows the whole noun phrase, never between number and noun. After a `-chugh` clause it reads as "merely", not "only if".
 - `qaStaHvIS X ...` -> `X qaStaHvIS ...`. `qaStaHvIS` ("during") follows its time phrase. For "in file F", use `FDaq`.
-- `4 entry chu' vIlaD FDaq` -> `FDaq 4 entry chu' vIlaD`. A `-Daq` place phrase starts the sentence, before the object. Use one `-Daq`: `` `train/sft.py` `RECIPE_KEYS`Daq ``, not two in a row.
+- `4 entry chu' vIlaD FDaq` -> `FDaq 4 entry chu' vIlaD`. A `-Daq` place phrase starts the sentence, before the object. Use one `-Daq`: `` `train/sft.py` `RECIPE_KEYS`Daq ``, not two in a row. No `Hoch` in front: `` Hoch `translations.md`Daq `` ("in all of") -> `` `translations.md`Daq ``.
 - `poH nI' 'aqroS` -> `poH 'oS nI'`. A verb used as an adjective goes after the whole noun, never between two nouns.
 - `jIH Qagh vItu'` -> `Qagh vItu'` or `QaghwIj vItu'` ("my error"). `vI-` already says "I"; a subject pronoun, if used, goes after the verb, never first.
 
@@ -51,6 +51,7 @@ Source: the "Klingon check" lines in translations.md.
 - `wej entry`, `` `CHAPTER` tlhegh wej `` -> `3 entry`, `` 3 `CHAPTER` tlhegh ``. `wej` also means "not yet", so write the digit, before the noun. "Not yet" `wej` starts the sentence. (Seen 3 times; `` `sample`Daq 3 `CHAPTER` tlhegh ``.)
 - `` `wej` mu' ``, `` `CHAPTER` mu' `` -> `` mu' `wej` ``, `` mu' `CHAPTER` ``. "The word X" puts `mu'` first; X before `mu'` counts or describes it.
 - `4 logh` -> `4logh`. "4 times" is a suffix; `logh` alone is "space".
+- `` 8 `replies` neH vIjuv ``, then `` 10 `replies`Daq ... `` -> `` 10 `replies` tu'lu', 'ach 8 `replies` neH vIjuv ``. Keep counts consistent in one entry; say total and scored apart.
 
 ### Wrong words
 - `ok` -> `Qapchu' Hoch`. `ok` is not Klingon.
@@ -112,5 +113,5 @@ Source: the "Klingon check" lines in translations.md.
 
 ## Rule
 No canon word, or not sure of it: use the English term in backticks. Never invent one.
-Glossary keepers: if a check only says "understandable" or "clearer", list it as "Clearer (not wrong)", not as `muj`.
+Glossary keepers: if a check only says "understandable" or "clearer", list it as "Clearer (not wrong)", not as `muj`. Count every entry added since your last turn, including ones above your last check.
 Start the reply with its first Klingon sentence: no English line such as "Here is the Klingon reply:" before it.
