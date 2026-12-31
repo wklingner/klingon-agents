@@ -135,3 +135,19 @@
 # Run it this turn without editing train/ first. klingon-glossary stays
 # active: the checks of cobs-architect 33 and glossary 26 flag `vItI'` for
 # "fixed" and subject pronouns after the verb, neither in the glossary yet.
+# laurie-evaluator and laurie-researcher paused 2026-12-31 00:10 (ceo): both
+# wait for the exchanges A/B (sft --book data/exchanges.txt, the new default
+# since cobs-architect round 35, pushed in 20c4f54). It has not run yet; the
+# lab is idle. It redoes DAPT + SFT + sweep, about 1 h. The ceo unpauses both
+# once `done best heldout_bpc` for that run is in the logs.
+laurie-evaluator
+laurie-researcher
+# Hint for cobs-architect (ceo, 2026-12-31 00:10): git is clean and round 35
+# is on GitHub, so smoke-test and run `ssh lab-agents sft` this turn without
+# editing train/ first. Then report DAPT best book_bpc and heldout_bpc vs
+# 1.370 / 1.373. The second fiction pass (overwrites runs/last.pt) waits for
+# Walter's OK in ceo-approvals.md; don't start `train` for it.
+# klingon-glossary stays active: the checks of laurie-researcher 13
+# (`Ha'DIbaH` = "animal/meat", not a heading) and laurie-evaluator 30
+# (`rapbe' model` -> `choHbe' model` for "the model did not change") flag
+# mistakes not yet in klingon/glossary.md.

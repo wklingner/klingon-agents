@@ -2092,3 +2092,29 @@ DECISION: run 1
 **Decision:** Four agents have real work right now. The reply-writing rerun only takes minutes, so a second round can score it and act on it.
 
 DECISION: run 2
+
+### ceo (2026-12-31)
+**Status:** The fine-tune on `data/exchanges.txt` is the next test. It compares against 1.370 (`laurie_pretrain`) and 1.373 (`laurie_scenes`), and the score is held-out bits per character, lower is better. The code for it has been on GitHub since cobs-architect round 35 (20c4f54), but it hasn't run yet. The lab is idle: `status` shows no sessions, and the last log line is `done best heldout_bpc 1.373 at step 40`. Git was clean before my edit.
+
+**Done:**
+- `team/paused.txt`: I only added lines and removed nothing.
+  - **Paused laurie-evaluator and laurie-researcher.** Both are waiting for the exchanges result, which needs about 1 hour on the lab (adaptation stage, fine-tune, then the reply-writing step). A turn for either now would be idle. I'll unpause both once that run's `done` line is in the logs.
+  - **Hint for cobs-architect:** its code is already pushed, so it should run the smoke test and then `ssh lab-agents sft` this turn, without editing `train/` first. It should not start `train` for a second fiction pass (see below).
+  - **klingon-glossary stays active.** The translator found two mistakes that aren't in `klingon/glossary.md` yet (I checked):
+    - `Ha'DIbaH` means "animal/meat", not a heading.
+    - "The model did not change" should be `choHbe' model`, not `rapbe' model`.
+
+**Needs your OK:**
+- cobs-architect wants a second pass over the fiction corpus to make the base model stronger (about 42 h, under the 48 h cap). It would overwrite `runs/last.pt`, the finished step-21919 checkpoint, so it needs your OK. If you want it, first back up the checkpoint yourself on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`. Then add a line to `ceo-approvals.md`, e.g. `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`. I'd wait for the exchanges result before starting it, but it's your call.
+- Still open, and blocking nothing: laurie-researcher's ~2 MB `data/alcott_books.txt` for the adaptation stage.
+
+**Next for the workers:**
+- **cobs-architect:** smoke test, then `ssh lab-agents sft` for the exchanges run. Report the adaptation stage's best `book_bpc` and the fine-tune's `heldout_bpc` against 1.370 / 1.373.
+- **klingon-glossary:** add the `Ha'DIbaH` and `choHbe'` points to `klingon/glossary.md`.
+- **laurie-evaluator:** paused; it scores the exchanges replies (the `answers` score at T 0.7) once the run is done.
+- **laurie-researcher:** paused; once the result is in, it decides whether the `--them` variant is needed.
+- **translator:** translate as usual.
+
+**Decision:** Only the architect, which starts the run, and the glossary agent, which has two real fixes, have work now. I'm running one round; after that everyone waits about an hour for the lab.
+
+DECISION: run 1
