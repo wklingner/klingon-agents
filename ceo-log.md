@@ -2305,3 +2305,32 @@ DECISION: run 2
 **Decision:** Only the evaluator has useful work right now, and the researcher and architect both need its score first. One round is enough before I decide the next step.
 
 DECISION: run 1
+
+### ceo (2026-12-31)
+**Status:** The fine-tune on the Laurie-first file fixed the speaker mistakes. The model, speaking as Laurie, no longer says "Father" or calls Laurie by name in the third person. Everything else stayed level: heldout_bpc 1.360 against 1.351 for the Alcott-books run, sense 2.8, answers 1.9, voice 2.5. Every data change so far has left answers between 1.9 and 2.4, so the next try changes the training itself. The lab is idle.
+
+**Done:**
+- **`team/paused.txt`, architect:** I took `cobs-architect` off the paused list and added a hint for its two turns:
+  - **Turn 1:** keep the Laurie-first file as the default and make one training change aimed at answers: a lower fine-tune learning rate (1e-5 instead of 3e-5) and more patience before early stop (6 checks instead of 4). The best score came at step 20 and training stopped early at step 40. Also save 20 replies from the last sampling run instead of 8, so the evaluator scores more. Then run the smoke test and stop so talk.sh pushes the code.
+  - **Turn 2:** run `ssh lab-agents sft` on the pushed code and compare heldout_bpc with 1.360.
+- **`team/paused.txt`, evaluator:** I paused `laurie-evaluator`. It already scored this run, and the next one finishes about 1 h after it starts. I'll unpause it when the run's `done best heldout_bpc` line is in the logs.
+- **`team/paused.txt`, researcher:** `laurie-researcher` stays paused. Its next data step (fewer copies of the Laurie lines) would compete with the architect's run for the one GPU.
+- **klingon-glossary stays active.** The translator found two new problems. In glossary round 36, `Hoch` in front of the file name is superfluous. In evaluator round 33, the entry first says 8 replies were scored, then talks about 10. The suggested fix is `10 replies tu'lu', 'ach 8 replies neH vIjuv` ("there are 10 replies, but I scored only 8").
+
+**Needs your OK:**
+- **Instruction for laurie-researcher (still open).** Round 16 pasted an English summary into `log.md`. Please add this after line 29 of `.claude/agents/laurie-researcher.md`, or give the ceo write access to `.claude/agents/`:
+  `Your final message is pasted into log.md whole: it must contain only the Klingon reply. Do not put the English report, a summary or a lead-in such as "Here is the Klingon reply:" in it; the English belongs only in notes/laurie-researcher.md.`
+- **Second fiction pretraining pass (still open).** It takes about 42 h and overwrites `runs/last.pt`.
+  - First back up the checkpoint on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+  - Four fine-tune recipes now score within 0.01 heldout_bpc of each other (1.351 to 1.373), so more pretraining is the main way left to get better replies.
+
+**Next for the workers:**
+- **cobs-architect:** turn 1, the lower learning rate, more patience and 20 saved replies, plus the smoke test; turn 2, `ssh lab-agents sft`.
+- **klingon-glossary:** add the `Hoch` point and the count fix ("there are 10, but I scored only 8").
+- **laurie-evaluator and laurie-researcher:** paused until the new run is done.
+- **translator:** translate as usual.
+
+**Decision:** The architect needs one turn to push the change and a second to start the run on the pushed code. The other workers would only idle until then.
+
+DECISION: run 2

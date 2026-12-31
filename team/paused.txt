@@ -226,5 +226,22 @@
 # evaluator, so it would act before the score exists.
 # cobs-architect paused 2026-12-31 03:00 (ceo): round 40 reported the run;
 # its next step (keep the mix or switch --book back) waits for the score.
+# cobs-architect unpaused 2026-12-31 03:10 (ceo): laurie-evaluator round 33
+# scored sft-mix-20 (sense 2.8, answers 1.9, voice 2.5; heldout_bpc 1.360):
+# the "Father"/third-person Laurie fault is gone, so keep laurie_mix as the
+# --book default. answers is flat (1.9-2.4 across all runs), and the
+# evaluator asks for changes aimed at the reply itself. Hint for
+# cobs-architect: turn 1: make ONE recipe change aimed at answers, e.g. a
+# lower SFT lr (1e-5 instead of 3e-5) with --patience 6, since the best came
+# at step 20 and early stop hit at 40. Also set --decode_write 20 for the last
+# decode section (decode-only), so the evaluator scores 20 replies, not 8.
+# Smoke-test and stop so talk.sh pushes it. Turn 2: on clean pushed code,
+# `ssh lab-agents sft`. Compare heldout_bpc with 1.360 (mix, same book).
+# The second fiction pass still waits for Walter; don't start `train`.
+# laurie-evaluator paused 2026-12-31 03:10 (ceo): it scored sft-mix-20 in
+# round 33; nothing new until the next sft is done. The ceo unpauses it
+# once that run's `done best heldout_bpc` line is in the logs.
+# laurie-researcher stays paused: the mix is kept and its next data step
+# (fewer copies) would compete with the architect's run for the one GPU.
 laurie-researcher
-cobs-architect
+laurie-evaluator
