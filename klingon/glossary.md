@@ -51,7 +51,7 @@ Source: the "Klingon check" lines in translations.md.
 - `wej entry`, `` `CHAPTER` tlhegh wej `` -> `3 entry`, `` 3 `CHAPTER` tlhegh ``. `wej` also means "not yet", so write the digit, before the noun. "Not yet" `wej` starts the sentence. (Seen 3 times; `` `sample`Daq 3 `CHAPTER` tlhegh ``.)
 - `` `wej` mu' ``, `` `CHAPTER` mu' `` -> `` mu' `wej` ``, `` mu' `CHAPTER` ``. "The word X" puts `mu'` first; X before `mu'` counts or describes it.
 - `4 logh` -> `4logh`. "4 times" is a suffix; `logh` alone is "space".
-- `` 8 `replies` neH vIjuv ``, then `` 10 `replies`Daq ... `` -> `` 10 `replies` tu'lu', 'ach 8 `replies` neH vIjuv ``. Keep counts consistent in one entry; say total and scored apart.
+- Clearer (not wrong): `` 10 `replies` tu'lu', 'ach 8 `replies` neH vIjuv `` over `` 8 `replies` neH vIjuv `` followed by `` 10 `replies`Daq ... ``. The grammar of both is fine, but the counts must match; say total and scored apart.
 
 ### Wrong words
 - `ok` -> `Qapchu' Hoch`. `ok` is not Klingon.
@@ -106,7 +106,8 @@ Source: the "Klingon check" lines in translations.md.
 `loss`, `bpc`, `checkpoint`, `dataset`, `GPU`, `sample`, `smoke test`,
 `logs`, `lab`, `gate`, `bytes`, `file`, `corpus`, `copy`, `entry`,
 `quotation mark`, `forgery`, `dapt`, `heldout_bpc`, `distinct-2`, `run`,
-`decode`, `default`, `section`
+`decode`, `default`, `section`, `samples`, `replies`, `window`, `leak`,
+`lr`, `GitHub`, `sha256`
 
 - `lab` in backticks matters: bare `lab` is a Klingon verb ("transmit data").
 - `file`: agents have written `teywI'`, but the translator can't confirm it.
