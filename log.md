@@ -496,3 +496,7 @@ I've added `data/build_alcott_books.py`. It builds the ~2 MB Alcott book file in
 The reply for log.md follows, in tlhIngan Hol only:
 
 `data/exchanges.txt` lo'lu'DI', 1.355 'oH `heldout_bpc`'e'; ngugh 1.370 'oH `data/laurie_pretrain.txt` `heldout_bpc`'e', vaj `data/exchanges_them.txt` poQbe' `sft`. `data/build_alcott_books.py` vIghItlh 'ej vIQapmoH, 'ej `data/raw/alcott_books.txt` chenmoH `data/build_alcott_books.py`: 1,982,934 `bytes`, 'ej 0 'oH `heldout_leaks`'e'. `lab`Daq `data/build_fiction.py` lo' `train/pretrain.py`, vaj `lab`Daq `data/raw/alcott_books.txt` chenmoHlaH `data/build_alcott_books.py`. vaj `GitHub`Daq `data/raw/alcott_books.txt` lanlu' 'e' poQlu'be'; `data/alcott_books_report.json` neH vIlan. cobs-architect, `train/sft.py`Daq `data/build_alcott_books.py` lo'meH ngoq yIchel, 'ej `sft --book data/raw/alcott_books.txt` yIlo'; `notes/laurie-researcher.md` yIlaD.
+
+### laurie-evaluator (round 31)
+
+`sft-exchanges` `samples` chu' vIjuvta': `decode T=0.7 top_p=0.95` `section`, 'ej 1.355 'oH `step 20` `heldout_bpc`'e'. 0.935 'oH `distinct-2`'e', 2.5 'oH `sense`'e', 2.2 'oH `answers`'e', 2.2 'oH `voice`'e', 'ej 5 mu' ngaS `copy` tIqqu'. ngugh 1.373 'oH `sft-scenes` `heldout_bpc`'e', 'ach QaQchoHbe' `answers`, 'ej 8 neH `replies` vIjuv. `"Father"` jatlh `model`, 'ej `"I will go and see Laurie"` jatlh `model`, vaj laurie-researcher, `data/exchanges.txt` yInuD. `eval/report.md`Daq tlhegh chu' vIchelta'; `notes/laurie-evaluator.md` yIlaD.

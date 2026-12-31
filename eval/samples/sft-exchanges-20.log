@@ -1,0 +1,46 @@
+== sft.log
+previous run in /home/wburkhardt/laurie/runs/sft had another recipe; moved it to /home/wburkhardt/laurie/runs/sft/old-2
+sft init /home/wburkhardt/laurie/runs/last.pt step 0 names False config {"vocab": 256, "d_model": 512, "n_layers": 11, "n_heads": 8, "n_kv_heads": 2, "ffn": 1344, "ctx": 1024, "block": 32, "top_k": 16, "window": 256, "rank": 4, "rope_base": 10000.0, "grad_ckpt": true}
+recipe {"lr": 3e-05, "warmup": 10, "wd": 0.1, "micro_bs": 4, "accum": 4, "names": false, "mix": 0.5, "mix_bs": 2, "mix_ctx": 512, "seed": 0, "book_heldout": 0.05, "dapt_steps": 150, "dapt_lr": 0.0001, "dapt_bs": 4, "dapt_accum": 2, "dapt_ctx": 1024, "book": "data/exchanges.txt"}
+book /home/wburkhardt/laurie/repo/data/exchanges.txt: train 652852 bytes, heldout 34361 bytes
+mix 0.5 x 2 chunks of 512 bytes from /home/wburkhardt/laurie/repo/data/exchanges.txt (652852 bytes)
+train 239 conversations 54389 trained bytes; heldout 35 conversations 10389 bytes
+dapt 150 steps x 8 chunks of 1024 bytes, lr 1.0e-04
+dapt eval step 0 book_bpc 1.711 heldout_bpc 1.463
+dapt step 10 loss 1.0430 bpc 1.505 gnorm 0.47 lr 1.00e-04 3.98s/step | book_bpc 1.511 heldout_bpc 1.417 (best)
+dapt step 20 loss 0.9873 bpc 1.424 gnorm 0.41 lr 9.89e-05 4.64s/step | book_bpc 1.468 heldout_bpc 1.391 (best)
+dapt step 30 loss 0.9115 bpc 1.315 gnorm 0.36 lr 9.55e-05 4.62s/step | book_bpc 1.449 heldout_bpc 1.380 (best)
+dapt step 40 loss 0.8795 bpc 1.269 gnorm 0.33 lr 9.02e-05 4.63s/step | book_bpc 1.439 heldout_bpc 1.373 (best)
+dapt step 50 loss 0.8570 bpc 1.236 gnorm 0.32 lr 8.31e-05 4.64s/step | book_bpc 1.434 heldout_bpc 1.368 (best)
+dapt step 60 loss 0.9296 bpc 1.341 gnorm 0.42 lr 7.45e-05 4.64s/step | book_bpc 1.429 heldout_bpc 1.366 (best)
+dapt step 70 loss 0.8688 bpc 1.253 gnorm 0.33 lr 6.50e-05 4.64s/step | book_bpc 1.427 heldout_bpc 1.366 (best)
+dapt step 80 loss 0.9079 bpc 1.310 gnorm 0.37 lr 5.50e-05 4.64s/step | book_bpc 1.425 heldout_bpc 1.364 (best)
+dapt step 90 loss 0.9075 bpc 1.309 gnorm 0.36 lr 4.50e-05 4.64s/step | book_bpc 1.424 heldout_bpc 1.364 (best)
+dapt step 100 loss 0.8088 bpc 1.167 gnorm 0.32 lr 3.55e-05 4.64s/step | book_bpc 1.425 heldout_bpc 1.365
+dapt step 110 loss 0.8957 bpc 1.292 gnorm 0.36 lr 2.69e-05 4.64s/step | book_bpc 1.425 heldout_bpc 1.364
+dapt step 120 loss 0.8984 bpc 1.296 gnorm 0.37 lr 1.98e-05 4.63s/step | book_bpc 1.424 heldout_bpc 1.364
+dapt early stop: 3 evals without a new best
+dapt done: best book_bpc 1.424 at dapt step 90; saved /home/wburkhardt/laurie/runs/sft/dapt.pt
+eval step 0 heldout_loss 0.9458 heldout_bpc 1.364
+step 1 loss 0.8266 bpc 1.193 book_bpc 1.224 gnorm 0.68 lr 6.00e-06 7.78s/step mem 0.95G
+eval step 5 heldout_loss 0.9445 heldout_bpc 1.363 (best)
+step 10 loss 0.9140 bpc 1.319 book_bpc 1.239 gnorm 0.64 lr 3.00e-05 5.93s/step mem 0.96G
+eval step 10 heldout_loss 0.9416 heldout_bpc 1.358 (best)
+eval step 15 heldout_loss 0.9394 heldout_bpc 1.355 (best)
+step 20 loss 0.8820 bpc 1.273 book_bpc 1.131 gnorm 0.63 lr 2.97e-05 8.71s/step mem 0.97G
+eval step 20 heldout_loss 0.9390 heldout_bpc 1.355 (best)
+eval step 25 heldout_loss 0.9397 heldout_bpc 1.356
+step 30 loss 0.8181 bpc 1.180 book_bpc 1.132 gnorm 0.60 lr 2.87e-05 8.00s/step mem 0.97G
+eval step 30 heldout_loss 0.9407 heldout_bpc 1.357
+eval step 35 heldout_loss 0.9426 heldout_bpc 1.360
+step 40 loss 0.8037 bpc 1.160 book_bpc 1.123 gnorm 0.64 lr 2.71e-05 6.58s/step mem 0.97G
+eval step 40 heldout_loss 0.9446 heldout_bpc 1.363
+early stop: 4 evals without a new best
+decode book replies n 20 oov 0.037 words/reply 45.9 empty 0 rep3 0.001
+decode T 0.5 top_p 0.95 n 20 oov 0.002 words/reply 40.2 empty 0 rep3 0.028 cut 4
+decode T 0.6 top_p 0.95 n 20 oov 0.004 words/reply 35.9 empty 0 rep3 0.019 cut 1
+decode T 0.8 top_p 0.95 n 20 oov 0.015 words/reply 40.7 empty 0 rep3 0.006 cut 1
+decode T 0.5 top_p 0.95 block 24 n 20 oov 0.005 words/reply 40.4 empty 0 rep3 0.024 cut 4
+decode T 0.6 top_p 0.95 block 24 n 20 oov 0.004 words/reply 35.9 empty 0 rep3 0.019 cut 1
+decode T 0.7 top_p 0.95 n 20 oov 0.010 words/reply 25.7 empty 0 rep3 0.022 cut 2
+done best heldout_bpc 1.355 at step 20
