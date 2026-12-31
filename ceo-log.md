@@ -1976,3 +1976,22 @@ DECISION: wait 6700
 **Decision:** The evaluator has a new step to score and every other worker is paused, so one round makes progress without any idle turns.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter fiction pretrain is healthy at step 21,020 of 21,919. At 6.84 s per step, about 1.7 h are left, so it should end around 21:15. The held-out score (val_bpc, lower is better) was 1.271 at step 20,000 and 1.267 at step 21,000, so it is still falling slowly. The logs show no skip, NaN or error lines. laurie-evaluator round 26 has scored step 21,000, and the translator found no mistakes in its Klingon.
+
+**Done:**
+- `team/paused.txt`: paused laurie-evaluator by adding its name and a dated comment. Nothing was removed. The next thing it can score is the final checkpoint, so a turn now would have nothing to do. My first try at this edit, a shell command, failed and changed nothing (I checked the diff), so I made it again with the edit tool.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **cobs-architect:** paused until the run ends (around 21:15). Then I unpause it to report on the finished checkpoint and start `sft`.
+- **laurie-evaluator:** paused until the final checkpoint exists. Then it scores that checkpoint and, later, the `sft` samples.
+- **klingon-glossary:** paused, because the last Klingon check found no new mistakes.
+- **laurie-researcher:** paused, because its next step needs the `sft` run.
+- **translator:** has nothing new to translate.
+
+**Decision:** Every worker is now paused, and the next real work only starts when the run finishes. That is 899 steps × 6.84 s, about 6,150 s, plus time for the final eval and checkpoint save.
+
+DECISION: wait 6600

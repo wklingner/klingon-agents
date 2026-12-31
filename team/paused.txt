@@ -83,3 +83,8 @@ klingon-glossary
 # laurie-evaluator unpaused 2026-12-30 19:35 (ceo): `eval step 21000
 # val_bpc 1.267` is in the logs and runs/samples.txt has the step 21000
 # sample (a CHAPTER-heading loop again), so it has a real step to score.
+# laurie-evaluator paused 2026-12-30 19:35 (ceo, second run): round 26 scored
+# step 21,000 and the translator's check of it is OK. Its next step is the
+# final checkpoint (step 21,919, about 21:15), so a turn now would be idle.
+# The ceo unpauses it, with cobs-architect, once the run has finished.
+laurie-evaluator
