@@ -39,6 +39,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-31 | sft-exchanges (fiction 21919 init, DAPT on data/exchanges.txt; `eval/samples/sft-exchanges-20.txt`, section `decode T=0.7 top_p=0.95`, the last section) | 20 (best) | 8 | 4.8 / 5 / 0 | 0.935 | 0.86 | 1.355 | 2.5: short replies parse; the 87-word one drifts to baronets and per cent.; "I will go and see Laurie" about himself | 2.2: Aunt March "so cross" and flirting echo the prompt words but don't answer; vacation study gets no answer | 2.2: "I'll manage it all" is his; calls the speaker "Father", talks of himself in third person |
 | 2026-12-31 | sft-alcott (fiction 21919 init, DAPT on data/raw/alcott_books.txt; `eval/samples/sft-alcott-35.txt`, section `decode T=0.7 top_p=0.95`, the last section) | 35 (best) | 8 | 4.5 / 6 / 0 | 0.917 | 1.08 | 1.351 | 3.1: short replies parse ("What do you want?"); the 89-word one drifts to supper and a window | 2.0: Aunt March "cross" -> "angry with me" is on topic; flirting and Amy get unrelated replies | 2.6: "make a fool of me", "I don't see why" are his; "his excuses", "my little boy" are not |
 | 2026-12-31 | sft-mix (fiction 21919 init, DAPT on data/raw/laurie_mix.txt; `eval/samples/sft-mix-20.txt`, section `decode T=0.7 top_p=0.95`, the last section) | 20 (best) | 8 | 4.1 / 5 / 0 | 0.926 | 1.09 | 1.360 | 2.8: short replies parse ("Where's the old gentleman?"); the 82-word one drifts to wills and secrets; "Beth was a very good fellow" | 1.9: "all at sea" -> "we'll ... help you" answers; vacation study is echoed back ("Do you study at library?"), Aunt March and flirting get no answer | 2.5: "Good night, dear", "I'm going to tell you all about it" fit; no "Father" and no third-person Laurie in any of the 10 replies |
+| 2026-12-31 | sft-mix-lr1e-5 (same as sft-mix but `--lr 1e-5`; `eval/samples/sft-mix-lr1e5-10.txt`, the only SFT block, no decode header, so the temperature is unknown) | 10 (best) | 11 | 4.5 / 6 / 0 | 0.843 | 1.20 | 1.364 | 2.4: short replies parse; "I'm not a bit stupid but I am", "silent and silent story of the burial" | 1.6: none of the 7 Them prompts gets an answer ("May I ask you a question, dear?" -> "You are a tradesman"; plans -> "Yes, sir.\"") | 2.3: "I'm a good fellow", "a little scrape" are his; "Yes, sir.", a leaked "Laurie: My dear Mark" are not |
 
 ## Best and worst samples
 
@@ -200,3 +201,11 @@ SFT sft-mix, step 20 (`eval/samples/sft-mix-20.txt`, section `decode T=0.7 top_p
 Worst (Them: "Do you study in vacation time?"; echoes the question back):
 
 > Laurie: Do you study at library?
+
+SFT sft-mix-lr1e-5, step 10 (`eval/samples/sft-mix-lr1e5-10.txt`, the one headerless SFT block). Best (no Them line; first person, his "scrape" and "good fellow"):
+
+> Laurie: Well, I'm not a lady, and we may have a little scrape. I am a good fellow, but I'm not a bit stupid but I am.
+
+Worst (Them: "What are you going to do with yourselves after you get settled?"; no answer, calls Amy "sir"):
+
+> Laurie: Yes, sir."

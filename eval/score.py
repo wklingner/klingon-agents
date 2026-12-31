@@ -41,6 +41,9 @@ def sections(text):
         if line.startswith('=== '):
             out.append((line[4:].strip(), []))
             pending = []
+        elif line.startswith('== '):  # file header; replies before any '===' land here
+            out.append((line[3:].strip(), []))
+            pending = []
         elif not out:
             continue
         elif line.startswith('  [book: '):
@@ -59,8 +62,10 @@ def pick(secs, name):
     if name:
         found = [s for s in secs if s[0] == name]
     else:
+        secs = [s for s in secs if s[1]]  # only sections with replies
         found = ([s for s in secs if s[0].startswith('best step')]
-                 or [s for s in secs if s[0].startswith('step ')])
+                 or [s for s in secs if s[0].startswith('step ')]
+                 or secs)
     if not found:
         raise SystemExit(f'no such section; have: {[s[0] for s in secs]}')
     return found[-1]

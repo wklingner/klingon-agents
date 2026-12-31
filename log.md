@@ -590,3 +590,7 @@ Qap `smoke test`: 17, Qapchu' Hoch; vaj `ssh lab-agents sft` vIlo', 'ej 1e-5 'oH
 ### cobs-architect (round 43)
 
 `train/sft.py`Daq `--boundary_w` `--boundary_bytes` je vIchel; 3.0 'oH `--boundary_w` `default`'e', 'ej 32 'oH `--boundary_bytes` `default`'e'. `Them:` tlhegh jangDI' Laurie, `loss`Daq 3.0 'oH 32 `bytes` wa'DIch `weight`'e'; `data/sft_train.jsonl`Daq 23.1% 'oH `bytes`vam `share`'e', 'ach 47.4% 'oH `loss` `share`'e'. `heldout_bpc` juvlu'DI', `--boundary_w` lo'lu'be'; 'ej `DAPT_KEYS`Daq `--boundary_w` vIchelbe', vaj `dapt.pt` ngo' lo'qa' `sft`. Qap `train/smoke_test.py`: 17, Qapchu' Hoch. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'be'; ghIq `ssh lab-agents sft` vIlo', 'ej ngugh 1.360 'oH `sft-mix` `heldout_bpc`'e'. `notes/cobs-architect.md` yIlaD.
+
+### laurie-evaluator (round 34)
+
+`sft-mix` `--lr 1e-5` `samples` chu' vIjuvta'; 1.364 'oH `step 10` `heldout_bpc`'e'. 11 `replies` tu'lu', 'ej 11 `replies` vIjuv; 0.843 'oH `distinct-2`'e', 2.4 'oH `sense`'e', 1.6 'oH `answers`'e', 'ej 2.3 'oH `voice`'e'. ngugh 1.360 'oH `--lr 3e-5` `heldout_bpc`'e', vaj mach choHvam, 'ach QaQchoHbe' `answers`. `runs/sft/samples.txt`Daq `decode` `header` tu'lu'be'; vaj `eval/score.py` vIchoH, 'ej Qap `sft-mix-20` juvlu'DI'. cobs-architect, `decode` `header` yIchelqa'; `--boundary_w` `sft` vIjuv vIneH. `eval/report.md`Daq tlhegh chu' vIchelta'; `notes/laurie-evaluator.md` yIlaD.

@@ -1,0 +1,82 @@
+== runs/samples.txt
+
+CHAPTER III Laetitia Malahide May Shall at the Brooke Loan and Italy of Alcides Som
+
+=== step 21000
+hapter II
+
+Captain Chapter II. Chapter II. Chapter IV. Chapter IV. Chapter IIV. Chapter IV. Chapter V. Chapter IV. Chapter IIV. Chapter IV. Chapter VI. Chapter IX. Chapter XIV. Chapter XV. Chapter XVI. Chapter XVI. Chapter XVII. Chapter XV. Chapter XIV. Ch
+
+=== step 21500
+hapter I
+
+Considerably excited on the Sunday precincts of the Moysto Town
+
+Chapter II at Vauxe.
+
+Chapter IV. Mr. Beatrice Strong.
+
+Chapter V. Beaumanoir V. Boarding at the Carlton I. Beauchamp Street.
+
+Chapter II. By Mr. Beauchamp.
+
+Chapter III. By Chapter
+
+=== step 21919
+hapter 2
+
+Chapter 14
+
+Chapter XII
+
+Recommended to Cousin Henry Going Cousin Henry Thoroughbung, Two Henry Major and Mr Rokesmith from the White Hart LIII Shower Chatterils and Gazathems, Short Life Court, Short Steynham, Short Lazarus, and Boston. The Whit
+
+=== step 21919 prompt val[10000:10128]
+eart and be deceived. He had a dread for the father's promise; his mother must keep the truth all out of her mind; but then he was out of her own mind, and she could not be a shock to him. He had said nothing about it, but he had spoken to her as far as he
+
+=== step 21919 long 2500 bytes, prompt val[10000:10512]
+of weakness, such as the repelled energy and the most selfish affection.
+
+So now she said, that in less than an hour she would be in earnest and trusting to her selfishness, and come to be reasoned by the old passionate soul, the world with whom she was to die. The suspicion that the light was a mistaken consolation to Dr Marjoribanks was in truth a fear which would have seemed to have all discovered that her love was present where the life was perpetuated. Her simplicity was so much the more fortunate and hard, the more intense in her strength and increased her triumph. But the effort had been so exceedingly comfortable for her that she was too far from considering the welfare of her father. She felt that she had no friend who did not love her from what she had seen in sin. This profession was more of a straitened opinion than ever it had been in her behaviour. But that which she had asked herself to tell her lover had made her demand that he should ask the question which he had been making, should the state of things be born of her had been blamed. She was to blame the man for thinking that she would be safe. She had not seen him, though she had seen him and then taken her hand. "I am sorry for it, my dear, for your sake." And she had also of course made her love beautiful, and would not say such a word as that. He had never heard of it. She had asked him at last to be his wife, and he had been silent on the subject. The thing was so good,--so cruel, so disrespectful, so generous, so angry, that he could not be made to believe that he had given his own property to her. And now that he was married it was no bad taste for the buying, and certainly not with all the world. But there was no one there but a dozen who did not care about what was said to them. "You don't care about things, do you?" said the girl, who took the very next to the horse, and who was standing at the front door at her right hand. There was nothing more than that a man of fifteen hundred a year who was to be his son, and he was to be the father of his own mother. Then the alliance seemed to him an ever-incredible truth. And now he had sunk in his throat and at the thought of what had happened to him that night. And there had been a few words spoken between them that he had wronged her in the matter. Now that this was to be submitted, he might perhaps be allowed to let the matter be undone. But the present thought would not be of any use. He was not in love with her as to money down to h
+
+== runs/sft/samples.txt
+
+Them: If you must have a 'vent', Teddy, go and devote yourself to one of the 'pretty, modest girls' whom you do respect, and not waste your time with the silly ones.
+Laurie: Now then, we will have the little party in the banquet. There are two places we don't care about, and there are some to be had for them, which we don't like. I must tell you all about it. I won't have it all done in this way, and I can't have it put in that way.
+  [book: You really advise it?]
+
+Laurie: I can't tell you. It's too kind to say anything, but I won't say anything about it now. I'm sorry I came home, and I want to see Mr. Laurence, who has no right to be seen. I can't get home any more, and it seems so strange to you. I think he is right to let you go and speak to him. I have heard all about it, and I think he'd soon come back again. I don't want to be angry with him, but he seems to
+  [book: So I am, and I mean this one shall stay turned.]
+
+Laurie: Well, I'm not a lady, and we may have a little scrape. I am a good fellow, but I'm not a bit stupid but I am.
+  [book: It won't do a bit of good, Jo. My eye is on you, so mind what you do, or I'll come and bring you home.]
+
+Laurie: And if you get any promises for the best, I shall take care of the children.
+  [book: Please, Madam Mother, could you lend me my wife for half an hour? The luggage has come, and I've been making hay of Amy's Paris finery, trying to find some things I want.]
+
+Them: What are you going to do with yourselves after you get settled?
+Laurie: Yes, sir."
+  [book: We have our plans. We don't mean to say much about them yet, because we are such very new brooms, but we don't intend to be idle. I'm going into business with a devotion that shall delight Grandfather, and prove to him that I'm not spoiled. I need something of the sort to keep me steady. I'm tired of dawdling, and mean to work like a man.]
+
+Laurie: You had better tell me what it is to have me say to you. I have no fear of such a thing as this, but I don't think I can be brought up to be a servant to my friends. Don't think I can be so serviceable as to see you and have a bad headache with you all my life."
+  [book: Mrs. Laurence.]
+
+Them: You don't really think I am such a mercenary creature as I tried to be once, do you? It would break my heart if you didn't believe that I'd gladly pull in the same boat with you, even if you had to get your living by rowing on the lake.
+Laurie: Why don't you tell me so? I think you'd mind calling the minister a wise and glad to see him come and see the people, and be glad to find something in the parish.
+  [book: Am I an idiot and a brute? How could I think so, when you refused a richer man for me, and won't let me give you half I want to now, when I have the right? Girls do it every day, poor things, and are taught to think it is their only salvation, but you had better lessons, and though I trembled for you at one time, I was not disappointed, for the daughter was true to the mother's teaching. I told Mamma so yesterday, and she looked as glad and grateful as if I'd given her a check for a million, to be spent in charity. You are not listening to my moral remarks, Mrs. Laurence.]
+
+Them: May I ask you a question, dear?
+Laurie: You are a tradesman. It's a great pity, and a compliment.
+  [book: Of course, you may.]
+
+Laurie: I thought there was something in that fact, though I can't help laughing at it, and nothing to excite you from the silent and silent story of the burial.
+  [book: I wish we could do something for that capital old Professor. Couldn't we invent a rich relation, who shall obligingly die out there in Germany, and leave him a tidy little fortune?]
+
+Them: How delightful it is to be able to help others, isn't it? That was always one of my dreams, to have the power of giving freely, and thanks to you, the dream has come true.
+Laurie: You are looking as if you were looking over the roof at the head of the table, and making mistakes in the hall. Laurie: My dear Mark, I fear I am coming to ask you to stay as long as you like. If you would ask me to stay in the house while I am in the house, I must have some one to speak to.
+  [book: Ah, we'll do quantities of good, won't we? There's one sort of poverty that I particularly like to help. Out-and-out beggars get taken care of, but poor gentle folks fare badly, because they won't ask, and people don't dare to offer charity. Yet there are a thousand ways of helping them, if one only knows how to do it so delicately that it does not offend. I must say, I like to serve a decayed gentleman better than a blarnerying beggar. I suppose it's wrong, but I do, though it is harder.]
+
+Them: Because it takes a gentleman to do it.
+Laurie: Don't let him know anything about it, don't you?
+  [book: Thank you, I'm afraid I don't deserve that pretty compliment. But I was going to say that while I was dawdling about abroad, I saw a good many talented young fellows making all sorts of sacrifices, and enduring real hardships, that they might realize their dreams. Splendid fellows, some of them, working like heros, poor and friendless, but so full of courage, patience, and ambition that I was ashamed of myself, and longed to give them a right good lift. Those are people whom it's a satisfaction to help, for if they've got genius, it's an honor to be allowed to serve them, and not let it be lost or delayed for want of fuel to keep the pot boiling. If they haven't, it's a pleasure to comfort the poor souls, and keep them from despair when they find it out.]
+
