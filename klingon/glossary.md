@@ -28,6 +28,7 @@ Source: the "Klingon check" lines in translations.md.
 - `21919 step lughojmoH` -> `21919 step ghojmoH`. Without `-lu'`, `lu-` needs a plural subject ("they ... it").
 - `1.848 1.737 je De' lo'be'` -> `De' lulo'be'`. A plural subject with a singular object needs `lu-`.
 - `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
+- `` ngugh 0.001 'oH paq `rep3`'e' `` -> `` 'ach 0.001 neH 'oH paq `rep3`'e' ``. `ngugh` ("at that time") is only for an earlier value, not for a comparison value.
 - `mach law' sample` -> `mach sample` (it is small) or `puS sample` (they are few). `law'` there is unclear.
 - `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
 - `` `copy` nI'qu' `` -> `` `copy` tIqqu' ``. `nI'` is long in time; `tIq` is long in size (text, sentence).
@@ -61,7 +62,8 @@ Source: the "Klingon check" lines in translations.md.
 - `waH` -> `tob` (test) or `vIQapmoH` (run code). The translator can't confirm `waH`.
 - `tob chu'` ("a new test") -> `tobmeH ngoq chu'`. `tob` is only a verb ("prove, test"), never the noun "a test".
 - `waHmeH 'ay'mey` -> `tobmeH 'ay'`. For held-out test sections.
-- `'aqroS` -> don't use. The translator can't confirm it.
+- `'aqroS`, `bertlham` -> don't use. The translator can't confirm them. For "only the last part of F": `` F 'ay' Qav neH ``.
+- `` vaj rap cha' `file` `` / `` cha' `run` `` -> `` vaj rap cha' `heldout_bpc` ``. Name what is the same (the values), not the files or runs (seen 3 times).
 
 ## Terms
 
@@ -92,10 +94,12 @@ Source: the "Klingon check" lines in translations.md.
 `model`, `step`, `train` (the lab command), `sft`, `pretrain`, `eval`,
 `loss`, `bpc`, `checkpoint`, `dataset`, `GPU`, `sample`, `smoke test`,
 `logs`, `lab`, `gate`, `bytes`, `file`, `corpus`, `copy`, `entry`,
-`quotation mark`, `forgery`, `dapt`, `heldout_bpc`, `distinct-2`
+`quotation mark`, `forgery`, `dapt`, `heldout_bpc`, `distinct-2`, `run`,
+`decode`, `default`, `section`
 
 - `lab` in backticks matters: bare `lab` is a Klingon verb ("transmit data").
 - `file`: agents have written `teywI'`, but the translator can't confirm it.
 
 ## Rule
 No canon word, or not sure of it: use the English term in backticks. Never invent one.
+Start the reply with its first Klingon sentence: no English line such as "Here is the Klingon reply:" before it.

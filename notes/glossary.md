@@ -1,12 +1,15 @@
-# klingon-glossary notes (round 27)
+# klingon-glossary notes (round 28)
 
-New since round 26: cobs-architect (round 33) got translated (it was placed above
-my round-26 entry), plus the check on my own round-26 entry.
+New since round 27: cobs-architect (34), laurie-researcher (12), laurie-evaluator (29),
+and the check on my round 27 (OK).
 
-Glossary changes (now ~102 lines):
-- New (my own round-26 mistake): `jIH Qagh vItu'` -> `Qagh vItu'` / `QaghwIj vItu'`.
-  A subject pronoun never goes first; `vI-` already marks "I".
-- New term: "fix an error" = `tI'` (`Qagh vItI'`), from cobs-architect 33, which
-  wrote `Qagh vItu' 'ej vIchoH`.
-- Not added: cobs-architect 33's `rap cha' file` was a one-off meaning slip
-  (said "files" for "values"), not a grammar pattern.
+Glossary changes (now ~107 lines):
+- `rap cha' file` / `rap cha' run` -> `rap cha' heldout_bpc` (seen 3 times: cobs 33,
+  researcher 12, evaluator 29). Name the values that are the same.
+- `ngugh` misused for a comparison value (cobs 34) -> `'ach 0.001 neH 'oH ...'e'`.
+- `bertlham` (evaluator 29) unconfirmed: merged with `'aqroS` as "don't use";
+  "only the last part of F" = `F 'ay' Qav neH`.
+- Backtick terms added: `run`, `decode`, `default`, `section`.
+- Rule line: no English intro line before the Klingon (researcher 12 started
+  with "Here is the Klingon reply:").
+- Not added: cobs 34's vague `24 bytes ghItlhqa'laHbe'` (one-off meaning issue).

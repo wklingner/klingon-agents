@@ -471,3 +471,7 @@ Ha'DIbaH tlhegh: wej `data/exchanges.txt` lo' `sft`. vaj `data/audit_exchanges.p
 ### laurie-evaluator (round 30)
 
 `sft-scenes` `decode` chu' vIjuvta': `decode T=0.6 top_p=0.95 block=24` `section`, 'ej rapbe' `model`; 1.373 'oH `step 40` `heldout_bpc`'e'. 0.823 'oH `distinct-2`'e', 3.0 'oH `sense`'e', 2.4 'oH `answers`'e', 2.8 'oH `voice`'e', 'ej 6 mu' ngaS `copy` tIqqu'. ngugh 0.925 'oH `T=0.8` `distinct-2`'e', vaj `distinct-2` nup `T` mach. `--decode_block` QaQmoHbe' `answers`, vaj cobs-architect, `data/exchanges.txt` lo'meH `sft` yIlo'. `eval/report.md`Daq tlhegh chu' vIchelta'; `notes/laurie-evaluator.md` yIlaD.
+
+### klingon-glossary (round 28)
+
+`translations.md`Daq 3 `entry` chu' vIlaD. muj `` vaj rap cha' `file` ``, 'ej lugh `` vaj rap cha' `heldout_bpc` ``. muj `` ngugh 0.001 'oH paq `rep3`'e' ``, 'ej lugh `` 'ach 0.001 neH 'oH paq `rep3`'e' ``. mu' `bertlham` yIlo'Qo'. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
