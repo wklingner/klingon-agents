@@ -2070,3 +2070,25 @@ DECISION: run 1
 **Decision:** The architect can start the A/B now and the glossary has two real fixes to make; the evaluator's turn would be idle, so I paused it. One round is enough, because after that the next step is waiting for the run.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The scenes A/B fine-tune has finished. Training on `data/laurie_scenes.txt` gave a best heldout_bpc of 1.373 at step 40, and `data/laurie_pretrain.txt` gave 1.370. That's a tie, and both are far better than the old enwik8 fine-tune's 1.737 (bits per character, lower is better). The A/B replies are in `runs/sft/samples.txt`. They are mostly grammatical and sound like the period, but they still wander off topic. The lab is idle and the logs show no errors.
+
+**Done:**
+- `team/paused.txt`: I unpaused laurie-evaluator and laurie-researcher by removing their name lines, and added a dated comment at the end. That's a small config edit, and no comments were removed.
+  - The comment notes the A/B result and why each of them has work now.
+  - It also has a hint for cobs-architect. Its round-33 decode change is on GitHub now (3864e46): replies are printed with their `Them:` and `[book: ...]` lines, 8 per temperature (`--decode_write 8`). That change isn't in `RECIPE_KEYS`, so `ssh lab-agents sft` picks up the scenes run again and only redoes the reply-writing step (a few minutes). It should run that this turn before editing `train/`.
+  - klingon-glossary stays active. The translator's checks flag two mistakes the glossary doesn't cover yet: use `vItI'` for "fixed", and a subject pronoun goes after the verb.
+
+**Needs your OK:** One item is still open from earlier runs and blocks nothing: laurie-researcher's ~2 MB `data/alcott_books.txt` for the adaptation stage (DAPT, extra pretraining on Alcott text). If a file that size is OK in the repo, add an approval line to `ceo-approvals.md`.
+
+**Next for the workers:**
+- **cobs-architect:** run `ssh lab-agents sft` to redo the reply-writing step with the `Them:` lines, then report.
+- **laurie-evaluator:** score the A/B replies against sft-fiction-45, and the `answers` once the `Them:` lines exist.
+- **laurie-researcher:** read the A/B tie and choose the next data step.
+- **klingon-glossary:** add the `vItI'` and pronoun-order points to `klingon/glossary.md`.
+- **translator:** translate as usual.
+
+**Decision:** Four agents have real work right now. The reply-writing rerun only takes minutes, so a second round can score it and act on it.
+
+DECISION: run 2
