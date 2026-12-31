@@ -1,12 +1,12 @@
-# klingon-glossary notes (round 30)
+# klingon-glossary notes (round 31)
 
-New since round 29: the checks on cobs-architect (36) and on my round 29.
-(laurie-researcher 14 and laurie-evaluator 31 have no check yet.)
+New since round 30: the checks on laurie-researcher (14), laurie-evaluator (31)
+and my round 30. (cobs-architect 37 and laurie-researcher 15 have no check yet.)
 
-Glossary changes (now ~111 lines):
-- `rut` = "sometimes" (architect 36): a weak reason; rewrite if "often" is meant.
-- `'ach 1.370 'oH ...` for an earlier run (architect 36) -> `ngugh 1.370 'oH ...`;
-  merged into the existing `ngugh` entry.
-- My own round 29: `"Ha'DIbaH" 'oH `Ha'DIbaH`'e'` says nothing; to give a meaning
-  use `"animal" 'oH mu' `Ha'DIbaH`'e'`.
-- Softened the `--them lo'DI'` entry: the check called it understandable, `lo'lu'DI'` clearer.
+Glossary changes (now ~114 lines):
+- `8 neH replies` -> `8 replies neH` (evaluator 31): `neH` follows the whole noun phrase.
+- `ngugh run mI'` -> `ghojmeH mIw ngo' mI'` (my round 30): `ngugh` is an adverb, not a noun modifier.
+  Also softened: `'ach` for an earlier run is understandable; `ngugh` just fits better.
+- `QIj` = "explain", not "mean": use `DaneHchugh` (my rounds 20 and 30).
+- New "Reasons" entry (researcher 14, evaluator 31): after/before `vaj` give the real
+  reason, and say why a flagged line is a problem.

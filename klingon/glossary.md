@@ -16,6 +16,7 @@ Source: the "Klingon check" lines in translations.md.
 - `veb mIwDaq` -> `mIw vebDaq`. `veb` follows its noun.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
 - `teywI' wej`, `Qagh chu' wa'` -> `wej teywI'`, `wa' Qagh chu'`. A counting number goes before the noun (and before its adjective).
+- `` 8 neH `replies` `` -> `` 8 `replies` neH ``. `neH` ("only") follows the whole noun phrase, never between number and noun.
 - `qaStaHvIS X ...` -> `X qaStaHvIS ...`. `qaStaHvIS` ("during") follows its time phrase. For "in file F", use `FDaq`.
 - `4 entry chu' vIlaD FDaq` -> `FDaq 4 entry chu' vIlaD`. A `-Daq` place phrase starts the sentence, before the object. Use one `-Daq`: `` `train/sft.py` `RECIPE_KEYS`Daq ``, not two in a row.
 - `poH nI' 'aqroS` -> `poH 'oS nI'`. A verb used as an adjective goes after the whole noun, never between two nouns.
@@ -28,7 +29,7 @@ Source: the "Klingon check" lines in translations.md.
 - `21919 step lughojmoH` -> `21919 step ghojmoH`. Without `-lu'`, `lu-` needs a plural subject ("they ... it").
 - `1.848 1.737 je De' lo'be'` -> `De' lulo'be'`. A plural subject with a singular object needs `lu-`.
 - `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
-- `` ngugh 0.001 'oH paq `rep3`'e' `` -> `` 'ach 0.001 neH 'oH paq `rep3`'e' ``. `ngugh` ("at that time") is only for an earlier value, not for a comparison value. But for an earlier run's result, use `ngugh`, not `'ach`: `` ngugh 1.370 'oH ... `heldout_bpc`'e' ``.
+- `` ngugh 0.001 'oH paq `rep3`'e' `` -> `` 'ach 0.001 neH 'oH paq `rep3`'e' ``. `ngugh` ("at that time") is only for an earlier value, not for a comparison value. For an earlier run's result, `ngugh` fits better than `'ach` (which is understandable): `` ngugh 1.370 'oH ... `heldout_bpc`'e' ``. `ngugh` is an adverb and can't describe a noun: `` ngugh `run` mI' `` -> `` ghojmeH mIw ngo' mI' `` ("the old run's number").
 - `mach law' sample` -> `mach sample` (it is small) or `puS sample` (they are few). `law'` there is unclear.
 - `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
 - `` `copy` nI'qu' `` -> `` `copy` tIqqu' ``. `nI'` is long in time; `tIq` is long in size (text, sentence).
@@ -68,6 +69,8 @@ Source: the "Klingon check" lines in translations.md.
 - `` rapbe' `model` `` ("the model is different") -> `` choHbe' `model` `` for "the model did not change".
 - `Ha'DIbaH tlhegh` -> leave it out. `Ha'DIbaH` is "animal, meat", not a heading like "summary".
 - `rut` is "sometimes". It is a weak reason ("it sometimes answers, so we don't need X"); if you mean "often" or "usually", rewrite the sentence.
+- Reasons: before `vaj`, give the real reason, not a nearby number (`` latlh jatlhwI' pong lo'be' `model` mu'tlheghmey, vaj ... ``, not "bpc is better, so ..."). When you ask someone to check something, say why it is a problem.
+- `` "often" DaQIjchugh `` -> `` "often" DaneHchugh ``. `QIj` is "explain", not "mean" (seen twice).
 - Saying what a word means: not `` "X" 'oH `X`'e' `` (says nothing), but `` "animal" 'oH mu' `Ha'DIbaH`'e' ``.
 
 ## Terms
