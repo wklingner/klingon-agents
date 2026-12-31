@@ -1,5 +1,5 @@
 """CPU smoke test. Run before every train:  python train/smoke_test.py"""
-import math, os, subprocess, sys, tempfile, time
+import hashlib, json, math, os, subprocess, sys, tempfile, time
 
 import torch
 
@@ -519,6 +519,34 @@ def test_sft_masking():
     ok('SFT loss mask covers only Laurie\'s replies + newline (both label forms); rep3 metric')
 
 
+def test_sft_ensure_book():
+    """--book default is the git-ignored alcott_books.txt; a missing one is built
+    by the builder script, the committed report is restored, and the sha is checked."""
+    sys.path.insert(0, os.path.join(ROOT, 'train'))
+    import sft
+    assert os.path.abspath(sft.ALCOTT_BOOKS) == os.path.join(ROOT, 'data', 'raw', 'alcott_books.txt')
+    with tempfile.TemporaryDirectory() as d:
+        target, rep, script = (os.path.join(d, n) for n in ('book.txt', 'rep.json', 'build.py'))
+        body = b'Laurie laughed.\n'
+        with open(rep, 'w') as f:
+            json.dump({'sha256': hashlib.sha256(body).hexdigest()}, f)
+        with open(script, 'w') as f:      # writes the book and clobbers the report
+            f.write(f'open({target!r}, "wb").write({body!r}); open({rep!r}, "w").write("x")\n')
+        built, sha, want = sft.ensure_book(target, target, script, rep)
+        assert built and sha == want and open(target, 'rb').read() == body
+        assert json.load(open(rep))['sha256'] == want      # report put back
+        built, sha2, _ = sft.ensure_book(target, target, script, rep)
+        assert not built and sha2 == sha                   # present: not rebuilt
+        try:                                               # other missing files are an error
+            sft.ensure_book(os.path.join(d, 'nope.txt'), target, script, rep)
+            raise AssertionError('missing non-default --book accepted')
+        except SystemExit:
+            pass
+        assert not os.path.exists(os.path.join(d, 'nope.txt'))
+    ok('sft --book default data/raw/alcott_books.txt; ensure_book builds a missing one, '
+       'restores the report json, checks sha256, rejects other missing books')
+
+
 def test_sft_script():
     with tempfile.TemporaryDirectory() as d:
         pre, out = os.path.join(d, 'pre'), os.path.join(d, 'sft')
@@ -535,7 +563,8 @@ def test_sft_script():
                '--dapt_steps', '3', '--dapt_bs', '2', '--dapt_accum', '1',
                '--dapt_ctx', '128', '--dapt_eval', '1', '--dapt_lr', '3e-3',
                '--decode_temps', '0.5,1.0', '--decode_n', '2', '--decode_max_new', '40',
-               '--decode_block', '8', '--decode_block_temps', '0.5', '--decode_last', '1']
+               '--decode_block', '8', '--decode_block_temps', '0.5', '--decode_last', '1',
+               '--book', os.path.join(ROOT, 'data', 'exchanges.txt')]
         r = subprocess.run(cmd + ['--steps', '4'], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
         for f in ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt'):
@@ -665,5 +694,6 @@ if __name__ == '__main__':
     test_pretrain_script()
     test_pretrain_fiction_budget()
     test_sft_masking()
+    test_sft_ensure_book()
     test_sft_script()
     print('ALL OK')

@@ -72,7 +72,7 @@ repeat a --decode_block (24) byte run already in the reply (no-repeat
 n-gram on bytes). Same seed as the plain sweep. Headers
 '=== decode T=0.5 top_p=0.95 block=24'. Decode-only, not in the recipe.
 """
-import argparse, importlib.util, json, math, os, random, re, shutil, sys, time
+import argparse, hashlib, importlib.util, json, math, os, random, re, shutil, subprocess, sys, time
 
 os.environ.setdefault('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True')
 import torch
@@ -277,6 +277,42 @@ def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
 
 
 # What makes two runs "the same run" (steps/patience may change on resume).
+ALCOTT_BOOKS = os.path.join(ROOT, 'data', 'raw', 'alcott_books.txt')
+ALCOTT_SCRIPT = os.path.join(ROOT, 'data', 'build_alcott_books.py')
+ALCOTT_REPORT = os.path.join(ROOT, 'data', 'alcott_books_report.json')
+
+
+def ensure_book(path, target=ALCOTT_BOOKS, script=ALCOTT_SCRIPT, report=ALCOTT_REPORT):
+    """Build the git-ignored alcott_books.txt if it is the --book and missing.
+
+    Runs data/build_alcott_books.py (laurie-researcher), the way pretrain.py's
+    load_fiction runs build_fiction.py. The builder rewrites the committed
+    report json; that file is put back as it was, so the lab's checkout stays
+    clean for the next `git pull`. Returns (built, sha256 of the book, sha256
+    in the committed report or None) so the log shows whether the lab's build
+    matches laurie-researcher's."""
+    built = False
+    if not os.path.exists(path):
+        if os.path.abspath(path) != os.path.abspath(target):
+            raise SystemExit(f'--book {path} not found')
+        saved = open(report, 'rb').read() if os.path.exists(report) else None
+        print(f'building {path} with {script}', flush=True)
+        try:
+            subprocess.run([sys.executable, '-I', script], check=True,
+                           stdout=subprocess.DEVNULL)
+        finally:
+            if saved is not None:
+                with open(report, 'wb') as f:
+                    f.write(saved)
+        built = True
+    with open(path, 'rb') as f:
+        sha = hashlib.sha256(f.read()).hexdigest()
+    want = None
+    if os.path.abspath(path) == os.path.abspath(target) and os.path.exists(report):
+        want = json.load(open(report)).get('sha256')
+    return built, sha, want
+
+
 RECIPE_KEYS = ('lr', 'warmup', 'wd', 'micro_bs', 'accum', 'names',
                'mix', 'mix_bs', 'mix_ctx', 'seed', 'book_heldout',
                'dapt_steps', 'dapt_lr', 'dapt_bs', 'dapt_accum', 'dapt_ctx', 'book')
@@ -418,11 +454,14 @@ def main():
     p.add_argument('--mix_ctx', type=int, default=512)
     # Round 32: default was laurie_scenes.txt (his conversations), the A/B against
     # the round-31 run on laurie_pretrain.txt (tie: 1.373 vs 1.370).
-    # Round 35: default is exchanges.txt (every back-and-forth of speech in the
-    # three books, in the SFT script layout; laurie-researcher round 12).
+    # Round 35: default was exchanges.txt (best so far, heldout_bpc 1.355) (every back-and-forth of speech in the
+    # (three books, in the SFT script layout; laurie-researcher round 12).
     # `book` is in the recipe, so the old run is archived to old-<n>/ and DAPT
     # is redone, not reused.
-    p.add_argument('--book', default=os.path.join(ROOT, 'data', 'exchanges.txt'))
+    # Round 37: default is data/raw/alcott_books.txt (all three novels minus the
+    # held-out chapters, ~2 MB; laurie-researcher round 14), the A/B against
+    # exchanges.txt (1.355). It is git-ignored; ensure_book() builds it.
+    p.add_argument('--book', default=ALCOTT_BOOKS)
     p.add_argument('--book_heldout', type=float, default=0.05,
                    help='last fraction of the book kept out of DAPT and --mix')
     p.add_argument('--dapt_steps', type=int, default=150,
@@ -515,6 +554,10 @@ def main():
     log(f'recipe {json.dumps(recipe)}')
     book = book_held = b''
     if a.mix > 0 or a.dapt_steps > 0:
+        built, sha, want = ensure_book(a.book)
+        log(f'book {a.book}: {"built now, " if built else ""}sha256 {sha[:12]}'
+            + ('' if want is None else f' (report {want[:12]}, '
+               f'{"match" if sha == want else "DIFFERENT build"})'))
         with open(a.book, 'rb') as f:
             full = f.read()
         cut = int(len(full) * (1 - a.book_heldout))

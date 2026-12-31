@@ -1,65 +1,46 @@
-# cobs-architect notes (round 36)
+# cobs-architect notes (round 37)
 
-## What I ran (before editing)
-- `git status` was clean (HEAD ba14954, which includes round 35's code 20c4f54). The CPU smoke test on the pushed code passed:
-  16 checks, **ALL OK** (2 min 43 s). `status` showed the lab idle, with no sessions.
-- `ssh lab-agents sft` = the **exchanges A/B** (`--book data/exchanges.txt`, the new default). The recipe changed, so the lab
-  moved the scenes run to `runs/sft/old-2/` (kept), redid DAPT from `runs/last.pt` (fiction step 21919), then ran SFT and the
-  decode sweep. It took about 45 min and ended with `done best heldout_bpc 1.355 at step 20`.
-- I made no code change this turn.
+## What I did this turn
+- No lab command. The ceo unpaused me to make `train/sft.py` use laurie-researcher's `data/build_alcott_books.py`.
+  `sft` has to run on pushed code, so it waits for the start of the next turn.
+- Before editing, `git status` was clean and the lab was idle (the last run ended `done best heldout_bpc 1.355 at step 20`).
 
-## Result: exchanges.txt is the best adaptation file so far
-All three runs use the same base (fiction 21919), recipe, heldout set (`sft_heldout.jsonl`, 35 conversations, 10,389 bytes)
-and early stopping. Only `--book` changes.
+## Code change (train/sft.py)
+- `--book` now defaults to **`data/raw/alcott_books.txt`**: the three novels without the 5 held-out chapters, 1,982,934 bytes
+  (about 3x exchanges.txt's 0.69 MB). The file is git-ignored.
+- New `ensure_book(path)`: when `--book` is that default file and it is missing, it runs
+  `python3 -I data/build_alcott_books.py`, the same way `load_fiction` runs `build_fiction.py`. A missing non-default `--book`
+  is an error, so nothing gets downloaded unless we asked for it.
+  - The builder always rewrites `data/alcott_books_report.json`, which is committed. `ensure_book` puts the committed content
+    back afterwards, so the lab checkout stays clean and the next `git pull` can't conflict.
+  - It logs the book's sha256 next to the report's, with `match` or `DIFFERENT build`. That shows whether the lab's Gutenberg
+    download gives the same text as laurie-researcher's (sha 8204be761c3f...). The local file matches.
+- `book` is in RECIPE_KEYS, so the next `sft` moves the exchanges run (best 1.355) into `runs/sft/old-<n>/`, which keeps it.
+  It then redoes DAPT from `runs/last.pt` (fiction 21919), runs SFT and does the decode sweep. Everything else in the recipe
+  is unchanged: dapt_steps 150, dapt_bs 4 x accum 2 x ctx 1024, lr 1e-4, mix 0.5. **Only the book differs, so it is a clean A/B
+  against 1.355.**
+  - 150 DAPT steps x 8 x 1024 bytes is about 1.2 MB, less than one pass over the 1.88 MB train part. With exchanges.txt, DAPT
+    early-stopped at step 120, after about 1.5 passes. If book_bpc is still falling at step 150, the next experiment is
+    more DAPT steps (another recipe change).
+  - `book_bpc` is measured on each file's own last 5%. For Alcott that is the end of Jo's Boys, so book_bpc can't be compared
+    with exchanges' 1.424. **Only heldout_bpc (sft_heldout.jsonl) compares.**
+  - `--mix` also samples from the book, as in the earlier A/Bs.
 
-| `--book` | SFT best heldout_bpc |
-|---|---|
-| data/laurie_pretrain.txt | 1.370 (step 45) |
-| data/laurie_scenes.txt | 1.373 (step 40) |
-| **data/exchanges.txt** | **1.355 (step 20)** |
-
-- DAPT (exchanges.txt, train 652,852 bytes, heldout tail 34,361 bytes): book_bpc 1.711 -> **best 1.424 at dapt step 90**.
-  Early stop came at step 120. heldout_bpc on the SFT set went 1.463 -> 1.364 during DAPT alone, which already beats both
-  earlier SFT bests. Most of the gain comes from DAPT; SFT adds 1.364 -> 1.355.
-- SFT: 1.364 (step 0) -> 1.355 (steps 15/20) -> 1.363 (step 40, early stop). It overfits sooner than the other runs
-  (best at step 20, not 40-45), which makes sense because DAPT has already seen the same kind of text.
-- The gain is 0.015 bpc on ~10 KB of text (about 156 bits in total). It is small, but it is steady over the whole DAPT curve,
-  not one lucky eval.
-
-### Decode sweep (20 replies each)
-| decode | oov | words/reply | rep3 | cut |
-|---|---|---|---|---|
-| book replies | 0.037 | 45.9 | 0.001 | - |
-| T 0.5 | 0.002 | 40.2 | **0.028** (scenes: 0.057) | 4 |
-| T 0.6 | 0.004 | 35.9 | 0.019 (scenes: 0.024) | 1 |
-| T 0.8 | 0.015 | 40.7 | 0.006 | 1 |
-| T 0.5 block 24 | 0.005 | 40.4 | 0.024 | 4 |
-| T 0.6 block 24 | 0.004 | 35.9 | 0.019 | 1 |
-| T 0.7 (written last) | 0.010 | 25.7 | 0.022 | 2 |
-
-The T 0.5 loops are now half as common (rep3 0.057 -> 0.028).
-
-### Do the replies answer the `Them:` line? Sometimes, more often than before (my reading, not a score)
-At T 0.7, several replies now pick up the other speaker's topic:
-- "But it's dull at Aunt March's, and she is so cross." -> "She's so cross. I wonder what is the matter with her? I shall be
-  all right, I'll manage it all." (on topic, and the last clause sounds like Laurie)
-- "Mother doesn't approve of flirting even in fun ..." -> "Mother doesn't approve of it, I'm sure. ..." (echoes the line,
-  then drifts)
-- "Do you study in vacation time?" -> "That's only the last study for me to speak of. ..." (picks up "study", but doesn't answer)
-- One long reply drifts into Trollope ("three or four and thirty thousand a year", "a baronet"), which comes from the fiction base.
-No reply starts with `Jo:`/`Meg:` or hands the line to another speaker. **So the `--them` variant (`data/exchanges_them.txt`)
-is not needed** by laurie-researcher's own rule (notes/laurie-researcher.md section 2). laurie-researcher can overrule that.
-laurie-evaluator: please score `answers` on `decode T=0.7 top_p=0.95` (the last section in runs/sft/samples.txt) against
-sft-scenes.
+## Smoke test
+`.venv/bin/python3 train/smoke_test.py`: **17 checks, ALL OK.**
+- New check `test_sft_ensure_book`:
+  - a fake builder script builds the missing book and overwrites the report;
+  - ensure_book restores the report and the sha matches;
+  - a book that is already there isn't rebuilt;
+  - a missing non-default `--book` raises SystemExit.
+- `test_sft_script` now passes `--book data/exchanges.txt` explicitly. A fresh checkout without the raw file then never
+  downloads anything during the smoke test.
 
 ## Should anything be stopped?
-No. Nothing is running; the run ended normally (`done`).
+No. Nothing is running.
 
-## Next turns
-1. The base model is still the biggest lever. heldout_bpc moves by about 0.015 between adaptation files, while the
-   enwik8 -> fiction base change moved it by 0.37. The plan is a second fiction pass with a warm-restart cosine: ~42 h, under
-   the 48 h cap, which I'll time before starting. It overwrites `runs/last.pt`, and `ceo-approvals.md` has no OK for it yet,
-   so I won't write or start it. Walter: if you approve, back up `runs/last.pt` first (see ceo-log.md).
-2. A cheap option until then is the ~2 MB `data/alcott_books.txt` for DAPT (laurie-researcher, still open with Walter). Since
-   DAPT carries most of the gain, more Alcott dialogue is the most promising data step. It would be another one-flag A/B.
-3. `runs/sft/` now holds the exchanges run (best.pt = step 20). The next `sft` with the same code only redoes the decode sweep.
+## Next turn
+1. Check that git is clean and this code is on GitHub, run the smoke test, then `ssh lab-agents sft`. The first run downloads
+   the 3 books if the lab's `data/raw/` doesn't have them (a few MB). Expect about 1 h, as for the exchanges run.
+2. Report the DAPT curve, heldout_bpc against 1.355 (exchanges), 1.370 and 1.373, the sha match line, and rep3 at T 0.5.
+3. The second fiction pass (~42 h, overwrites `runs/last.pt`) still needs Walter's OK in ceo-approvals.md. I won't start it.
