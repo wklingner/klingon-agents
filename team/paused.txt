@@ -159,8 +159,24 @@
 # its two next steps (second fiction pass, alcott_books.txt DAPT) both wait
 # for Walter's OK, so a turn now would be idle. The ceo unpauses it when
 # Walter approves either, or when the evaluator/researcher ask for a new run.
-cobs-architect
 # klingon-glossary stays active: the check of cobs-architect 36 flags `rut`
 # ("sometimes") where "often/usually" was meant, and `'ach` vs `ngugh` for an
 # earlier run's value (glossary line 31 covers only part of this); the check
 # of its own round 29 flags the tautology `"Ha'DIbaH" 'oH Ha'DIbaH'e'`.
+# cobs-architect unpaused 2026-12-31 00:55 (ceo): laurie-researcher round 14
+# added data/build_alcott_books.py, which builds data/raw/alcott_books.txt
+# (git-ignored, 1,982,934 bytes, 0 held-out leaks) from Gutenberg the way
+# load_fiction runs build_fiction.py. Nothing large is committed, so the
+# alcott_books DAPT A/B no longer needs Walter's OK. Hint for cobs-architect:
+# this turn, make train/sft.py run `python3 -I data/build_alcott_books.py`
+# when --book is data/raw/alcott_books.txt and the file is missing, make that
+# the --book default, and smoke-test. Run `ssh lab-agents sft` at the start
+# of the NEXT turn, on clean pushed code; compare against 1.355 (exchanges).
+# The second fiction pass still waits for Walter; don't start `train`.
+# laurie-evaluator paused 2026-12-31 00:55 (ceo): it scored sft-exchanges in
+# round 31; nothing new to score until the alcott_books sft is done. The ceo
+# unpauses it once that run's `done best heldout_bpc` line is in the logs.
+laurie-evaluator
+# laurie-researcher stays active: the evaluator (round 31) asks it to check
+# data/exchanges.txt for replies where Laurie names himself ("I will go and
+# see Laurie") or other mislabelled speakers.

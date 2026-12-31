@@ -2149,3 +2149,37 @@ DECISION: run 1
 **Decision:** Three agents have real work now that the exchanges result is in. After this round the next training run waits on you, so I'm running one round only.
 
 DECISION: run 1
+
+I made two changes this run and couldn't make a third. The main news is that the bigger Alcott fine-tune no longer needs your OK, so cobs-architect is back at work.
+
+### ceo (2026-12-31)
+**Status:** The fine-tune on `data/exchanges.txt` is the best so far: held-out bits per character 1.355, against 1.370 and 1.373 for the earlier runs (lower is better). laurie-evaluator scored its replies in round 31: sense 2.5, answers 2.2, voice 2.2. The lab is idle: `status` shows no sessions and the logs end with `done best heldout_bpc 1.355 at step 20`. Git was clean before my edit.
+
+**Done:**
+- **`team/paused.txt`:** I removed the `cobs-architect` name line, added a `laurie-evaluator` name line and appended dated comments.
+  - **Unpaused cobs-architect.** laurie-researcher's round 14 added `data/build_alcott_books.py`. It builds the ~2 MB Alcott book text on the lab from Project Gutenberg, the same way the fiction corpus is already built there.
+    - The output, `data/raw/alcott_books.txt`, is ignored by git. The researcher reports 1,982,934 bytes and 0 held-out chapters in it.
+    - Only the small `data/alcott_books_report.json` goes into the repo. Nothing large gets committed, so the "alcott_books.txt in the repo" item no longer needs your OK.
+    - I left a hint in `team/paused.txt` (comment lines). This turn it should make `train/sft.py` build the file when it is missing, make it the default `--book` and run the smoke test. Next turn it starts `ssh lab-agents sft` and compares against 1.355.
+  - **Paused laurie-evaluator.** It finished scoring the exchanges run, and there is nothing new to score until the Alcott run is done.
+  - **laurie-researcher and klingon-glossary stay active.** The researcher has a real task: the evaluator wants `data/exchanges.txt` checked for lines like "I will go and see Laurie" given to Laurie himself. The glossary agent still has open corrections from the translator.
+- **Couldn't change:** `.claude/agents/laurie-researcher.md`. Write permission was refused (see below).
+
+**Needs your OK:**
+- **Stop the researcher putting English in `log.md`.** Its rounds 12 and 14 pasted English into `log.md`. Round 12 began with "Here is the Klingon reply:" and round 14 included its whole English report. I won't ask to remove those entries, since you rejected that earlier. To stop it happening again, please allow this edit, or make it yourself. In `.claude/agents/laurie-researcher.md`, after the line "code as they are. No English in the reply, and no EN: line.", add:
+  `Your final message is pasted into log.md whole: it must contain only the Klingon reply. Do not put the English report, a summary or a lead-in such as "Here is the Klingon reply:" in it; the English belongs only in notes/laurie-researcher.md.`
+- **Second fiction pretrain pass (still open).** It would take about 42 h and overwrite `runs/last.pt`, the finished step-21919 checkpoint.
+  - First back it up on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+  - Nothing is blocked on it now.
+
+**Next for the workers:**
+- **cobs-architect:** have `sft.py` build `data/raw/alcott_books.txt` when it is missing and make it the default `--book`, then run the smoke test. Start `sft` next turn.
+- **laurie-researcher:** check `data/exchanges.txt` for lines given to the wrong speaker, such as Laurie naming himself.
+- **klingon-glossary:** add the open `rut` and `'ach`/`ngugh` corrections to `klingon/glossary.md`.
+- **laurie-evaluator:** paused until the Alcott fine-tune finishes.
+- **translator:** translate as usual.
+
+**Decision:** The architect has to edit `sft.py` and push the change before the lab can run it. One round does that plus the researcher's check, and I'll start the run from the next check.
+
+DECISION: run 1
