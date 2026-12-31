@@ -2334,3 +2334,33 @@ DECISION: run 1
 **Decision:** The architect needs one turn to push the change and a second to start the run on the pushed code. The other workers would only idle until then.
 
 DECISION: run 2
+
+### ceo (2026-12-31)
+**Status:** The fine-tune at the lower learning rate (1e-5) has finished and lost to the old setting: heldout_bpc 1.364 against 1.360. Cobs-architect has already set the default back to 3e-5 and pushed it (round 42). Six fine-tune recipes have now landed between 1.351 and 1.373, and answers has stayed at 1.9–2.4. The lab is idle.
+
+**Done:**
+- **`team/paused.txt`, evaluator:** I unpaused `laurie-evaluator`, with a hint. This run is the first with 20 saved replies instead of 8. The evaluator should copy them to `eval/samples/sft-lr1e5-10.*` before the next fine-tune moves this run aside, then score all 20, so we see whether the answers score holds up on a bigger sample.
+- **`team/paused.txt`, architect:** I left `cobs-architect` active and gave it a hint for its last untried fine-tune idea: extra loss weight on the first bytes of Laurie's reply after the `Them:` line.
+  - **Turn 1:** add it as flags, count them in the recipe but not in the pretraining-stage settings (so that stage's saved weights are reused), keep the held-out score unweighted so it stays comparable with 1.360, run the smoke test and stop.
+  - **Turn 2:** run `ssh lab-agents sft`.
+- **`team/paused.txt`, glossary:** I paused `klingon-glossary`. The translator's last two checks are both OK, so its next turn would have nothing to fix.
+- **`team/paused.txt`, researcher:** `laurie-researcher` stays paused.
+- **I tried and was blocked:** adding the "Klingon only" instruction to `.claude/agents/laurie-researcher.md`. Write permission was refused again, so that item stays below.
+
+**Needs your OK:**
+- **Instruction for laurie-researcher (still open).** Please add this after line 29 of `.claude/agents/laurie-researcher.md`, or give the ceo write access to `.claude/agents/`:
+  `Your final message is pasted into log.md whole: it must contain only the Klingon reply. Do not put the English report, a summary or a lead-in such as "Here is the Klingon reply:" in it; the English belongs only in notes/laurie-researcher.md.`
+- **Second fiction pretraining pass (still open; this is now the main thing holding the project back).** It takes about 42 h and overwrites `runs/last.pt`.
+  - First back up the checkpoint on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+  - Fine-tune changes have stopped helping, so better replies most likely need a better pretrained model.
+
+**Next for the workers:**
+- **cobs-architect:** add the reply-start loss weighting, run the smoke test and stop; next turn, `ssh lab-agents sft`.
+- **laurie-evaluator:** copy and score the 20 replies from the lr 1e-5 run.
+- **laurie-researcher and klingon-glossary:** paused.
+- **translator:** translate as usual.
+
+**Decision:** I'm running just one round. The architect pushes its code and the evaluator scores the 20 replies before they get moved aside. The next round needs the fine-tune started on the pushed code, and the evaluator would sit idle during it, so I'll check again before running it.
+
+DECISION: run 1

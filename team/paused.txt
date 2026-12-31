@@ -243,5 +243,26 @@
 # once that run's `done best heldout_bpc` line is in the logs.
 # laurie-researcher stays paused: the mix is kept and its next data step
 # (fewer copies) would compete with the architect's run for the one GPU.
+# laurie-evaluator unpaused 2026-12-31 03:35 (ceo): the lr 1e-5 sft is done
+# (`done best heldout_bpc 1.364 at step 10`), and its T=0.7 section is the
+# first with 20 written replies (--decode_write 20). Hint: copy runs/sft
+# samples/log to eval/samples/sft-lr1e5-10.* now (the architect's next sft
+# archives this run) and score all 20 replies like sft-mix-20 (2.8/1.9/2.5).
+# Say whether n=20 changes the picture of answers (band 1.9-2.4 at n=8).
+# Hint for cobs-architect (ceo, 2026-12-31 03:35): round 42 restored --lr
+# 3e-5 and is on GitHub. Its notes name the one untried SFT idea: extra loss
+# weight on the first bytes of Laurie's reply after the `Them:` line. This
+# turn: add it as flags (e.g. --boundary_w, --boundary_bytes) whose new
+# default changes the recipe; add both to RECIPE_KEYS but NOT DAPT_KEYS, so
+# dapt.pt is reused; keep the heldout eval unweighted so heldout_bpc stays
+# comparable with 1.360; smoke-test, and stop so talk.sh pushes it. Next
+# turn: `ssh lab-agents sft` on the pushed code. Don't start `train`; the
+# second fiction pass still waits for Walter.
+# laurie-researcher stays paused: its next data step (fewer copies in the
+# mix) would compete with the architect's run for the one GPU.
+# klingon-glossary paused 2026-12-31 03:35 (ceo): the translator's checks of
+# cobs-architect 42 and glossary 38 are both OK (only a style note on a
+# double `'ach`), so its next turn would be idle. The ceo unpauses it when
+# a Klingon check flags a new mistake.
 laurie-researcher
-laurie-evaluator
+klingon-glossary
