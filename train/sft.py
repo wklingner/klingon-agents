@@ -276,43 +276,59 @@ def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
                 f.write(p + f'{PROMPT} {t}\n  [book: {book_t}]\n\n')
 
 
-# What makes two runs "the same run" (steps/patience may change on resume).
 ALCOTT_BOOKS = os.path.join(ROOT, 'data', 'raw', 'alcott_books.txt')
 ALCOTT_SCRIPT = os.path.join(ROOT, 'data', 'build_alcott_books.py')
 ALCOTT_REPORT = os.path.join(ROOT, 'data', 'alcott_books_report.json')
+# Round 39: the Laurie-weighted mix (laurie-researcher round 16): 3 copies of the
+# 198 exchange blocks with a Laurie line, then alcott_books.txt unchanged. Its
+# builder builds alcott_books.txt itself when that is missing (and restores
+# alcott_books_report.json), so one call here covers both files.
+LAURIE_MIX = os.path.join(ROOT, 'data', 'raw', 'laurie_mix.txt')
+LAURIE_MIX_SCRIPT = os.path.join(ROOT, 'data', 'build_laurie_mix.py')
+LAURIE_MIX_REPORT = os.path.join(ROOT, 'data', 'laurie_mix_report.json')
+# git-ignored book file -> (builder script, committed report with its sha256)
+BUILDERS = {ALCOTT_BOOKS: (ALCOTT_SCRIPT, ALCOTT_REPORT),
+            LAURIE_MIX: (LAURIE_MIX_SCRIPT, LAURIE_MIX_REPORT)}
 
 
-def ensure_book(path, target=ALCOTT_BOOKS, script=ALCOTT_SCRIPT, report=ALCOTT_REPORT):
-    """Build the git-ignored alcott_books.txt if it is the --book and missing.
+def ensure_book(path, target=None, script=None, report=None):
+    """Build a git-ignored --book (alcott_books.txt, laurie_mix.txt) if it is missing.
 
-    Runs data/build_alcott_books.py (laurie-researcher), the way pretrain.py's
-    load_fiction runs build_fiction.py. The builder rewrites the committed
-    report json; that file is put back as it was, so the lab's checkout stays
+    Runs its data/build_*.py (laurie-researcher), the way pretrain.py's
+    load_fiction runs build_fiction.py. The builders rewrite committed report
+    jsons; every known report is put back as it was, so the lab's checkout stays
     clean for the next `git pull`. Returns (built, sha256 of the book, sha256
     in the committed report or None) so the log shows whether the lab's build
-    matches laurie-researcher's."""
+    matches laurie-researcher's. target/script/report override BUILDERS with a
+    single entry (used by the smoke test)."""
+    builders = BUILDERS if target is None else {target: (script, report)}
+    builders = {os.path.abspath(k): v for k, v in builders.items()}
+    entry = builders.get(os.path.abspath(path))
     built = False
     if not os.path.exists(path):
-        if os.path.abspath(path) != os.path.abspath(target):
+        if entry is None:
             raise SystemExit(f'--book {path} not found')
-        saved = open(report, 'rb').read() if os.path.exists(report) else None
+        script, report = entry
+        reports = {r for _, r in builders.values()}
+        saved = {r: open(r, 'rb').read() for r in reports if os.path.exists(r)}
         print(f'building {path} with {script}', flush=True)
         try:
             subprocess.run([sys.executable, '-I', script], check=True,
                            stdout=subprocess.DEVNULL)
         finally:
-            if saved is not None:
-                with open(report, 'wb') as f:
-                    f.write(saved)
+            for r, data in saved.items():
+                with open(r, 'wb') as f:
+                    f.write(data)
         built = True
     with open(path, 'rb') as f:
         sha = hashlib.sha256(f.read()).hexdigest()
     want = None
-    if os.path.abspath(path) == os.path.abspath(target) and os.path.exists(report):
-        want = json.load(open(report)).get('sha256')
+    if entry is not None and os.path.exists(entry[1]):
+        want = json.load(open(entry[1])).get('sha256')
     return built, sha, want
 
 
+# What makes two runs "the same run" (steps/patience may change on resume).
 RECIPE_KEYS = ('lr', 'warmup', 'wd', 'micro_bs', 'accum', 'names',
                'mix', 'mix_bs', 'mix_ctx', 'seed', 'book_heldout',
                'dapt_steps', 'dapt_lr', 'dapt_bs', 'dapt_accum', 'dapt_ctx', 'book')
@@ -461,7 +477,11 @@ def main():
     # Round 37: default is data/raw/alcott_books.txt (all three novels minus the
     # held-out chapters, ~2 MB; laurie-researcher round 14), the A/B against
     # exchanges.txt (1.355). It is git-ignored; ensure_book() builds it.
-    p.add_argument('--book', default=ALCOTT_BOOKS)
+    # (Result: 1.351, a tie.) Round 39: default is data/raw/laurie_mix.txt, the
+    # alcott books with 3 extra copies of Laurie's exchange blocks in front
+    # (Laurie lines 7.3% of the train part vs 2.8%), against the third-person
+    # fault. Compare only heldout_bpc with 1.351: the book's held-out tail changed.
+    p.add_argument('--book', default=LAURIE_MIX)
     p.add_argument('--book_heldout', type=float, default=0.05,
                    help='last fraction of the book kept out of DAPT and --mix')
     p.add_argument('--dapt_steps', type=int, default=150,

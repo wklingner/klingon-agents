@@ -543,8 +543,36 @@ def test_sft_ensure_book():
         except SystemExit:
             pass
         assert not os.path.exists(os.path.join(d, 'nope.txt'))
-    ok('sft --book default data/raw/alcott_books.txt; ensure_book builds a missing one, '
-       'restores the report json, checks sha256, rejects other missing books')
+    # Round 39: default is the Laurie mix; both git-ignored books have builders,
+    # and building one restores every known report (the mix builder can also
+    # rebuild alcott_books.txt and its report).
+    assert os.path.abspath(sft.LAURIE_MIX) == os.path.join(ROOT, 'data', 'raw', 'laurie_mix.txt')
+    assert set(map(os.path.abspath, sft.BUILDERS)) == {os.path.abspath(sft.ALCOTT_BOOKS),
+                                                       os.path.abspath(sft.LAURIE_MIX)}
+    for script, rep in sft.BUILDERS.values():
+        assert os.path.exists(script) and os.path.exists(rep), (script, rep)
+    with tempfile.TemporaryDirectory() as d:
+        a_book, a_rep, m_book, m_rep, m_script = (os.path.join(d, n) for n in (
+            'a.txt', 'a.json', 'm.txt', 'm.json', 'm.py'))
+        body = b'Laurie: I will.\n\nLaurie laughed.\n'
+        for r, v in ((a_rep, 'A'), (m_rep, hashlib.sha256(body).hexdigest())):
+            with open(r, 'w') as f:
+                json.dump({'sha256': v}, f)
+        with open(m_script, 'w') as f:   # builds both books, clobbers both reports
+            f.write(f'open({a_book!r}, "w").write("a"); open({m_book!r}, "wb").write({body!r}); '
+                    f'open({a_rep!r}, "w").write("x"); open({m_rep!r}, "w").write("x")\n')
+        old = sft.BUILDERS
+        sft.BUILDERS = {a_book: (os.path.join(d, 'unused.py'), a_rep), m_book: (m_script, m_rep)}
+        try:
+            built, sha, want = sft.ensure_book(m_book)
+        finally:
+            sft.BUILDERS = old
+        assert built and sha == want and open(m_book, 'rb').read() == body
+        assert json.load(open(a_rep))['sha256'] == 'A' and json.load(open(m_rep))['sha256'] == want
+    src = open(os.path.join(ROOT, 'train', 'sft.py')).read()
+    assert "p.add_argument('--book', default=LAURIE_MIX)" in src
+    ok('sft --book default data/raw/laurie_mix.txt; ensure_book builds a missing alcott_books/laurie_mix, '
+       'restores every report json, checks sha256, rejects other missing books')
 
 
 def test_sft_script():
