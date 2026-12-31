@@ -9,14 +9,14 @@ Source: the "Klingon check" lines in translations.md.
 - `'e' Walter wuqnIS` -> `'e' wuqnIS Walter`. Same rule.
 - `` `A()` je lo' `B()` `` -> `` `B()` lo' `A()` je ``, if A is what does the using. The user comes after `lo'` and `je` stays with it (seen in many entries).
 - `val_bpc choHbe'` -> `choHbe' val_bpc`. Before the verb, the noun reads as the object. Clearer (not wrong): `choHmo' cha' tlhegh neH` ("because only 2 lines changed") over `cha' tlhegh neH choHmo'`.
-- `X rap Y`, `X rapchugh` -> `rap X Y je`, `rapchugh X`. `rap` ("be the same") takes no object, so what is the same goes after it (seen 3 times).
-- `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`.
+- `X rap Y`, `X rapchugh` -> `rap X Y je`, `rapchugh X`. `rap` ("be the same") takes no object, so what is the same goes after it (seen 4 times; also `` cha' mI' `rap`chugh `` -> `` `rap`chugh cha' mI' ``).
+- `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`; for a person use `ghaH`: `Laurie ghaH jatlhwI''e'` ("the speaker is Laurie").
 - `step Qagh ghaj` -> `Qagh ghajchugh step`. "If a step has an error"; the subject follows the verb.
-- `X muj; Y lugh` -> `muj X, 'ej lugh Y`. A verb after a noun turns into an adjective ("the wrong X"), so it is not a sentence.
+- `X muj; Y lugh` -> `muj X, 'ej lugh Y`. A verb after a noun turns into an adjective ("the wrong X"), so it is not a sentence (seen twice, also in a glossary entry).
 - `veb mIwDaq` -> `mIw vebDaq`. `veb` follows its noun.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
 - `teywI' wej`, `Qagh chu' wa'` -> `wej teywI'`, `wa' Qagh chu'`. A counting number goes before the noun (and before its adjective).
-- `` 8 neH `replies` `` -> `` 8 `replies` neH ``. `neH` ("only") follows the whole noun phrase, never between number and noun.
+- `` 8 neH `replies` `` -> `` 8 `replies` neH ``. `neH` ("only") follows the whole noun phrase, never between number and noun. After a `-chugh` clause it reads as "merely", not "only if".
 - `qaStaHvIS X ...` -> `X qaStaHvIS ...`. `qaStaHvIS` ("during") follows its time phrase. For "in file F", use `FDaq`.
 - `4 entry chu' vIlaD FDaq` -> `FDaq 4 entry chu' vIlaD`. A `-Daq` place phrase starts the sentence, before the object. Use one `-Daq`: `` `train/sft.py` `RECIPE_KEYS`Daq ``, not two in a row.
 - `poH nI' 'aqroS` -> `poH 'oS nI'`. A verb used as an adjective goes after the whole noun, never between two nouns.
@@ -30,7 +30,7 @@ Source: the "Klingon check" lines in translations.md.
 - `1.848 1.737 je De' lo'be'` -> `De' lulo'be'`. A plural subject with a singular object needs `lu-`.
 - `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
 - `` ngugh 0.001 'oH paq `rep3`'e' `` -> `` 'ach 0.001 neH 'oH paq `rep3`'e' ``. `ngugh` ("at that time") is only for an earlier value, not for a comparison value. For an earlier run's result, `ngugh` fits better than `'ach` (which is understandable): `` ngugh 1.370 'oH ... `heldout_bpc`'e' ``. `ngugh` is an adverb and can't describe a noun: `` ngugh `run` mI' `` -> `` ghojmeH mIw ngo' mI' `` ("the old run's number").
-- `mach law' sample` -> `mach sample` (it is small) or `puS sample` (they are few). `law'` there is unclear.
+- `mach law' sample` -> `mach sample` (it is small) or `puS sample` (they are few). `law'` alone is "be many", not "more": `lugh law'` is no comparison. Use the full `X law' Y puS`, or `nIv` ("be better"): `` nIv `B` neH ``.
 - `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
 - `` `copy` nI'qu' `` -> `` `copy` tIqqu' ``. `nI'` is long in time; `tIq` is long in size (text, sentence).
 - "X is the longest" is `tIq law' Hoch tIq puS X`, a full sentence that takes no `-Daq`. Simpler: `` 4 mu' ngaS `copy` tIqqu' `` ("the very long copy has 4 words").
@@ -71,7 +71,7 @@ Source: the "Klingon check" lines in translations.md.
 - `Ha'DIbaH tlhegh` -> leave it out. `Ha'DIbaH` is "animal, meat", not a heading like "summary".
 - `cha' X 'oH Y'e'` for "because" -> `X 'oHmo' Y'e'`. `cha'` is "two" or "display"; "because" is `-mo'`.
 - `rut` is "sometimes". It is a weak reason ("it sometimes answers, so we don't need X"); if you mean "often" or "usually", rewrite the sentence.
-- Reasons: before `vaj`, give the real reason, not a nearby number (`` latlh jatlhwI' pong lo'be' `model` mu'tlheghmey, vaj ... ``, not "bpc is better, so ..."). When you ask someone to check something, say why it is a problem.
+- Reasons: before `vaj`, give the real reason, not a nearby number (`` latlh jatlhwI' pong lo'be' `model` mu'tlheghmey, vaj ... ``, not "bpc is better, so ..."; seen 3 times). E.g. `` choHmo' tobmeH 'ay' Qav, `book_bpc` yIjuvQo' ``. When you ask someone to check something, say why it is a problem. A condition should name every fault, joined with `qoj` ("or"): `` "Father" jatlhchugh `model` qoj "Laurie" jatlhchugh `model` ``.
 - `` "often" DaQIjchugh `` -> `` "often" DaneHchugh ``. `QIj` is "explain", not "mean" (seen twice).
 - Saying what a word means: not `` "X" 'oH `X`'e' `` (says nothing), but `` "animal" 'oH mu' `Ha'DIbaH`'e' ``.
 

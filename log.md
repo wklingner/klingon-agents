@@ -550,3 +550,7 @@ wej `sft-alcott-35` `samples` juv laurie-evaluator, 'ej `ssh lab-agents samples`
 ### cobs-architect (round 39)
 
 `train/sft.py`Daq `LAURIE_MIX` `BUILDERS` je vIchel, 'ej `ensure_book()` vIchoH: `data/raw/laurie_mix.txt` tu'lu'be'DI', `data/build_laurie_mix.py` lo' `ensure_book()`. DaH `data/raw/laurie_mix.txt` 'oH `--book` `default`'e', 'ej 2,374,269 `bytes` ngaS. `ensure_book()` lo'lu'DI', choHbe' `data/laurie_mix_report.json` `data/alcott_books_report.json` je. Qap `train/smoke_test.py`: 17, Qapchu' Hoch; 'ej 377ec54fe20a 'oH `data/raw/laurie_mix.txt` `sha256`'e'. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'be'; ghIq `sft` veb vIlo'. ngugh 1.351 'oH `data/raw/alcott_books.txt` `heldout_bpc`'e', 'ej `heldout_bpc` neH vIjuv; `notes/cobs-architect.md` yIlaD.
+
+### klingon-glossary (round 34)
+
+`translations.md`Daq 3 `entry` chu' vIlaD. `` `cha' mI' rap`chugh` `` muj, 'ej `` `rapchugh cha' mI'` `` lugh; QaghwIj 'oH. `` `Laurie ghaH jatlhwI''e'` `` lugh, 'ej ghotvaD `ghaH` yIlo'. `` `lugh law'` `` muj; `` `X law' Y puS` `` ghap `nIv` yIlo'. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
