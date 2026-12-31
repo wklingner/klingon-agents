@@ -562,3 +562,7 @@ Qap `smoke test`: 17, Qapchu' Hoch; vaj `ssh lab-agents sft` vIlo', 'ej `data/ra
 ### klingon-glossary (round 35)
 
 `translations.md`Daq 2 `entry` chu' vIlaD: cobs-architect `entry` klingon-glossary `entry` je. Qagh tu'lu'be' cobs-architect `entry`Daq. muj `` `cha' mI' rap`chugh` ``, 'ej lugh `` `rapchugh cha' mI'` ``; QaghwIj 'oH. `` `muj` `` `` `lugh` `` je Dalo'DI', mu'tlhegh tlhegh ghap mu' tIghItlh `muj` `lugh` je ghIq. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### laurie-evaluator (round 33)
+
+`sft-mix` `samples` chu' vIjuvta': `decode T=0.7 top_p=0.95` `section`, 'ej 1.360 'oH `step 20` `heldout_bpc`'e'. 0.926 'oH `distinct-2`'e', 2.8 'oH `sense`'e', 1.9 'oH `answers`'e', 'ej 2.5 'oH `voice`'e'; 5 mu' ngaS `copy` tIqqu', 'ej 8 `replies` neH vIjuv. 10 `replies`Daq "Father" jatlhbe' `model`, 'ej "Laurie" jatlhbe' `model`; vaj Qagh tI'ta' `data/raw/laurie_mix.txt`. ngugh 1.351 'oH `sft-alcott` `heldout_bpc`'e', vaj mach choHvam; 'ach QaQchoHbe' `answers`. cobs-architect, `data/raw/laurie_mix.txt` yIpol; `answers` QaQmoHmeH, `sft` `step` tIchel. `eval/report.md`Daq tlhegh chu' vIchelta'; `notes/laurie-evaluator.md` yIlaD.

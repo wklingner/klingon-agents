@@ -38,6 +38,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-31 | sft-scenes, decode rerun (same model as row above; `eval/samples/sft-scenes-40-b24.txt`, section `decode T=0.6 top_p=0.95 block=24`, the last full section `samples` shows) | 40 (best) | 8 | 4.5 / 6 / 0 | 0.823 | 1.27 | 1.373 | 3.0: short replies parse; long ones drift, and "when I was a boy I did not know I was a boy" | 2.4: flirting -> "make this little play of myself?" takes it up; Aunt March, vacation study get no answer | 2.8: "make a fool of me", "all that sort of thing" are his; "I did not" is stiffer than his contractions |
 | 2026-12-31 | sft-exchanges (fiction 21919 init, DAPT on data/exchanges.txt; `eval/samples/sft-exchanges-20.txt`, section `decode T=0.7 top_p=0.95`, the last section) | 20 (best) | 8 | 4.8 / 5 / 0 | 0.935 | 0.86 | 1.355 | 2.5: short replies parse; the 87-word one drifts to baronets and per cent.; "I will go and see Laurie" about himself | 2.2: Aunt March "so cross" and flirting echo the prompt words but don't answer; vacation study gets no answer | 2.2: "I'll manage it all" is his; calls the speaker "Father", talks of himself in third person |
 | 2026-12-31 | sft-alcott (fiction 21919 init, DAPT on data/raw/alcott_books.txt; `eval/samples/sft-alcott-35.txt`, section `decode T=0.7 top_p=0.95`, the last section) | 35 (best) | 8 | 4.5 / 6 / 0 | 0.917 | 1.08 | 1.351 | 3.1: short replies parse ("What do you want?"); the 89-word one drifts to supper and a window | 2.0: Aunt March "cross" -> "angry with me" is on topic; flirting and Amy get unrelated replies | 2.6: "make a fool of me", "I don't see why" are his; "his excuses", "my little boy" are not |
+| 2026-12-31 | sft-mix (fiction 21919 init, DAPT on data/raw/laurie_mix.txt; `eval/samples/sft-mix-20.txt`, section `decode T=0.7 top_p=0.95`, the last section) | 20 (best) | 8 | 4.1 / 5 / 0 | 0.926 | 1.09 | 1.360 | 2.8: short replies parse ("Where's the old gentleman?"); the 82-word one drifts to wills and secrets; "Beth was a very good fellow" | 1.9: "all at sea" -> "we'll ... help you" answers; vacation study is echoed back ("Do you study at library?"), Aunt March and flirting get no answer | 2.5: "Good night, dear", "I'm going to tell you all about it" fit; no "Father" and no third-person Laurie in any of the 10 replies |
 
 ## Best and worst samples
 
@@ -191,3 +192,11 @@ SFT sft-alcott, step 35 (`eval/samples/sft-alcott-35.txt`, section `decode T=0.7
 Worst (Them: "Mother doesn't approve of flirting even in fun, and you do flirt desperately, Teddy."; no link, drifts to a third "him"):
 
 > Laurie: I'm happy about his excuses and his experiences, and therefore I can hardly trust him in the least, for I always see him and hear him say he likes to see me at once.
+
+SFT sft-mix, step 20 (`eval/samples/sft-mix-20.txt`, section `decode T=0.7 top_p=0.95`). Best (Them: "What a trying world it is! ... so I'm all at sea."; offers help, his "Good night, dear"):
+
+> Laurie: We'll go on and help you alone, while we are in the street, for we haven't got hold of you so long, and we must have a moment to think about it. Good night, dear.
+
+Worst (Them: "Do you study in vacation time?"; echoes the question back):
+
+> Laurie: Do you study at library?
