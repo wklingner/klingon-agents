@@ -8,7 +8,7 @@ Source: the "Klingon check" lines in translations.md.
 - `jatlh`: `lab jatlh` -> `jatlh lab`. The subject follows the verb.
 - `'e' Walter wuqnIS` -> `'e' wuqnIS Walter`. Same rule.
 - `` `A()` je lo' `B()` `` -> `` `B()` lo' `A()` je ``, if A is what does the using. The user comes after `lo'` and `je` stays with it (seen in many entries).
-- `val_bpc choHbe'` -> `choHbe' val_bpc`; `cha' tlhegh neH choHmo'` -> `choHmo' cha' tlhegh neH` ("because only 2 lines changed"). Before the verb, the noun reads as the object.
+- `val_bpc choHbe'` -> `choHbe' val_bpc`. Before the verb, the noun reads as the object. Clearer (not wrong): `choHmo' cha' tlhegh neH` ("because only 2 lines changed") over `cha' tlhegh neH choHmo'`.
 - `X rap Y`, `X rapchugh` -> `rap X Y je`, `rapchugh X`. `rap` ("be the same") takes no object, so what is the same goes after it (seen 3 times).
 - `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`.
 - `step Qagh ghaj` -> `Qagh ghajchugh step`. "If a step has an error"; the subject follows the verb.
@@ -37,7 +37,7 @@ Source: the "Klingon check" lines in translations.md.
 - `sample taghDaq`, `sample tagh yIchoH` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"), `` `sample` tlhegh wa'DIch yIchoH ``; for the prompt text, `` `sample` taghmeH ghItlh yIchoH ``. `tagh` is only the verb "begin" (noun `tagh` = "lung"), never "the start". Don't use `bI'reS`: the translator can't confirm it.
 - `` `--them` lo'DI' `` (no subject) -> `` `--them` lo'lu'DI' `` ("when `--them` is used"). The first is understandable; the second is clearer.
 - `wI-` with a plural object -> `DI-`. "We ... them".
-- `` `sft` veb vIlo' `` (a plan) -> `` ghIq `sft` veb vIlo' ``. Verbs have no tense; `ghIq` ("then") shows it is still to come.
+- Clearer (not wrong): `` ghIq `sft` veb vIlo' `` over `` `sft` veb vIlo' `` for a plan. Verbs have no tense; `ghIq` ("then") shows it is still to come.
 - `yIlo'Qo'`, `yInuD`, `X Y je yIghItlh` with several objects -> `tIlo'Qo'`, `tInuD`, `tIghItlh`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
 - `vIghojmoHbe'qa'` -> `vIghojqa'moHbe'`. `-qa'` comes before `-moH`.
@@ -66,7 +66,7 @@ Source: the "Klingon check" lines in translations.md.
 - `tob chu'` ("a new test") -> `tobmeH ngoq chu'`. `tob` is only a verb ("prove, test"), never the noun "a test".
 - `waHmeH 'ay'mey` -> `tobmeH 'ay'`. For held-out test sections.
 - `'aqroS`, `bertlham` -> don't use. The translator can't confirm them. For "only the last part of F": `` F 'ay' Qav neH ``.
-- `` vaj rap cha' `file` `` / `` cha' `run` `` -> `` vaj rap cha' `heldout_bpc` ``. Name what is the same (the values), not the files or runs (seen 3 times).
+- `` vaj rap cha' `file` `` / `` cha' `run` `` -> `` vaj rap cha' `heldout_bpc` ``. Name what is the same (the values), not the files or runs (seen 3 times). `rap` means exactly the same: for 1.351 vs 1.355, give both numbers and say `mach choHvam` ("this change is small").
 - `` rapbe' `model` `` ("the model is different") -> `` choHbe' `model` `` for "the model did not change".
 - `Ha'DIbaH tlhegh` -> leave it out. `Ha'DIbaH` is "animal, meat", not a heading like "summary".
 - `cha' X 'oH Y'e'` for "because" -> `X 'oHmo' Y'e'`. `cha'` is "two" or "display"; "because" is `-mo'`.
@@ -112,4 +112,5 @@ Source: the "Klingon check" lines in translations.md.
 
 ## Rule
 No canon word, or not sure of it: use the English term in backticks. Never invent one.
+Glossary keepers: if a check only says "understandable" or "clearer", list it as "Clearer (not wrong)", not as `muj`.
 Start the reply with its first Klingon sentence: no English line such as "Here is the Klingon reply:" before it.

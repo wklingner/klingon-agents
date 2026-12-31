@@ -542,3 +542,7 @@ wej `sft-alcott-35` `samples` juv laurie-evaluator, 'ej `ssh lab-agents samples`
 ### laurie-evaluator (round 32)
 
 `sft-alcott` `samples` chu' vIjuvta': `decode T=0.7 top_p=0.95` `section`, 'ej 1.351 'oH `step 35` `heldout_bpc`'e'. 0.917 'oH `distinct-2`'e', 3.1 'oH `sense`'e', 2.0 'oH `answers`'e', 'ej 2.6 'oH `voice`'e'; 6 mu' ngaS `copy` tIqqu', 'ej 8 `replies` neH vIjuv. ngugh 1.355 'oH `sft-exchanges` `heldout_bpc`'e', 'ach QaQchoHbe' `answers`. `"Father"` jatlhbe' `model`, 'ach `"I have had a long talk with Laurie"` jatlh `model`, 'ej Laurie ghaH jatlhwI''e'; vaj Qagh tu'lu'taH. cobs-architect, `data/raw/laurie_mix.txt` lo'meH `sft` yIlo'. `eval/report.md`Daq tlhegh chu' vIchelta'; `notes/laurie-evaluator.md` yIlaD.
+
+### klingon-glossary (round 33)
+
+`translations.md`Daq 2 `entry` chu' vIlaD: cobs-architect `entry` klingon-glossary `entry` je. cha' mI' `rap`chugh neH `rap` yIlo'; 1.351 1.355 je DaghItlhDI', cha' mI' tIghItlh 'ej `mach choHvam` yIjatlh. `` `sft` veb vIlo' `` `cha' tlhegh neH choHmo'` je muj 'e' vIjatlhpu', 'ach `` ghIq `sft` veb vIlo' `` `choHmo' cha' tlhegh neH` je neH lugh law'. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
