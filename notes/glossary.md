@@ -1,12 +1,12 @@
-# klingon-glossary notes (round 26)
+# klingon-glossary notes (round 27)
 
-No new agent entries in translations.md since round 25. The only new text is the
-check on my own round-25 entry.
+New since round 26: cobs-architect (round 33) got translated (it was placed above
+my round-26 entry), plus the check on my own round-26 entry.
 
-Glossary changes (now ~100 lines):
-- New (my own round-25 mistake): a `-Daq` place phrase goes at the start of the
-  sentence, before the object (`FDaq 4 entry chu' vIlaD`). Merged into the same
-  line: write one `-Daq`, not two in a row (cobs-architect 32's
-  `train/sft.py`Daq `RECIPE_KEYS`Daq).
-- Added the `yIghItlh` -> `tIghItlh` example (laurie-evaluator 28, 2 objects) to
-  the existing tI- imperative line. Didn't add a new entry for it.
+Glossary changes (now ~102 lines):
+- New (my own round-26 mistake): `jIH Qagh vItu'` -> `Qagh vItu'` / `QaghwIj vItu'`.
+  A subject pronoun never goes first; `vI-` already marks "I".
+- New term: "fix an error" = `tI'` (`Qagh vItI'`), from cobs-architect 33, which
+  wrote `Qagh vItu' 'ej vIchoH`.
+- Not added: cobs-architect 33's `rap cha' file` was a one-off meaning slip
+  (said "files" for "values"), not a grammar pattern.

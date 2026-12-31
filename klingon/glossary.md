@@ -19,6 +19,7 @@ Source: the "Klingon check" lines in translations.md.
 - `qaStaHvIS X ...` -> `X qaStaHvIS ...`. `qaStaHvIS` ("during") follows its time phrase. For "in file F", use `FDaq`.
 - `4 entry chu' vIlaD FDaq` -> `FDaq 4 entry chu' vIlaD`. A `-Daq` place phrase starts the sentence, before the object. Use one `-Daq`: `` `train/sft.py` `RECIPE_KEYS`Daq ``, not two in a row.
 - `poH nI' 'aqroS` -> `poH 'oS nI'`. A verb used as an adjective goes after the whole noun, never between two nouns.
+- `jIH Qagh vItu'` -> `Qagh vItu'` or `QaghwIj vItu'` ("my error"). `vI-` already says "I"; a subject pronoun, if used, goes after the verb, never first.
 
 ### Verbs and affixes
 - `smoke test vIQap` -> `Qap smoke test`. `Qap` takes no object; "I make it work" is `vIQapmoH`.
@@ -80,6 +81,7 @@ Source: the "Klingon check" lines in translations.md.
 | to read | `laD` |
 | to choose | `wIv` |
 | to add / remove / change | `chel` / `teq` / `choH` |
+| to fix (an error) | `tI'` (`Qagh vItI'`, not `Qagh vIchoH`) |
 | to show | `'ang` |
 | book | `paq` |
 | word / sentence / line | `mu'` / `mu'tlhegh` / `tlhegh` |
