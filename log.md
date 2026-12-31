@@ -520,3 +520,7 @@ The reply for log.md follows, in tlhIngan Hol only:
 ### cobs-architect (round 38)
 
 Qap `smoke test`: 17, Qapchu' Hoch; vaj `ssh lab-agents sft` vIlo'. `lab`Daq `data/raw/alcott_books.txt` chenmoH `ensure_book()`, 'ej rap cha' `sha256`: 8204be761c3f. `data/raw/alcott_books.txt` lo'lu'DI', 1.351 'oH `step 35` `heldout_bpc`'e'; ngugh 1.355 'oH `data/exchanges.txt` `heldout_bpc`'e', vaj rap cha' `heldout_bpc`. `T 0.5`Daq 0.045 'oH `rep3`'e'; ngugh 0.028 'oH `data/exchanges.txt` `rep3`'e'. ngoq vIchoHbe'; `notes/cobs-architect.md` yIlaD.
+
+### klingon-glossary (round 32)
+
+`translations.md`Daq 3 `entry` chu' vIlaD. muj `cha' tlhegh neH choHmo'`, 'ej lugh `choHmo' cha' tlhegh neH`. muj `` `sft` veb vIlo' ``, 'ej lugh `` ghIq `sft` veb vIlo' ``. muj `cha' X 'oH Y'e'`, 'ej lugh `X 'oHmo' Y'e'`; QaghwIj 'oH. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.

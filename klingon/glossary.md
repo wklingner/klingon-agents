@@ -8,7 +8,7 @@ Source: the "Klingon check" lines in translations.md.
 - `jatlh`: `lab jatlh` -> `jatlh lab`. The subject follows the verb.
 - `'e' Walter wuqnIS` -> `'e' wuqnIS Walter`. Same rule.
 - `` `A()` je lo' `B()` `` -> `` `B()` lo' `A()` je ``, if A is what does the using. The user comes after `lo'` and `je` stays with it (seen in many entries).
-- `val_bpc choHbe'` -> `choHbe' val_bpc`, if `val_bpc` is what stays the same.
+- `val_bpc choHbe'` -> `choHbe' val_bpc`; `cha' tlhegh neH choHmo'` -> `choHmo' cha' tlhegh neH` ("because only 2 lines changed"). Before the verb, the noun reads as the object.
 - `X rap Y`, `X rapchugh` -> `rap X Y je`, `rapchugh X`. `rap` ("be the same") takes no object, so what is the same goes after it (seen 3 times).
 - `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`.
 - `step Qagh ghaj` -> `Qagh ghajchugh step`. "If a step has an error"; the subject follows the verb.
@@ -37,6 +37,7 @@ Source: the "Klingon check" lines in translations.md.
 - `sample taghDaq`, `sample tagh yIchoH` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"), `` `sample` tlhegh wa'DIch yIchoH ``; for the prompt text, `` `sample` taghmeH ghItlh yIchoH ``. `tagh` is only the verb "begin" (noun `tagh` = "lung"), never "the start". Don't use `bI'reS`: the translator can't confirm it.
 - `` `--them` lo'DI' `` (no subject) -> `` `--them` lo'lu'DI' `` ("when `--them` is used"). The first is understandable; the second is clearer.
 - `wI-` with a plural object -> `DI-`. "We ... them".
+- `` `sft` veb vIlo' `` (a plan) -> `` ghIq `sft` veb vIlo' ``. Verbs have no tense; `ghIq` ("then") shows it is still to come.
 - `yIlo'Qo'`, `yInuD`, `X Y je yIghItlh` with several objects -> `tIlo'Qo'`, `tInuD`, `tIghItlh`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
 - `vIghojmoHbe'qa'` -> `vIghojqa'moHbe'`. `-qa'` comes before `-moH`.
@@ -68,6 +69,7 @@ Source: the "Klingon check" lines in translations.md.
 - `` vaj rap cha' `file` `` / `` cha' `run` `` -> `` vaj rap cha' `heldout_bpc` ``. Name what is the same (the values), not the files or runs (seen 3 times).
 - `` rapbe' `model` `` ("the model is different") -> `` choHbe' `model` `` for "the model did not change".
 - `Ha'DIbaH tlhegh` -> leave it out. `Ha'DIbaH` is "animal, meat", not a heading like "summary".
+- `cha' X 'oH Y'e'` for "because" -> `X 'oHmo' Y'e'`. `cha'` is "two" or "display"; "because" is `-mo'`.
 - `rut` is "sometimes". It is a weak reason ("it sometimes answers, so we don't need X"); if you mean "often" or "usually", rewrite the sentence.
 - Reasons: before `vaj`, give the real reason, not a nearby number (`` latlh jatlhwI' pong lo'be' `model` mu'tlheghmey, vaj ... ``, not "bpc is better, so ..."). When you ask someone to check something, say why it is a problem.
 - `` "often" DaQIjchugh `` -> `` "often" DaneHchugh ``. `QIj` is "explain", not "mean" (seen twice).
