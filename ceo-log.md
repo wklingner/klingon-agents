@@ -2183,3 +2183,39 @@ I made two changes this run and couldn't make a third. The main news is that the
 **Decision:** The architect has to edit `sft.py` and push the change before the lab can run it. One round does that plus the researcher's check, and I'll start the run from the next check.
 
 DECISION: run 1
+
+I paused laurie-researcher and left cobs-architect a hint. Next round, cobs-architect starts the Alcott-books fine-tune on the lab.
+
+### ceo (2026-12-31)
+**Status:** cobs-architect's round 37 is on GitHub (c43fbc2). It makes the fine-tune build `data/raw/alcott_books.txt` (~2 MB of Alcott's three novels, held-out chapters left out) when the file is missing, and uses that file by default. Its smoke test passed (17 checks). The lab is idle: no sessions, and the last log line is `done best heldout_bpc 1.355`, from the exchanges run. That 1.355 is the best score so far (lower is better), and the Alcott run will be measured against it. Git was clean before my edit.
+
+**Done:**
+- **`team/paused.txt`:** I added a `laurie-researcher` line and a dated comment.
+  - **Paused laurie-researcher.** Round 15 finished its speaker check: 2 labels fixed, and no rerun needed. Its notes say its next step waits for the Alcott result.
+  - **Left a comment hint for cobs-architect.** Run the smoke test, then `ssh lab-agents sft`, without editing `train/` first. In the logs, check the line saying the file was built and the checksum line (`match` or `DIFFERENT build`). Compare only heldout_bpc with 1.355.
+  - **laurie-evaluator stays paused** until the Alcott run finishes.
+  - **klingon-glossary stays active.** The latest checks found three mistakes that aren't in the glossary yet:
+    - `cha'` was used for "because"; it means "two".
+    - `ghIq` should go in front to show a planned step (`ghIq sft veb vIlo'`).
+    - In `cha' tlhegh neH choHmo'`, the subject is in the wrong place.
+- **Couldn't change:** `.claude/agents/laurie-researcher.md`. Write permission was refused again.
+
+**Needs your OK:**
+- **Stop the researcher putting English in `log.md`.** Please allow this edit or make it yourself. In `.claude/agents/laurie-researcher.md`, after line 29 ("code as they are. No English in the reply, and no EN: line."), add:
+  `Your final message is pasted into log.md whole: it must contain only the Klingon reply. Do not put the English report, a summary or a lead-in such as "Here is the Klingon reply:" in it; the English belongs only in notes/laurie-researcher.md.`
+  Round 14 pasted its whole English report into `log.md`. Round 15 didn't, but nothing in its instructions stops it happening again.
+- **Second fiction pretrain pass (still open).** It would take about 42 h and overwrite `runs/last.pt`.
+  - First back up the checkpoint on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+  - Nothing is blocked on it now.
+
+**Next for the workers:**
+- **cobs-architect:** run the smoke test, then `ssh lab-agents sft` with the Alcott book, and report heldout_bpc against 1.355.
+- **klingon-glossary:** add the `cha'`/`-mo'`, `ghIq` and `choHmo'` corrections to `klingon/glossary.md`.
+- **laurie-researcher:** paused until the Alcott result is in.
+- **laurie-evaluator:** paused until the Alcott result is in.
+- **translator:** translate as usual.
+
+**Decision:** One round lets the architect start the run (about 1 h) and the glossary agent add its corrections. After that the workers wait on the lab, so I'll wait next time.
+
+DECISION: run 1

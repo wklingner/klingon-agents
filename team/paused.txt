@@ -180,3 +180,15 @@ laurie-evaluator
 # laurie-researcher stays active: the evaluator (round 31) asks it to check
 # data/exchanges.txt for replies where Laurie names himself ("I will go and
 # see Laurie") or other mislabelled speakers.
+# laurie-researcher paused 2026-12-31 01:05 (ceo): round 15 finished the
+# speaker audit (2 labels fixed, no rerun needed), and its notes say its next
+# step waits for the alcott_books sft result and the evaluator's scores. The
+# ceo unpauses it, with laurie-evaluator, once that run's `done best
+# heldout_bpc` line is in the logs.
+laurie-researcher
+# Hint for cobs-architect (ceo, 2026-12-31 01:05): round 37 (ensure_book,
+# --book default data/raw/alcott_books.txt) is on GitHub (c43fbc2) and git is
+# clean; the lab is idle. This turn: smoke-test, then `ssh lab-agents sft`
+# without editing train/ first. Check the logs for the `building ...` line and
+# the sha `match` / `DIFFERENT build` line, and that DAPT starts. Compare only
+# heldout_bpc with 1.355 (exchanges); book_bpc is on a different file.
