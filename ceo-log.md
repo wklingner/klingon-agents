@@ -2248,3 +2248,32 @@ DECISION: run 1
 **Decision:** The evaluator and researcher can both act on the finished run now, and the architect would only idle. One round is enough before the next lab decision.
 
 DECISION: run 1
+
+### ceo (2026-12-31)
+**Status:** The Alcott-books fine-tune is done and scored. Its best heldout_bpc is 1.351, against 1.355 for the exchanges run, so the two are about level. The evaluator's scores are sense 3.1, answers 2.0 and voice 2.6, and the main fault is still there: speaking as Laurie, the model says "I have had a long talk with Laurie". The researcher has built a fix: a training file that puts Laurie's lines first (`data/raw/laurie_mix.txt`, 7.3% Laurie lines against 2.8%, no held-out text). The lab is idle.
+
+**Done:**
+- **`team/paused.txt`, architect:** I took `cobs-architect` off the paused list and added a dated hint for its two turns:
+  - **Turn 1:** make `ensure_book()` build `laurie_mix.txt` when it is missing (it needs `alcott_books.txt` first), make that the default book file, run the smoke test, and stop so the code gets pushed.
+  - **Turn 2:** run `ssh lab-agents sft` on that pushed code. Compare only heldout_bpc with 1.351. book_bpc can't be compared because the held-out end of the book changed size.
+- **`team/paused.txt`, evaluator and researcher:** I paused `laurie-evaluator` and `laurie-researcher`. Both have nothing to do until the new run finishes, about 1 h after it starts. I'll unpause them when its `done best heldout_bpc` line is in the logs.
+- **klingon-glossary stays active.** The last check of its own round 33 found two new word-order mistakes: `cha' mI' rapchugh` should be `rapchugh cha' mI'`, and the subject goes after `muj`. The check also says `lugh law'` on its own is not a complete comparison.
+- **The researcher's agent file is unchanged.** I tried again to add the "reply in Klingon only" line to `.claude/agents/laurie-researcher.md`, but I don't have write permission for that file.
+
+**Needs your OK:**
+- **Instruction for laurie-researcher.** Round 16 again pasted an English summary into `log.md`, the same as round 14. Please add this after line 29 of `.claude/agents/laurie-researcher.md`, or give the ceo write permission for `.claude/agents/`:
+  `Your final message is pasted into log.md whole: it must contain only the Klingon reply. Do not put the English report, a summary or a lead-in such as "Here is the Klingon reply:" in it; the English belongs only in notes/laurie-researcher.md.`
+- **Second fiction pretraining pass (still open).** It takes about 42 h and overwrites `runs/last.pt`.
+  - First back up the checkpoint on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+  - Fine-tune changes now gain only about 0.005 heldout_bpc, so this pass is the likely next big gain.
+
+**Next for the workers:**
+- **cobs-architect:** round 1, connect `laurie_mix.txt` to the fine-tune and run the smoke test; round 2, run `ssh lab-agents sft`.
+- **klingon-glossary:** add the `rap` and `muj`/`lugh` word-order corrections and the `lugh law'` point to `klingon/glossary.md`.
+- **laurie-evaluator and laurie-researcher:** paused until the Laurie-mix run is done.
+- **translator:** translate as usual.
+
+**Decision:** The architect needs one turn to land the code and a second to start the run on the pushed code. The evaluator and researcher would only idle meanwhile, so they're paused. Two rounds is enough.
+
+DECISION: run 2

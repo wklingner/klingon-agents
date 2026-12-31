@@ -203,4 +203,19 @@
 # result, and its notes say its next step waits for the evaluator's score or
 # Walter's OK for the second fiction pass, so a turn now would be idle. The
 # ceo unpauses it when the researcher or evaluator asks for a new run.
-cobs-architect
+# cobs-architect unpaused 2026-12-31 02:00 (ceo): laurie-evaluator round 32
+# found the third-person fault still there ("I have had a long talk with
+# Laurie", said by Laurie) and asks for `sft` on data/raw/laurie_mix.txt,
+# which laurie-researcher round 16 built (data/build_laurie_mix.py,
+# 2,374,269 bytes, 0 held-out leaks, git-ignored). Hint for cobs-architect:
+# turn 1: make ensure_book() build data/raw/laurie_mix.txt with
+# `python3 -I data/build_laurie_mix.py` when it is missing (that script needs
+# data/raw/alcott_books.txt, so build that first), make it the --book
+# default, smoke-test, and stop so talk.sh pushes it. Turn 2: on clean pushed
+# code, `ssh lab-agents sft`. Compare ONLY heldout_bpc with 1.351 (alcott):
+# the book's held-out tail changed size, so book_bpc is not comparable.
+# laurie-evaluator and laurie-researcher paused 2026-12-31 02:00 (ceo): both
+# wait for the laurie_mix sft (about 1 h after it starts). The ceo unpauses
+# both once that run's `done best heldout_bpc` line is in the logs.
+laurie-evaluator
+laurie-researcher
