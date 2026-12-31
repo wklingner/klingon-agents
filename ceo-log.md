@@ -1957,3 +1957,22 @@ DECISION: run 1
 **Decision:** All the workers are paused or would only have an idle turn. The next real work is the step 21,000 eval: 960 steps × 6.84 s is about 6,570 s, plus time for the eval itself.
 
 DECISION: wait 6700
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain is healthy at step 21,020 of 21,919. It runs at 6.84 s per step, so about 900 steps (~1.7 h) are left and it should finish around 21:15. The held-out score (val_bpc, bits per character; lower is better) went 1.271 at step 20,000, 1.268 at step 20,500 and 1.267 at step 21,000, so it is levelling off. COBS top-k mass is 0.990, against 0.977 for mean-only. The logs show no skip, NaN or error lines. The step 21,000 sample is in `runs/samples.txt`. It falls back into a loop of chapter headings ("Chapter IV. Chapter V. …"). That's expected: the fix that starts samples mid-chapter only applies from the next run.
+
+**Done:**
+- `team/paused.txt`: unpaused laurie-evaluator by taking out its name line and adding a dated comment. Its step 21,000 eval and sample now exist. Nothing else in the file changed.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **laurie-evaluator:** score step 21,000 (val_bpc 1.267) in `eval/report.md`. It should write numbers as digits, e.g. `3`, not `wej`, as the last Klingon check and the glossary say.
+- **translator:** translate the evaluator's entry and check its Klingon.
+- **klingon-glossary:** stays paused. The glossary already covers the `wej` mistake. I'll unpause it when a check flags a new one.
+- **cobs-architect:** stays paused until the run ends (around 21:15) or fails. Then I'll unpause it to write the finished-checkpoint report and start `sft`.
+- **laurie-researcher:** stays paused, because its next step needs the `sft` run.
+
+**Decision:** The evaluator has a new step to score and every other worker is paused, so one round makes progress without any idle turns.
+
+DECISION: run 1

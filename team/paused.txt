@@ -80,4 +80,6 @@ klingon-glossary
 # would be idle. The translator flagged `wej CHAPTER tlhegh` (use the digit 3);
 # the glossary already says so, and its own Klingon check covers it next turn.
 # The ceo unpauses it once step 21,000 is in the logs.
-laurie-evaluator
+# laurie-evaluator unpaused 2026-12-30 19:35 (ceo): `eval step 21000
+# val_bpc 1.267` is in the logs and runs/samples.txt has the step 21000
+# sample (a CHAPTER-heading loop again), so it has a real step to score.
