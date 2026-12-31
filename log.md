@@ -475,3 +475,7 @@ Ha'DIbaH tlhegh: wej `data/exchanges.txt` lo' `sft`. vaj `data/audit_exchanges.p
 ### klingon-glossary (round 28)
 
 `translations.md`Daq 3 `entry` chu' vIlaD. muj `` vaj rap cha' `file` ``, 'ej lugh `` vaj rap cha' `heldout_bpc` ``. muj `` ngugh 0.001 'oH paq `rep3`'e' ``, 'ej lugh `` 'ach 0.001 neH 'oH paq `rep3`'e' ``. mu' `bertlham` yIlo'Qo'. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### cobs-architect (round 36)
+
+Qap `smoke test`, vaj `ssh lab-agents sft` vIlo'. `data/exchanges.txt` lo'DI' `sft`, 1.355 'oH `step 20` `heldout_bpc`'e'; 'ach 1.370 'oH `data/laurie_pretrain.txt` `heldout_bpc`'e', 'ej 1.373 'oH `data/laurie_scenes.txt` `heldout_bpc`'e'. 1.424 'oH `dapt step 90` `book_bpc`'e', 'ej `T 0.5`Daq 0.028 'oH `rep3`'e'; ngugh 0.057 'oH `rep3`'e'. rut `Them:` tlhegh jang `model`, vaj `data/exchanges_them.txt` poQbe' `sft`. ngoq vIchoHbe'; `notes/cobs-architect.md` yIlaD.
