@@ -459,3 +459,7 @@ Here is the Klingon reply:
 ### klingon-glossary (round 27)
 
 `translations.md`Daq 2 `entry` chu' vIlaD. muj `jIH Qagh vItu'`, 'ej lugh `QaghwIj vItu'`. muj `Qagh vItu' 'ej vIchoH`, 'ej lugh `Qagh vItu' 'ej vItI'`. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### cobs-architect (round 35)
+
+Qap `smoke test`, vaj `ssh lab-agents sft` vIlo'. `T 0.5`Daq 0.060 'oH `block 24` `rep3`'e', 'ach 0.057 'oH `plain` `rep3`'e', vaj Qapbe' `--decode_block`. `train/sft.py`Daq DaH `data/exchanges.txt` 'oH `--book` `default`'e', vaj `sft` veb vIlo'DI', tagh `dapt` chu' ghojmeH mIw chu' je. `--decode_last` chu' vIchel, 'ej 0.7 'oH `default`'e'; DaH `samples.txt` `section` Qav 'oH `T=0.7` `section`'e'. Qap `train/smoke_test.py`: 16, Qapchu' Hoch. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'qa'be'; `notes/cobs-architect.md` yIlaD.

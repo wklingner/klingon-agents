@@ -250,6 +250,12 @@ def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
     runs = [(t, 0) for t in a.decode_temps]
     if a.decode_block > 0:
         runs += [(t, a.decode_block) for t in a.decode_block_temps]
+    # Round 35: the plain sweep at --decode_last goes last, so the lab's
+    # `samples` (last 40 lines of samples.txt) shows it. Each run reseeds,
+    # so the order does not change any reply.
+    if (a.decode_last, 0) in runs:
+        runs.remove((a.decode_last, 0))
+        runs.append((a.decode_last, 0))
     with open(samples_path, 'a', encoding='utf-8') as f:
         for temp, blk in runs:
             torch.manual_seed(a.seed + 1)
@@ -410,10 +416,13 @@ def main():
                    help='weight of the book-prose LM loss (0: off)')
     p.add_argument('--mix_bs', type=int, default=2)
     p.add_argument('--mix_ctx', type=int, default=512)
-    # Round 32: default is laurie_scenes.txt (his conversations), the A/B against
-    # the round-31 run on laurie_pretrain.txt. `book` is in the recipe, so the
-    # old run is archived to old-<n>/ and DAPT is redone, not reused.
-    p.add_argument('--book', default=os.path.join(ROOT, 'data', 'laurie_scenes.txt'))
+    # Round 32: default was laurie_scenes.txt (his conversations), the A/B against
+    # the round-31 run on laurie_pretrain.txt (tie: 1.373 vs 1.370).
+    # Round 35: default is exchanges.txt (every back-and-forth of speech in the
+    # three books, in the SFT script layout; laurie-researcher round 12).
+    # `book` is in the recipe, so the old run is archived to old-<n>/ and DAPT
+    # is redone, not reused.
+    p.add_argument('--book', default=os.path.join(ROOT, 'data', 'exchanges.txt'))
     p.add_argument('--book_heldout', type=float, default=0.05,
                    help='last fraction of the book kept out of DAPT and --mix')
     p.add_argument('--dapt_steps', type=int, default=150,
@@ -441,6 +450,8 @@ def main():
                         'bytes inside a reply (0 turns it off)')
     p.add_argument('--decode_block_temps', type=lambda v: [float(x) for x in v.split(',') if x],
                    default=[0.5, 0.6], help='temperatures for the repeat-block sweep')
+    p.add_argument('--decode_last', type=float, default=0.7,
+                   help='plain-sweep temperature written last in samples.txt')
     p.add_argument('--sample_temp', type=float, default=0.8)
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction, default=True)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')

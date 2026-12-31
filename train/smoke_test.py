@@ -535,7 +535,7 @@ def test_sft_script():
                '--dapt_steps', '3', '--dapt_bs', '2', '--dapt_accum', '1',
                '--dapt_ctx', '128', '--dapt_eval', '1', '--dapt_lr', '3e-3',
                '--decode_temps', '0.5,1.0', '--decode_n', '2', '--decode_max_new', '40',
-               '--decode_block', '8', '--decode_block_temps', '0.5']
+               '--decode_block', '8', '--decode_block_temps', '0.5', '--decode_last', '1']
         r = subprocess.run(cmd + ['--steps', '4'], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
         for f in ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt'):
@@ -568,8 +568,13 @@ def test_sft_script():
         assert not any(l.startswith(('step ', 'eval ', 'dapt ')) for l in r.stdout.splitlines()), r.stdout
         dec = [l for l in r.stdout.splitlines() if l.startswith('decode ')]
         assert len(dec) == 4 and dec[0].startswith('decode book replies n 2'), r.stdout
-        assert ' block 8 ' in dec[3] and 'block' not in dec[1] + dec[2], dec
+        # order: book, T0.5, T0.5 block 8, then --decode_last (T1) last
+        assert ' block 8 ' in dec[2] and 'block' not in dec[1] + dec[3], dec
+        assert dec[1].startswith('decode T 0.5 ') and dec[3].startswith('decode T 1 '), dec
         assert '=== decode T=0.5 top_p=0.95 block=8' in smp, smp[-300:]
+        smp = open(os.path.join(out, 'samples.txt'), encoding='utf-8').read()
+        heads = [l for l in smp.splitlines() if l.startswith('=== ')]
+        assert heads[-1] == '=== decode T=1 top_p=0.95', heads[-4:]
         oov = [float(l.split('oov ')[1].split()[0]) for l in dec]
         assert all(0 <= x <= 1 for x in oov) and oov[0] < 0.5, dec
         r3 = [float(l.split('rep3 ')[1].split()[0]) for l in dec]
@@ -617,7 +622,7 @@ def test_sft_script():
                            capture_output=True, text=True)
         assert r.returncode == 0 and 'dapt: reusing' in r.stdout, r.stdout + r.stderr
         assert 'dapt eval step' not in r.stdout, r.stdout
-        assert torch.load(os.path.join(out, 'last.pt'))['recipe']['book'] == 'data/laurie_scenes.txt'
+        assert torch.load(os.path.join(out, 'last.pt'))['recipe']['book'] == 'data/exchanges.txt'
         # another --book is another recipe: archived, and DAPT is redone, not reused
         r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '1',
                            '--book', os.path.join(ROOT, 'data', 'laurie_pretrain.txt')],
@@ -643,7 +648,7 @@ def test_sft_script():
        f'DAPT book_bpc {dbook[0]:.2f} -> {min(dbook):.2f} (dapt.pt, reused), '
        f'book mix, saves best/last, resumes, archives a different recipe or --book, early stop, '
        f'byte repeat block (no repeated 8-byte run; plain decode loops), '
-       f'decode sweep on a finished run (oov book {oov[0]:.2f}, T0.5 {oov[1]:.2f}, T1 {oov[2]:.2f})')
+       f'decode sweep on a finished run (oov book {oov[0]:.2f}, T0.5 {oov[1]:.2f}, T1 {oov[3]:.2f}; T1 written last)')
 
 
 if __name__ == '__main__':
