@@ -65,6 +65,12 @@ T): T 0.8 is the only setting with rep3 near the book and oov under it, so
 
 Round 24: --n_final_samples defaults to 20 (was 6), as laurie-evaluator asked,
 because the lab's `sft` command takes no arguments. Not in the recipe.
+
+Round 34 (T 0.5 still loops, rep3 0.057-0.073): after the plain sweep, an
+extra sweep at --decode_block_temps (0.5,0.6) forbids any byte that would
+repeat a --decode_block (24) byte run already in the reply (no-repeat
+n-gram on bytes). Same seed as the plain sweep. Headers
+'=== decode T=0.5 top_p=0.95 block=24'. Decode-only, not in the recipe.
 """
 import argparse, importlib.util, json, math, os, random, re, shutil, sys, time
 
@@ -150,17 +156,50 @@ def evaluate(model, exs, bs, device):
     return tot / max(n, 1)
 
 
+def blocked_bytes(out, block):
+    """Bytes that would complete a `block`-byte string already in out (the
+    reply so far): a no-repeat n-gram rule on bytes, so the reply can't
+    repeat any run of `block` bytes (~4-5 words at 24)."""
+    n = block - 1
+    if block <= 1 or len(out) < block:
+        return set()
+    tail, ban = bytes(out[-n:]), set()
+    i = out.find(tail)
+    while 0 <= i < len(out) - n:
+        ban.add(out[i + n])
+        i = out.find(tail, i + 1)
+    return ban
+
+
+def sample_next(logits, temperature, top_p, ban):
+    """Same sampling as Transformer.generate (temperature, top-p), with the
+    banned bytes masked out first."""
+    logits = logits / temperature
+    if ban:
+        logits[list(ban)] = float('-inf')
+    probs = torch.softmax(logits, -1)
+    sp, si = probs.sort(-1, descending=True)
+    sp = sp.masked_fill(sp.cumsum(-1) - sp > top_p, 0.0)
+    return si[torch.multinomial(sp / sp.sum(), 1)].item()
+
+
 @torch.no_grad()
 def reply(model, prefix, device, max_new=200, temperature=0.8, top_p=0.95,
-          with_cut=False):
+          with_cut=False, block=0):
     """Generate Laurie's next line after prefix + 'Laurie:'; stop at newline.
-    with_cut=True also returns whether it hit max_new without a newline."""
+    with_cut=True also returns whether it hit max_new without a newline.
+    block > 0 forbids repeating any `block`-byte run inside the reply."""
     model.eval()
     idx = torch.tensor([list((prefix + PROMPT).encode('utf-8'))],
                        dtype=torch.long, device=device)
     out, cut = bytearray(), True
     for _ in range(max_new):
-        idx = model.generate(idx, 1, temperature=temperature, top_p=top_p)
+        if block > 0:
+            logits = model(idx[:, -model.c.ctx:])[0, -1].float()
+            b = sample_next(logits, temperature, top_p, blocked_bytes(out, block))
+            idx = torch.cat([idx, torch.tensor([[b]], dtype=torch.long, device=device)], 1)
+        else:
+            idx = model.generate(idx, 1, temperature=temperature, top_p=top_p)
         b = idx[0, -1].item()
         if b == 10:
             cut = False
@@ -206,18 +245,25 @@ def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
     rr = sum(rep3(t) for _, t in prompts) / max(len(prompts), 1)
     log(f'decode book replies n {len(prompts)} oov {ro:.3f} words/reply {rw:.1f} '
         f'empty {re_} rep3 {rr:.3f}')
+    # plain sweep at every T, then the repeat-block sweep at the low T's,
+    # where the replies loop (same seed, so each pair differs only by the block)
+    runs = [(t, 0) for t in a.decode_temps]
+    if a.decode_block > 0:
+        runs += [(t, a.decode_block) for t in a.decode_block_temps]
     with open(samples_path, 'a', encoding='utf-8') as f:
-        for temp in a.decode_temps:
+        for temp, blk in runs:
             torch.manual_seed(a.seed + 1)
             res = [reply(model, p, dev, max_new=a.decode_max_new, temperature=temp,
-                         top_p=a.decode_top_p, with_cut=True) for p, _ in prompts]
+                         top_p=a.decode_top_p, with_cut=True, block=blk) for p, _ in prompts]
             outs = [t for t, _ in res]
             o, w, e = word_stats(outs, vocab)
             r3 = sum(rep3(t) for t in outs) / max(len(outs), 1)
-            log(f'decode T {temp:g} top_p {a.decode_top_p:g} n {len(outs)} '
+            btag = f' block {blk}' if blk else ''
+            log(f'decode T {temp:g} top_p {a.decode_top_p:g}{btag} n {len(outs)} '
                 f'oov {o:.3f} words/reply {w:.1f} empty {e} rep3 {r3:.3f} '
                 f'cut {sum(c for _, c in res)}')
-            f.write(f'=== decode T={temp:g} top_p={a.decode_top_p:g}\n')
+            btag = f' block={blk}' if blk else ''
+            f.write(f'=== decode T={temp:g} top_p={a.decode_top_p:g}{btag}\n')
             # The prompt (only Them: lines, since turn k is Laurie's first) and
             # the book's reply, in the same form as sample(), for eval/score.py.
             for (p, book_t), t in list(zip(prompts, outs))[:a.decode_write]:
@@ -390,6 +436,11 @@ def main():
     p.add_argument('--decode_max_new', type=int, default=400)
     p.add_argument('--decode_write', type=int, default=8,
                    help='replies per temperature written to samples.txt')
+    p.add_argument('--decode_block', type=int, default=24,
+                   help='extra sweep that forbids repeating any run of this many '
+                        'bytes inside a reply (0 turns it off)')
+    p.add_argument('--decode_block_temps', type=lambda v: [float(x) for x in v.split(',') if x],
+                   default=[0.5, 0.6], help='temperatures for the repeat-block sweep')
     p.add_argument('--sample_temp', type=float, default=0.8)
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction, default=True)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')

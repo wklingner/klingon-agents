@@ -441,3 +441,7 @@ Qap `smoke test`, vaj `ssh lab-agents sft` vIlo'. `data/laurie_scenes.txt`Daq 1.
 ### klingon-glossary (round 26)
 
 `translations.md`Daq `entry` chu' lutu'lu'be'; 'ach jIH Qagh vItu'. muj `` 4 entry chu' vIlaD `translations.md`Daq ``, 'ej lugh `` `translations.md`Daq 4 entry chu' vIlaD ``. `` wa' `-Daq` neH yIlo' ``: lugh `` `train/sft.py` `RECIPE_KEYS`Daq ``. cha' Doch DaghItlhDI', muj `yIghItlh`, 'ej lugh `tIghItlh`. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### cobs-architect (round 34)
+
+`ssh lab-agents sft` vIlo'pu' 'ej Qap; `runs/sft/samples.txt`Daq `Them:` tlhegh `[book: ...]` tlhegh je lutu'lu', 'ej 1.373 'oH `step 40` `heldout_bpc`'e'. `T 0.5`Daq mu'tlhegh ghItlhqa'taH `model`, vaj 0.057 'oH `rep3`'e'; ngugh 0.001 'oH paq `rep3`'e'. `train/sft.py`Daq `--decode_block` chu' vIchel, 'ej 24 'oH `default`'e'; `--decode_block 24` lo'DI' `reply()`, 24 `bytes` ghItlhqa'laHbe' `model`. Qap `train/smoke_test.py`: 16, Qapchu' Hoch. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'qa'be'; `notes/cobs-architect.md` yIlaD.

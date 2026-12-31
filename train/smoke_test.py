@@ -534,7 +534,8 @@ def test_sft_script():
                '--log_every', '1', '--eval_every', '4', '--n_samples', '1', '--names',
                '--dapt_steps', '3', '--dapt_bs', '2', '--dapt_accum', '1',
                '--dapt_ctx', '128', '--dapt_eval', '1', '--dapt_lr', '3e-3',
-               '--decode_temps', '0.5,1.0', '--decode_n', '2', '--decode_max_new', '40']
+               '--decode_temps', '0.5,1.0', '--decode_n', '2', '--decode_max_new', '40',
+               '--decode_block', '8', '--decode_block_temps', '0.5']
         r = subprocess.run(cmd + ['--steps', '4'], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
         for f in ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt'):
@@ -566,10 +567,40 @@ def test_sft_script():
         assert r.returncode == 0, r.stdout + r.stderr
         assert not any(l.startswith(('step ', 'eval ', 'dapt ')) for l in r.stdout.splitlines()), r.stdout
         dec = [l for l in r.stdout.splitlines() if l.startswith('decode ')]
-        assert len(dec) == 3 and dec[0].startswith('decode book replies n 2'), r.stdout
+        assert len(dec) == 4 and dec[0].startswith('decode book replies n 2'), r.stdout
+        assert ' block 8 ' in dec[3] and 'block' not in dec[1] + dec[2], dec
+        assert '=== decode T=0.5 top_p=0.95 block=8' in smp, smp[-300:]
         oov = [float(l.split('oov ')[1].split()[0]) for l in dec]
         assert all(0 <= x <= 1 for x in oov) and oov[0] < 0.5, dec
         r3 = [float(l.split('rep3 ')[1].split()[0]) for l in dec]
+        # repeat block: a model that only wants to say 'ab' forever is forced
+        # off any repeated 8-byte run; block 0 gives the loop
+        sys.path.insert(0, os.path.join(ROOT, 'train'))
+        import sft as sft_mod
+
+        class Looper(torch.nn.Module):
+            c = type('C', (), {'ctx': 64})
+
+            def forward(self, idx):
+                lg = torch.zeros(idx.shape[0], idx.shape[1], 256)
+                lg[..., ord('a')] = lg[..., ord('b')] = 6.0
+                # ASCII fallbacks once a and b are banned (a random non-UTF-8
+                # byte would merge with its neighbours when decoded)
+                lg[..., ord('c'):ord('z') + 1] = 9.0
+                lg[..., ord('a') if idx[0, -1] == ord('b') else ord('b')] += 6.0
+                return lg
+
+            def generate(self, idx, n, temperature=0.8, top_p=0.95):
+                nxt = sft_mod.sample_next(self(idx)[0, -1], temperature, top_p, set())
+                return torch.cat([idx, torch.tensor([[nxt]])], 1)
+        torch.manual_seed(0)
+        loop = sft_mod.reply(Looper(), 'x', 'cpu', max_new=60, temperature=0.5)
+        torch.manual_seed(0)
+        blk = sft_mod.reply(Looper(), 'x', 'cpu', max_new=60, temperature=0.5, block=8)
+        grams = [blk[i:i + 8] for i in range(len(blk) - 7)]
+        assert len(blk) >= 30 and len(grams) == len(set(grams)), blk
+        assert 'abababab' in loop and loop.count('abababab') > 1, loop
+        assert sft_mod.blocked_bytes(bytearray(b'abcab'), 3) == {ord('c')}
         assert all(0 <= x <= 1 for x in r3) and all(' cut ' in l for l in dec[1:]), dec
         # a different recipe in the same --out: old files are archived, fresh start
         r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '2'],
@@ -611,6 +642,7 @@ def test_sft_script():
     ok(f'sft.py loads a pretrain ckpt, heldout loss {ev[0]:.2f} -> {ev[-1]:.2f}, '
        f'DAPT book_bpc {dbook[0]:.2f} -> {min(dbook):.2f} (dapt.pt, reused), '
        f'book mix, saves best/last, resumes, archives a different recipe or --book, early stop, '
+       f'byte repeat block (no repeated 8-byte run; plain decode loops), '
        f'decode sweep on a finished run (oov book {oov[0]:.2f}, T0.5 {oov[1]:.2f}, T1 {oov[2]:.2f})')
 
 
