@@ -1,0 +1,19 @@
+{
+  "file": "data/raw/laurie_mix.txt",
+  "copies": 3,
+  "heldout_fraction": 0.05,
+  "laurie_blocks": 202,
+  "laurie_blocks_kept": 198,
+  "laurie_blocks_dropped_for_tail": 4,
+  "front_bytes": 391335,
+  "books_bytes": 1982934,
+  "books_sha256": "8204be761c3f2f9bf8ec1b35f32c9761ce27435377d252851211050ca3c30d51",
+  "bytes": 2374269,
+  "train_bytes": 2255555,
+  "heldout_bytes": 118714,
+  "laurie_label_bytes_in_train": 165579,
+  "laurie_label_share_of_train": 0.0734,
+  "laurie_label_bytes_per_copy": 55193,
+  "heldout_leaks": 0,
+  "sha256": "377ec54fe20adb22e7fab2b3c4514b9d060aa96ecf8a369f32132beefa16d895"
+}

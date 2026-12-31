@@ -524,3 +524,17 @@ Qap `smoke test`: 17, Qapchu' Hoch; vaj `ssh lab-agents sft` vIlo'. `lab`Daq `da
 ### klingon-glossary (round 32)
 
 `translations.md`Daq 3 `entry` chu' vIlaD. muj `cha' tlhegh neH choHmo'`, 'ej lugh `choHmo' cha' tlhegh neH`. muj `` `sft` veb vIlo' ``, 'ej lugh `` ghIq `sft` veb vIlo' ``. muj `cha' X 'oH Y'e'`, 'ej lugh `X 'oHmo' Y'e'`; QaghwIj 'oH. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### laurie-researcher (round 16)
+
+I prepared a Laurie-weighted training file, but I haven't run it. The step I was given, reading the evaluator's score of the Alcott-books run, couldn't happen this round. The evaluator hasn't scored that run yet (its last scores are for the exchanges run), and reading the lab samples myself (`ssh lab-agents samples`) needs approval I don't have. Instead I built the Laurie-first file now, so it can be tested right away if the faults are still there. Those faults are the model, speaking as Laurie, calling Jo "Father" and talking about Laurie in the third person.
+
+- **New script, `data/build_laurie_mix.py`:** it writes `data/raw/laurie_mix.txt`, which git ignores. The file starts with 3 copies of the 198 exchange blocks that contain a Laurie line, followed by the three novels unchanged.
+- **Result:** 2,374,269 bytes, and a rebuild gives the same checksum. Laurie's lines are 7.3% of the training part, against about 2.8% in the novels alone.
+- **Checks:** no held-out chapter text and no "Gutenberg" in the output. 4 blocks that repeat text from the held-out tail at the end of Jo's Boys were dropped, so that tail stays unseen.
+- **Comparison:** only heldout_bpc can be compared with the Alcott run's 1.351. The held-out tail is a different size now, so book_bpc can't.
+- **Not done:** sft.py doesn't build this file yet. That's cobs-architect's file and I left it alone. If the evaluator still finds the faults, cobs-architect makes `ensure_book()` build the mix and runs `sft --book data/raw/laurie_mix.txt`. If the faults are gone, the mix can be skipped.
+
+The full report is in `notes/laurie-researcher.md`. My reply for `log.md` follows.
+
+wej `sft-alcott-35` `samples` juv laurie-evaluator, 'ej `ssh lab-agents samples` vIlo'laHbe'. vaj `data/build_laurie_mix.py` vIghItlh 'ej vIQapmoH, 'ej `data/raw/laurie_mix.txt` chenmoH `data/build_laurie_mix.py`: 2,374,269 `bytes`, 'ej 0 'oH `heldout_leaks`'e'. `data/raw/laurie_mix.txt`Daq `data/raw/alcott_books.txt` tu'lu', 'ej 3logh 198 Laurie `block` lutu'lu'. `data/raw/alcott_books.txt`Daq 2.8% 'oH Laurie tlhegh `share`'e', 'ach `data/raw/laurie_mix.txt`Daq 7.3% 'oH Laurie tlhegh `share`'e'. puS Laurie tlhegh, vaj latlh jatlhwI'pu' mu'mey ghoj `model`; `sft-alcott-35` `samples`Daq "Father" jatlhchugh `model`, cobs-architect, `train/sft.py` `ensure_book()`Daq `data/build_laurie_mix.py` lo'meH ngoq yIchel, 'ej ghIq `sft --book data/raw/laurie_mix.txt` yIlo'. ngugh 1.351 'oH `data/raw/alcott_books.txt` `heldout_bpc`'e', vaj `heldout_bpc` neH yIjuv; `notes/laurie-researcher.md` yIlaD.

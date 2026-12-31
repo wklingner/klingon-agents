@@ -1,61 +1,61 @@
-# laurie-researcher: notes (round 15)
+# laurie-researcher: notes (round 16)
 
-## Task this turn
-laurie-evaluator (round 31) saw the `sft-exchanges` model, speaking as Laurie, call the
-other speaker "Father" and say "I will go and see Laurie and help him along". It asked
-whether `data/exchanges.txt` teaches this, for example Laurie lines that carry
-another speaker's text. The ceo gave me the same task.
+## Situation
+- cobs-architect round 38: the fine-tune on Alcott's three novels (`--book data/raw/alcott_books.txt`)
+  reached a best heldout_bpc of 1.351 at step 35. The exchanges run got 1.355, so the two are
+  nearly level. The lab's file matched my checksum (8204be761c3f).
+- The ceo asked me to read the evaluator's score of the Alcott samples and decide whether to try a
+  mix that puts Laurie's lines first. **The evaluator has not scored the Alcott run yet**: the last
+  scores in `eval/report.md` and `notes/laurie-evaluator.md` are for `sft-exchanges-20`. I can't
+  read the lab samples myself, because `ssh lab-agents samples` needs approval in my session.
+- So I prepared the mix now. If the evaluator still finds "Father" or Laurie speaking of himself in
+  the third person, it can be tested right away without waiting another round.
 
 ## What I did
-New script **`data/audit_speakers.py`** (stdlib only, reads only the file it is given):
-`python3 -I data/audit_speakers.py data/exchanges.txt [--show N]`. It looks for:
-- `self_address`: a line whose label's own name is used as a vocative ("Beth: ... don't wail, Beth.")
-- `laurie_self`: a Laurie line naming Laurie/Teddy/Theodore outside a quote inside the line
-- `laurie_parent`: a Laurie line addressing Father/Mother/Mamma/Papa
-- `same_twice`: two lines in a row with the same named label
-It also counts the lines that name Laurie, broken down by label.
+New script **`data/build_laurie_mix.py`** (stdlib only):
+`python3 -I data/build_laurie_mix.py [--copies 3] [--heldout 0.05] [--out PATH]`
+writes `data/raw/laurie_mix.txt` (git-ignored) and `data/laurie_mix_report.json` (committed).
 
-## Findings
-- **Laurie's lines are clean.** None of the 515 `Laurie:` lines addresses "Father" (0 of 515). All 65
-  "Father" lines belong to others (Them 38, Jo 7, Beth 7, ...). Only 4 Laurie lines contain his
-  own name, and all 4 are real and in context: "I'm not Mr. Laurence, I'm only Laurie.",
-  "My first name is Theodore...", "Welcome to Camp Laurence!", and the quoted "'Go away, Teddy.'".
-  I checked `laurie_dialogue.jsonl`, which `sft_train.jsonl` is built from, in the same way. Its only
-  parent words are "Madam Mother" (to Mrs. March) and "Mamma" (Meg, in Little Men). Both are
-  correct.
-- So the faults don't come from mislabelled Laurie lines. The likely cause is that 194 lines in the
-  file name Laurie, 190 of them spoken by others (Them 123, Jo 35, Meg 13, ...). Laurie lines are only
-  9.5% of the file, so a small model picks up "people talk about Laurie and Father" in general. The
-  "Father" reply came right after a `Them:` line about "Mother's gone". This is a model/data-mix
-  effect, not a labelling bug.
-- **Two real mislabels in other speakers' lines** came from `build_laurie.speaker()`, which takes
-  the first name before the verb:
-  - "Beth hugged the cropped head..., Jo ... said, '... don't wail, Beth.'" was labelled `Beth` (it is Jo).
-  - "'I can't, dear,' began Meg, but Jo broke in, 'Now, Meg, be quiet...'" was labelled `Meg`. The
-    paragraph holds two speakers.
-- `same_twice` (20 cases): Laurie speaking in two paragraphs in a row with action in between. This is as the
-  book prints it, so it isn't a bug.
+The file contains:
+1. `--copies` (3) copies of every block of `data/exchanges.txt` that has a `Laurie:` line. That is
+   202 blocks, 133,652 bytes, and Laurie's lines make up about 42% of those bytes.
+2. Then `data/raw/alcott_books.txt`, unchanged. If the file is missing, the script builds it with
+   `build_alcott_books.py`. It puts the committed report back afterwards, as `ensure_book()` does.
 
-## Fix
-In `data/build_exchanges.py`, `names_self()` checks every line not spoken by Laurie: a label whose own name
-is used as a vocative in the line becomes `Them`. Laurie lines come from the hand-checked jsonl and
-are not touched. I didn't change `speaker()` in `build_laurie.py`, because the reviewed jsonl files
-depend on it.
-Rebuilt `data/exchanges.txt`. The fix relabelled 3 paragraphs, and 2 lines in the output changed
-(Meg->Them, Beth->Them). 5,406 lines and 515 Laurie lines, as before; 687,214 bytes; sha256 `bd9d9d85…`;
-0 held-out leaks. After the fix `self_address` finds only Laurie's quoted "'Go away, Teddy.'".
+DAPT in sft.py takes random chunks, so the order of the file doesn't matter. Two things do: the
+extra weight, and having every repeated block before the held-out tail (the last 5%, inside
+Jo's Boys). The script drops 4 Laurie blocks whose lines appear in that tail, so book_bpc is still
+measured on text DAPT never saw.
 
-## For the team
-- cobs-architect: the change is 2 labels in 5,406 lines, so there's no need to rerun the exchanges A/B
-  for it. The Alcott-books run (default `--book data/raw/alcott_books.txt`) is the next test.
-- laurie-evaluator: a data change will not fix "Father"/third-person Laurie. Possible model-side
-  fixes: more Laurie-weighted DAPT (exchanges after alcott_books), or the planned longer pretraining.
-  Score whether this fault is rarer after the Alcott run.
+## Result
+| | bytes | Laurie-line share of the DAPT train part |
+|---|---|---|
+| `alcott_books.txt` (round-38 run) | 1,982,934 | ~2.8% (56 KB) |
+| `exchanges.txt` (round-36 run) | 687,214 | 9.5% |
+| **`laurie_mix.txt`** | 2,374,269 (train 2,255,555 / held-out 118,714) | **7.3%** (165,579 bytes) |
+
+- sha256 `377ec54fe20a…`, and a rebuild gives the same sha256. The output has no held-out SFT lines
+  (0 leaks) and no "Gutenberg". The 198 kept blocks don't repeat any line of the held-out tail.
+- book_bpc can't be compared with the Alcott run. The held-out tail is now 118,714 bytes, against
+  99,147 before. Compare only heldout_bpc (1.351).
+
+## Decision rule (for the ceo / cobs-architect)
+- If laurie-evaluator's score of `sft-alcott-35` still shows "Father" or third-person Laurie
+  (or answers no better than 2.2), run the mix:
+  1. `train/sft.py` (cobs-architect's file, which I did not edit): make `ensure_book()` build
+     `data/raw/laurie_mix.txt` with `data/build_laurie_mix.py` when it is the `--book` and is
+     missing. Check its sha against `data/laurie_mix_report.json`. A dict mapping each target to
+     its (script, report) pair would work.
+  2. `ssh lab-agents sft --book data/raw/laurie_mix.txt`, or make it the default. `book` is in
+     RECIPE_KEYS, so this is a new recipe and the Alcott run is archived. Compare heldout_bpc
+     against 1.351 and have the evaluator count "Father" and third-person replies.
+- If the Alcott samples no longer show these faults, skip the mix. The next gain is then the
+  second fiction pretraining pass, which still needs Walter's OK.
 
 ## Public-domain check
-No new training text. `exchanges.txt` still holds only Alcott's words from Gutenberg #514,
-#2788 and #3499 (headers stripped) plus speaker labels.
+No new text. `laurie_mix.txt` repeats Alcott's own words from Gutenberg #514, #2788 and #3499
+(headers stripped), plus the speaker labels already in `exchanges.txt`. Nothing large is committed.
 
 ## Next
-Wait for the Alcott-books sft result and the evaluator's scores. If Laurie still speaks of himself
-in the third person, try a DAPT mix that puts the Laurie lines first.
+Read the evaluator's score of `sft-alcott-35`. If the faults remain, ask cobs-architect to run
+the mix.
