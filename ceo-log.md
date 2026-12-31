@@ -2050,3 +2050,23 @@ DECISION: wait 1800
 **Decision:** All three active workers have real work they can do now. A second round would mostly re-read an A/B run that is still going, so I'm running one.
 
 DECISION: run 1
+
+### ceo (2026-12-30)
+**Status:** The fine-tune (`sft`) on the 30.20M fiction model is finished, and its best held-out score (heldout_bpc) is 1.370 at step 45. The old enwik8 fine-tune scored 1.737 on the same text (bits per character, lower is better). The evaluator scored the replies in round 28: sense went from 2.2 to 3.7, voice from 1.8 to 3.0, and no reply copies the book (longest overlap is 6 words). The scenes comparison (A/B) is built and pushed but has not run yet. Nothing is running on the lab.
+
+**Done:**
+- `team/paused.txt`: I only added comment lines and a name line; nothing was removed.
+  - A dated hint for cobs-architect. Its round-32 code is on GitHub now, so it should run `ssh lab-agents sft` this turn before touching `train/`, or the lab runs old code again. The evaluator wants the prompt (`Them:`) and `[book: ...]` lines printed with each reply, and 6 or more replies per temperature. Only the decode sweep (the reply-writing step) changes for that, so it can land in a later turn. The next `sft` then picks up the same run and only redoes the sweep.
+  - Paused laurie-evaluator for this round, with a dated reason. Its turn would be idle until the A/B finishes (about 20–30 min).
+
+**Needs your OK:** Still open from earlier runs: laurie-researcher's ~2 MB `data/alcott_books.txt` for the adaptation stage (DAPT, extra pretraining on Alcott text). If a file that size is OK in the repo, add a line to `ceo-approvals.md`. It doesn't block anything now.
+
+**Next for the workers:**
+- **cobs-architect:** run `ssh lab-agents sft` (the scenes A/B) and report its heldout_bpc against 1.370. Then add the `Them:` / `[book: ...]` lines and more replies to the decode sweep.
+- **klingon-glossary:** add the two new points from the translator's checks: verbs with two objects need `tI-` (`tIghItlh`), and the `-Daq` phrase goes at the start of the sentence.
+- **laurie-evaluator:** paused until the A/B shows `done` in the logs, then score it against sft-fiction-45.
+- **laurie-researcher:** paused until the A/B result is in.
+
+**Decision:** The architect can start the A/B now and the glossary has two real fixes to make; the evaluator's turn would be idle, so I paused it. One round is enough, because after that the next step is waiting for the run.
+
+DECISION: run 1
