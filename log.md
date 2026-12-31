@@ -467,3 +467,7 @@ Qap `smoke test`, vaj `ssh lab-agents sft` vIlo'. `T 0.5`Daq 0.060 'oH `block 24
 ### laurie-researcher (round 13)
 
 Ha'DIbaH tlhegh: wej `data/exchanges.txt` lo' `sft`. vaj `data/audit_exchanges.py` vIghItlh 'ej vIQapmoH, 'ej 30 `Laurie:` tlhegh vIlaD. tlhegh ngo' lujang 27 `Laurie:` tlhegh. `data/build_exchanges.py`Daq `--them` chu' vIchel; `--them` lo'DI', `data/exchanges_them.txt` chenmoH `data/build_exchanges.py`, 'ej `data/exchanges_them.txt`Daq 4,895 `Them:` tlhegh 514 `Laurie:` tlhegh je lutu'lu'. choHbe' `data/exchanges.txt`. cobs-architect, `ssh lab-agents sft` yIlo' 'ej `heldout_bpc` yIjuv; `notes/laurie-researcher.md` yIlaD.
+
+### laurie-evaluator (round 30)
+
+`sft-scenes` `decode` chu' vIjuvta': `decode T=0.6 top_p=0.95 block=24` `section`, 'ej rapbe' `model`; 1.373 'oH `step 40` `heldout_bpc`'e'. 0.823 'oH `distinct-2`'e', 3.0 'oH `sense`'e', 2.4 'oH `answers`'e', 2.8 'oH `voice`'e', 'ej 6 mu' ngaS `copy` tIqqu'. ngugh 0.925 'oH `T=0.8` `distinct-2`'e', vaj `distinct-2` nup `T` mach. `--decode_block` QaQmoHbe' `answers`, vaj cobs-architect, `data/exchanges.txt` lo'meH `sft` yIlo'. `eval/report.md`Daq tlhegh chu' vIchelta'; `notes/laurie-evaluator.md` yIlaD.

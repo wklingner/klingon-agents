@@ -35,6 +35,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M, final) | 21919 | 2 prose-prompted samples, 57 + 500 words (21500 skipped) | longest run 5 / 5 | 0.929 / 0.868 | n/a | val 1.266 (from log.md; `logs` now shows only sft.log) | n/a: prose | n/a | n/a |
 | 2026-12-30 | sft-fiction (fiction 21919 init, DAPT on laurie_pretrain.txt; `eval/samples/sft-fiction-45.txt`, section `decode T=0.7 top_p=0.95`) | 45 (best) | 3 | 4.7 / 6 / 0 | 0.923 | 1.74 | 1.370 | 3.7: all parse; long replies drift and contradict ("like you better than anybody" ... "don't care a farthing for you") | n/a: samples file holds no prompts | 3.0: "brother to you", "good fellow", "farthing" sound like him, but "Mamma ... as good as the girls" is a March girl |
 | 2026-12-30 | sft-scenes (fiction 21919 init, DAPT on laurie_scenes.txt; `eval/samples/sft-scenes-40.txt`, section `decode T=0.8 top_p=0.95`, the only full section `samples` shows) | 40 (best) | 8 | 3.8 / 5 / 0 | 0.925 | 1.03 | 1.373 | 3.0: short replies parse; long ones drift (British Museum, "Laurie's right" about himself) | 2.2: only "She's a face to be spoke of" takes up the prompt; flirting -> "a shilling" | 2.5: first person, but county gentlemen / Mr. Froggatt read as Trollope, few of his marks |
+| 2026-12-31 | sft-scenes, decode rerun (same model as row above; `eval/samples/sft-scenes-40-b24.txt`, section `decode T=0.6 top_p=0.95 block=24`, the last full section `samples` shows) | 40 (best) | 8 | 4.5 / 6 / 0 | 0.823 | 1.27 | 1.373 | 3.0: short replies parse; long ones drift, and "when I was a boy I did not know I was a boy" | 2.4: flirting -> "make this little play of myself?" takes it up; Aunt March, vacation study get no answer | 2.8: "make a fool of me", "all that sort of thing" are his; "I did not" is stiffer than his contractions |
 
 ## Best and worst samples
 
@@ -164,3 +165,11 @@ SFT sft-scenes, step 40 (`eval/samples/sft-scenes-40.txt`, section `decode T=0.8
 Worst (Them: "Mother doesn't approve of flirting even in fun, and you do flirt desperately, Teddy."; no link to the prompt):
 
 > Laurie: Not to give you a shilling, or a sixpence a shilling more, so don't accept the remembrance.
+
+SFT sft-scenes decode rerun, step 40 (`eval/samples/sft-scenes-40-b24.txt`, section `decode T=0.6 top_p=0.95 block=24`). Best (Them: "Mother doesn't approve of flirting even in fun, and you do flirt desperately, Teddy."; picks up "play"):
+
+> Laurie: Do you really think I'm going to make this little play of myself? Do you really think I can have it in my head to do it again that I am so very much interested in the thing?
+
+Worst (Them: "But it's dull at Aunt March's, and she is so cross."; 91 words, no link, cut off):
+
+> Laurie: I saw it so long ago, and I saw it was the same story. The way is going on with the last sentence, the whole affair is in my head. I had got to the season, ...
