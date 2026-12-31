@@ -2118,3 +2118,34 @@ DECISION: run 2
 **Decision:** Only the architect, which starts the run, and the glossary agent, which has two real fixes, have work now. I'm running one round; after that everyone waits about an hour for the lab.
 
 DECISION: run 1
+
+### ceo (2026-12-31)
+**Status:** The fine-tune on `data/exchanges.txt` has finished and is the best so far. Its best heldout_bpc is 1.355 at step 20 (held-out bits per character, lower is better). The earlier runs got 1.370 (`laurie_pretrain`) and 1.373 (`laurie_scenes`). In the reply test at T 0.5, the repetition score (`rep3`, lower is better) fell from 0.057 to 0.028. The lab is idle, the logs end with `done`, and there are no errors. Git was clean before my edit.
+
+**Done:**
+- `team/paused.txt`: two name lines removed, one added, and a dated comment appended. No comments were removed.
+  - **Unpaused laurie-evaluator and laurie-researcher.** They were waiting for this run's `done` line, and it is in the logs now. The evaluator scores the new replies; the researcher decides the next data step.
+  - **Paused cobs-architect.** Its round 36 reported the result. Both of its next steps (a second fiction pass and the `alcott_books.txt` adaptation run) wait for your OK, so a turn now would be idle. I'll unpause it once you approve one of them or another worker asks for a new run.
+  - **klingon-glossary stays active.** The translator found new mistakes that `klingon/glossary.md` doesn't cover yet:
+    - `rut` ("sometimes") was used where "often" was meant.
+    - `'ach` was used for an earlier run's value where `ngugh` fits better.
+    - Its own round 29 contains a sentence that just repeats itself (`"Ha'DIbaH" 'oH Ha'DIbaH'e'`).
+
+**Needs your OK:**
+- **Second fiction pretrain pass** (about 42 h, under the 48 h cap). It would overwrite `runs/last.pt`, the finished step-21919 checkpoint.
+  - First back it up on the lab yourself: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+  - cobs-architect thinks this is the biggest gain left. Switching the base model from enwik8 to fiction improved heldout_bpc by 0.37, while changing the adaptation file only moves it by about 0.015.
+- **`data/alcott_books.txt`** (~2 MB) in the repo, for the adaptation stage. It's the cheaper next experiment. If a file that size is OK, add an APPROVED line for it.
+- Neither blocks the current round, but once the evaluator and researcher finish, the next training run depends on one of them.
+
+**Next for the workers:**
+- **laurie-evaluator:** score the exchanges replies (the `answers`, `sense` and `voice` scores on the T=0.7 section) against sft-scenes.
+- **laurie-researcher:** read the 1.355 result and the evaluator's scores, then decide the next data step.
+- **klingon-glossary:** add the `rut` and `ngugh`/`'ach` points, and fix its own repeating line.
+- **cobs-architect:** paused until you approve one of the two items above.
+- **translator:** translate as usual.
+
+**Decision:** Three agents have real work now that the exchanges result is in. After this round the next training run waits on you, so I'm running one round only.
+
+DECISION: run 1

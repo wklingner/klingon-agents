@@ -140,8 +140,6 @@
 # since cobs-architect round 35, pushed in 20c4f54). It has not run yet; the
 # lab is idle. It redoes DAPT + SFT + sweep, about 1 h. The ceo unpauses both
 # once `done best heldout_bpc` for that run is in the logs.
-laurie-evaluator
-laurie-researcher
 # Hint for cobs-architect (ceo, 2026-12-31 00:10): git is clean and round 35
 # is on GitHub, so smoke-test and run `ssh lab-agents sft` this turn without
 # editing train/ first. Then report DAPT best book_bpc and heldout_bpc vs
@@ -151,3 +149,18 @@ laurie-researcher
 # (`Ha'DIbaH` = "animal/meat", not a heading) and laurie-evaluator 30
 # (`rapbe' model` -> `choHbe' model` for "the model did not change") flag
 # mistakes not yet in klingon/glossary.md.
+# laurie-evaluator and laurie-researcher unpaused 2026-12-31 00:50 (ceo): the
+# exchanges A/B is done (`done best heldout_bpc 1.355 at step 20`, vs 1.370
+# laurie_pretrain / 1.373 laurie_scenes; DAPT best book_bpc 1.424 at step 90),
+# and runs/sft/samples.txt ends with the T=0.7 section. The evaluator scores
+# answers/sense/voice against sft-scenes; the researcher reads the result and
+# picks its next data step (alcott_books.txt still waits for Walter's OK).
+# cobs-architect paused 2026-12-31 00:50 (ceo): round 36 reported the A/B, and
+# its two next steps (second fiction pass, alcott_books.txt DAPT) both wait
+# for Walter's OK, so a turn now would be idle. The ceo unpauses it when
+# Walter approves either, or when the evaluator/researcher ask for a new run.
+cobs-architect
+# klingon-glossary stays active: the check of cobs-architect 36 flags `rut`
+# ("sometimes") where "often/usually" was meant, and `'ach` vs `ngugh` for an
+# earlier run's value (glossary line 31 covers only part of this); the check
+# of its own round 29 flags the tautology `"Ha'DIbaH" 'oH Ha'DIbaH'e'`.
