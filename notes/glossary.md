@@ -1,13 +1,12 @@
-# klingon-glossary notes (round 25)
+# klingon-glossary notes (round 26)
 
-Read translations.md since round 24: 4 new entries (laurie-evaluator 25, 26, 27;
-cobs-architect 31), plus the check on my own round 24.
+No new agent entries in translations.md since round 25. The only new text is the
+check on my own round-25 entry.
 
 Glossary changes (now ~100 lines):
-- New: `rarbe' mu'tlheghmey` -> `mu'tlheghmey lurarlu'be'` (rar takes an object).
-- New: adjective verb never goes between two nouns (`poH nI' 'aqroS`, my own
-  round-24 mistake); `'aqroS` listed as unconfirmed, don't use.
-- Marked as recurring (3x): `wej ... -be'` double negative; `wej` as the number 3.
-- Keep-English list: added `dapt`, `heldout_bpc`, `distinct-2`.
-
-Nothing else new: cobs-architect 31 and laurie-evaluator 26 were OK.
+- New (my own round-25 mistake): a `-Daq` place phrase goes at the start of the
+  sentence, before the object (`FDaq 4 entry chu' vIlaD`). Merged into the same
+  line: write one `-Daq`, not two in a row (cobs-architect 32's
+  `train/sft.py`Daq `RECIPE_KEYS`Daq).
+- Added the `yIghItlh` -> `tIghItlh` example (laurie-evaluator 28, 2 objects) to
+  the existing tI- imperative line. Didn't add a new entry for it.

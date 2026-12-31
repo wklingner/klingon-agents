@@ -17,6 +17,7 @@ Source: the "Klingon check" lines in translations.md.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
 - `teywI' wej`, `Qagh chu' wa'` -> `wej teywI'`, `wa' Qagh chu'`. A counting number goes before the noun (and before its adjective).
 - `qaStaHvIS X ...` -> `X qaStaHvIS ...`. `qaStaHvIS` ("during") follows its time phrase. For "in file F", use `FDaq`.
+- `4 entry chu' vIlaD FDaq` -> `FDaq 4 entry chu' vIlaD`. A `-Daq` place phrase starts the sentence, before the object. Use one `-Daq`: `` `train/sft.py` `RECIPE_KEYS`Daq ``, not two in a row.
 - `poH nI' 'aqroS` -> `poH 'oS nI'`. A verb used as an adjective goes after the whole noun, never between two nouns.
 
 ### Verbs and affixes
@@ -32,7 +33,7 @@ Source: the "Klingon check" lines in translations.md.
 - "X is the longest" is `tIq law' Hoch tIq puS X`, a full sentence that takes no `-Daq`. Simpler: `` 4 mu' ngaS `copy` tIqqu' `` ("the very long copy has 4 words").
 - `sample taghDaq`, `sample tagh yIchoH` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"), `` `sample` tlhegh wa'DIch yIchoH ``; for the prompt text, `` `sample` taghmeH ghItlh yIchoH ``. `tagh` is only the verb "begin" (noun `tagh` = "lung"), never "the start". Don't use `bI'reS`: the translator can't confirm it.
 - `wI-` with a plural object -> `DI-`. "We ... them".
-- `yIlo'Qo'`, `yInuD` with several objects -> `tIlo'Qo'`, `tInuD`. Plural object of an imperative takes `tI-`.
+- `yIlo'Qo'`, `yInuD`, `X Y je yIghItlh` with several objects -> `tIlo'Qo'`, `tInuD`, `tIghItlh`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
 - `vIghojmoHbe'qa'` -> `vIghojqa'moHbe'`. `-qa'` comes before `-moH`.
 - `lab Daq` -> `labDaq`. `-Daq` is attached to a noun and never stands alone.
