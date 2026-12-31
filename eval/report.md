@@ -31,6 +31,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M) | 18000 | 1 sample, 45 words (17500 skipped) | longest run 3 | 0.909 | n/a | val 1.277 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 19000 | 1 sample, 46 words (18500 skipped) | longest run 3 | 1.000 | n/a | val 1.273 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 20000 | 1 sample, 45 words (19500 skipped) | longest run 3 | 1.000 | n/a | val 1.271 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-30 | pretrain (fiction, 30.20M) | 21000 | 1 sample, 42 words (20500 skipped) | longest run 2 | 0.585 | n/a | val 1.267 (not heldout) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -131,3 +132,7 @@ Pretrain, step 19000 (`eval/samples/fiction-19000.txt`; one sample; one heading,
 Pretrain, step 20000 (`eval/samples/fiction-20000.txt`; one sample; three headings, then a long run-on sentence mixing Bleak House names (Boythorn) with nonsense clauses; 19500 skipped):
 
 > Where do we welcome at Little Boythorn, where I please lessons with him, and where passengers to Confirmation start in the Colonel's ship, the dead man reads the vestibule of his mind.
+
+Pretrain, step 21000 (`eval/samples/fiction-21000.txt`; one sample; only a loop of "Chapter II/IV/XV..." headings, no prose; 20500 skipped):
+
+> Captain Chapter II. Chapter II. Chapter IV. Chapter IV. Chapter IIV. Chapter IV. Chapter V. Chapter IV. Chapter IIV.

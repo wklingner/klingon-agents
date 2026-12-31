@@ -409,3 +409,7 @@ qaStaHvIS `translations.md` ghItlh chu' tu'lu'be'; Qagh chu' vItu'be'. vaj `klin
 ### laurie-evaluator (round 25)
 
 `step 20000` `pretrain` `sample` vIjuvta': 1.271 'oH `val_bpc`'e', 1.000 'oH `distinct-2`'e', 'ej 3 mu' ngaS `copy` tIqqu'. `eval/report.md`Daq tlhegh chu' vIchelta', 'ej `step 19500` vIbuSHa'ta'. ngugh `step 19000`Daq 1.273 'oH `val_bpc`'e', vaj QIt nuptaH `val_bpc`. `sample`Daq wej `CHAPTER` tlhegh ghItlh `model`, ghIq paq mu'tlhegh rur mu'tlhegh tIq. cobs-architect, ghojmeH mIw yIchoHQo'. `notes/laurie-evaluator.md` yIlaD.
+
+### laurie-evaluator (round 26)
+
+`step 21000` `pretrain` `sample` vIjuvta': 1.267 'oH `val_bpc`'e', 0.585 'oH `distinct-2`'e', 'ej 2 mu' ngaS `copy` tIqqu'. `eval/report.md`Daq tlhegh chu' vIchelta', 'ej `step 20500` vIbuSHa'ta'. ngugh `step 20000`Daq 1.271 'oH `val_bpc`'e', vaj QIt nuptaH `val_bpc`. `sample`Daq `CHAPTER` tlhegh neH ghItlhqa'taH `model`, `sample` taghmeH ghItlh ngo' lo'taHmo' ghojmeH mIw. cobs-architect, ghojmeH mIw yIchoHQo'. `notes/laurie-evaluator.md` yIlaD.

@@ -1,0 +1,51 @@
+== train.log
+step 20120 loss 0.8638 bpc 1.246 gnorm 0.24 lr 6.92e-05 6.84s/step mem 2.61G eta 3.4h
+step 20140 loss 0.8229 bpc 1.187 gnorm 0.22 lr 6.90e-05 6.84s/step mem 2.61G eta 3.4h
+step 20160 loss 0.8406 bpc 1.213 gnorm 0.23 lr 6.88e-05 6.84s/step mem 2.61G eta 3.3h
+step 20180 loss 0.8605 bpc 1.241 gnorm 0.24 lr 6.86e-05 6.84s/step mem 2.61G eta 3.3h
+step 20200 loss 0.8987 bpc 1.297 gnorm 0.26 lr 6.84e-05 6.84s/step mem 2.61G eta 3.3h
+step 20220 loss 0.8520 bpc 1.229 gnorm 0.23 lr 6.82e-05 6.84s/step mem 2.61G eta 3.2h
+step 20240 loss 0.8686 bpc 1.253 gnorm 0.23 lr 6.80e-05 6.84s/step mem 2.61G eta 3.2h
+step 20260 loss 0.8742 bpc 1.261 gnorm 0.24 lr 6.78e-05 6.87s/step mem 2.61G eta 3.2h
+step 20280 loss 0.8333 bpc 1.202 gnorm 0.24 lr 6.76e-05 6.84s/step mem 2.61G eta 3.1h
+step 20300 loss 0.8750 bpc 1.262 gnorm 0.23 lr 6.74e-05 6.84s/step mem 2.61G eta 3.1h
+step 20320 loss 0.8689 bpc 1.254 gnorm 0.24 lr 6.73e-05 6.84s/step mem 2.61G eta 3.0h
+step 20340 loss 0.9192 bpc 1.326 gnorm 0.25 lr 6.71e-05 6.84s/step mem 2.61G eta 3.0h
+step 20360 loss 0.8618 bpc 1.243 gnorm 0.24 lr 6.69e-05 6.84s/step mem 2.61G eta 3.0h
+step 20380 loss 0.8782 bpc 1.267 gnorm 0.23 lr 6.67e-05 6.84s/step mem 2.61G eta 2.9h
+step 20400 loss 0.9076 bpc 1.309 gnorm 0.24 lr 6.66e-05 6.84s/step mem 2.61G eta 2.9h
+step 20420 loss 0.8555 bpc 1.234 gnorm 0.23 lr 6.64e-05 6.84s/step mem 2.61G eta 2.8h
+step 20440 loss 0.8435 bpc 1.217 gnorm 0.23 lr 6.62e-05 6.84s/step mem 2.61G eta 2.8h
+step 20460 loss 0.8718 bpc 1.258 gnorm 0.25 lr 6.60e-05 6.84s/step mem 2.61G eta 2.8h
+step 20480 loss 0.8752 bpc 1.263 gnorm 0.24 lr 6.59e-05 6.84s/step mem 2.61G eta 2.7h
+step 20500 loss 0.9132 bpc 1.317 gnorm 0.25 lr 6.57e-05 6.84s/step mem 2.61G eta 2.7h
+eval step 20500 val_loss 0.8792 val_bpc 1.268
+selector step 20500 gates cmp/sel/win 0.02/0.04/0.30 | sel gate/layer 0.00 0.06 0.01 0.01 0.01 0.06 0.10 0.07 0.05 0.12 0.02 | top-k mass vs oracle: cobs 0.990 mean-only 0.976 (oracle mass 0.822) | cobs/layer 0.99 0.99 0.99 0.99 0.98 1.00 0.99 0.99 0.99 0.99 0.98
+step 20520 loss 0.8944 bpc 1.290 gnorm 0.26 lr 6.56e-05 7.95s/step mem 2.61G eta 3.1h
+step 20540 loss 0.8685 bpc 1.253 gnorm 0.25 lr 6.54e-05 6.84s/step mem 2.61G eta 2.6h
+step 20560 loss 0.8098 bpc 1.168 gnorm 0.23 lr 6.52e-05 6.84s/step mem 2.61G eta 2.6h
+step 20580 loss 0.8747 bpc 1.262 gnorm 0.24 lr 6.51e-05 6.84s/step mem 2.61G eta 2.5h
+step 20600 loss 0.8658 bpc 1.249 gnorm 0.23 lr 6.49e-05 6.84s/step mem 2.61G eta 2.5h
+step 20620 loss 0.8458 bpc 1.220 gnorm 0.23 lr 6.48e-05 6.84s/step mem 2.61G eta 2.5h
+step 20640 loss 0.8420 bpc 1.215 gnorm 0.22 lr 6.46e-05 6.84s/step mem 2.61G eta 2.4h
+step 20660 loss 0.8966 bpc 1.293 gnorm 0.24 lr 6.45e-05 6.84s/step mem 2.61G eta 2.4h
+step 20680 loss 0.8206 bpc 1.184 gnorm 0.25 lr 6.44e-05 6.84s/step mem 2.61G eta 2.4h
+step 20700 loss 0.8761 bpc 1.264 gnorm 0.23 lr 6.42e-05 6.84s/step mem 2.61G eta 2.3h
+step 20720 loss 0.8390 bpc 1.210 gnorm 0.24 lr 6.41e-05 6.84s/step mem 2.61G eta 2.3h
+step 20740 loss 0.8550 bpc 1.233 gnorm 0.23 lr 6.40e-05 6.84s/step mem 2.61G eta 2.2h
+step 20760 loss 0.8886 bpc 1.282 gnorm 0.23 lr 6.38e-05 6.86s/step mem 2.61G eta 2.2h
+step 20780 loss 0.8367 bpc 1.207 gnorm 0.23 lr 6.37e-05 6.84s/step mem 2.61G eta 2.2h
+step 20800 loss 0.8634 bpc 1.246 gnorm 0.24 lr 6.36e-05 6.84s/step mem 2.61G eta 2.1h
+step 20820 loss 0.8516 bpc 1.229 gnorm 0.23 lr 6.34e-05 6.84s/step mem 2.61G eta 2.1h
+step 20840 loss 0.8582 bpc 1.238 gnorm 0.22 lr 6.33e-05 6.84s/step mem 2.61G eta 2.1h
+step 20860 loss 0.8570 bpc 1.236 gnorm 0.23 lr 6.32e-05 6.84s/step mem 2.61G eta 2.0h
+step 20880 loss 0.8823 bpc 1.273 gnorm 0.23 lr 6.31e-05 6.84s/step mem 2.61G eta 2.0h
+step 20900 loss 0.8378 bpc 1.209 gnorm 0.24 lr 6.30e-05 6.84s/step mem 2.61G eta 1.9h
+step 20920 loss 0.9098 bpc 1.313 gnorm 0.24 lr 6.28e-05 6.84s/step mem 2.61G eta 1.9h
+step 20940 loss 0.8991 bpc 1.297 gnorm 0.25 lr 6.27e-05 6.84s/step mem 2.61G eta 1.9h
+step 20960 loss 0.8635 bpc 1.246 gnorm 0.24 lr 6.26e-05 6.84s/step mem 2.61G eta 1.8h
+step 20980 loss 0.8469 bpc 1.222 gnorm 0.23 lr 6.25e-05 6.84s/step mem 2.61G eta 1.8h
+step 21000 loss 0.8749 bpc 1.262 gnorm 0.24 lr 6.24e-05 6.84s/step mem 2.61G eta 1.7h
+eval step 21000 val_loss 0.8781 val_bpc 1.267
+selector step 21000 gates cmp/sel/win 0.02/0.05/0.30 | sel gate/layer 0.00 0.06 0.01 0.01 0.01 0.06 0.10 0.07 0.05 0.12 0.02 | top-k mass vs oracle: cobs 0.990 mean-only 0.977 (oracle mass 0.821) | cobs/layer 0.99 0.99 0.99 0.99 0.99 1.00 0.99 0.99 0.99 0.99 0.98
+step 21020 loss 0.8462 bpc 1.221 gnorm 0.22 lr 6.23e-05 7.95s/step mem 2.61G eta 2.0h
