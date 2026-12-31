@@ -1,0 +1,43 @@
+== sft.log
+sft init /home/wburkhardt/laurie/runs/last.pt step 0 names False config {"vocab": 256, "d_model": 512, "n_layers": 11, "n_heads": 8, "n_kv_heads": 2, "ffn": 1344, "ctx": 1024, "block": 32, "top_k": 16, "window": 256, "rank": 4, "rope_base": 10000.0, "grad_ckpt": true}
+recipe {"lr": 3e-05, "warmup": 10, "wd": 0.1, "micro_bs": 4, "accum": 4, "names": false, "mix": 0.5, "mix_bs": 2, "mix_ctx": 512, "seed": 0, "book_heldout": 0.05, "dapt_steps": 150, "dapt_lr": 0.0001, "dapt_bs": 4, "dapt_accum": 2, "dapt_ctx": 1024}
+book /home/wburkhardt/laurie/repo/data/laurie_pretrain.txt: train 171539 bytes, heldout 9029 bytes
+mix 0.5 x 2 chunks of 512 bytes from /home/wburkhardt/laurie/repo/data/laurie_pretrain.txt (171539 bytes)
+train 239 conversations 54389 trained bytes; heldout 35 conversations 10389 bytes
+dapt 150 steps x 8 chunks of 1024 bytes, lr 1.0e-04
+dapt eval step 0 book_bpc 1.465 heldout_bpc 1.463
+dapt step 10 loss 0.8912 bpc 1.286 gnorm 0.34 lr 1.00e-04 3.94s/step | book_bpc 1.417 heldout_bpc 1.441 (best)
+dapt step 20 loss 0.8855 bpc 1.277 gnorm 0.32 lr 9.89e-05 4.36s/step | book_bpc 1.409 heldout_bpc 1.434 (best)
+dapt step 30 loss 0.7857 bpc 1.134 gnorm 0.33 lr 9.55e-05 4.37s/step | book_bpc 1.411 heldout_bpc 1.433
+dapt step 40 loss 0.7563 bpc 1.091 gnorm 0.34 lr 9.02e-05 4.36s/step | book_bpc 1.419 heldout_bpc 1.440
+dapt step 50 loss 0.7202 bpc 1.039 gnorm 0.35 lr 8.31e-05 4.37s/step | book_bpc 1.426 heldout_bpc 1.448
+dapt early stop: 3 evals without a new best
+dapt done: best book_bpc 1.409 at dapt step 20; saved /home/wburkhardt/laurie/runs/sft/dapt.pt
+eval step 0 heldout_loss 0.9941 heldout_bpc 1.434
+step 1 loss 1.0263 bpc 1.481 book_bpc 1.166 gnorm 0.87 lr 6.00e-06 6.10s/step mem 0.95G
+eval step 5 heldout_loss 0.9805 heldout_bpc 1.415 (best)
+step 10 loss 0.9996 bpc 1.442 book_bpc 1.247 gnorm 0.81 lr 3.00e-05 8.31s/step mem 0.97G
+eval step 10 heldout_loss 0.9643 heldout_bpc 1.391 (best)
+eval step 15 heldout_loss 0.9579 heldout_bpc 1.382 (best)
+step 20 loss 0.9193 bpc 1.326 book_bpc 1.336 gnorm 0.66 lr 2.97e-05 9.13s/step mem 0.97G
+eval step 20 heldout_loss 0.9548 heldout_bpc 1.377 (best)
+eval step 25 heldout_loss 0.9528 heldout_bpc 1.375 (best)
+step 30 loss 0.8852 bpc 1.277 book_bpc 1.192 gnorm 0.61 lr 2.87e-05 10.11s/step mem 0.97G
+eval step 30 heldout_loss 0.9515 heldout_bpc 1.373 (best)
+eval step 35 heldout_loss 0.9500 heldout_bpc 1.371 (best)
+step 40 loss 0.8657 bpc 1.249 book_bpc 1.097 gnorm 0.69 lr 2.71e-05 10.41s/step mem 0.97G
+eval step 40 heldout_loss 0.9494 heldout_bpc 1.370 (best)
+eval step 45 heldout_loss 0.9494 heldout_bpc 1.370 (best)
+step 50 loss 0.7829 bpc 1.130 book_bpc 1.248 gnorm 0.63 lr 2.49e-05 10.54s/step mem 0.97G
+eval step 50 heldout_loss 0.9498 heldout_bpc 1.370
+eval step 55 heldout_loss 0.9504 heldout_bpc 1.371
+step 60 loss 0.7548 bpc 1.089 book_bpc 1.175 gnorm 0.67 lr 2.24e-05 7.07s/step mem 0.97G
+eval step 60 heldout_loss 0.9507 heldout_bpc 1.372
+eval step 65 heldout_loss 0.9516 heldout_bpc 1.373
+early stop: 4 evals without a new best
+decode book replies n 20 oov 0.045 words/reply 45.9 empty 0 rep3 0.001
+decode T 0.5 top_p 0.95 n 20 oov 0.006 words/reply 39.6 empty 0 rep3 0.073 cut 2
+decode T 0.6 top_p 0.95 n 20 oov 0.014 words/reply 47.3 empty 0 rep3 0.013 cut 6
+decode T 0.7 top_p 0.95 n 20 oov 0.013 words/reply 46.7 empty 0 rep3 0.020 cut 3
+decode T 0.8 top_p 0.95 n 20 oov 0.015 words/reply 22.9 empty 0 rep3 0.003 cut 2
+done best heldout_bpc 1.370 at step 45

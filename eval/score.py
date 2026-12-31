@@ -169,6 +169,11 @@ def main():
     if a.log and m:
         bpc = heldout_bpc(Path(a.log).read_text(encoding='utf-8', errors='replace'),
                           int(m.group(1)))
+    elif a.log:  # 'decode T=...' sections have no step: use the run's best
+        best = re.findall(r'best heldout_bpc (\d+\.\d+) at step (\d+)',
+                          Path(a.log).read_text(encoding='utf-8', errors='replace'))
+        if best:
+            bpc = f'{best[-1][0]} (best, step {best[-1][1]})'
 
     print(f'section      {head}')
     print(f'replies      {len(recs)} (empty {sum(n == 0 for n in lens)})')

@@ -33,6 +33,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M) | 20000 | 1 sample, 45 words (19500 skipped) | longest run 3 | 1.000 | n/a | val 1.271 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 21000 | 1 sample, 42 words (20500 skipped) | longest run 2 | 0.585 | n/a | val 1.267 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M, final) | 21919 | 2 prose-prompted samples, 57 + 500 words (21500 skipped) | longest run 5 / 5 | 0.929 / 0.868 | n/a | val 1.266 (from log.md; `logs` now shows only sft.log) | n/a: prose | n/a | n/a |
+| 2026-12-30 | sft-fiction (fiction 21919 init, DAPT on laurie_pretrain.txt; `eval/samples/sft-fiction-45.txt`, section `decode T=0.7 top_p=0.95`) | 45 (best) | 3 | 4.7 / 6 / 0 | 0.923 | 1.74 | 1.370 | 3.7: all parse; long replies drift and contradict ("like you better than anybody" ... "don't care a farthing for you") | n/a: samples file holds no prompts | 3.0: "brother to you", "good fellow", "farthing" sound like him, but "Mamma ... as good as the girls" is a March girl |
 
 ## Best and worst samples
 
@@ -145,3 +146,11 @@ Pretrain, step 21919, final model (`eval/samples/fiction-21919.txt`, section `st
 Worst in the same model: the old "hapter" prompt (section `step 21919`) still gives headings and name lists:
 
 > Recommended to Cousin Henry Going Cousin Henry Thoroughbung, Two Henry Major and Mr Rokesmith from the White Hart LIII
+
+SFT sft-fiction, step 45 (`eval/samples/sft-fiction-45.txt`). Best (section `decode T=0.7 top_p=0.95`; his Jo-as-sister theme, in his voice):
+
+> Laurie: My darling, you don't think I'm going to be a brother to you? You're a good fellow, and I like you better than anybody.
+
+Worst (section `decode T=0.5 top_p=0.95`, distinct-2 0.651; a loop that contradicts itself):
+
+> Laurie: I don't want to see anyone, but I don't want to see you. I don't want to be here at all, but I'm sure I want to see you again, and I don't want to see you again.

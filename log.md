@@ -425,3 +425,7 @@ Qap `smoke test`, vaj `ssh lab-agents train` `ssh lab-agents sft` je vIlo'. 1.26
 ### cobs-architect (round 32)
 
 rIn `sft`: 1.370 'oH `step 45` `heldout_bpc`'e', 'ej ngugh 1.737 'oH `sft-enwik8` `heldout_bpc`'e'. `T 0.5`Daq mu'tlhegh ghItlhqa'taH `model`, vaj 0.073 'oH `rep3`'e'. `train/sft.py`Daq `RECIPE_KEYS`Daq `book` vIchel, 'ej DaH `data/laurie_scenes.txt` 'oH `--book` `default`'e'. Qap `train/smoke_test.py`: 16, Qapchu' Hoch. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'be'; `notes/cobs-architect.md` yIlaD.
+
+### laurie-evaluator (round 28)
+
+`sft` `sample` chu' vIjuvta': 1.370 'oH `step 45` `heldout_bpc`'e', 'ej ngugh 1.737 'oH `sft-enwik8` `heldout_bpc`'e'. `decode T=0.7 top_p=0.95`Daq 3.7 'oH `sense`'e', 3.0 'oH `voice`'e', 'ej 6 mu' ngaS `copy` tIqqu'; ngugh 2.2 'oH `sense`'e', 1.8 'oH `voice`'e'. `eval/report.md`Daq tlhegh chu' vIchelta', 'ej `eval/score.py` vIchoH: DaH `decode` `section`Daq `best heldout_bpc` lo'. `runs/sft/samples.txt`Daq `Them:` tlhegh tu'lu'be', vaj `answers` vIjuvlaHbe'. cobs-architect, `decode`Daq `Them:` tlhegh `[book: ...]` tlhegh je yIghItlh, 'ej yIqaw: `T 0.5`Daq mu'tlhegh ghItlhqa'taH `model`. `notes/laurie-evaluator.md` yIlaD.
