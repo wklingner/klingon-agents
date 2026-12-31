@@ -225,7 +225,7 @@ def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
 # What makes two runs "the same run" (steps/patience may change on resume).
 RECIPE_KEYS = ('lr', 'warmup', 'wd', 'micro_bs', 'accum', 'names',
                'mix', 'mix_bs', 'mix_ctx', 'seed', 'book_heldout',
-               'dapt_steps', 'dapt_lr', 'dapt_bs', 'dapt_accum', 'dapt_ctx')
+               'dapt_steps', 'dapt_lr', 'dapt_bs', 'dapt_accum', 'dapt_ctx', 'book')
 RUN_FILES = ('last.pt', 'best.pt', 'dapt.pt', 'samples.txt', 'log.txt')
 
 
@@ -362,7 +362,10 @@ def main():
                    help='weight of the book-prose LM loss (0: off)')
     p.add_argument('--mix_bs', type=int, default=2)
     p.add_argument('--mix_ctx', type=int, default=512)
-    p.add_argument('--book', default=os.path.join(ROOT, 'data', 'laurie_pretrain.txt'))
+    # Round 32: default is laurie_scenes.txt (his conversations), the A/B against
+    # the round-31 run on laurie_pretrain.txt. `book` is in the recipe, so the
+    # old run is archived to old-<n>/ and DAPT is redone, not reused.
+    p.add_argument('--book', default=os.path.join(ROOT, 'data', 'laurie_scenes.txt'))
     p.add_argument('--book_heldout', type=float, default=0.05,
                    help='last fraction of the book kept out of DAPT and --mix')
     p.add_argument('--dapt_steps', type=int, default=150,
@@ -395,6 +398,9 @@ def main():
     dev = a.device
     last = os.path.join(a.out, 'last.pt')
     recipe = {k: getattr(a, k) for k in RECIPE_KEYS}
+    # store the book path relative to the repo, so lab and local paths compare
+    bk = os.path.abspath(a.book)
+    recipe['book'] = os.path.relpath(bk, ROOT) if bk.startswith(ROOT + os.sep) else bk
     archived = None
     if os.path.exists(last):
         old = torch.load(last, map_location='cpu').get('recipe')

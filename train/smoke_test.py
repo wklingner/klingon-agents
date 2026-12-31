@@ -577,6 +577,15 @@ def test_sft_script():
                            capture_output=True, text=True)
         assert r.returncode == 0 and 'dapt: reusing' in r.stdout, r.stdout + r.stderr
         assert 'dapt eval step' not in r.stdout, r.stdout
+        assert torch.load(os.path.join(out, 'last.pt'))['recipe']['book'] == 'data/laurie_scenes.txt'
+        # another --book is another recipe: archived, and DAPT is redone, not reused
+        r = subprocess.run([c if c != '3e-3' else '1e-3' for c in cmd] + ['--steps', '1',
+                           '--book', os.path.join(ROOT, 'data', 'laurie_pretrain.txt')],
+                           capture_output=True, text=True)
+        assert r.returncode == 0 and 'moved it to' in r.stdout, r.stdout + r.stderr
+        assert 'dapt: reusing' not in r.stdout and 'dapt eval step' in r.stdout, r.stdout
+        assert torch.load(os.path.join(out, 'last.pt'))['recipe']['book'] == 'data/laurie_pretrain.txt'
+        assert os.path.exists(os.path.join(out, 'old-2', 'dapt.pt'))
         # early stop: lr 0 never improves on the first eval -> stops one eval later
         out2 = os.path.join(d, 'sft2')
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'train', 'sft.py'),
@@ -592,7 +601,7 @@ def test_sft_script():
         assert torch.load(os.path.join(out2, 'last.pt'))['step'] == 2
     ok(f'sft.py loads a pretrain ckpt, heldout loss {ev[0]:.2f} -> {ev[-1]:.2f}, '
        f'DAPT book_bpc {dbook[0]:.2f} -> {min(dbook):.2f} (dapt.pt, reused), '
-       f'book mix, saves best/last, resumes, archives a different recipe, early stop, '
+       f'book mix, saves best/last, resumes, archives a different recipe or --book, early stop, '
        f'decode sweep on a finished run (oov book {oov[0]:.2f}, T0.5 {oov[1]:.2f}, T1 {oov[2]:.2f})')
 
 
