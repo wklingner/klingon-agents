@@ -17,6 +17,7 @@ Source: the "Klingon check" lines in translations.md.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
 - `teywI' wej`, `Qagh chu' wa'` -> `wej teywI'`, `wa' Qagh chu'`. A counting number goes before the noun (and before its adjective).
 - `qaStaHvIS X ...` -> `X qaStaHvIS ...`. `qaStaHvIS` ("during") follows its time phrase. For "in file F", use `FDaq`.
+- `poH nI' 'aqroS` -> `poH 'oS nI'`. A verb used as an adjective goes after the whole noun, never between two nouns.
 
 ### Verbs and affixes
 - `smoke test vIQap` -> `Qap smoke test`. `Qap` takes no object; "I make it work" is `vIQapmoH`.
@@ -35,12 +36,13 @@ Source: the "Klingon check" lines in translations.md.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
 - `vIghojmoHbe'qa'` -> `vIghojqa'moHbe'`. `-qa'` comes before `-moH`.
 - `lab Daq` -> `labDaq`. `-Daq` is attached to a noun and never stands alone.
-- `wej ... tu'lu'be'mo'` -> `wej ... tu'lu'mo'`; `wej ... yIchoHQo'` -> `wej ... yIchoH` ("don't change it yet"). `wej` already means "not yet", so no `-be'` or `-Qo'` with it. Plain "don't change it": `yIchoHQo'` without `wej`.
+- `wej ... tu'lu'be'mo'` -> `wej ... tu'lu'mo'`; `wej ... yIchoHQo'` -> `wej ... yIchoH` ("don't change it yet"). `wej` already means "not yet", so no `-be'` or `-Qo'` with it. Plain "don't change it": `yIchoHQo'` without `wej`. (Seen 3 times.)
+- `'ach rarbe' mu'tlheghmey` -> `'ach mu'tlheghmey lurarlu'be'`. `rar` ("connect") takes an object; "are not connected" is passive `-lu'`, with `lu-` for the plural.
 
 ### Numbers
 - `6000 mIwmey` -> `6000 mIw`. No `-mey` after a number.
 - `Laurie mu'tlheghmey 518` -> `518 Laurie mu'tlhegh`. The count goes first.
-- `wej entry`, `` `CHAPTER` tlhegh wej `` -> `3 entry`, `` 3 `CHAPTER` tlhegh ``. `wej` also means "not yet", so write the digit, before the noun. "Not yet" `wej` starts the sentence.
+- `wej entry`, `` `CHAPTER` tlhegh wej `` -> `3 entry`, `` 3 `CHAPTER` tlhegh ``. `wej` also means "not yet", so write the digit, before the noun. "Not yet" `wej` starts the sentence. (Seen 3 times; `` `sample`Daq 3 `CHAPTER` tlhegh ``.)
 - `` `wej` mu' ``, `` `CHAPTER` mu' `` -> `` mu' `wej` ``, `` mu' `CHAPTER` ``. "The word X" puts `mu'` first; X before `mu'` counts or describes it.
 - `4 logh` -> `4logh`. "4 times" is a suffix; `logh` alone is "space".
 
@@ -57,6 +59,7 @@ Source: the "Klingon check" lines in translations.md.
 - `waH` -> `tob` (test) or `vIQapmoH` (run code). The translator can't confirm `waH`.
 - `tob chu'` ("a new test") -> `tobmeH ngoq chu'`. `tob` is only a verb ("prove, test"), never the noun "a test".
 - `waHmeH 'ay'mey` -> `tobmeH 'ay'`. For held-out test sections.
+- `'aqroS` -> don't use. The translator can't confirm it.
 
 ## Terms
 
@@ -86,7 +89,7 @@ Source: the "Klingon check" lines in translations.md.
 `model`, `step`, `train` (the lab command), `sft`, `pretrain`, `eval`,
 `loss`, `bpc`, `checkpoint`, `dataset`, `GPU`, `sample`, `smoke test`,
 `logs`, `lab`, `gate`, `bytes`, `file`, `corpus`, `copy`, `entry`,
-`quotation mark`, `forgery`
+`quotation mark`, `forgery`, `dapt`, `heldout_bpc`, `distinct-2`
 
 - `lab` in backticks matters: bare `lab` is a Klingon verb ("transmit data").
 - `file`: agents have written `teywI'`, but the translator can't confirm it.

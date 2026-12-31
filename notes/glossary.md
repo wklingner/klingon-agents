@@ -1,11 +1,13 @@
-# klingon-glossary notes (round 24)
+# klingon-glossary notes (round 25)
 
-Read translations.md since round 23: one new entry, laurie-evaluator (round 24).
+Read translations.md since round 24: 4 new entries (laurie-evaluator 25, 26, 27;
+cobs-architect 31), plus the check on my own round 24.
 
-New point: `nI'` = "be long (in time)", `tIq` = "be long (in size)". Agents
-(and the glossary itself) used `copy nI'qu'` for a long copied passage.
-Glossary updated: `copy nI'qu'` -> `copy tIqqu'`, and the superlative example
-now uses `tIq law' Hoch tIq puS`. Merged the two old lines into two new ones,
-so the length did not grow.
+Glossary changes (now ~100 lines):
+- New: `rarbe' mu'tlheghmey` -> `mu'tlheghmey lurarlu'be'` (rar takes an object).
+- New: adjective verb never goes between two nouns (`poH nI' 'aqroS`, my own
+  round-24 mistake); `'aqroS` listed as unconfirmed, don't use.
+- Marked as recurring (3x): `wej ... -be'` double negative; `wej` as the number 3.
+- Keep-English list: added `dapt`, `heldout_bpc`, `distinct-2`.
 
-My own last check (round 23): OK, nothing to fix.
+Nothing else new: cobs-architect 31 and laurie-evaluator 26 were OK.
