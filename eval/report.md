@@ -34,6 +34,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M) | 21000 | 1 sample, 42 words (20500 skipped) | longest run 2 | 0.585 | n/a | val 1.267 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M, final) | 21919 | 2 prose-prompted samples, 57 + 500 words (21500 skipped) | longest run 5 / 5 | 0.929 / 0.868 | n/a | val 1.266 (from log.md; `logs` now shows only sft.log) | n/a: prose | n/a | n/a |
 | 2026-12-30 | sft-fiction (fiction 21919 init, DAPT on laurie_pretrain.txt; `eval/samples/sft-fiction-45.txt`, section `decode T=0.7 top_p=0.95`) | 45 (best) | 3 | 4.7 / 6 / 0 | 0.923 | 1.74 | 1.370 | 3.7: all parse; long replies drift and contradict ("like you better than anybody" ... "don't care a farthing for you") | n/a: samples file holds no prompts | 3.0: "brother to you", "good fellow", "farthing" sound like him, but "Mamma ... as good as the girls" is a March girl |
+| 2026-12-30 | sft-scenes (fiction 21919 init, DAPT on laurie_scenes.txt; `eval/samples/sft-scenes-40.txt`, section `decode T=0.8 top_p=0.95`, the only full section `samples` shows) | 40 (best) | 8 | 3.8 / 5 / 0 | 0.925 | 1.03 | 1.373 | 3.0: short replies parse; long ones drift (British Museum, "Laurie's right" about himself) | 2.2: only "She's a face to be spoke of" takes up the prompt; flirting -> "a shilling" | 2.5: first person, but county gentlemen / Mr. Froggatt read as Trollope, few of his marks |
 
 ## Best and worst samples
 
@@ -154,3 +155,12 @@ SFT sft-fiction, step 45 (`eval/samples/sft-fiction-45.txt`). Best (section `dec
 Worst (section `decode T=0.5 top_p=0.95`, distinct-2 0.651; a loop that contradicts itself):
 
 > Laurie: I don't want to see anyone, but I don't want to see you. I don't want to be here at all, but I'm sure I want to see you again, and I don't want to see you again.
+
+SFT sft-scenes, step 40 (`eval/samples/sft-scenes-40.txt`, section `decode T=0.8 top_p=0.95`; first run with `Them:` prompts). Best (on the topic: Them says Amy "does it very prettily"):
+
+> Them: Yes, she does it very prettily, and never seems to go too far. ...
+> Laurie: She's a face to be spoke of, and a handsome face. Not that I know, but her features are a look of malevolence.
+
+Worst (Them: "Mother doesn't approve of flirting even in fun, and you do flirt desperately, Teddy."; no link to the prompt):
+
+> Laurie: Not to give you a shilling, or a sixpence a shilling more, so don't accept the remembrance.

@@ -1,0 +1,12 @@
+== sft.log
+sft init /home/wburkhardt/laurie/runs/sft/last.pt step 60 names False config {"vocab": 256, "d_model": 512, "n_layers": 11, "n_heads": 8, "n_kv_heads": 2, "ffn": 1344, "ctx": 1024, "block": 32, "top_k": 16, "window": 256, "rank": 4, "rope_base": 10000.0, "grad_ckpt": true}
+recipe {"lr": 3e-05, "warmup": 10, "wd": 0.1, "micro_bs": 4, "accum": 4, "names": false, "mix": 0.5, "mix_bs": 2, "mix_ctx": 512, "seed": 0, "book_heldout": 0.05, "dapt_steps": 150, "dapt_lr": 0.0001, "dapt_bs": 4, "dapt_accum": 2, "dapt_ctx": 1024, "book": "data/laurie_scenes.txt"}
+book /home/wburkhardt/laurie/repo/data/laurie_scenes.txt: train 226831 bytes, heldout 11939 bytes
+mix 0.5 x 2 chunks of 512 bytes from /home/wburkhardt/laurie/repo/data/laurie_scenes.txt (226831 bytes)
+train 239 conversations 54389 trained bytes; heldout 35 conversations 10389 bytes
+decode book replies n 20 oov 0.057 words/reply 45.9 empty 0 rep3 0.001
+decode T 0.5 top_p 0.95 n 20 oov 0.007 words/reply 40.2 empty 0 rep3 0.057 cut 3
+decode T 0.6 top_p 0.95 n 20 oov 0.014 words/reply 32.1 empty 0 rep3 0.024 cut 2
+decode T 0.7 top_p 0.95 n 20 oov 0.018 words/reply 28.1 empty 0 rep3 0.009 cut 0
+decode T 0.8 top_p 0.95 n 20 oov 0.042 words/reply 38.3 empty 0 rep3 0.008 cut 2
+done best heldout_bpc 1.373 at step 40
