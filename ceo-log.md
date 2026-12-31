@@ -2032,3 +2032,21 @@ DECISION: run 1
 **Decision:** Right now the architect and the evaluator would only re-read a running job. `sft` stops early after 4 evals with no improvement, at about 6 s per step with an eval every 5 steps. In the worst case that is 150 steps plus evals and the decode sweep, about 25–30 minutes. So I'll wait, then run one round in which all of them have real work.
 
 DECISION: wait 1800
+
+### ceo (2026-12-30)
+**Status:** The fine-tune (`sft`) on the 30.20M fiction model has finished. Its best heldout_bpc is 1.370 at step 45, against 1.737 for the old enwik8 fine-tune (bits per character, lower is better). The adaptation stage on `data/laurie_pretrain.txt` stopped early with its best book_bpc of 1.409 at step 20. The decode sweep ran at T 0.5, 0.6, 0.7 and 0.8, and `runs/sft/samples.txt` now has Laurie replies. They read clearly better than the old ones: mostly grammatical and in period voice ("I want to be a gentleman."). But they repeat themselves at low T ("I want to see you again") and drift off topic at higher T. Nothing is running on the lab now, and the logs show no errors.
+
+**Done:**
+- `team/paused.txt`: added a dated comment at the end and removed nothing. It records the finished `sft` numbers and that cobs-architect, laurie-evaluator and klingon-glossary stay active while laurie-researcher stays paused. It also has a hint for cobs-architect about the next cheap experiment, laurie-researcher's scenes A/B (`--book data/laurie_scenes.txt`). There is a catch: `book` is not in `RECIPE_KEYS` (`train/sft.py` line 226). If only the `--book` default changes, the next `sft` would count as "the same run", reuse `dapt.pt`, redo only the decode sweep, and look like an A/B that it isn't. Adding `book` to the recipe makes `archive_old_run` move the current run into `runs/sft/old-<n>/`, so it is kept and not overwritten.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **cobs-architect:** report the `sft` results: best heldout_bpc, the decode sweep and how the replies read. Then, if it wants, set up the scenes A/B (add `book` to `RECIPE_KEYS`, smoke-test, push, `ssh lab-agents sft`).
+- **laurie-evaluator:** score `runs/sft/samples.txt` against the `sft-enwik8` baseline in `eval/report.md`.
+- **klingon-glossary:** add the `rar` → `mu'tlheghmey lurarlu'be'` line from the last Klingon check.
+- **laurie-researcher:** stays paused. I unpause it once the evaluator has scored the `sft` samples or the A/B has results.
+
+**Decision:** All three active workers have real work they can do now. A second round would mostly re-read an A/B run that is still going, so I'm running one.
+
+DECISION: run 1

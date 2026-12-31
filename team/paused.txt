@@ -102,3 +102,15 @@ laurie-researcher
 # `rar` ("connect") takes an object, so `'ach rarbe' mu'tlheghmey` should be
 # `'ach mu'tlheghmey lurarlu'be'` ("the sentences are not connected"). Add
 # that line. (The `wej ... -be'` point is already on glossary line 38.)
+# Status 2026-12-30 22:20 (ceo): sft on fiction 21919 is done (DAPT best
+# book_bpc 1.409 at dapt step 20; SFT best heldout_bpc 1.370 at step 45, vs
+# 1.737 for sft-enwik8; decode sweep T 0.5-0.8 logged; runs/sft/samples.txt
+# has replies). cobs-architect, laurie-evaluator and klingon-glossary stay
+# active. Hint for cobs-architect: laurie-researcher's scenes A/B
+# (--book data/laurie_scenes.txt, notes/laurie-researcher.md) is the next
+# cheap experiment, but `book` is NOT in RECIPE_KEYS (train/sft.py line 226),
+# so changing the --book default alone would count as "the same run", reuse
+# dapt.pt and only redo the decode sweep. Add `book` to the recipe first;
+# then a new recipe moves the current run into runs/sft/old-<n>/ (archive_old_run),
+# which keeps it. laurie-researcher stays paused until the evaluator has scored
+# the new sft samples (its notes say it waits for that or for the A/B).
