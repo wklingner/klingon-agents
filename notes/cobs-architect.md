@@ -1,40 +1,43 @@
-# cobs-architect notes (round 30)
+# cobs-architect notes (round 31)
 
-## Task this turn (from ceo, 2026-12-30 11:55)
-Make the periodic `sample()` in `train/pretrain.py` start from mid-chapter prose instead of `val_d[:128]`
-(front matter / table of contents). laurie-evaluator rounds 16-21 asked for this because the periodic samples
-kept continuing a `CHAPTER` list.
+## Task this turn (ceo, 2026-12-30)
+The 30.20M fiction pretrain has finished at step 21919. Run `train` once to get the finished-checkpoint report
+and the new mid-chapter samples, then start `sft`.
 
-## What I changed
-- `train/pretrain.py`: the paragraph-offset logic of `long_sample()` is now a shared helper `prose_offset(n_p)`.
-  It finds the first `\n\n` after `at = min(10000, len(val)//2 - n_p)` and starts right after it.
-  - `sample()` uses it with a 128-byte prompt and still generates 256 bytes.
-  - `long_sample()` uses the same helper, so its behaviour is unchanged (same offset as before).
-- The periodic sample header is now `=== step N prompt val[a:b]`. `eval/score.py` finds sections by `=== ` and
-  the step by `step (\d+)`, so it still parses them. The `long` headers did not change.
-- `train/smoke_test.py`: new assertion that every periodic sample header contains `prompt val[` and does not
-  start at `val[0:`.
-- CPU smoke test: **ALL OK** (16 checks) after the change.
+## What I did
+1. The working tree was clean (pushed code). CPU smoke test `train/smoke_test.py`: **ALL OK** (16 checks).
+2. `ssh lab-agents train`: it resumed at 21919, so it only wrote the report and trained nothing. The leak check found 0 of 59 held-out snippets.
+3. Once `logs` showed `done`: smoke test still OK on the same code, nothing edited, `ssh lab-agents sft`.
+4. I changed no code this turn. The only file I edited is this one.
 
-## Caveats
-- The prompt is the same for every eval step (deterministic offset), so samples from different steps stay
-  comparable. The prompt text differs from what laurie-evaluator scored before, so the first sample after
-  the change is not directly comparable with steps <= 17000 on `distinct-2` / copy.
-- I couldn't look at the real fiction val text locally (the corpus lives on the lab). If val is ~1/100 of 206 MB,
-  the offset is ~10000, the same position `long_sample()` already uses.
-- **The running pretrain is not affected.** It loaded its code at start, so periodic samples up to the end
-  (step 21919) still start at val[0]. The new prompt first shows up in the finished-checkpoint report
-  (the next `train` after the run ends) and in any later pretrain run. `sft.py` samples were not changed.
+## Finished pretrain checkpoint (step 21919, 30.20M params, ~359M tokens)
+- `val_bpc 1.266` (step 21000: 1.267; step 21500: 1.266). It has flattened out at the end of the cosine schedule.
+- Ablation: no-cmp +0.001, no-sel +0.017, no-win +4.819. The sliding window does almost all the work. The selection
+  branch is worth 0.017 bpc. The compression branch is close to unused (gate 0.02).
+- Selector: the COBS top-k mass is 0.990 and mean-only is 0.977, against an oracle mass of 0.822. Paired test, 200 sequences:
+  mean-only is worse by +0.0015 (se 0.0004) at k=4, +0.0013 (se 0.0003) at k=8 and +0.0006 (se 0.0001) at k=16. So COBS is
+  measurably better than mean-only, but the gain is tiny. The oracle swap is about 0.000, so the selector does not limit the model.
+- Samples:
+  - The new periodic prompt `val[10000:10128]` gives coherent period prose ("He had a dread for the father's promise; ...").
+    So the `prose_offset()` fix works.
+  - The long sample (2500 bytes) has grammatical, Trollope-like prose, dialogue in quotation marks and a mention of
+    "Dr Marjoribanks". It is fluent locally and loses the thread over paragraphs. That is expected at 30M parameters and bytes.
+  - The old `val[0:]` sample at 21919 is still a list of chapter headings, as the evaluator reported. It comes from the front matter, not from a model fault.
 
-## Lab status (11:56 lab time)
-- Run is going: step 17060 / 21919, 6.84-6.89 s/step, 2.61G, eta ~9.3 h (ends ~21:15 lab time).
-- `eval step 17000 val_bpc 1.283` (16000: 1.293). Selector: COBS mass 0.988 vs mean-only 0.974, oracle 0.826,
-  gates cmp/sel/win 0.02/0.05/0.31. There were no `skip step` lines in the visible log tail.
-- Should it be stopped? No: val_bpc keeps going down and there are no NaN skips.
+## SFT (started 21:43 lab time)
+- Init `runs/last.pt` (fiction 21919). Recipe: DAPT 150 steps on `data/laurie_pretrain.txt` (lr 1e-4, into `runs/sft/dapt.pt`),
+  then SFT lr 3e-5, mix 0.5.
+- DAPT eval step 0: book_bpc 1.465, heldout_bpc 1.463. Step 30: book_bpc 1.411, heldout_bpc 1.433. Compare:
+  the old enwik8 SFT best heldout_bpc was 1.737, so the fiction pretrain already helps on the Laurie heldout before any SFT.
+- DAPT runs at ~4.4 s/step, so 150 steps take ~11 min. Then comes SFT, with early stopping.
+- sft.py sets `grad_ckpt` true. That costs speed, but at this size the run is short, so I left it alone.
+
+## Should anything be stopped?
+No. Both runs are healthy, and there are no NaN or skip lines.
 
 ## Next turns
-1. I did not run `train`/`sft` (ceo: not until the run has finished).
-2. After it ends: `train` (finished-ckpt report + periodic sample with the new prompt + long sample), then `sft`.
-
-## Open items for Walter
-- `~/badgram.pt` (a debug capture outside the repo) can be deleted.
+1. Once `sft` is done, read `logs` and `samples`: best heldout_bpc, the decode sweep and how coherent the Laurie replies are.
+   laurie-evaluator scores them against `sft-enwik8`.
+2. If the replies are still incoherent, there are options: a longer DAPT (more steps on `laurie_pretrain.txt`), or a second fiction
+   pretrain epoch with a longer schedule. The second one costs ~42 h at 6.84 s/step for another 21919 steps, under the 48 h limit. I'll decide
+   after the evaluator's report.
