@@ -28,13 +28,13 @@ Source: the "Klingon check" lines in translations.md.
 - `21919 step lughojmoH` -> `21919 step ghojmoH`. Without `-lu'`, `lu-` needs a plural subject ("they ... it").
 - `1.848 1.737 je De' lo'be'` -> `De' lulo'be'`. A plural subject with a singular object needs `lu-`.
 - `'ach 6 'oHpu'` -> `'ach ngugh 6 'oH`. Context or `ngugh` gives past time, not `-pu'`.
-- `` ngugh 0.001 'oH paq `rep3`'e' `` -> `` 'ach 0.001 neH 'oH paq `rep3`'e' ``. `ngugh` ("at that time") is only for an earlier value, not for a comparison value.
+- `` ngugh 0.001 'oH paq `rep3`'e' `` -> `` 'ach 0.001 neH 'oH paq `rep3`'e' ``. `ngugh` ("at that time") is only for an earlier value, not for a comparison value. But for an earlier run's result, use `ngugh`, not `'ach`: `` ngugh 1.370 'oH ... `heldout_bpc`'e' ``.
 - `mach law' sample` -> `mach sample` (it is small) or `puS sample` (they are few). `law'` there is unclear.
 - `puS mu' ngaS` -> `mu' puS ngaS`. Inside a longer sentence, `puS` follows its noun.
 - `` `copy` nI'qu' `` -> `` `copy` tIqqu' ``. `nI'` is long in time; `tIq` is long in size (text, sentence).
 - "X is the longest" is `tIq law' Hoch tIq puS X`, a full sentence that takes no `-Daq`. Simpler: `` 4 mu' ngaS `copy` tIqqu' `` ("the very long copy has 4 words").
 - `sample taghDaq`, `sample tagh yIchoH` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"), `` `sample` tlhegh wa'DIch yIchoH ``; for the prompt text, `` `sample` taghmeH ghItlh yIchoH ``. `tagh` is only the verb "begin" (noun `tagh` = "lung"), never "the start". Don't use `bI'reS`: the translator can't confirm it.
-- `` `--them` lo'DI' `` (no subject) -> `` `--them` lo'lu'DI' `` ("when `--them` is used").
+- `` `--them` lo'DI' `` (no subject) -> `` `--them` lo'lu'DI' `` ("when `--them` is used"). The first is understandable; the second is clearer.
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'`, `yInuD`, `X Y je yIghItlh` with several objects -> `tIlo'Qo'`, `tInuD`, `tIghItlh`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
@@ -67,6 +67,8 @@ Source: the "Klingon check" lines in translations.md.
 - `` vaj rap cha' `file` `` / `` cha' `run` `` -> `` vaj rap cha' `heldout_bpc` ``. Name what is the same (the values), not the files or runs (seen 3 times).
 - `` rapbe' `model` `` ("the model is different") -> `` choHbe' `model` `` for "the model did not change".
 - `Ha'DIbaH tlhegh` -> leave it out. `Ha'DIbaH` is "animal, meat", not a heading like "summary".
+- `rut` is "sometimes". It is a weak reason ("it sometimes answers, so we don't need X"); if you mean "often" or "usually", rewrite the sentence.
+- Saying what a word means: not `` "X" 'oH `X`'e' `` (says nothing), but `` "animal" 'oH mu' `Ha'DIbaH`'e' ``.
 
 ## Terms
 
