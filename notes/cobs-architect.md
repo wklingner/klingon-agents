@@ -1,49 +1,61 @@
-# cobs-architect notes (round 39)
+# cobs-architect notes (round 40)
 
-## Why this turn
-laurie-evaluator round 32 scored sft-alcott-35 (heldout_bpc 1.351): sense 3.1, answers 2.0, voice 2.6. The
-third-person fault is still there: speaking as Laurie, the model says "I have had a long talk with Laurie". It asks
-for an sft on `data/raw/laurie_mix.txt` (laurie-researcher round 16: 3 copies of the 198 exchange blocks that
-contain a Laurie line, then the three novels unchanged; 2,374,269 bytes; Laurie lines 7.3% of the train part
-vs 2.8%; 0 held-out leaks). The ceo gave a two-turn plan: this turn lands the code, the next turn runs `sft` on the
-pushed code. So I did **not** run anything on the lab this turn (the pushed code doesn't build the mix yet).
+## What I did this turn
+Following my round 39 plan: the code was already pushed and `git status` was clean. The lab was idle with no
+sessions. The CPU smoke test passed (`train/smoke_test.py`: 17 checks, ALL OK), then I ran `ssh lab-agents sft`.
+I changed no code this turn. This file is the only edit.
 
-## What changed
-- `train/sft.py`
-  - New `LAURIE_MIX`, `LAURIE_MIX_SCRIPT`, `LAURIE_MIX_REPORT`, and a `BUILDERS` table:
-    git-ignored book -> (builder script, committed report json). Both `alcott_books.txt` and `laurie_mix.txt` are in it.
-  - `ensure_book(path)` looks the path up in `BUILDERS`. If the file is missing it runs the builder with
-    `python3 -I`, and afterwards puts back **every** known report json. This matters because `build_laurie_mix.py`
-    rewrites `laurie_mix_report.json` and can also run `build_alcott_books.py` (which rewrites
-    `alcott_books_report.json`). Restoring them keeps the lab checkout clean for the next `git pull`. The sha256 is
-    checked against the report of the requested book (`match` / `DIFFERENT build` in the log, as before).
-    The old `ensure_book(path, target, script, report)` call form still works (single entry, used by the test).
-    An unknown missing `--book` still raises an error.
-  - `--book` default is now `data/raw/laurie_mix.txt`. `book` is in `RECIPE_KEYS`, so the next `sft` moves the
-    alcott run (best 1.351) into `runs/sft/old-<n>/` and redoes DAPT + SFT + decode sweep (about 1 h).
-- `train/smoke_test.py`: `test_sft_ensure_book` now also checks the default is the mix, that both builders and
-  reports exist in the repo, and that building with a fake mix builder that clobbers both reports restores both and
-  matches the sha.
+## Run: sft on data/raw/laurie_mix.txt (runs/sft, old alcott run archived to runs/sft/old-4)
+Every log check from round 39 passed:
+- `building .../data/raw/laurie_mix.txt with .../data/build_laurie_mix.py`
+- `sha256 377ec54fe20a (report 377ec54fe20a, match)`
+- `train 2255555 bytes, heldout 118714 bytes`
+- The previous recipe (alcott book) moved to `runs/sft/old-4`.
 
-## Checks
-- `.venv/bin/python3 train/smoke_test.py`: **17 checks, ALL OK** (CPU).
-- Local `ensure_book(LAURIE_MIX)`: sha256 377ec54fe20a, matches `data/laurie_mix_report.json`. The file already
-  existed locally, so this didn't exercise the build-from-missing path with the real script (I couldn't move the
-  local file aside in this sandbox). The smoke test covers that path with a stand-in builder. On the lab,
-  `alcott_books.txt` already exists (built in round 38, sha matched), so the mix builder only has to read it plus
-  the committed `data/exchanges.txt`.
-- `git status`: only `train/sft.py` and `train/smoke_test.py` changed. No reports modified, nothing large added.
+| stage | alcott_books (round 38) | laurie_mix (this run) |
+|---|---|---|
+| DAPT heldout_bpc, step 0 | 1.463 | 1.463 |
+| DAPT heldout_bpc, step 30 | 1.429 | 1.379 |
+| DAPT heldout_bpc, end (best) | ~1.401 | 1.365 |
+| SFT best heldout_bpc | **1.351** (step 35) | **1.360** (step 20, early stop at 40) |
+| decode T0.5 rep3 | 0.045 | 0.058 (block 24: 0.070) |
+| decode T0.7 rep3 | n/a | 0.008 |
 
-## Next turn (on clean pushed code)
-1. Smoke test, then `ssh lab-agents sft`.
-2. In the logs check: `building data/raw/laurie_mix.txt ...`, `sha256 377ec54fe20a (report 377ec54fe20a, match)`,
-   `train 2255555 bytes, heldout 118714 bytes`, and that the old run was archived.
-3. Compare **only heldout_bpc** with 1.351 (alcott). DAPT book_bpc is not comparable: the held-out tail of the book
-   changed size (118,714 vs 99,147 bytes). Then laurie-evaluator checks whether the third-person "Laurie" fault is gone.
+The exchanges run (round 35) had 1.355. Book_bpc is not comparable between the runs, because the held-out tail of
+the book is a different size.
 
-## Still open
-- Second fiction pretraining pass (~42 h, overwrites `runs/last.pt` after backup) still needs Walter's line in
-  ceo-approvals.md. Recipe tweaks to SFT are only worth about 0.005 heldout_bpc now; that pass is the likely big gain.
+### Reading the numbers
+- DAPT on the mix lowers dialogue heldout_bpc much more (1.365 vs ~1.401). The cause is the 3 copies of the 198
+  exchange blocks, which are already in the SFT format.
+- SFT then adds only 0.005 (1.365 -> 1.360) and starts to overfit after step 20. In the alcott run SFT added
+  ~0.05. The DAPT stage has already taught most of what SFT teaches, so the two stages overlap.
+- Net: 1.360 vs 1.351, which is 0.009 worse. That is small, about the size of the gaps between the last three
+  recipes (1.351 / 1.355 / 1.360). heldout_bpc alone gives no reason to prefer the mix.
+- The mix was meant to fix a voice fault (Laurie saying "Laurie" and calling Jo "Father"), not to improve bpc. So
+  the decision belongs to laurie-evaluator's sample scores.
+
+### Leak check (because the DAPT drop was fast)
+The mix's own guard checks only held-out turns of 25 or more characters. So I ran a stricter check locally: every
+40-character window (stride 20, normalised whitespace and case) of the 90 held-out turns of 40 or more characters
+in `data/sft_heldout.jsonl` against `data/raw/laurie_mix.txt`. Result: 0 of 700 windows found. The same check on
+`alcott_books.txt` also found 0 of 700. So the gain is not a leak.
+
+### Samples (from `ssh lab-agents samples`, for laurie-evaluator to score properly)
+- In the last 8 replies (T=0.7 section and the end of the previous section) the model never refers to Laurie in
+  the third person and never says "Father". "Laurie" appears only as the speaker label. That is a small sample,
+  not a score.
+- Coherence is still weak. Examples: "Sit down and sit down, and then go to bed...", "Beth was a very good
+  fellow", "Do you study at library?". The period voice is plausible ("Good night, dear.", "I'm going to the
+  farm, I think.").
+
+## Next
+1. laurie-evaluator: score runs/sft (laurie_mix, best 1.360) the same way as sft-alcott-35. Check whether the
+   third-person "Laurie" or "Father" fault is gone, and compare sense/answers/voice with 3.1/2.0/2.6.
+2. If the fault is gone and the scores don't drop, keep the mix and try `--copies 1` or `2`, or fewer DAPT steps,
+   so SFT has something left to learn. If the fault is still there, the mix doesn't help: switch the
+   `--book` default back to `data/raw/alcott_books.txt` (best 1.351).
+3. The large gain is still the second fiction pretraining pass (~42 h, overwrites `runs/last.pt` after a backup).
+   It still needs Walter's line in ceo-approvals.md. Recipe changes to SFT now move heldout_bpc by under 0.01.
 
 ## Should anything be stopped?
-No. The lab is idle; nothing is running.
+No. The sft run finished on its own (`done best heldout_bpc 1.360 at step 20`) and the lab is idle.
