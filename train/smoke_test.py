@@ -552,6 +552,15 @@ def test_sft_script():
         smp = open(os.path.join(out, 'samples.txt'), encoding='utf-8').read()
         assert '=== best step' in smp, smp[-300:]
         assert '=== decode T=0.5' in smp and '=== decode T=1' in smp, smp[-300:]
+        # decode sections parse with eval/score.py: prompt lines + a [book: ...] per reply
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('score', os.path.join(ROOT, 'eval', 'score.py'))
+        score = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(score)
+        decs = [s for s in score.sections(smp) if s[0].startswith('decode T=')]
+        assert len(decs) >= 2 and all(len(it) == 2 for _, it in decs), decs
+        assert all(b for _, it in decs for _, _, b in it), decs
+        assert any(pr for _, it in decs for pr, _, _ in it), decs
         # finished run, same recipe: no training, only best.pt samples + decode sweep
         r = subprocess.run(cmd + ['--steps', '5'], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr

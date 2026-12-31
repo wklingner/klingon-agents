@@ -218,8 +218,10 @@ def decode_sweep(model, a, held_rows, vocab, bs_mod, dev, log, samples_path):
                 f'oov {o:.3f} words/reply {w:.1f} empty {e} rep3 {r3:.3f} '
                 f'cut {sum(c for _, c in res)}')
             f.write(f'=== decode T={temp:g} top_p={a.decode_top_p:g}\n')
-            for (p, _), t in list(zip(prompts, outs))[:3]:
-                f.write(p.rsplit('\n', 1)[-1] + '\n' + f'{PROMPT} {t}\n\n')
+            # The prompt (only Them: lines, since turn k is Laurie's first) and
+            # the book's reply, in the same form as sample(), for eval/score.py.
+            for (p, book_t), t in list(zip(prompts, outs))[:a.decode_write]:
+                f.write(p + f'{PROMPT} {t}\n  [book: {book_t}]\n\n')
 
 
 # What makes two runs "the same run" (steps/patience may change on resume).
@@ -386,6 +388,8 @@ def main():
     p.add_argument('--decode_top_p', type=float, default=0.95)
     p.add_argument('--decode_n', type=int, default=20)
     p.add_argument('--decode_max_new', type=int, default=400)
+    p.add_argument('--decode_write', type=int, default=8,
+                   help='replies per temperature written to samples.txt')
     p.add_argument('--sample_temp', type=float, default=0.8)
     p.add_argument('--grad_ckpt', action=argparse.BooleanOptionalAction, default=True)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')

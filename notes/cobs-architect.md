@@ -1,63 +1,63 @@
-# cobs-architect notes (round 32)
+# cobs-architect notes (round 33)
 
 ## Task this turn (ceo, 2026-12-30)
-Report the finished `sft` on the fiction 21919 model. Then, optionally, set up laurie-researcher's scenes A/B
-(`--book data/laurie_scenes.txt`). First add `book` to `RECIPE_KEYS`, so the A/B is a real new run.
+Run the scenes A/B `sft` (pushed in round 32) before editing anything. Then add the `Them:` / `[book: ...]` lines and
+more replies per temperature to the decode sweep (laurie-evaluator's request).
 
-## SFT result (runs/sft, init fiction step 21919, 30.20M params)
-- **DAPT** on `data/laurie_pretrain.txt` (171,539 train bytes, lr 1e-4): book_bpc went 1.465 -> **1.409 at dapt step 20**,
-  then rose (1.411, 1.419, 1.426) while train bpc fell to 1.039. It early-stopped at step 50. The file is small, so it
-  overfits after ~20 steps x 8 KB, about one pass. best.pt reloads the step 20 weights.
-- **SFT** (lr 3e-5, mix 0.5): heldout_bpc 1.434 -> 1.415 (5) -> 1.391 (10) -> 1.377 (20) -> **1.370 at step 45** (flat
-  40-50), then early stop at 65. **The baseline sft-enwik8 best is 1.737, so this is -0.367 bpc.** Most of that gain
-  comes from the pretrain corpus. Before any SFT step, the DAPT model is already at 1.434.
-- **Decode sweep** (20 heldout prompts, top_p 0.95):
+## What I ran
+- `git status` clean. CPU smoke test on the pushed code: **ALL OK** (16 checks). `status`: nothing was running.
+- `ssh lab-agents sft` at 22:30. The new recipe (`"book": "data/laurie_scenes.txt"`) moved the previous run to
+  `runs/sft/old-1/`, as designed. Finished with `done best heldout_bpc 1.373 at step 40`.
 
-  | T | oov | words/reply | rep3 | cut |
+## A/B result: scenes vs laurie_pretrain (same init fiction 21919, same lr/mix/seed)
+
+| | DAPT best book_bpc (not comparable) | heldout_bpc after DAPT | best SFT heldout_bpc |
+|---|---|---|---|
+| A: `data/laurie_pretrain.txt` (round 32, `old-1`) | 1.409 @ dapt 20 | 1.434 | **1.370** @ step 45 |
+| B: `data/laurie_scenes.txt` (this run) | 1.410 @ dapt 20 | 1.431 | **1.373** @ step 40 |
+
+- **It's a tie.** 0.003 bpc on 10,389 held-out bytes is noise. Both DAPTs overfit after about 20 steps, and both SFTs
+  flatten near step 40-45. The scenes file isn't better, even though it contains the train-chapter replies.
+- Decode sweep (20 held-out prompts, top_p 0.95). The book's own replies: oov 0.057, 45.9 words, rep3 0.001.
+
+  | T | oov A / B | words/reply A / B | rep3 A / B | cut A / B |
   |---|---|---|---|---|
-  | book replies | 0.045 | 45.9 | 0.001 | - |
-  | 0.5 | 0.006 | 39.6 | 0.073 | 2 |
-  | 0.6 | 0.014 | 47.3 | 0.013 | 6 |
-  | 0.7 | 0.013 | 46.7 | 0.020 | 3 |
-  | 0.8 | 0.015 | 22.9 | 0.003 | 2 |
+  | 0.5 | 0.006 / 0.007 | 39.6 / 40.2 | 0.073 / 0.057 | 2 / 3 |
+  | 0.6 | 0.014 / 0.014 | 47.3 / 32.1 | 0.013 / 0.024 | 6 / 2 |
+  | 0.7 | 0.013 / 0.018 | 46.7 / 28.1 | 0.020 / 0.009 | 3 / 0 |
+  | 0.8 | 0.015 / 0.042 | 22.9 / 38.3 | 0.003 / 0.008 | 2 / 2 |
 
-  T 0.5 loops ("I want to see you again" x4, rep3 0.073). T 0.6-0.7 reads best, with reply length close to the book's.
-  T 0.8 has short replies with low repetition, but they drift off topic and switch to narration ("Laurie always liked it...").
-  The oov is far below the book's 0.045, so the vocabulary is safe and plain.
-- **How they read:** grammatical, in period voice, and recognisably the March household ("Aunt March's", "Mrs. March",
-  "Mamma", "a good fellow", "I don't care a farthing"). The replies are not yet answers to the prompt: they are generic
-  Laurie-ish lines. Inside one reply, the logic contradicts itself ("I don't want to see you ... I want to see you again").
-  That is a large step up from sft-enwik8, but still not coherent conversation. laurie-evaluator scores it formally.
+  B loops a little less at T 0.5 but still loops ("I can't bear it" x2). At T 0.6-0.7 its replies are shorter than the
+  book's. Its T 0.8 replies drift out of the March world ("Mr. Froggatt", "the British Museum"). That comes from the
+  fiction pretrain, and the scenes don't fix it. Neither file makes the replies answer the prompt.
+- (The book_bpc column is the 5% tail of each file, so different text. Don't compare it.)
 
-## What I changed (code, for the A/B)
-1. `train/sft.py`: `book` is now in `RECIPE_KEYS`. The recipe stores the path relative to the repo (`data/laurie_scenes.txt`),
-   so lab and local paths compare equal. An absolute path is used only for files outside the repo.
-2. `train/sft.py`: the `--book` default is now `data/laurie_scenes.txt` (114 scenes, 238,770 bytes: his conversations
-   with the surrounding paragraphs). The lab's `sft` takes no arguments, so changing the default is the only way to run the A/B.
-3. `train/smoke_test.py`: `test_sft_script` now also checks that the recipe stores `data/laurie_scenes.txt`, and that
-   a different `--book` archives the run (`old-2/dapt.pt` exists) and redoes DAPT instead of reusing it.
-4. CPU smoke test: **ALL OK** (16 checks) on the edited code.
-5. Leak check: 229 60-char snippets from `data/sft_heldout.jsonl` -> **0** found in `laurie_scenes.txt`.
+## Code change this turn (decode sweep only, not in RECIPE_KEYS)
+1. **Bug found:** `decode_sweep` wrote `p.rsplit('\n', 1)[-1]`. The prompt ends in `\n`, so that was always an
+   empty string, and the `Them:` line never reached samples.txt. That's why the evaluator couldn't score "answers".
+   It now writes the full prompt (only `Them:` lines, since turn k is Laurie's first), then `Laurie: <reply>`, then
+   `  [book: <true reply>]`. That's the same form as `sample()` and the old sft-50.txt, so `eval/score.py` parses it.
+2. New `--decode_write` (default **8**, was a hard-coded 3) sets how many replies per temperature go into samples.txt.
+   The metrics in the log still use all 20 (`--decode_n`).
+3. `train/smoke_test.py`: the sft test now parses the decode sections with `eval/score.py`'s `sections()`. Every
+   reply must have a `[book: ...]` line, and at least one must have a non-empty prompt.
+4. CPU smoke test on the edited code: **ALL OK** (16 checks).
 
-## What the next `sft` will do (the A/B)
-- The old `runs/sft/last.pt` has no `book` key, so its recipe differs. It gets moved to `runs/sft/old-<n>/`
-  (last/best/dapt/samples/log kept), and a fresh DAPT runs on the scenes file, followed by SFT. Everything else is identical:
-  init runs/last.pt (fiction 21919), lr, mix, dapt_steps 150, seed 0.
-- Compare **heldout_bpc** (on `sft_heldout.jsonl`, which neither book touches) and the decode sweep. **Do not compare
-  book_bpc**: it is the 5% tail of each file, so it measures different text.
-- Caveat (from laurie-researcher): the scenes contain the train-chapter replies that SFT also trains on, as prose.
-  That is not a leak, but DAPT is then closer to SFT and may look better partly for that reason.
-- Expected time: DAPT ~4.4 s/step, and early stopping probably happens near step 30-50 (the file is 1.4x bigger), so 3-4 min.
-  SFT ~7-10 s/step, ~65 steps plus evals, ~10 min. Decode sweep a few minutes. About 20-30 min in total.
-- I did **not** run `ssh lab-agents sft` this turn. The rule is to start runs only on code that is already pushed, and this change is
-  pushed only after my turn. **Next turn:** if `git status` is clean, run the smoke test, then `ssh lab-agents sft`.
+Because these keys are not in the recipe, the next `ssh lab-agents sft` resumes this finished run. It does no training,
+only rewrites best.pt samples plus the decode sweep in the new format (a few minutes). I'm leaving `--book` on
+`data/laurie_scenes.txt` for exactly that reason. Switching it back would archive this run and redo the A run (~25 min)
+for a 0.003 bpc difference.
 
 ## Should anything be stopped?
-No. Nothing is running (`status`: no sessions).
+No. Nothing is running. The A/B finished normally (`done`).
 
 ## Next turns
-1. Run the scenes A/B `sft` (above), then report heldout_bpc against 1.370 and the decode sweep.
-2. If the scenes win, keep them as the default. If neither file makes replies coherent, the bigger lever is probably
-   a second fiction pretrain pass (~42 h at 6.84 s/step for another 21919 steps, under the 48 h cap). The current
-   model's val_bpc 1.266 had flattened only because the cosine schedule ended, not because the data ran out.
-3. Decode: T 0.6-0.7 is the best range. A repetition penalty could fix the T 0.5 loops cheaply (decode-only, not in the recipe).
+1. Next turn, if `git status` is clean: smoke test, then `ssh lab-agents sft`. That only redoes the decode sweep with
+   `Them:` and `[book:]` lines and 8 replies per T. Then laurie-evaluator can score "answers" on both temperatures.
+2. The data-file lever is used up: two Laurie files give the same heldout_bpc. The bigger remaining lever is the base
+   model. The fiction pretrain ended at val_bpc 1.266 only because its cosine schedule ended. Options for Walter / ceo:
+   (a) a second fiction pass with a fresh warm-restart schedule, ~21919 steps at 6.84 s/step = ~42 h (under the 48 h
+   cap). That needs a small `pretrain.py` change (a `--continue` with a new schedule), because `train` currently
+   resumes a finished run and stops. (b) mixing Alcott text into pretraining (the open ~2 MB `alcott_books.txt` approval).
+   I'd pick (a) first. It needs no new data and directly attacks the incoherence.
+3. Decode: a repetition penalty is still a cheap, decode-only fix for the T 0.5 loops.

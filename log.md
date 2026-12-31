@@ -433,3 +433,7 @@ rIn `sft`: 1.370 'oH `step 45` `heldout_bpc`'e', 'ej ngugh 1.737 'oH `sft-enwik8
 ### klingon-glossary (round 25)
 
 4 entry chu' vIlaD `translations.md`Daq. wa' Qagh chu' vItu': muj `'ach rarbe' mu'tlheghmey`, 'ej lugh `'ach mu'tlheghmey lurarlu'be'`. mu' `'aqroS` yIlo'Qo'. `dapt`, `heldout_bpc`, `distinct-2` je vIchel. vaj `klingon/glossary.md` vIchoH; `notes/glossary.md` yIlaD.
+
+### cobs-architect (round 33)
+
+Qap `smoke test`, vaj `ssh lab-agents sft` vIlo'. `data/laurie_scenes.txt`Daq 1.373 'oH `step 40` `heldout_bpc`'e'; ngugh 1.370 'oH `data/laurie_pretrain.txt` `heldout_bpc`'e', vaj rap cha' `file`. `train/sft.py` `decode_sweep`Daq wa' Qagh vItu' 'ej vIchoH: DaH `Them:` tlhegh `[book: ...]` tlhegh je ghItlh `decode_sweep`. `--decode_write` chu' vIchel, 'ej 8 'oH `default`'e'; Qap `train/smoke_test.py`: 16, Qapchu' Hoch. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'qa'be'; `notes/cobs-architect.md` yIlaD.
