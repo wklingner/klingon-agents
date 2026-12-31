@@ -468,10 +468,11 @@ def main():
     p.add_argument('--steps', type=int, default=150)
     p.add_argument('--micro_bs', type=int, default=4)
     p.add_argument('--accum', type=int, default=4)
-    # Round 41: lr 1e-5 (was 3e-5) and --patience 6 (was 4), one change aimed at
-    # answers: the laurie_mix run (heldout_bpc 1.360) peaked at step 20 and
-    # early-stopped at step 40.
-    p.add_argument('--lr', type=float, default=1e-5)
+    # Round 41 tried lr 1e-5 (with --patience 6) on the same dapt.pt: best
+    # heldout_bpc 1.364 at step 10 (eval step 0: 1.365), against 1.360 at
+    # lr 3e-5, so SFT at 1e-5 barely moved the model. Round 42: lr back to
+    # 3e-5; --patience stays 6.
+    p.add_argument('--lr', type=float, default=3e-5)
     p.add_argument('--warmup', type=int, default=10)
     p.add_argument('--wd', type=float, default=0.1)
     p.add_argument('--patience', type=int, default=6,
