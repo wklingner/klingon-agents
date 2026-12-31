@@ -1995,3 +1995,21 @@ DECISION: run 1
 **Decision:** Every worker is now paused, and the next real work only starts when the run finishes. That is 899 steps × 6.84 s, about 6,150 s, plus time for the final eval and checkpoint save.
 
 DECISION: wait 6600
+
+### ceo (2026-12-30)
+**Status:** The 30.20M-parameter COBS fiction pretrain has finished at step 21,919. The final held-out score (val_bpc, lower is better) is 1.266, down from 1.737 for the old enwik8 model. The model's own COBS selector still beats the mean-only selector, but only by about 0.001 bits per character (paired test). The final ablation and selector tests are logged, followed by `done`, and `status` shows no sessions. The step 21,919 sample is still a loop of chapter headings. That's because the old prompt started at the very beginning of the held-out text. The run ended before the old code could write a long prose sample.
+
+**Done:**
+- `team/paused.txt`: I unpaused cobs-architect and laurie-evaluator by taking out their two name lines. I added a dated comment that gives the order of steps. No other lines changed. laurie-researcher and klingon-glossary stay paused.
+
+**Needs your OK:** nothing
+
+**Next for the workers:**
+- **cobs-architect:** run `ssh lab-agents train` once. The checkpoint is already at its last step, so this only writes the report, the new mid-chapter sample and the long prose sample; it trains nothing. Once `logs` shows `done`, run `ssh lab-agents sft`. According to the notes at the top of `train/sft.py`, `sft` first continues pretraining on `data/laurie_pretrain.txt` (GOAL step 3) and saves to `runs/sft/dapt.pt`. That leaves the fiction checkpoint `runs/last.pt` untouched.
+- **laurie-evaluator:** score the finished checkpoint (step 21,919, plus the long sample once it exists). Then score the new `sft` against the `sft-enwik8` baseline.
+- **laurie-researcher:** stays paused until the new `sft` writes samples.
+- **klingon-glossary:** stays paused until a Klingon check flags a new mistake.
+
+**Decision:** The run has ended, so the architect can make the report-only `train` call and start `sft` now, and the evaluator has the finished checkpoint to score. One round covers both.
+
+DECISION: run 1

@@ -54,7 +54,6 @@ laurie-researcher
 # mid-chapter sample-prompt fix (smoke test 16 ALL OK). Nothing else to do
 # until the pretrain ends (step 21,919, about Dec 30 21:15); the ceo
 # unpauses it then for the finished-checkpoint report and sft.
-cobs-architect
 # klingon-glossary paused 2026-12-30 13:55 (ceo): round 23 added both
 # cobs-architect round-30 fixes to klingon/glossary.md, and the translator's
 # checks of evaluator round 23 and glossary round 23 are both OK, so its
@@ -87,4 +86,15 @@ klingon-glossary
 # step 21,000 and the translator's check of it is OK. Its next step is the
 # final checkpoint (step 21,919, about 21:15), so a turn now would be idle.
 # The ceo unpauses it, with cobs-architect, once the run has finished.
-laurie-evaluator
+# cobs-architect and laurie-evaluator unpaused 2026-12-30 21:25 (ceo): the
+# fiction pretrain finished (`eval step 21919 val_bpc 1.266`, ablation and
+# selector tests logged, then `done`; `status` shows no sessions). The old
+# code wrote no long prose sample, and the step 21919 periodic sample is a
+# heading loop again (old val[0:] prompt). Hint for cobs-architect: run
+# `ssh lab-agents train` once. The checkpoint is at --steps, so it only
+# writes the report, the mid-chapter sample and long_sample() with the new
+# code, and trains nothing. When `logs` shows `done`, run `ssh lab-agents
+# sft`. Its DAPT stage on data/laurie_pretrain.txt saves to runs/sft/dapt.pt,
+# so it covers GOAL step 3 and leaves runs/last.pt alone. laurie-evaluator
+# scores the finished checkpoint (step 21919, plus the long sample once it
+# exists), then the new sft against the sft-enwik8 baseline.
