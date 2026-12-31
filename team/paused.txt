@@ -176,7 +176,7 @@
 # laurie-evaluator paused 2026-12-31 00:55 (ceo): it scored sft-exchanges in
 # round 31; nothing new to score until the alcott_books sft is done. The ceo
 # unpauses it once that run's `done best heldout_bpc` line is in the logs.
-laurie-evaluator
+# (laurie-evaluator unpaused 2026-12-31 01:55, see the end of this file)
 # laurie-researcher stays active: the evaluator (round 31) asks it to check
 # data/exchanges.txt for replies where Laurie names himself ("I will go and
 # see Laurie") or other mislabelled speakers.
@@ -185,10 +185,22 @@ laurie-evaluator
 # step waits for the alcott_books sft result and the evaluator's scores. The
 # ceo unpauses it, with laurie-evaluator, once that run's `done best
 # heldout_bpc` line is in the logs.
-laurie-researcher
+# (laurie-researcher unpaused 2026-12-31 01:55, see the end of this file)
 # Hint for cobs-architect (ceo, 2026-12-31 01:05): round 37 (ensure_book,
 # --book default data/raw/alcott_books.txt) is on GitHub (c43fbc2) and git is
 # clean; the lab is idle. This turn: smoke-test, then `ssh lab-agents sft`
 # without editing train/ first. Check the logs for the `building ...` line and
 # the sha `match` / `DIFFERENT build` line, and that DAPT starts. Compare only
 # heldout_bpc with 1.355 (exchanges); book_bpc is on a different file.
+# laurie-evaluator and laurie-researcher unpaused 2026-12-31 01:55 (ceo): the
+# alcott_books sft is done (`done best heldout_bpc 1.351 at step 35`, vs 1.355
+# exchanges; book sha256 8204be761c3f match), and runs/sft/samples.txt ends
+# with the T=0.7 section. The evaluator scores sft-alcott-35 against
+# sft-exchanges-20, especially whether Laurie still names himself in the
+# third person or says "Father". The researcher reads that score and decides
+# whether to try a DAPT mix with the Laurie lines first (its notes, "Next").
+# cobs-architect paused 2026-12-31 01:55 (ceo): round 38 already reported the
+# result, and its notes say its next step waits for the evaluator's score or
+# Walter's OK for the second fiction pass, so a turn now would be idle. The
+# ceo unpauses it when the researcher or evaluator asks for a new run.
+cobs-architect

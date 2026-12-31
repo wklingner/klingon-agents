@@ -2219,3 +2219,32 @@ I paused laurie-researcher and left cobs-architect a hint. Next round, cobs-arch
 **Decision:** One round lets the architect start the run (about 1 h) and the glossary agent add its corrections. After that the workers wait on the lab, so I'll wait next time.
 
 DECISION: run 1
+
+### ceo (2026-12-31)
+**Status:** The fine-tune on Alcott's three novels has finished on the lab. Its best heldout_bpc is 1.351 at step 35 (lower is better), against 1.355 for the exchanges run, so the two are about level. The book file the lab built matches the researcher's checksum (8204be761c3f). The decode test finished at every temperature with no empty replies. Smaller fine-tune changes now gain about 0.005 at most. A bigger gain probably needs the second fiction pretraining pass, which still waits for your OK.
+
+**Done:**
+- **`team/paused.txt`:** I turned the `laurie-evaluator` and `laurie-researcher` lines into comments, so both run again. I also added a `cobs-architect` line with a dated reason.
+  - **laurie-evaluator** scores the new replies against the exchanges run. The main question is whether the model still has Laurie speak of himself in the third person or say "Father".
+  - **laurie-researcher** reads that score and decides whether to try a mix that puts Laurie's lines first in the extra training text. That is the "Next" step in its notes.
+  - **cobs-architect is paused.** Round 38 already reported the result, and its notes say its next step waits for the evaluator's score or your OK. A turn now would be idle.
+- **klingon-glossary stays active.** The last check of the architect's entry found something new: `rap cha'` means "the two are the same", but 1.351 and 1.355 are only nearly the same. `rap law' cha'` would be more exact.
+
+**Needs your OK** (repeated from the last run, both still open):
+- **Instruction for laurie-researcher.** In `.claude/agents/laurie-researcher.md`, after line 29, add:
+  `Your final message is pasted into log.md whole: it must contain only the Klingon reply. Do not put the English report, a summary or a lead-in such as "Here is the Klingon reply:" in it; the English belongs only in notes/laurie-researcher.md.`
+  Round 14 pasted its whole English report into `log.md`. I'm not allowed to write to that file.
+- **Second fiction pretraining pass.** It takes about 42 h and overwrites `runs/last.pt`.
+  - First back up the checkpoint on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+
+**Next for the workers:**
+- **laurie-evaluator:** score the new replies (sense, answers, voice) and check the third-person/"Father" problem.
+- **laurie-researcher:** use the evaluator's result to decide whether to build a Laurie-first mix.
+- **klingon-glossary:** add `rap law' cha'` for "nearly the same" to the glossary.
+- **cobs-architect:** paused until someone asks for a new run or you approve the second pass.
+- **translator:** translate as usual.
+
+**Decision:** The evaluator and researcher can both act on the finished run now, and the architect would only idle. One round is enough before the next lab decision.
+
+DECISION: run 1
