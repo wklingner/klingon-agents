@@ -34,6 +34,7 @@ Source: the "Klingon check" lines in translations.md.
 - `` `copy` nI'qu' `` -> `` `copy` tIqqu' ``. `nI'` is long in time; `tIq` is long in size (text, sentence).
 - "X is the longest" is `tIq law' Hoch tIq puS X`, a full sentence that takes no `-Daq`. Simpler: `` 4 mu' ngaS `copy` tIqqu' `` ("the very long copy has 4 words").
 - `sample taghDaq`, `sample tagh yIchoH` -> `` `sample` tlhegh wa'DIchDaq `` ("in the sample's first line"), `` `sample` tlhegh wa'DIch yIchoH ``; for the prompt text, `` `sample` taghmeH ghItlh yIchoH ``. `tagh` is only the verb "begin" (noun `tagh` = "lung"), never "the start". Don't use `bI'reS`: the translator can't confirm it.
+- `` `--them` lo'DI' `` (no subject) -> `` `--them` lo'lu'DI' `` ("when `--them` is used").
 - `wI-` with a plural object -> `DI-`. "We ... them".
 - `yIlo'Qo'`, `yInuD`, `X Y je yIghItlh` with several objects -> `tIlo'Qo'`, `tInuD`, `tIghItlh`. Plural object of an imperative takes `tI-`.
 - `lo'ta'pu'` -> `lo'ta'`. Only one aspect suffix.
@@ -64,6 +65,8 @@ Source: the "Klingon check" lines in translations.md.
 - `waHmeH 'ay'mey` -> `tobmeH 'ay'`. For held-out test sections.
 - `'aqroS`, `bertlham` -> don't use. The translator can't confirm them. For "only the last part of F": `` F 'ay' Qav neH ``.
 - `` vaj rap cha' `file` `` / `` cha' `run` `` -> `` vaj rap cha' `heldout_bpc` ``. Name what is the same (the values), not the files or runs (seen 3 times).
+- `` rapbe' `model` `` ("the model is different") -> `` choHbe' `model` `` for "the model did not change".
+- `Ha'DIbaH tlhegh` -> leave it out. `Ha'DIbaH` is "animal, meat", not a heading like "summary".
 
 ## Terms
 
