@@ -12,7 +12,7 @@ Source: the "Klingon check" lines in translations.md.
 - `X rap Y`, `X rapchugh` -> `rap X Y je`, `rapchugh X`. `rap` ("be the same") takes no object, so what is the same goes after it (seen 4 times; also `` cha' mI' `rap`chugh `` -> `` `rap`chugh cha' mI' ``).
 - `step 500 val_bpc 2.263 'oH` -> `2.263 'oH step 500 val_bpc'e'`. "X is Y" is `Y 'oH X'e'`; for a person use `ghaH`: `Laurie ghaH jatlhwI''e'` ("the speaker is Laurie").
 - `step Qagh ghaj` -> `Qagh ghajchugh step`. "If a step has an error"; the subject follows the verb.
-- `X muj; Y lugh` -> `muj X, 'ej lugh Y`. A verb after a noun turns into an adjective ("the wrong X"), so it is not a sentence (seen twice, also in a glossary entry).
+- `X muj; Y lugh` -> `muj X, 'ej lugh Y`. A verb after a noun turns into an adjective ("the wrong X"), so it is not a sentence. This also applies to a quoted phrase: `` muj `cha' mI' rap`chugh`, 'ej lugh `rapchugh cha' mI'` ``, `` lugh `Laurie ghaH jatlhwI''e'` `` (seen 4 times, 3 of them in glossary-keeper entries).
 - `veb mIwDaq` -> `mIw vebDaq`. `veb` follows its noun.
 - `wa'DIch De'` -> `De' wa'DIch`. An ordinal follows its noun.
 - `teywI' wej`, `Qagh chu' wa'` -> `wej teywI'`, `wa' Qagh chu'`. A counting number goes before the noun (and before its adjective).
