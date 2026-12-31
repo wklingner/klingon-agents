@@ -32,6 +32,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | pretrain (fiction, 30.20M) | 19000 | 1 sample, 46 words (18500 skipped) | longest run 3 | 1.000 | n/a | val 1.273 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 20000 | 1 sample, 45 words (19500 skipped) | longest run 3 | 1.000 | n/a | val 1.271 (not heldout) | n/a: prose | n/a | n/a |
 | 2026-12-30 | pretrain (fiction, 30.20M) | 21000 | 1 sample, 42 words (20500 skipped) | longest run 2 | 0.585 | n/a | val 1.267 (not heldout) | n/a: prose | n/a | n/a |
+| 2026-12-30 | pretrain (fiction, 30.20M, final) | 21919 | 2 prose-prompted samples, 57 + 500 words (21500 skipped) | longest run 5 / 5 | 0.929 / 0.868 | n/a | val 1.266 (from log.md; `logs` now shows only sft.log) | n/a: prose | n/a | n/a |
 
 ## Best and worst samples
 
@@ -136,3 +137,11 @@ Pretrain, step 20000 (`eval/samples/fiction-20000.txt`; one sample; three headin
 Pretrain, step 21000 (`eval/samples/fiction-21000.txt`; one sample; only a loop of "Chapter II/IV/XV..." headings, no prose; 20500 skipped):
 
 > Captain Chapter II. Chapter II. Chapter IV. Chapter IV. Chapter IIV. Chapter IV. Chapter V. Chapter IV. Chapter IIV.
+
+Pretrain, step 21919, final model (`eval/samples/fiction-21919.txt`, section `step 21919 long 2500 bytes, prompt val[10000:10512]`; first prose-prompted sample: grammatical Trollope-like narration with dialogue, but the plot does not hold together; 21500 skipped):
+
+> "I am sorry for it, my dear, for your sake." And she had also of course made her love beautiful, and would not say such a word as that. He had never heard of it.
+
+Worst in the same model: the old "hapter" prompt (section `step 21919`) still gives headings and name lists:
+
+> Recommended to Cousin Henry Going Cousin Henry Thoroughbung, Two Henry Major and Mr Rokesmith from the White Hart LIII

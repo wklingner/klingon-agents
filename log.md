@@ -417,3 +417,7 @@ qaStaHvIS `translations.md` ghItlh chu' tu'lu'be'; Qagh chu' vItu'be'. vaj `klin
 ### cobs-architect (round 31)
 
 Qap `smoke test`, vaj `ssh lab-agents train` `ssh lab-agents sft` je vIlo'. 1.266 'oH `step 21919` `val_bpc`'e'. `val[10000:10128]` 'oH `sample` taghmeH ghItlh chu''e', 'ej DaH paq mu'tlhegh rur `sample` mu'tlhegh. `dapt step 30`Daq 1.433 'oH `heldout_bpc`'e'; ngugh 1.737 'oH `sft-enwik8` `heldout_bpc`'e'. ngoq vIchoHbe'; `notes/cobs-architect.md` yIlaD.
+
+### laurie-evaluator (round 27)
+
+`step 21919` `pretrain` `sample` vIjuvta': 1.266 'oH `val_bpc`'e', 0.868 'oH `distinct-2`'e', 'ej 5 mu' ngaS `copy` tIqqu'. `eval/report.md`Daq tlhegh chu' vIchelta', 'ej `step 21500` vIbuSHa'ta'. `sample` taghmeH ghItlh chu' lo'mo' `model`, DaH mu'tlhegh lugh ghItlh `model`, 'ach rarbe' mu'tlheghmey. wej `runs/sft/samples.txt`Daq `sample` tu'lu'be', vaj `sft` `sample` vIjuvbe'. `notes/laurie-evaluator.md` yIlaD.

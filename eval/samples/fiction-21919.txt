@@ -1,0 +1,42 @@
+== runs/samples.txt
+
+CHAPTER III Laetitia Malahide May Shall at the Brooke Loan and Italy of Alcides Som
+
+=== step 21000
+hapter II
+
+Captain Chapter II. Chapter II. Chapter IV. Chapter IV. Chapter IIV. Chapter IV. Chapter V. Chapter IV. Chapter IIV. Chapter IV. Chapter VI. Chapter IX. Chapter XIV. Chapter XV. Chapter XVI. Chapter XVI. Chapter XVII. Chapter XV. Chapter XIV. Ch
+
+=== step 21500
+hapter I
+
+Considerably excited on the Sunday precincts of the Moysto Town
+
+Chapter II at Vauxe.
+
+Chapter IV. Mr. Beatrice Strong.
+
+Chapter V. Beaumanoir V. Boarding at the Carlton I. Beauchamp Street.
+
+Chapter II. By Mr. Beauchamp.
+
+Chapter III. By Chapter
+
+=== step 21919
+hapter 2
+
+Chapter 14
+
+Chapter XII
+
+Recommended to Cousin Henry Going Cousin Henry Thoroughbung, Two Henry Major and Mr Rokesmith from the White Hart LIII Shower Chatterils and Gazathems, Short Life Court, Short Steynham, Short Lazarus, and Boston. The Whit
+
+=== step 21919 prompt val[10000:10128]
+eart and be deceived. He had a dread for the father's promise; his mother must keep the truth all out of her mind; but then he was out of her own mind, and she could not be a shock to him. He had said nothing about it, but he had spoken to her as far as he
+
+=== step 21919 long 2500 bytes, prompt val[10000:10512]
+of weakness, such as the repelled energy and the most selfish affection.
+
+So now she said, that in less than an hour she would be in earnest and trusting to her selfishness, and come to be reasoned by the old passionate soul, the world with whom she was to die. The suspicion that the light was a mistaken consolation to Dr Marjoribanks was in truth a fear which would have seemed to have all discovered that her love was present where the life was perpetuated. Her simplicity was so much the more fortunate and hard, the more intense in her strength and increased her triumph. But the effort had been so exceedingly comfortable for her that she was too far from considering the welfare of her father. She felt that she had no friend who did not love her from what she had seen in sin. This profession was more of a straitened opinion than ever it had been in her behaviour. But that which she had asked herself to tell her lover had made her demand that he should ask the question which he had been making, should the state of things be born of her had been blamed. She was to blame the man for thinking that she would be safe. She had not seen him, though she had seen him and then taken her hand. "I am sorry for it, my dear, for your sake." And she had also of course made her love beautiful, and would not say such a word as that. He had never heard of it. She had asked him at last to be his wife, and he had been silent on the subject. The thing was so good,--so cruel, so disrespectful, so generous, so angry, that he could not be made to believe that he had given his own property to her. And now that he was married it was no bad taste for the buying, and certainly not with all the world. But there was no one there but a dozen who did not care about what was said to them. "You don't care about things, do you?" said the girl, who took the very next to the horse, and who was standing at the front door at her right hand. There was nothing more than that a man of fifteen hundred a year who was to be his son, and he was to be the father of his own mother. Then the alliance seemed to him an ever-incredible truth. And now he had sunk in his throat and at the thought of what had happened to him that night. And there had been a few words spoken between them that he had wronged her in the matter. Now that this was to be submitted, he might perhaps be allowed to let the matter be undone. But the present thought would not be of any use. He was not in love with her as to money down to h
+
+== runs/sft/samples.txt

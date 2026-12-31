@@ -1,0 +1,16 @@
+== sft.log
+sft init /home/wburkhardt/laurie/runs/last.pt step 0 names False config {"vocab": 256, "d_model": 512, "n_layers": 11, "n_heads": 8, "n_kv_heads": 2, "ffn": 1344, "ctx": 1024, "block": 32, "top_k": 16, "window": 256, "rank": 4, "rope_base": 10000.0, "grad_ckpt": true}
+recipe {"lr": 3e-05, "warmup": 10, "wd": 0.1, "micro_bs": 4, "accum": 4, "names": false, "mix": 0.5, "mix_bs": 2, "mix_ctx": 512, "seed": 0, "book_heldout": 0.05, "dapt_steps": 150, "dapt_lr": 0.0001, "dapt_bs": 4, "dapt_accum": 2, "dapt_ctx": 1024}
+book /home/wburkhardt/laurie/repo/data/laurie_pretrain.txt: train 171539 bytes, heldout 9029 bytes
+mix 0.5 x 2 chunks of 512 bytes from /home/wburkhardt/laurie/repo/data/laurie_pretrain.txt (171539 bytes)
+train 239 conversations 54389 trained bytes; heldout 35 conversations 10389 bytes
+dapt 150 steps x 8 chunks of 1024 bytes, lr 1.0e-04
+dapt eval step 0 book_bpc 1.465 heldout_bpc 1.463
+dapt step 10 loss 0.8912 bpc 1.286 gnorm 0.34 lr 1.00e-04 3.94s/step | book_bpc 1.417 heldout_bpc 1.441 (best)
+dapt step 20 loss 0.8855 bpc 1.277 gnorm 0.32 lr 9.89e-05 4.36s/step | book_bpc 1.409 heldout_bpc 1.434 (best)
+dapt step 30 loss 0.7857 bpc 1.134 gnorm 0.33 lr 9.55e-05 4.37s/step | book_bpc 1.411 heldout_bpc 1.433
+dapt step 40 loss 0.7563 bpc 1.091 gnorm 0.34 lr 9.02e-05 4.36s/step | book_bpc 1.419 heldout_bpc 1.440
+dapt step 50 loss 0.7202 bpc 1.039 gnorm 0.35 lr 8.31e-05 4.37s/step | book_bpc 1.426 heldout_bpc 1.448
+dapt early stop: 3 evals without a new best
+dapt done: best book_bpc 1.409 at dapt step 20; saved /home/wburkhardt/laurie/runs/sft/dapt.pt
+eval step 0 heldout_loss 0.9941 heldout_bpc 1.434
