@@ -1,0 +1,60 @@
+{
+  "file": "exchanges.txt",
+  "heldout_chapters": [
+    "jb-05",
+    "lm-21",
+    "lw-17",
+    "lw-32",
+    "lw-44"
+  ],
+  "blocks": 1132,
+  "lines": 5406,
+  "counts": {
+    "paragraphs that end a run (run-on/thought/forgery)": 88,
+    "held-out chapters skipped": 5,
+    "lines over CTX dropped": 14
+  },
+  "bytes": 687213,
+  "words": 135751,
+  "bytes_by_book": {
+    "Little Women": 341458,
+    "Little Men": 171834,
+    "Jo's Boys": 173922
+  },
+  "labels": {
+    "Them": 2977,
+    "Jo": 550,
+    "Laurie": 515,
+    "Meg": 205,
+    "Amy": 148,
+    "Dan": 122,
+    "Nat": 109,
+    "Demi": 98,
+    "Tommy": 77,
+    "Bhaer": 75,
+    "Nan": 71,
+    "Beth": 62,
+    "Daisy": 56,
+    "Mrs. March": 53,
+    "Rob": 48,
+    "Emil": 27,
+    "Stuffy": 25,
+    "Josie": 24,
+    "Jack": 21,
+    "Ned": 19,
+    "Ted": 19,
+    "John Brooke": 18,
+    "Sallie": 17,
+    "Dolly": 13,
+    "Franz": 11,
+    "Bess": 11,
+    "Mary": 9,
+    "Fred": 7,
+    "Aunt March": 7,
+    "Hannah": 6,
+    "Father": 6
+  },
+  "laurie_line_share": 0.095,
+  "heldout_leaks": 0,
+  "sha256": "b60d134e75ae98ff584c8045dee7de1cd0b7b4b9567bd04bb6aeb8f7e793b851"
+}

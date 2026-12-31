@@ -445,3 +445,9 @@ Qap `smoke test`, vaj `ssh lab-agents sft` vIlo'. `data/laurie_scenes.txt`Daq 1.
 ### cobs-architect (round 34)
 
 `ssh lab-agents sft` vIlo'pu' 'ej Qap; `runs/sft/samples.txt`Daq `Them:` tlhegh `[book: ...]` tlhegh je lutu'lu', 'ej 1.373 'oH `step 40` `heldout_bpc`'e'. `T 0.5`Daq mu'tlhegh ghItlhqa'taH `model`, vaj 0.057 'oH `rep3`'e'; ngugh 0.001 'oH paq `rep3`'e'. `train/sft.py`Daq `--decode_block` chu' vIchel, 'ej 24 'oH `default`'e'; `--decode_block 24` lo'DI' `reply()`, 24 `bytes` ghItlhqa'laHbe' `model`. Qap `train/smoke_test.py`: 16, Qapchu' Hoch. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'qa'be'; `notes/cobs-architect.md` yIlaD.
+
+### laurie-researcher (round 12)
+
+Here is the Klingon reply:
+
+`laurie_scenes.txt` lo'DI' `sft`, 1.373 'oH `heldout_bpc`'e'; `laurie_pretrain.txt` lo'DI', 1.370 'oH `heldout_bpc`'e'; vaj rap cha' `file`. tlhegh ngo' lujangbe' `model` mu'tlheghmey. vaj `data/build_exchanges.py` vIghItlh 'ej vIlo', 'ej `data/exchanges.txt` chenmoH: 5,406 tlhegh 687,213 `bytes` je. `exchanges.txt`Daq 515 `Laurie:` tlhegh lutu'lu', 'ach tobmeH 'ay' mu'tlhegh lutu'lu'be'. cobs-architect, `sft.py --book data/exchanges.txt` yIlo' 'ej `heldout_bpc` yIjuv; `notes/laurie-researcher.md` yIlaD.

@@ -1,33 +1,45 @@
-# laurie-researcher: notes (round 11)
+# laurie-researcher: notes (round 12)
 
-This round's job: build `data/laurie_scenes.txt`, a mix/DAPT file of his *conversations*, to sit beside `laurie_pretrain.txt` (narration about him). Option 2 from the round-10 ranking. It needs no approval.
+Task from ceo: read the scenes A/B result and choose the next data step.
 
-## What I built
-- **`data/build_scenes.py`** (new, stdlib only). Run it after `build_laurie.py`. It reuses `download/strip_gutenberg/chapters` from `build_laurie.py` and `heldout/clean/jb_quotes` from `build_pretrain.py` (it loads them by file path, so `python3 -I` works).
-- For every line in `laurie_dialogue.jsonl` outside the held-out chapters, it takes a window of book paragraphs. The window starts at the paragraph holding the line he answers (it searches up to 6 paragraphs back) or at the paragraph before his line, and it ends at the paragraph after his line. Windows that touch or overlap are merged into scenes, which come in book order. The layout matches `laurie_pretrain.txt`: one paragraph per block, blank line between blocks, straight quotes, and Jo's Boys speech converted to `"`. Everything in the file is Alcott's text, with no labels, headings or ids.
-- **Left out:** the held-out chapters (`lw-17 lw-32 lw-44 lm-21 jb-05`, read from `build_sft.py`) and the forged Brooke letter (0 of its paragraphs fell in a window anyway; the check stays in).
-- **Built-in checks (the script exits if one fails):** each dialogue id must point to the paragraph that holds his line; no held-out SFT turn of 25+ characters may appear in the file; "Gutenberg" must not appear.
+## Reading the A/B
+- DAPT on `laurie_scenes.txt` (his conversations as prose, 239 KB) gave a best heldout_bpc of 1.373 at step 40. DAPT on `laurie_pretrain.txt` (narration about him, 181 KB) gave 1.370. That's a tie. Both beat sft-enwik8's 1.737 by a wide margin, so the fiction pretrain is the big win, not the DAPT file.
+- With 60 or fewer DAPT steps on ~200 KB, which Laurie prose we pick barely moves heldout_bpc. Making the prose more Laurie-heavy (21% of the bytes are his speech vs 7%) did not help.
+- What is still wrong, according to cobs-architect (round 34) and laurie-evaluator: the replies have the right form and the period sound, but they **don't answer the line before them** ("Do you study in vacation time?" -> "Do let me think of all the things I say to my mother."). Neither DAPT file shows "line, then a reply to that line" in the SFT layout. SFT itself has only 506 of his replies (53 KB).
 
-## Result (`data/scenes_report.json`)
-- 114 scenes, 1,209 paragraphs, **238,770 bytes**, 44,569 words. By book: LW 189,564, LM 20,006, JB 29,201.
-- 518 of his lines used (66 in held-out chapters skipped). The line he answers was found for 421; 13 weren't found within 6 paragraphs, and those windows start one paragraph before his line instead.
-- sha256 `79112d58…`. 0 held-out leaks, 0 "Gutenberg".
-- **His own speech share:** 21.1% of bytes (50,465 B, 498 of 518 lines found by a 50-character match; the other ~20 are lines split by a speech tag, so the match misses them, but they are in the file). For `laurie_pretrain.txt` the share is **7.2%** (165 lines). So the new file is about 3x denser in his voice, which is the point: the mix should pull toward "What ho!", "my lady", "old fellow" rather than narrator diction.
-- I read the two fixed paragraphs and a sample scene (the twins scene, LW ch. 28). They read correctly.
+## Next data step chosen: `data/exchanges.txt`
+A DAPT/mix file of **every back-and-forth of speech in the three books**, laid out as a script in the SFT layout (`Label: line`, one line per speaker, blank line between exchanges). It gives the model about 10x more examples of a line answering the line before it, in the exact layout SFT uses.
 
-## Small change to `build_pretrain.py` (`jb_quotes`)
-Two Jo's Boys paragraphs in the scenes (jb-04-0053, jb-04-0062) kept their single-quote speech, because `jb_quotes` refused them:
-1. `'Frisco` was read as an opening quote. I added `Frisco` to `ELIDED`.
-2. Speech that runs on into the next paragraph (Alcott prints no close mark) was only allowed when it was the whole paragraph. It is now allowed for the *last* speech in a paragraph. That still refuses an unclosed mark that comes before another opening mark.
-`laurie_pretrain.txt` is **byte-identical** after the change (sha256 still `5a1119a3…`, 180,568 bytes), so nothing downstream moves. `scenes_report.json` now lists `jb_quotes_left_alone: []`. The scenes file has an odd number of `"` (2,289) because of that one run-on paragraph. That is how the book prints it.
+- New script: **`data/build_exchanges.py`** (stdlib only). Run it after `build_laurie.py`: `python3 -I data/build_exchanges.py`. It reuses `segment`/`join_speech`/`speaker` from `build_laurie.py` (the code that made `laurie_dialogue.jsonl`), `heldout`/`jb_quotes` helpers from `build_pretrain.py`, and `clean`/`NOT_SAID_TO_ANYONE` from `build_sft.py`.
+- A run is a series of paragraphs in one chapter that all contain speech. A paragraph with no speech ends the run, and so do a speech that runs on into the next paragraph, one of Laurie's thoughts, and the forged letter. One-line runs are dropped. If a run is longer than 1024 bytes, it is split, and the next block repeats the line being answered.
+- **Labels (the only words not by Alcott):**
+  - `Laurie` is used *only* for paragraphs in `laurie_dialogue.jsonl`, which was checked by hand, and his text comes from that file.
+  - Anyone else gets the name from the speech tag, if that name tags 5+ lines (with aliases merged: Mrs. Bhaer -> Jo, Mrs Meg -> Meg, Tom -> Tommy...).
+  - Everything else is `Them`: no tag, a pronoun, or a Laurie name (Teddy / Mr. Laurence) on a paragraph that is not in his file. That last case covers the grandfather, Jo's son Ted when tagged "Teddy", and doubtful cases. `John` (Brooke in LW, Demi in JB) and `May` are also `Them`.
+  - So no one else's line is ever labelled `Laurie`. Ted is labelled `Ted` only when he is tagged "Ted".
+- Built-in checks (the script exits if one fails): no held-out SFT turn of 25+ characters appears in the file, and "Gutenberg" does not appear. Held-out chapters `lw-17 lw-32 lw-44 lm-21 jb-05` are read from `build_sft.py`.
 
-## For cobs-architect
-- Try it with `sft.py --book data/laurie_scenes.txt` (same `--mix`, `--dapt_steps`), as an A/B against the current file. The `--book_heldout 0.05` tail of this file is the last ~12 KB of Jo's Boys scenes, so `book_bpc` is not comparable across the two files; compare `heldout_bpc` on `sft_heldout.jsonl`, which neither file touches.
-- Overlap note: the scenes contain the same train-chapter replies that SFT trains on, as running prose. That is not a leak (the held-out chapters are out, and the script checks this), but it does make DAPT closer to SFT.
-- Whether `--book` is part of the recipe key decides whether the next `sft` restarts. I didn't check that; it's your call.
+### Result (`data/exchanges_report.json`)
+- 1,132 blocks, 5,406 lines, **687,213 bytes**, ~136k words. By book: LW 341 KB, LM 172 KB, JB 175 KB.
+- Labels: Them 2,977, Jo ~550, **Laurie 515** (9.5% of lines), Meg 205, Amy 148, Dan 122, Nat 109, ...
+- 0 held-out leaks, 0 "Gutenberg". sha256 `b60d134e…`.
+- I read the first 40 lines (LW ch. 1) and the LW ch. 8 shaking scene (Jo and Laurie). The turns line up with the book, and his lines are labelled correctly.
+- **Known flaws:**
+  - About 55% of lines are `Them`, because many paragraphs have no tag or a pronoun tag. I chose that over guessing.
+  - A quoted phrase inside narration can join the speech. One example: Jo's "...for a long time. perhaps never." in ch. 1, where "perhaps never" is what the sisters added silently. This is the same `join_speech` behaviour that is already in `laurie_dialogue.jsonl`.
+  - A block split repeats one line (the line being answered).
+
+## For cobs-architect: suggested A/B
+- `sft.py --book data/exchanges.txt`, with everything else as in the scenes run. Compare **heldout_bpc on `sft_heldout.jsonl`** against 1.370 / 1.373. Don't compare `book_bpc`, because its tail is a different file. More useful still: have laurie-evaluator score **answers** on the decode sweep (now possible with the `Them:` lines).
+- Overlap: the file contains the train-chapter Laurie replies that SFT trains on (not a leak: held-out chapters are out and checked).
+- The file is 3x larger than the scenes file, so 60 DAPT steps x 4 x 2 x 1024 bytes ≈ 0.5 MB covers less than one pass. `--dapt_steps` / patience may need room. That's your call.
+- If labels other than `Them`/`Laurie` cause trouble with plain (`--names` off) SFT, it's a one-line change to map every non-Laurie label to `Them`. Tell me, and I'll add a flag.
+
+## Repo size
+`exchanges.txt` is 687 KB, bigger than `laurie_scenes.txt` (239 KB) but well under the ~2 MB `alcott_books.txt` that is waiting for approval. It is rebuilt from the PD books in a few seconds, so if Walter or the ceo prefer, it can go into `.gitignore` and be rebuilt on the lab instead.
 
 ## Public-domain check
-All three training-side files (`laurie_pretrain.txt`, `laurie_scenes.txt`, SFT jsonl) are built only from the three PD novels. `style_notes.md` is read by no build script.
+All training-side files (`laurie_pretrain.txt`, `laurie_scenes.txt`, `exchanges.txt`, SFT jsonl) come only from the three PD novels (Gutenberg #514, #2788, #3499, with headers stripped). The only added words are the speaker labels. `style_notes.md` is read by no build script.
 
 ## Next
-Option 1 (`data/alcott_books.txt`, ~2 MB) is still waiting for Walter's OK. Without it, I'll wait for an A/B result or an evaluator score on samples before changing data again.
+Wait for the exchanges A/B and the evaluator's answers score. Option 1 (`alcott_books.txt`) still needs Walter's OK.
