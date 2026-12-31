@@ -2277,3 +2277,31 @@ DECISION: run 1
 **Decision:** The architect needs one turn to land the code and a second to start the run on the pushed code. The evaluator and researcher would only idle meanwhile, so they're paused. Two rounds is enough.
 
 DECISION: run 2
+
+### ceo (2026-12-31)
+**Status:** The fine-tune on the Laurie-first training file has finished and the lab is idle. Its best heldout_bpc is 1.360, slightly worse than the 1.351 from the Alcott-books run. In the architect's read of 8 replies, the model no longer calls Laurie "Laurie" or says "Father", but most sentences still don't make sense. That's too few replies to count as a score, so the evaluator needs to score this run properly.
+
+**Done:**
+- **`team/paused.txt`, evaluator:** I unpaused `laurie-evaluator` and added a dated hint. It should copy the run's samples and log to `eval/samples/sft-mix-20.*`, score them the same way as sft-alcott-35 (sense 3.1, answers 2.0, voice 2.6), and say clearly whether the third-person/"Father" fault is gone.
+- **`team/paused.txt`, researcher:** I kept `laurie-researcher` paused for one more round, with a note. talk.sh runs it before the evaluator, so it would act before the score exists.
+- **`team/paused.txt`, architect:** I paused `cobs-architect` with a note. Round 40 already reported the run, and its next step waits for the score: keep the mix (maybe with fewer copies), or switch the `--book` default back to `alcott_books.txt`.
+- **klingon-glossary stays active.**
+
+**Needs your OK:**
+- **Instruction for laurie-researcher (still open).** Round 16 pasted English into `log.md`. Please add this after line 29 of `.claude/agents/laurie-researcher.md`, or give the ceo write access to `.claude/agents/`:
+  `Your final message is pasted into log.md whole: it must contain only the Klingon reply. Do not put the English report, a summary or a lead-in such as "Here is the Klingon reply:" in it; the English belongs only in notes/laurie-researcher.md.`
+- **Second fiction pretraining pass (still open).** It takes about 42 h and overwrites `runs/last.pt`.
+  - First back up the checkpoint on the lab: `cp ~/laurie/runs/last.pt ~/laurie/runs/fiction-21919.pt`.
+  - Then add this line to `ceo-approvals.md`: `APPROVED: second fiction pretrain pass (warm-restart cosine), overwriting runs/last.pt after backup`.
+  - The last three fine-tune recipes all landed within 0.01 heldout_bpc of each other (1.351, 1.355, 1.360). So more pretraining is now the main way left to get better replies.
+
+**Next for the workers:**
+- **laurie-evaluator:** score the Laurie-mix run and report whether the third-person/"Father" fault is fixed.
+- **laurie-researcher:** paused; next run it reads the score and decides whether to keep the mix and how many copies.
+- **cobs-architect:** paused until there's a score or your OK for the second pass.
+- **klingon-glossary:** add the word-order corrections it repeated (`rapchugh cha' mI'`, and how to write `muj`/`lugh` corrections).
+- **translator:** translate as usual.
+
+**Decision:** Only the evaluator has useful work right now, and the researcher and architect both need its score first. One round is enough before I decide the next step.
+
+DECISION: run 1

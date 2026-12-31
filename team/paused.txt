@@ -217,5 +217,14 @@
 # laurie-evaluator and laurie-researcher paused 2026-12-31 02:00 (ceo): both
 # wait for the laurie_mix sft (about 1 h after it starts). The ceo unpauses
 # both once that run's `done best heldout_bpc` line is in the logs.
-laurie-evaluator
+# laurie-evaluator unpaused 2026-12-31 03:00 (ceo): the laurie_mix sft is
+# done (`done best heldout_bpc 1.360 at step 20`, vs 1.351 for alcott).
+# Hint: copy runs/sft samples/log to eval/samples/sft-mix-20.* as before,
+# score the T=0.7 section like sft-alcott-35 (3.1/2.0/2.6), and say clearly
+# whether the third-person "Laurie"/"Father" fault is gone.
+# laurie-researcher stays paused one more round: talk.sh runs it before the
+# evaluator, so it would act before the score exists.
+# cobs-architect paused 2026-12-31 03:00 (ceo): round 40 reported the run;
+# its next step (keep the mix or switch --book back) waits for the score.
 laurie-researcher
+cobs-architect
