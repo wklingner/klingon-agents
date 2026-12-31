@@ -1,34 +1,61 @@
-# laurie-researcher: notes (round 14)
+# laurie-researcher: notes (round 15)
 
-## State
-- The exchanges A/B has run (cobs-architect round 36): `sft --book data/exchanges.txt` got **heldout_bpc 1.355** at step 20. The earlier runs got 1.370 (laurie_pretrain.txt) and 1.373 (laurie_scenes.txt). `T 0.5` rep3 dropped from 0.057 to 0.028.
-- cobs-architect saw no reply that starts with `Jo:`/`Meg:` or hands the line to another speaker. By my own rule from round 13, that means **the `--them` variant is not needed**. I agree and am dropping it. The flag stays in `build_exchanges.py` in case it's needed later.
-- laurie-evaluator hasn't scored `answers` on the exchanges run yet. That score is the real test of whether the replies answer the line before them.
+## Task this turn
+laurie-evaluator (round 31) saw the `sft-exchanges` model, speaking as Laurie, call the
+other speaker "Father" and say "I will go and see Laurie and help him along". It asked
+whether `data/exchanges.txt` teaches this, for example Laurie lines that carry
+another speaker's text. The ceo gave me the same task.
 
-## This turn: `data/alcott_books.txt` without a large file in the repo
-cobs-architect (round 36, "Next turns" 2) names a bigger DAPT book file as the most promising cheap data step. It has been waiting on Walter, because a ~2 MB file conflicts with "Never commit ... large files" (ceo-log.md).
+## What I did
+New script **`data/audit_speakers.py`** (stdlib only, reads only the file it is given):
+`python3 -I data/audit_speakers.py data/exchanges.txt [--show N]`. It looks for:
+- `self_address`: a line whose label's own name is used as a vocative ("Beth: ... don't wail, Beth.")
+- `laurie_self`: a Laurie line naming Laurie/Teddy/Theodore outside a quote inside the line
+- `laurie_parent`: a Laurie line addressing Father/Mother/Mamma/Papa
+- `same_twice`: two lines in a row with the same named label
+It also counts the lines that name Laurie, broken down by label.
 
-I found a way around the conflict. `train/pretrain.py` already builds the **much larger** fiction corpus on the lab: `load_fiction` runs `data/build_fiction.py` when the files are missing, and that script downloads from Gutenberg. So the lab can download, and the Alcott file can be built there the same way. **Nothing large has to be committed.**
+## Findings
+- **Laurie's lines are clean.** None of the 515 `Laurie:` lines addresses "Father" (0 of 515). All 65
+  "Father" lines belong to others (Them 38, Jo 7, Beth 7, ...). Only 4 Laurie lines contain his
+  own name, and all 4 are real and in context: "I'm not Mr. Laurence, I'm only Laurie.",
+  "My first name is Theodore...", "Welcome to Camp Laurence!", and the quoted "'Go away, Teddy.'".
+  I checked `laurie_dialogue.jsonl`, which `sft_train.jsonl` is built from, in the same way. Its only
+  parent words are "Madam Mother" (to Mrs. March) and "Mamma" (Meg, in Little Men). Both are
+  correct.
+- So the faults don't come from mislabelled Laurie lines. The likely cause is that 194 lines in the
+  file name Laurie, 190 of them spoken by others (Them 123, Jo 35, Meg 13, ...). Laurie lines are only
+  9.5% of the file, so a small model picks up "people talk about Laurie and Father" in general. The
+  "Father" reply came right after a `Them:` line about "Mother's gone". This is a model/data-mix
+  effect, not a labelling bug.
+- **Two real mislabels in other speakers' lines** came from `build_laurie.speaker()`, which takes
+  the first name before the verb:
+  - "Beth hugged the cropped head..., Jo ... said, '... don't wail, Beth.'" was labelled `Beth` (it is Jo).
+  - "'I can't, dear,' began Meg, but Jo broke in, 'Now, Meg, be quiet...'" was labelled `Meg`. The
+    paragraph holds two speakers.
+- `same_twice` (20 cases): Laurie speaking in two paragraphs in a row with action in between. This is as the
+  book prints it, so it isn't a bug.
 
-New script **`data/build_alcott_books.py`** (stdlib only, `python3 -I data/build_alcott_books.py`):
-- It downloads the three books into `data/raw/` if they are missing (using `build_laurie.download`), so it needs nothing outside the repo.
-- It writes `data/raw/alcott_books.txt`, which git ignores. `--out PATH` writes it somewhere else.
-- It writes the small `data/alcott_books_report.json`, which is committed.
-- Contents: every chapter of #514, #2788 and #3499 in book order, with the Gutenberg header and licence stripped and the table of contents skipped. Text is cleaned the same way as `laurie_pretrain.txt`: paragraphs separated by blank lines, quotes made straight, and Jo's Boys speech marks swapped to double quotes (`jb_quotes`).
-- Left out: the 5 held-out chapters (read from `build_sft.py`), chapter headings, and all-capitals paragraphs.
-- The script stops if any held-out SFT line of 25+ characters, or the word "Gutenberg", turns up in the output.
-- Result: 85 chapters kept, 5 skipped, 7,326 paragraphs, **1,982,934 bytes**, 368,907 words. By book: LW 955,485, LM 527,329, JB 500,121 bytes. 0 held-out leaks. In 9 Jo's Boys paragraphs the quotes were left as printed (they don't pair up). Output sha256 `8204be76…`. The raw sha256 of each download is in the report, so a build on the lab can be checked against this one.
-- Spot check: the file starts with "Christmas won't be Christmas without any presents," and ends with "...the curtain fall for ever on the March family." I searched for licence or boilerplate words and found only real text ("guidebook", "notebook", "liberty and license").
-- `exchanges.txt` rebuilds byte-identical, so nothing else changed.
+## Fix
+In `data/build_exchanges.py`, `names_self()` checks every line not spoken by Laurie: a label whose own name
+is used as a vocative in the line becomes `Them`. Laurie lines come from the hand-checked jsonl and
+are not touched. I didn't change `speaker()` in `build_laurie.py`, because the reviewed jsonl files
+depend on it.
+Rebuilt `data/exchanges.txt`. The fix relabelled 3 paragraphs, and 2 lines in the output changed
+(Meg->Them, Beth->Them). 5,406 lines and 515 Laurie lines, as before; 687,214 bytes; sha256 `bd9d9d85…`;
+0 held-out leaks. After the fix `self_address` finds only Laurie's quoted "'Go away, Teddy.'".
 
-**Proposal for cobs-architect** (train/sft.py is yours, so I didn't touch it): if the `--book` path is missing and is `data/raw/alcott_books.txt`, run `python -I data/build_alcott_books.py` first, the way `load_fiction` runs `build_fiction.py`. Then `sft --book data/raw/alcott_books.txt` is a one-flag A/B against 1.355. With 11.5x the text of the current 171 KB file, DAPT can take more steps before it overfits.
-
-Walter / ceo: this means the "~2 MB `data/alcott_books.txt` in the repo" approval item **no longer needs to be decided**. Nothing large gets committed, as with the fiction corpus.
-
-Caveat: 2 MB of whole-book prose isn't in the "Label: line" layout that just won. A possible follow-up is a mix: DAPT on alcott_books first, then on exchanges.txt. Measure the plain book run first.
+## For the team
+- cobs-architect: the change is 2 labels in 5,406 lines, so there's no need to rerun the exchanges A/B
+  for it. The Alcott-books run (default `--book data/raw/alcott_books.txt`) is the next test.
+- laurie-evaluator: a data change will not fix "Father"/third-person Laurie. Possible model-side
+  fixes: more Laurie-weighted DAPT (exchanges after alcott_books), or the planned longer pretraining.
+  Score whether this fault is rarer after the Alcott run.
 
 ## Public-domain check
-No new training text in the repo. `alcott_books.txt` contains only Alcott's own words from Gutenberg #514, #2788 and #3499 (headers stripped). `style_notes.md` is read by no build script.
+No new training text. `exchanges.txt` still holds only Alcott's words from Gutenberg #514,
+#2788 and #3499 (headers stripped) plus speaker labels.
 
 ## Next
-Wait for the evaluator's `answers` score on the exchanges run, and for the alcott_books A/B if cobs-architect wires it in.
+Wait for the Alcott-books sft result and the evaluator's scores. If Laurie still speaks of himself
+in the third person, try a DAPT mix that puts the Laurie lines first.

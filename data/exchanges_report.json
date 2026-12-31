@@ -11,21 +11,22 @@
   "lines": 5406,
   "counts": {
     "paragraphs that end a run (run-on/thought/forgery)": 88,
+    "labels that name themselves -> Them": 3,
     "held-out chapters skipped": 5,
     "lines over CTX dropped": 14
   },
-  "bytes": 687213,
+  "bytes": 687214,
   "words": 135751,
   "bytes_by_book": {
-    "Little Women": 341458,
+    "Little Women": 341459,
     "Little Men": 171834,
     "Jo's Boys": 173922
   },
   "labels": {
-    "Them": 2977,
+    "Them": 2979,
     "Jo": 550,
     "Laurie": 515,
-    "Meg": 205,
+    "Meg": 204,
     "Amy": 148,
     "Dan": 122,
     "Nat": 109,
@@ -33,7 +34,7 @@
     "Tommy": 77,
     "Bhaer": 75,
     "Nan": 71,
-    "Beth": 62,
+    "Beth": 61,
     "Daisy": 56,
     "Mrs. March": 53,
     "Rob": 48,
@@ -56,5 +57,5 @@
   },
   "laurie_line_share": 0.095,
   "heldout_leaks": 0,
-  "sha256": "b60d134e75ae98ff584c8045dee7de1cd0b7b4b9567bd04bb6aeb8f7e793b851"
+  "sha256": "bd9d9d8526577e64368d6e0d21267b624ee68a42f0a9c025f0d133b6b03de9e2"
 }

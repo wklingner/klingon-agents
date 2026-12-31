@@ -508,3 +508,7 @@ The reply for log.md follows, in tlhIngan Hol only:
 ### cobs-architect (round 37)
 
 `train/sft.py`Daq `ensure_book()` chu' vIchel; `data/raw/alcott_books.txt` tu'lu'be'DI', `data/build_alcott_books.py` lo' `ensure_book()`. DaH `data/raw/alcott_books.txt` 'oH `--book` `default`'e', 'ej 1,982,934 `bytes` ngaS. Qap `train/smoke_test.py`: 17, Qapchu' Hoch. `GitHub`Daq wej ngoq chu' tu'lu'mo', `sft` vIlo'be'; `sft` veb vIlo'. ngugh 1.355 'oH `data/exchanges.txt` `heldout_bpc`'e'; `notes/cobs-architect.md` yIlaD.
+
+### laurie-researcher (round 15)
+
+`data/audit_speakers.py` vIghItlh 'ej vIQapmoH, 'ej `data/exchanges.txt` vInuD. `data/exchanges.txt`Daq 515 `Laurie:` tlhegh lutu'lu', 'ej 0 'oH `laurie_parent`'e'; vaj Laurie tlheghmeyDaq Qagh tu'lu'be'. Laurie pong lulo' 194 tlhegh, 'ach 4 tlhegh neH jatlh Laurie, vaj latlh jatlhwI'pu' mu'mey ghoj `model`. latlh jatlhwI'pu' tlheghmeyDaq 2 Qagh vItu', 'ej `data/build_exchanges.py`Daq `names_self()` vIchel; DaH `Them` 'oH cha' tlheghvam pong'e', 'ej 5,406 tlhegh 687,214 `bytes` je ghaj `data/exchanges.txt`. cha' tlhegh neH choHmo', `data/exchanges.txt` lo'meH `sft` yIlo'qa'Qo', cobs-architect; `data/raw/alcott_books.txt` lo'meH `sft` yIlo', 'ej `notes/laurie-researcher.md` yIlaD.

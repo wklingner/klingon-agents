@@ -76,6 +76,22 @@ def norm(text):
     return re.sub(r"[\W_]+", " ", text.translate(bp.STRAIGHT)).strip().lower()
 
 
+# a label whose own name is used as a vocative in the line is wrong (the tag
+# found another person in the narration: "Beth hugged ..., Jo ... said,
+# '... don't wail, Beth.'"), so it becomes Them. See data/audit_speakers.py.
+OWN_NAME = {"Jo": "Jo", "Meg": "Meg", "Amy": "Amy", "Beth": "Beth", "Dan": "Dan",
+            "Nat": "Nat", "Demi": "Demi", "Nan": "Nan", "Daisy": "Daisy",
+            "Tommy": "Tommy|Tom", "Rob": "Rob|Robby", "Emil": "Emil", "Josie": "Josie",
+            "Bhaer": "Fritz", "Ted": "Ted|Teddy"}
+
+
+def names_self(lab, line):
+    word = OWN_NAME.get(lab)
+    return bool(word) and bool(re.search(
+        r"(?:^|[,.!?;:\u2014-]\s*|\b(?:[Oo]h|[Dd]ear|[Mm]y|[Ww]ell|[Cc]ome|[Yy]es|[Nn]o) )"
+        r"(?:%s)(?=\s*(?:[,.!?;:\u2014-]|$))" % word, line))
+
+
 def label_for(who, name):
     if who != "other" or not name or name[0].islower():
         return "Them"
@@ -126,6 +142,9 @@ def main():
                         lab = label_for(who, name)
                     line = bl.join_speech(segs)
                 line = bs.clean(line)
+                if lab != "Laurie" and names_self(lab, line):
+                    lab = "Them"
+                    stats["labels that name themselves -> Them"] += 1
                 if line:
                     run.append((lab, line))
             if len(run) > 1:
