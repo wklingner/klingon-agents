@@ -37,6 +37,7 @@ One row per run, newest last. Never delete earlier rows. Column definitions:
 | 2026-12-30 | sft-scenes (fiction 21919 init, DAPT on laurie_scenes.txt; `eval/samples/sft-scenes-40.txt`, section `decode T=0.8 top_p=0.95`, the only full section `samples` shows) | 40 (best) | 8 | 3.8 / 5 / 0 | 0.925 | 1.03 | 1.373 | 3.0: short replies parse; long ones drift (British Museum, "Laurie's right" about himself) | 2.2: only "She's a face to be spoke of" takes up the prompt; flirting -> "a shilling" | 2.5: first person, but county gentlemen / Mr. Froggatt read as Trollope, few of his marks |
 | 2026-12-31 | sft-scenes, decode rerun (same model as row above; `eval/samples/sft-scenes-40-b24.txt`, section `decode T=0.6 top_p=0.95 block=24`, the last full section `samples` shows) | 40 (best) | 8 | 4.5 / 6 / 0 | 0.823 | 1.27 | 1.373 | 3.0: short replies parse; long ones drift, and "when I was a boy I did not know I was a boy" | 2.4: flirting -> "make this little play of myself?" takes it up; Aunt March, vacation study get no answer | 2.8: "make a fool of me", "all that sort of thing" are his; "I did not" is stiffer than his contractions |
 | 2026-12-31 | sft-exchanges (fiction 21919 init, DAPT on data/exchanges.txt; `eval/samples/sft-exchanges-20.txt`, section `decode T=0.7 top_p=0.95`, the last section) | 20 (best) | 8 | 4.8 / 5 / 0 | 0.935 | 0.86 | 1.355 | 2.5: short replies parse; the 87-word one drifts to baronets and per cent.; "I will go and see Laurie" about himself | 2.2: Aunt March "so cross" and flirting echo the prompt words but don't answer; vacation study gets no answer | 2.2: "I'll manage it all" is his; calls the speaker "Father", talks of himself in third person |
+| 2026-12-31 | sft-alcott (fiction 21919 init, DAPT on data/raw/alcott_books.txt; `eval/samples/sft-alcott-35.txt`, section `decode T=0.7 top_p=0.95`, the last section) | 35 (best) | 8 | 4.5 / 6 / 0 | 0.917 | 1.08 | 1.351 | 3.1: short replies parse ("What do you want?"); the 89-word one drifts to supper and a window | 2.0: Aunt March "cross" -> "angry with me" is on topic; flirting and Amy get unrelated replies | 2.6: "make a fool of me", "I don't see why" are his; "his excuses", "my little boy" are not |
 
 ## Best and worst samples
 
@@ -182,3 +183,11 @@ SFT sft-exchanges, step 20 (`eval/samples/sft-exchanges-20.txt`, section `decode
 Worst (Them: "What a trying world it is! ... I'm all at sea."; 87 words, calls Jo "Father", drifts to money, cut off):
 
 > Laurie: You are not so bad, Father, as that girl who has three or four and thirty thousand a year, ... There is a letter about five hundred and twenty-five per cent. and we shall be less willing to see you again. If you are a baronet, and
+
+SFT sft-alcott, step 35 (`eval/samples/sft-alcott-35.txt`, section `decode T=0.7 top_p=0.95`). Best (Them: "But it's dull at Aunt March's, and she is so cross."; on topic, first person):
+
+> Laurie: I don't believe she'll care for me that I'm afraid of her. She doesn't forget that she is angry with me, and I hate to show her how to teach her.
+
+Worst (Them: "Mother doesn't approve of flirting even in fun, and you do flirt desperately, Teddy."; no link, drifts to a third "him"):
+
+> Laurie: I'm happy about his excuses and his experiences, and therefore I can hardly trust him in the least, for I always see him and hear him say he likes to see me at once.

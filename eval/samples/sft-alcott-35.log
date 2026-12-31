@@ -1,0 +1,51 @@
+== sft.log
+building /home/wburkhardt/laurie/repo/data/raw/alcott_books.txt with /home/wburkhardt/laurie/repo/data/build_alcott_books.py
+book /home/wburkhardt/laurie/repo/data/raw/alcott_books.txt: built now, sha256 8204be761c3f (report 8204be761c3f, match)
+book /home/wburkhardt/laurie/repo/data/raw/alcott_books.txt: train 1883787 bytes, heldout 99147 bytes
+mix 0.5 x 2 chunks of 512 bytes from /home/wburkhardt/laurie/repo/data/raw/alcott_books.txt (1883787 bytes)
+train 239 conversations 54389 trained bytes; heldout 35 conversations 10389 bytes
+dapt 150 steps x 8 chunks of 1024 bytes, lr 1.0e-04
+dapt eval step 0 book_bpc 1.465 heldout_bpc 1.463
+dapt step 10 loss 0.9528 bpc 1.375 gnorm 0.36 lr 1.00e-04 3.95s/step | book_bpc 1.415 heldout_bpc 1.440 (best)
+dapt step 20 loss 0.9260 bpc 1.336 gnorm 0.35 lr 9.89e-05 5.31s/step | book_bpc 1.400 heldout_bpc 1.437 (best)
+dapt step 30 loss 0.9262 bpc 1.336 gnorm 0.33 lr 9.55e-05 5.28s/step | book_bpc 1.394 heldout_bpc 1.429 (best)
+dapt step 40 loss 0.9398 bpc 1.356 gnorm 0.34 lr 9.02e-05 5.31s/step | book_bpc 1.389 heldout_bpc 1.421 (best)
+dapt step 50 loss 0.9455 bpc 1.364 gnorm 0.33 lr 8.31e-05 5.32s/step | book_bpc 1.383 heldout_bpc 1.414 (best)
+dapt step 60 loss 0.8663 bpc 1.250 gnorm 0.32 lr 7.45e-05 5.32s/step | book_bpc 1.380 heldout_bpc 1.413 (best)
+dapt step 70 loss 0.9040 bpc 1.304 gnorm 0.35 lr 6.50e-05 5.32s/step | book_bpc 1.380 heldout_bpc 1.407
+dapt step 80 loss 0.9270 bpc 1.337 gnorm 0.34 lr 5.50e-05 5.33s/step | book_bpc 1.378 heldout_bpc 1.405 (best)
+dapt step 90 loss 0.9220 bpc 1.330 gnorm 0.33 lr 4.50e-05 5.32s/step | book_bpc 1.377 heldout_bpc 1.405 (best)
+dapt step 100 loss 0.8772 bpc 1.265 gnorm 0.33 lr 3.55e-05 5.32s/step | book_bpc 1.376 heldout_bpc 1.403 (best)
+dapt step 110 loss 0.9310 bpc 1.343 gnorm 0.34 lr 2.69e-05 5.33s/step | book_bpc 1.373 heldout_bpc 1.401 (best)
+dapt step 120 loss 0.9149 bpc 1.320 gnorm 0.32 lr 1.98e-05 5.32s/step | book_bpc 1.372 heldout_bpc 1.401 (best)
+dapt step 130 loss 0.9056 bpc 1.307 gnorm 0.33 lr 1.45e-05 5.33s/step | book_bpc 1.372 heldout_bpc 1.400 (best)
+dapt step 140 loss 0.8979 bpc 1.295 gnorm 0.34 lr 1.11e-05 5.32s/step | book_bpc 1.372 heldout_bpc 1.400
+dapt step 150 loss 0.8510 bpc 1.228 gnorm 0.31 lr 1.00e-05 5.32s/step | book_bpc 1.372 heldout_bpc 1.399
+dapt done: best book_bpc 1.372 at dapt step 130; saved /home/wburkhardt/laurie/runs/sft/dapt.pt
+eval step 0 heldout_loss 0.9707 heldout_bpc 1.400
+step 1 loss 0.9138 bpc 1.318 book_bpc 1.387 gnorm 0.86 lr 6.00e-06 6.94s/step mem 0.95G
+eval step 5 heldout_loss 0.9583 heldout_bpc 1.383 (best)
+step 10 loss 0.9461 bpc 1.365 book_bpc 1.114 gnorm 0.67 lr 3.00e-05 7.00s/step mem 0.97G
+eval step 10 heldout_loss 0.9467 heldout_bpc 1.366 (best)
+eval step 15 heldout_loss 0.9425 heldout_bpc 1.360 (best)
+step 20 loss 0.9068 bpc 1.308 book_bpc 1.396 gnorm 0.68 lr 2.97e-05 9.15s/step mem 0.97G
+eval step 20 heldout_loss 0.9404 heldout_bpc 1.357 (best)
+eval step 25 heldout_loss 0.9388 heldout_bpc 1.354 (best)
+step 30 loss 0.8615 bpc 1.243 book_bpc 1.218 gnorm 0.62 lr 2.87e-05 10.26s/step mem 0.97G
+eval step 30 heldout_loss 0.9372 heldout_bpc 1.352 (best)
+eval step 35 heldout_loss 0.9365 heldout_bpc 1.351 (best)
+step 40 loss 0.8428 bpc 1.216 book_bpc 1.146 gnorm 0.62 lr 2.71e-05 10.60s/step mem 0.97G
+eval step 40 heldout_loss 0.9366 heldout_bpc 1.351
+eval step 45 heldout_loss 0.9370 heldout_bpc 1.352
+step 50 loss 0.8154 bpc 1.176 book_bpc 1.370 gnorm 0.69 lr 2.49e-05 6.49s/step mem 0.97G
+eval step 50 heldout_loss 0.9378 heldout_bpc 1.353
+eval step 55 heldout_loss 0.9387 heldout_bpc 1.354
+early stop: 4 evals without a new best
+decode book replies n 20 oov 0.010 words/reply 45.9 empty 0 rep3 0.001
+decode T 0.5 top_p 0.95 n 20 oov 0.001 words/reply 44.5 empty 0 rep3 0.045 cut 4
+decode T 0.6 top_p 0.95 n 20 oov 0.003 words/reply 58.0 empty 0 rep3 0.026 cut 4
+decode T 0.8 top_p 0.95 n 20 oov 0.007 words/reply 35.9 empty 0 rep3 0.008 cut 2
+decode T 0.5 top_p 0.95 block 24 n 20 oov 0.004 words/reply 51.0 empty 0 rep3 0.048 cut 6
+decode T 0.6 top_p 0.95 block 24 n 20 oov 0.003 words/reply 58.0 empty 0 rep3 0.026 cut 4
+decode T 0.7 top_p 0.95 n 20 oov 0.005 words/reply 36.7 empty 0 rep3 0.005 cut 2
+done best heldout_bpc 1.351 at step 35
